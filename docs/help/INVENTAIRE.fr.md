@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-115 fiches de fonctionnalités, 1107 procédures/sous-fonctionnalités, dont 103 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2809 fichiers applicatifs et 2416 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+115 fiches de fonctionnalités, 1110 procédures/sous-fonctionnalités, dont 103 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2809 fichiers applicatifs et 2417 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,11 +10,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 851 | 853 | be29caf0ef0a ; versioned |
+| foodyadmin | 851 | 854 | b3e0563a6a9b ; versioned |
 | foodybackoffice | 56 | 52 | 68b7b6c9b0fa ; versioned |
 | foodylanding | 158 | 31 | 33c92c3e1440 ; versioned |
-| foodypos | 446 | 187 | c8f6a2aa93d7 ; versioned |
-| foodyserver | 905 | 1086 | bb8bfd42e1e9 ; versioned |
+| foodypos | 446 | 187 | faeec0397e59 ; versioned |
+| foodyserver | 905 | 1086 | bd0deb011f35 ; versioned |
 | foodyweb | 393 | 207 | 67fecae3d815 ; versioned |
 
 ## getting-started
@@ -588,6 +588,7 @@ Identifiant : `orders-managing-orders`. Public : public. Disponibilité : availa
 - [Consulter les additions ouvertes sur iPad](../../src/content/help/fr/orders/managing-orders.mdx#ipad-open-checks)
 - [Ouvrir une commande dans Menu sans fusionner les paiements QR](../../src/content/help/fr/orders/managing-orders.mdx#open-saved-order-in-menu)
 - [Ouvrir la commande liée à une transaction](../../src/content/help/fr/orders/managing-orders.mdx#open-order-from-transaction)
+- [Encaisser le solde restant](../../src/content/help/fr/orders/managing-orders.mdx#collect-remaining-balance)
 - [Rembourser ou annuler un paiement en ligne Verifone](../../src/content/help/fr/orders/managing-orders.mdx#verifone-admin-money-operations)
 - [Vérifier le plafond de préautorisation au poids](../../src/content/help/fr/orders/managing-orders.mdx#weight-hold-margin)
 - [Qu'est-ce que c'est ?](../../src/content/help/fr/orders/managing-orders.mdx#section-1)
@@ -688,6 +689,7 @@ Identifiant : `pos-order-entry`. Public : public. Disponibilité : available. Se
 
 Identifiant : `order-detail`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb.
 
+- [Encaisser le solde restant](../../src/content/help/fr/orders/order-details.mdx#collect-remaining-balance)
 - [Rembourser ou annuler un paiement en ligne Verifone](../../src/content/help/fr/orders/order-details.mdx#verifone-admin-money-operations)
 - [Retrouver la bonne commande](../../src/content/help/fr/orders/order-details.mdx#filter)
 - [Créer une commande du personnel](../../src/content/help/fr/orders/order-details.mdx#create)
@@ -1680,6 +1682,7 @@ Identifiant : `platform-api`. Public : internal. Disponibilité : available. Ser
 - [Contrat des choix de variante facultatifs](internal/fr/api-and-release.md#option-choice-requirement)
 - [Contrat additif des confirmations de commande](internal/fr/api-and-release.md#order-lifecycle-v2-contract)
 - [Publier le contrat EOD avant le POS](internal/fr/api-and-release.md#end-of-day-protocol)
+- [Vérifier les compteurs SHVA dans le Z](internal/fr/api-and-release.md#end-of-day-shva-counts)
 - [Évaluer un panier avec une heure simulée privée](internal/fr/api-and-release.md#ordering-simulation-clock)
 - [Compatibilité de l’acceptation programmée](internal/fr/api-and-release.md#scheduled-acceptance-capability)
 - [Réserver l’encaissement physique avant l’envoi natif](internal/fr/api-and-release.md#pos-terminal-collection-contract)

@@ -4583,6 +4583,19 @@
         }
       },
       {
+        "id": "collect-remaining-balance",
+        "title": {
+          "en": "Collect the remaining balance",
+          "fr": "Encaisser le solde restant",
+          "he": "גביית יתרת התשלום"
+        },
+        "instructions": {
+          "en": "In **Admin → Orders**, open the partially paid order and check the amount under **Additional payment required**. With permission to manage payments, select **Generate payment link** and then **Copy link** to send it to the customer. An order edit is unnecessary. Check the recorded payment and the new balance after the customer pays. For an event deposit or card hold, use the [event payment procedure](/en/help/orders/event-orders).",
+          "fr": "Dans **Admin → Commandes**, ouvrez la commande partiellement payée. Vérifiez le montant sous **Complément à encaisser**. Avec la permission de gérer les paiements, choisissez **Générer un lien de paiement**, puis **Copier le lien** et transmettez-le au client. Après le règlement, vérifiez le paiement enregistré et le nouveau solde. Pour un acompte ou une empreinte de carte, consultez le [guide des événements](/fr/help/orders/event-orders).",
+          "he": "ב**ניהול ← הזמנות**, פתחו את ההזמנה ששולמה חלקית ובדקו את הסכום תחת **נדרש תשלום נוסף**. עם הרשאה לניהול תשלומים, בחרו **צור קישור תשלום** ואז **העתק קישור** ושלחו אותו ללקוח. אפשר לעשות זאת בלי לערוך את ההזמנה. אחרי התשלום בדקו את התקבול שנרשם ואת היתרה המעודכנת. למקדמה או לתפיסת מסגרת באירוע, ראו את [נוהל התשלום לאירוע](/he/help/orders/event-orders)."
+        }
+      },
+      {
         "id": "verifone-admin-money-operations",
         "title": {
           "en": "Refund or void a Verifone online payment",
@@ -7109,6 +7122,19 @@
     },
     "operations": [
       {
+        "id": "collect-remaining-balance",
+        "title": {
+          "en": "Collect the remaining balance",
+          "fr": "Encaisser le solde restant",
+          "he": "גביית יתרת התשלום"
+        },
+        "instructions": {
+          "en": "For a partially paid order, [send a link for the remaining balance](/en/help/orders/managing-orders#collect-remaining-balance).",
+          "fr": "Pour une commande partiellement payée, [envoyez un lien pour le solde](/fr/help/orders/managing-orders#collect-remaining-balance).",
+          "he": "בהזמנה ששולמה חלקית אפשר [לשלוח קישור לגביית היתרה](/he/help/orders/managing-orders#collect-remaining-balance)."
+        }
+      },
+      {
         "id": "verifone-admin-money-operations",
         "title": {
           "en": "Refund or void a Verifone online payment",
@@ -7416,7 +7442,7 @@
       "fr": "Les modifications nécessitent orders.manage ; la lecture ne donne pas le droit de modifier.",
       "he": "שינוי הזמנות דורש orders.manage; הרשאת צפייה אינה הרשאת עריכה."
     },
-    "procedureUpdatedAt": "2026-11-19",
+    "procedureUpdatedAt": "2026-11-29",
     "updatedAt": "2026-11-19"
   },
   {
@@ -16760,6 +16786,19 @@
         }
       },
       {
+        "id": "end-of-day-shva-counts",
+        "title": {
+          "fr": "Vérifier les compteurs SHVA dans le Z",
+          "en": "Verify SHVA counts in the Z report",
+          "he": "אימות מוני שב״א בדוח Z"
+        },
+        "instructions": {
+          "fr": "Déployez l’API qui annonce end_of_day_ashrait_counts, puis relancez le POS compatible. Après un dépôt Ashrait CST confirmé, comparez les nombres de débits et de crédits avec le rapport du terminal. Finalisez et rouvrez le Z dans Historique de caisse. Il conserve les deux compteurs, y compris un zéro transmis. Un Z antérieur conserve les données enregistrées lors de sa clôture. Pour vérifier la copie papier, utilisez Réimprimer le rapport SHVA sur le POS d’origine et comparez la référence et les totaux.",
+          "en": "Deploy the API that advertises end_of_day_ashrait_counts, then restart the compatible POS. After a confirmed CST Ashrait deposit, compare the debit and credit counts with the terminal report. Finalize and reopen the Z report in Drawer history. It retains both counts, including an explicit zero. An earlier Z report retains the data recorded at closing. To verify the paper copy, use Reprint SHVA report on the original POS and compare the reference and totals.",
+          "he": "פרסו את ה־API שמצהיר על end_of_day_ashrait_counts והפעילו מחדש את הקופה התואמת. לאחר הפקדת אשראית מאושרת ב־CST, השוו את מספר החיובים והזיכויים לדוח המסוף. השלימו את הסגירה ופתחו שוב את דוח Z בהיסטוריית הקופה. הדוח שומר את שני המונים, כולל אפס שהתקבל מהמסוף. דוח Z קודם שומר את הנתונים שנרשמו בעת הסגירה. כדי לבדוק את עותק הנייר, הדפיסו שוב את דוח שב״א בקופה המקורית והשוו את אסמכתת השידור והסכומים."
+        }
+      },
+      {
         "id": "ordering-simulation-clock",
         "title": {
           "fr": "Évaluer un panier avec une heure simulée privée",
@@ -16984,7 +17023,7 @@
     "audience": "internal",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-24",
+    "procedureUpdatedAt": "2026-11-29",
     "updatedAt": "2026-11-19"
   },
   {

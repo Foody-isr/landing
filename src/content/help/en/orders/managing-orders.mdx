@@ -49,6 +49,12 @@ Manual orders from previous or unidentified table sessions stay separate by numb
 
 In POS Transactions, select a confirmed payment and open a linked order to view its saved details in read-only mode. A single payment may cover multiple orders, and one order may have multiple payments. If the order cannot be loaded, retry later; do not assume that the payment failed or initiate a duplicate charge.
 
+<span id="collect-remaining-balance" />
+
+## Collect the remaining balance
+
+In **Admin → Orders**, open the partially paid order and check the amount under **Additional payment required**. With permission to manage payments, select **Generate payment link** and then **Copy link** to send it to the customer. An order edit is unnecessary. Check the recorded payment and the new balance after the customer pays. For an event deposit or card hold, use the [event payment procedure](/en/help/orders/event-orders).
+
 <span id="verifone-admin-money-operations" />
 
 ## Refund or void a Verifone online payment
