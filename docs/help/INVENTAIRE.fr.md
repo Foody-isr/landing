@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-115 fiches de fonctionnalités, 1107 procédures/sous-fonctionnalités, dont 103 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2803 fichiers applicatifs et 2416 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+117 fiches de fonctionnalités, 1116 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2806 fichiers applicatifs et 2417 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,11 +10,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 848 | 853 | e2047f8715ab ; versioned |
+| foodyadmin | 851 | 854 | 5e83f69a2483 ; versioned |
 | foodybackoffice | 56 | 52 | 68b7b6c9b0fa ; versioned |
 | foodylanding | 158 | 31 | 33c92c3e1440 ; versioned |
-| foodypos | 443 | 187 | 5b6c72baa662 ; versioned |
-| foodyserver | 905 | 1086 | 42648eccc8ac ; versioned |
+| foodypos | 443 | 187 | db69832b83b9 ; versioned |
+| foodyserver | 905 | 1086 | 1b558f2025ab ; versioned |
 | foodyweb | 393 | 207 | 67fecae3d815 ; versioned |
 
 ## getting-started
@@ -78,6 +78,7 @@ Identifiant : `getting-started-using-support`. Public : public. Disponibilité :
 - [Vérifier une série qui vient de changer](../../src/content/help/fr/getting-started/using-support.mdx#weekly-series-support)
 - [Retrouver les unités et les stocks par taille](../../src/content/help/fr/getting-started/using-support.mdx#measured-stock-help)
 - [Créer un groupe sans quitter un article](../../src/content/help/fr/getting-started/using-support.mdx#item-menu-groups)
+- [Poser une question sur les notifications ou le paiement](../../src/content/help/fr/getting-started/using-support.mdx#communications-and-payments)
 
 ### [Offres, démonstration et contact Foody](../../src/content/help/fr/getting-started/offers-and-contact.mdx)
 
@@ -867,6 +868,22 @@ Identifiant : `payments-how-payments-work`. Public : public. Disponibilité : av
 - [Vérifier les confirmations indépendantes](../../src/content/help/fr/payments/how-payments-work.mdx#independent-lifecycle-confirmations)
 - [Événements et empreintes bancaires](../../src/content/help/fr/payments/how-payments-work.mdx#event-orders)
 - [Vérifier la destination physique du paiement carte](../../src/content/help/fr/payments/how-payments-work.mdx#physical-card-destination)
+- [Liens, soldes et factures](../../src/content/help/fr/payments/how-payments-work.mdx#links-invoices)
+
+### [Consulter, télécharger et envoyer les factures Sumit](../../src/content/help/fr/payments/sumit-invoices.mdx)
+
+Identifiant : `sumit-invoices`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver.
+
+- [Retrouver le document officiel et son PDF](../../src/content/help/fr/payments/sumit-invoices.mdx#view-download)
+- [Envoyer ou partager la facture existante](../../src/content/help/fr/payments/sumit-invoices.mdx#send-share)
+- [Si la facture est absente ou indisponible](../../src/content/help/fr/payments/sumit-invoices.mdx#missing-document)
+
+### [Liens de paiement et soldes à encaisser](../../src/content/help/fr/payments/payment-links-and-balance.mdx)
+
+Identifiant : `order-payment-links`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver.
+
+- [Générer le lien de paiement initial](../../src/content/help/fr/payments/payment-links-and-balance.mdx#initial-link)
+- [Enregistrer un paiement partiel et encaisser seulement le complément](../../src/content/help/fr/payments/payment-links-and-balance.mdx#partial-balance)
 
 ### [Encaisser sur la caisse](../../src/content/help/fr/payments/pos-checkout.mdx)
 
@@ -1167,6 +1184,7 @@ Identifiant : `order-workflow`. Public : public. Disponibilité : available. Ser
 - [Vérifier les réglages enregistrés](../../src/content/help/fr/settings/workflow-settings.mdx#save)
 - [Choisir la pièce jointe d’une étape](../../src/content/help/fr/settings/workflow-settings.mdx#whatsapp-stage-attachment)
 - [Image du modèle WhatsApp](../../src/content/help/fr/settings/workflow-settings.mdx#meta-template-image-preview)
+- [Activer les messages clients d’une étape](../../src/content/help/fr/settings/workflow-settings.mdx#whatsapp-notifications)
 
 ### [Profil, langues et horaires du restaurant](../../src/content/help/fr/settings/restaurant-profile.mdx)
 
@@ -1490,6 +1508,7 @@ Identifiant : `whatsapp`. Public : public. Disponibilité : available. Services 
 - [Récupérer automatiquement l’image du modèle Meta](../../src/content/help/fr/communications/whatsapp.mdx#meta-template-image-sync)
 - [Choisir le destinataire WhatsApp du client](../../src/content/help/fr/communications/whatsapp.mdx#customer-whatsapp-recipient)
 - [Débloquer un aperçu avec un numéro invalide](../../src/content/help/fr/communications/whatsapp.mdx#invalid-recipient-recovery)
+- [Affecter un modèle WhatsApp approuvé à une notification](../../src/content/help/fr/communications/whatsapp.mdx#assign-notification)
 
 ### [Modèles et automatisations de messages](../../src/content/help/fr/communications/templates-and-automation.mdx)
 

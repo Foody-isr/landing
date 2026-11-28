@@ -1,0 +1,31 @@
+---
+title: Liens de paiement et soldes à encaisser
+description: >-
+  Dans Admin, sélectionnez le restaurant, ouvrez Commandes et vérifiez le numéro de la commande et son état de paiement.
+  Les options dépendent du restaurant et de vos permissions.
+apps: foodyadmin
+tags:
+  - payments
+  - order-payment-links
+updatedAt: '2026-11-29'
+featureId: order-payment-links
+audience: public
+releaseStatus: available
+---
+Dans Admin, sélectionnez le restaurant, ouvrez Commandes et vérifiez le numéro de la commande et son état de paiement. Les options dépendent du restaurant et de vos permissions.
+
+<span id="initial-link" />
+
+## Générer le lien de paiement initial
+
+Pour une nouvelle commande avec Sumit activé, choisissez **Lien de paiement**, puis **Créer le lien de paiement**. Sur l’écran de paiement en attente, copiez le lien privé Foody et envoyez-le au client. Le client confirme le panier préparé et termine son règlement. Consultez le [parcours de paiement Sumit](/fr/help/orders/internal-sumit-checkout#sumit-customer-basket-link).
+
+Si une commande existante attend un paiement en ligne et que l’action est disponible, ouvrez sa section paiement et choisissez **Obtenir le lien de paiement**. Copiez-le ou choisissez **Partager sur WhatsApp** si un numéro est disponible. Vérifiez le destinataire et envoyez le message. Après le règlement du client, actualisez la commande pour vérifier le paiement. Si la demande de lien échoue après la création, rouvrez la commande pour vérifier son état.
+
+<span id="partial-balance" />
+
+## Enregistrer un paiement partiel et encaisser seulement le complément
+
+1. Ouvrez la commande et vérifiez le total, les règlements enregistrés et le solde. Si vous avez déjà reçu une partie du paiement en dehors de Foody, ouvrez **Actions → Encaisser** lorsque l’action est disponible. Saisissez le moyen de paiement, le montant effectivement reçu et sa référence éventuelle, puis confirmez.
+2. Par exemple, une commande de 150 ₪ avec 50 ₪ enregistrés présente un solde de 100 ₪. Si la section paiement propose **Générer un lien de paiement**, vérifiez le solde affiché, générez le lien, copiez-le et transmettez-le au client concerné. Cette action peut aussi apparaître après une modification qui augmente le total d’une commande déjà payée.
+3. Après le règlement du client, vérifiez le paiement enregistré et le solde restant. Si le résultat du prestataire est incertain, vérifiez la première tentative avant de redemander un lien. Pour les acomptes et empreintes, consultez les [paiements événementiels](/fr/help/orders/event-orders).

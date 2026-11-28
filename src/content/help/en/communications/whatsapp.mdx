@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - communications
   - whatsapp
-updatedAt: '2026-11-18'
+updatedAt: '2026-11-29'
 featureId: whatsapp
 audience: public
 releaseStatus: available
@@ -87,3 +87,13 @@ If the customer uses a different WhatsApp number, open Clients → their profile
 ## Resolve an invalid-number preview
 
 With compatible API and Admin versions, WhatsApp Business and WhatsApp app modes automatically remove non-breaking spaces and invisible clipboard marks before checking the recipient. This also works for a previously saved number; preparation does not rewrite the customer profile. If the number is still missing or invalid, the recipient and preview show Invalid phone number and sending remains blocked. In Customers → customer profile → Phone numbers, enter the complete number with its country code, select Use for WhatsApp and save. Return to the order, choose Refresh and review the recipient and message before sending. A profile-read or configuration failure keeps its general error and must not be presented as an invalid number. Cleanup does not confirm that a WhatsApp account exists; sending still requires your explicit action.
+
+<span id="assign-notification" />
+
+## Assign an approved WhatsApp template to a notification
+
+1. Open Settings → Communications → WhatsApp with permission to edit settings. For the direct Meta connection, check that the number is ready and notifications are active. Connecting a number alone does not activate notifications.
+2. Under customer messages, choose Configure on the intended notification, for example Order status. Choose a template with the correct language, Approved Utility status and compatible variables. Pending or rejected templates cannot be activated.
+3. Preview the message, then choose Done to return to the workspace. This selection is still a local draft: click Activate Meta notifications, or Save when already active. The confirmation and delivery-reminder templates are both required for activation; status and receipt templates are optional. Verify the saved active state.
+4. For an order-stage notification, continue to Settings → Restaurant → Order journey and enable Notify the customer on the intended stage. Assigning a default template here does not enable every stage. See [Templates and automation](/en/help/communications/templates-and-automation#stage).
+For a Twilio-only connection, use its approved Content templates in the connection settings. Native Meta template selection requires a Meta connection; there is no automatic provider fallback.
