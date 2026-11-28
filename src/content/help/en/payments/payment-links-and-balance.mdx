@@ -1,0 +1,31 @@
+---
+title: Payment links and outstanding balances
+description: >-
+  In Admin, choose the restaurant, open Orders and check the order number and payment status. The payment options depend
+  on the restaurant and your permissions.
+apps: foodyadmin
+tags:
+  - payments
+  - order-payment-links
+updatedAt: '2026-11-29'
+featureId: order-payment-links
+audience: public
+releaseStatus: available
+---
+In Admin, choose the restaurant, open Orders and check the order number and payment status. The payment options depend on the restaurant and your permissions.
+
+<span id="initial-link" />
+
+## Generate the initial payment link
+
+For a new order with Sumit enabled, choose **Payment link**, then **Create payment link**. On **Awaiting payment**, copy the private Foody link and send it to the customer. The customer confirms the prepared basket and completes the checkout. See [the Sumit checkout steps](/en/help/orders/internal-sumit-checkout#sumit-customer-basket-link).
+
+For an eligible existing order awaiting online payment, open its payment section and select **Get payment link**. Copy the link, or choose **Share on WhatsApp** when a phone number is available. Check the recipient and send the message. Refresh the order to verify the payment once the customer finishes. If the link request fails after order creation, reopen the order to check its status.
+
+<span id="partial-balance" />
+
+## Record a partial payment and collect only the remainder
+
+1. Open the order and check its recorded total, payments and balance. If you received part of the payment outside Foody, open **Actions → Take Payment** when available. Enter the method, amount actually received and any available reference, then confirm.
+2. For example, a ₪150 order with ₪50 recorded has ₪100 outstanding. If the payment section offers **Generate payment link**, check the displayed balance, generate the link, copy it and send it to the intended customer. You may also see this action when an edit increased a previously paid order.
+3. Check the recorded payment and outstanding balance when the customer finishes. If the provider result is uncertain, verify the original attempt before requesting another link. For event deposits and holds, use [event payments](/en/help/orders/event-orders).
