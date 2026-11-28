@@ -11,7 +11,7 @@ tags:
   - onboarding
   - walkthrough
   - create
-updatedAt: '2026-10-18'
+updatedAt: '2026-11-04'
 featureId: menu-creating-a-menu-item
 audience: public
 releaseStatus: available
@@ -32,9 +32,9 @@ Check the active restaurant and your menu editing permission. Open Items & menus
 
 <span id="section-5" />
 
-## Item information and photo
+## Item information and photos
 
-Under Item information, choose the type, enter its name and description, and use Add photo to choose an image file. Selecting a file does not yet save the item. Pasting an image URL is not a field in this form. Open an existing photo preview to use its replacement action. Translation editing is available for saved items.
+Choose the item type, name and description. Add photo accepts several image files, up to 10 photos of 5 MB each. Open a thumbnail to choose the primary photo or remove it, then Save. See [Product photos](/en/help/menu/product-photos) for supported formats, website dots and recovery. Translation editing is available for saved items.
 
 <span id="section-6" />
 
@@ -42,7 +42,7 @@ Under Item information, choose the type, enter its name and description, and use
 
 ## Status, Categories and Menus
 
-Use the side cards Status, Categories and Menus to set Active status, the internal category and menu groups. Selected groups are assigned after the item is created. Categories organize the catalogue and reporting; groups structure the customer menu. An active item without a group is not automatically visible. On a large screen these cards are on the right in French and English, and on the left in Hebrew. Below 1024 px width they move after the form; identify the cards by their headings rather than assuming a fixed side.
+Carte membership, groups, order, channels and hours use private drafts followed by explicit publication. In the item editor, Add to menus selects existing groups, including groups in published cartes and private drafts, and creates a group without leaving the item. Saving the item updates the relevant drafts; publish each carte afterwards to make these changes visible to customers. Shared product details remain in the item library. Initial allowances for a rotating series are prepared separately. See [Menus and groups](/en/help/menu/menus-and-groups) and [Availability](/en/help/kitchen/availability). On wide screens the side cards appear on the right in French and English and on the left in Hebrew; below 1024 px they follow the form.
 
 <span id="section-7" />
 
@@ -57,6 +57,12 @@ Price and variants contains selling price and sizes. A simple item requires a po
 ## Personalizations and other sections
 
 For a standard item, Personalizations holds modifiers and customer notes; checkout customization controls selection behavior on the POS. Customer information contains customer-facing facts. Stock & availability and Recipe and cost follow on the same page. AI assistant context is private guidance for the ordering assistant, separate from support. A combo uses Composition instead of the standard item recipe sections.
+
+<span id="item-customer-note" />
+
+## Allow a customer note
+
+The general note is off by default. To show it on a standard item’s online ordering sheet, open Personalizations, turn on Allow a customer note, then save. The field shows “Add a note”. To hide it again, turn off the same setting and save.
 
 <span id="section-11" />
 
@@ -73,3 +79,45 @@ Click Save. Before the first save, Recipe and cost and Stock & availability offe
 ## Verify visibility and resolve a missing item
 
 Check group membership, menu/group channels, hours and availability, then inspect the relevant website or POS. If Save is disabled, check permission, name and required price. If creation is only partially complete, keep the editor and retry the remaining steps rather than recreating the item. [Items and menus](./categories-and-items) · [Variants](./variants-and-sizes) · [Recipe quantities](./ingredients-and-portions).
+
+<span id="carte-series-stock" />
+
+## Add a saved item to a published carte
+
+Carte membership, groups, order, channels and hours use private drafts followed by explicit publication. In the item editor, Add to menus selects existing groups, including groups in published cartes and private drafts, and creates a group without leaving the item. Saving the item updates the relevant drafts; publish each carte afterwards to make these changes visible to customers. Shared product details remain in the item library. Initial allowances for a rotating series are prepared separately. See [Menus and groups](/en/help/menu/menus-and-groups) and [Availability](/en/help/kitchen/availability).
+
+<span id="related-service-controls" />
+
+## Access the new controls
+
+Carte availability is now directly clickable beneath an item name. When the sale allowance is exhausted, enter the remaining quantity; committed orders are preserved. Review [the availability procedure](/en/help/menu/menus-and-groups#contextual-availability) before changing sale stock.
+
+<span id="library-availability" />
+
+## Change availability from Items
+
+The Items library Availability column also opens the small panel shared with Cartes. Choose a status or remaining stock and Apply; simply opening it changes nothing. The current series is displayed when applicable. See [Categories and items](/en/help/menu/categories-and-items#library-availability) for choices, per-size quantities, cancellation and error recovery. Full item settings retain their own Save action.
+
+<span id="conditional-item-choices" />
+
+## Check conditional item choices
+
+An item configured with repeated positions requires one separate choice per position according to the selected format. For example, a two-character Number Cake accepts 11, AB or A7. The format price replaces the base price; modifiers add only their configured surcharges. Reducing the position count removes newly hidden choices. Positions remain distinct in the cart, orders and kitchen ticket; review them before confirming. These customizations do not change delivery, availability, recipe, discount or cancellation rules. Configuration requires compatible versions and menu editing permission. See [Variants and sizes](/en/help/menu/variants-and-sizes#conditional-positions) for setup and recovery after a rejected selection.
+
+<span id="mobile-terminal-pages" />
+
+## Browse the library on mobile
+
+On a handheld terminal, open Library. The filter button selects Items, Combos or Discounts. Under Items, choose a category in the selector above the list, search for a product and tap its row to open the existing editor. Price and availability remain visible, with a separate switch for authorized users. This internal list does not change published menu groups, ingredients, portions or variant rules configured in Admin.
+
+<span id="groups-from-item" />
+
+## Create and assign a group from the item editor
+
+With menu editing permission, open an existing item or Create item, then Menus → Add to menus. Check the groups you want. Under an existing carte, choose Create a menu group, enter a distinct name and confirm: the group is selected automatically. For a rotating carte, check the displayed series and choose the intended date; selections stay bound to their own series. Done closes the picker and retains the item form. Before saving the item, choices and new groups stay local; discarding the item creates no group. The local new-item draft retains these choices on this device when storage is available; selected image files are excluded. After Save, the confirmation identifies the cartes whose drafts were updated: open each carte, review its preview and explicitly publish. If a draft cannot load, Retry reloads its groups without clearing the form. If saving is partial or uncertain, keep the editor open and save again to verify and finish; do not recreate the item. Group choices remain editable to resolve a conflicting name or a removed group. Already saved changes remain in the library and affected drafts.
+
+<span id="prepared-product-stock" />
+
+## Separate production and products already ready
+
+After saving an article, configure its production time and deadlines under preparation settings and Save. With compatible versions, Products already prepared has an independent quantity and validity date, saved by Apply. For example, a cake can be ready immediately while enough units remain, then require one hour of production after shelf stock is exhausted, provided the other rules still permit production. See [prepared stock](/en/help/kitchen/availability#prepared-product-stock) for allowances, formats, cancellations and conflicts. Remaining units do not automatically change preparation, visibility or delivery coverage. Articles already configured for immediate sale retain their settings.

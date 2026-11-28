@@ -1,31 +1,87 @@
 ---
 title: Courier itinerary and delivery completion
-description: 'Admin → Orders → Courier mode, or assigned courier workspace'
+description: Foody Admin → Deliveries → Courier mode
 apps: foodyadmin
 tags:
   - delivery
   - courier
-updatedAt: '2026-10-18'
+updatedAt: '2026-11-19'
 featureId: courier
 audience: public
 releaseStatus: available
 ---
-Admin → Orders → Courier mode, or assigned courier workspace
+Foody Admin → Deliveries → Courier mode
 
 <span id="itinerary" />
 
 ## Open the assigned itinerary
 
-Open the assigned route and check its date, stop sequence and delivery windows. Use only orders assigned to your authorized courier context.
+In Foody Admin courier mode, choose your assigned route from the top list. The active route is selected on opening. Before starting, the departure card shows the start address and planned time when configured. The service day, order numbers and available arrival estimates appear on opening. Use “View planned stops” to collapse or reopen the list. Customer addresses, contact details, instructions and map pins stay hidden. Finish time, distance and duration are plan estimates. Open Total duration for the available breakdown.
+
+Courier mode follows the itinerary saved by the restaurant. The order amount appears for the open stop when the payment is in cash and the amount is known.
 
 <span id="navigate" />
 
 ## Navigate and contact
 
-Open an offered navigation app for the stop and review customer contact/delivery instructions. Check a corrected address with dispatch before changing the delivery plan.
+After departure, the next stop is already selected. To choose another one, expand “View planned stops” and select its order number. Choose Open this stop. Only the open stop shows its address, phone number, instructions and map pin when available. Call the customer or open WhatsApp from its card; use the action bar for Waze or Google Maps. If Foody warns about an unverified address, check it with the restaurant before confirming the search.
+
+When you return from navigation, the open stop remains available, including after a reload. Save Mark delivered or Report a problem to close this stop and open the next one.
+
+When you open navigation, Foody checks the current destination. If staff changed the stop or address, review the updated destination before opening your navigation app.
 
 <span id="complete" />
 
 ## Confirm the actual result
 
-Use the offered stop/order status action after the actual handover. Record required information and verify the saved result; a delivery confirmation does not by itself collect an unpaid balance.
+When the order has been handed over, check the stop number and address on the open stop card, then choose Mark delivered in the action bar. If you cannot deliver it, choose Report a problem, select a reason and save. The restaurant can review the order. The next stop becomes available after either result is saved. The route closes when every stop has a result. Mark arrived is optional, and a delivery confirmation does not collect an unpaid balance. If Foody refuses to save because the route or assignment changed, refresh and check the current assignment before retrying.
+
+<span id="departure-settings" />
+
+## Check the plan and start the route
+
+Before leaving, check the itinerary saved by the restaurant. Courier mode no longer offers Refine, route settings, Reoptimize, address correction or stop reordering. Planned departure, start and end points, handover times, customer windows and route composition can only be changed by an authorized dispatcher in Deliveries → Dispatch. This also applies to an owner or superadmin viewing courier mode; return to Deliveries to plan. An old interface cannot save these changes through courier actions.
+
+Start route confirms the actual departure of unfinished assigned deliveries and moves accepted, preparing or ready orders together to Out for delivery. Finished or cancelled orders are not reopened. A preparation hold or an unfinalized weighted order must be resolved first. Failure makes no partial change. A courier can have only one active route; finish it before starting another. If a destination could not be verified, ask the dispatcher to check its address or GPS point before confirming departure.
+
+At departure choose Start and open Waze to record departure, open the first stop and launch Waze. If you choose Start, addresses stay hidden until you choose Open this stop.
+
+<span id="routing-service-limits" />
+
+## Check a stop awaiting calculation
+
+If a position or arrival time is missing, open the stop to see the address and instructions. A staff correction can trigger a new calculation. Refresh the route to see the updated times and check an uncertain address with the restaurant before setting out.
+
+<span id="map-timeline-panel" />
+
+## Adjust the map and find a stop
+
+On mobile, drag the handle above the list to choose a compact, balanced or expanded view. Keyboard Up/Down and Home/End provide the same adjustment. The list scrolls independently of the fixed actions. Use the search icon to expand the planned stops and filter them by order number. Select the open stop’s pin to find its card. Fit the whole route reframes the map; + and − control zoom. Viewing another route does not stop active-route location sharing when the phone permits it.
+
+Before departure, the phone opens the itinerary first. Map displays the map and resize handle. List brings back the full itinerary. A future route shows its first available departure day.
+
+<span id="accidental-departure" />
+
+## Correct a test departure
+
+To review your route before its service day, open View planned stops. You can see order numbers and available arrival estimates. Departure is available from the scheduled date in the restaurant timezone. On that day, Start and Start and open Waze both ask you to confirm the actual departure. If you confirm by mistake, tell a manager before recording an arrival, delivery or issue. They can undo departure even if navigation was opened. You keep the same route for the scheduled day.
+
+<span id="superadmin-courier-selection" />
+
+## View another courier’s workspace
+
+With compatible API and Admin versions, sign in as the relevant restaurant’s owner or as a superadmin, then open Deliveries → Courier mode. Under View as courier, select a courier from that restaurant; the first in the list is selected initially. You see the same map, unfinished routes and stops as that courier. Change the selection to display the new courier’s routes; the previous selected stop, search and panels are reset. Displayed actions, including Start route and Mark delivered, really change that courier’s deliveries: use them only to record work that has taken place. The signed-in account keeps its identity and its GPS position is not reported as the courier’s. Owning another restaurant does not grant this selector here; other accounts keep their own routes. If no couriers are configured, check the team roles. If loading fails, choose Retry; a removed membership or a courier from another restaurant is rejected by the server. If the owner has no selector, have both compatible versions checked, deploying API before Admin. This workspace remains for execution: itinerary settings are unavailable even for an owner or superadmin. Return to Deliveries → Dispatch to change the plan.
+
+<span id="live-location" />
+
+## Check the courier’s live position
+
+The courier must open Foody on their phone with their own account, start their route and allow location access. Keep Foody visible with an Internet connection. GPS readings are sent to Foody at most once every ten seconds, subject to browser updates; this frequency is not guaranteed. The marker titled Courier position shows the last received location in Deliveries and Courier mode. The green triangle remains the planned departure point. The displayed time is when the position was received; after more than one minute, it is labelled old and the marker fades. A message identifies a missing position. Courier mode distinguishes waiting for GPS, denied permission, unavailable GPS and transmission failure. Correct permissions or connectivity, then choose Retry. These states never confirm a delivery. Opening Waze, switching apps or locking the phone can interrupt web tracking: return to Foody to resume. View as courier displays the selected courier’s received position and never sends the manager’s location. Sharing GPS and moving the marker make no Google calls; map background loads and route recalculations retain their own usage.
+
+The courier is represented by a round avatar above delivery pins, with an always-visible label. An old position retains its avatar and the Old courier position label. Initial framing includes the last received position; in Courier mode, Fit the whole route brings it back into view with the open stop. GPS updates move the avatar without automatically recentering the map.
+
+<span id="route-reminders" />
+
+## Enable route reminders
+
+In your courier workspace menu, open Route reminders and choose Enable notifications on the phone you use to deliver. On iPhone, open Foody from its Home Screen icon before enabling. If permission is blocked, allow notifications in your device settings. A reminder from your restaurant opens the delivery workspace so you can check the actual result.

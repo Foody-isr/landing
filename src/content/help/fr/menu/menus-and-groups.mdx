@@ -16,7 +16,7 @@ tags:
   - caisse
   - horaires
   - web
-updatedAt: '2026-10-18'
+updatedAt: '2026-11-22'
 featureId: menu-menus-and-groups
 audience: public
 releaseStatus: available
@@ -54,11 +54,27 @@ Menu / carte     (« Déjeuner »)
 Un groupe comme « Spécial déjeuner » peut puiser des articles dans plusieurs catégories. Le même
 article peut figurer dans plusieurs groupes et menus.
 
+<span id="public-menu-tabs" />
+
+## Vérifier les onglets des cartes sur le site
+
+Deux cartes, par exemple BASSARI et HALAVI, restent deux cartes distinctes. Sur une page de commande qui propose plusieurs cartes visibles, leurs onglets sélectionnent une carte à la fois. Les pastilles du Menu des catégories représentent les groupes à l’intérieur de cette carte, par exemple Sandwichs, et non les catégories internes de la bibliothèque. Activez le canal Web de chaque carte, sélectionnez-les dans les paramètres de la page de commande, puis vérifiez les deux niveaux dans l’aperçu et après publication. Le style de la navigation des groupes se règle dans Liste des articles. Voir [la procédure des cartes et groupes sur le site](/fr/help/website-qr/order-page#menu-tabs-and-groups).
+
+Une carte qui servait à une ancienne tournée de vente conserve sa visibilité actuelle. Pour la proposer aux clients, activez sa visibilité sur le site et publiez-la depuis l’éditeur de cartes.
+
+Voir [Sous-groupes de carte](/fr/help/menu/subgroups).
+
 <span id="section-3" />
 
-## Gérer vos menus
+## Préparer, enregistrer et publier une carte
 
-Dans Articles et cartes → Cartes, créez ou ouvrez un menu puis un groupe. Dans la fiche du groupe, utilisez Ajouter un article ou Ajouter depuis une catégorie pour sélectionner des articles. Pour un groupe existant, les changements d’articles sont immédiats ; dans un nouveau groupe, ils sont appliqués lors de sa création. Le glisser-déposer sert à réordonner des groupes ou des articles déjà présents dans un groupe, pas à importer le catalogue. Le même article peut appartenir à plusieurs groupes. [Créer un article](./creating-a-menu-item).
+Dans Articles et cartes → Cartes, ouvrez la carte. Pour une carte tournante, choisissez la série. Ajouter permet de choisir des articles ou de créer un groupe. Ajouter un groupe de cartes est aussi accessible sous la liste. La flèche replie ou déplie le groupe. Son menu … propose Modifier le groupe et Choisir les articles. Voir aussi [les images de groupe et de tuile](subgroups#group-and-pos-images). Le menu … du titre ouvre Paramètres de la carte et Aperçu. Les groupes, canaux et horaires se modifient dans l’éditeur. La barre inférieure apparaît dès qu’il y a un changement ou un brouillon. Enregistrer le brouillon garde les changements privés. Aperçu est sans prise de commande. Publier applique la carte et les stocks préparés après confirmation. Affichage caisse ouvre l’éditeur après vérification des modifications non enregistrées.
+
+<span id="draft-item-picker" />
+
+## Choisir des articles avec photos et filtres
+
+Dans un groupe de la carte, cliquez sur Ajouter des articles ou sur … → Choisir les articles. La fenêtre Ajouter ou supprimer des articles montre la photo de chaque produit, ou une icône si aucune image ne peut être affichée, et le nombre de variantes lorsqu’il y en a plusieurs. Les cases à droite ajoutent ou retirent uniquement les articles du groupe dans le brouillon ; elles ne suppriment pas les fiches de la bibliothèque. Le compteur comprend aussi les articles sélectionnés masqués par un filtre. Rechercher se combine avec Filtres → Catégorie : cochez une ou plusieurs catégories internes, puis Appliquer. Le groupe de destination est distinct de la catégorie ; depuis Ajouter → Ajouter des articles, choisissez-le dans Groupe de cartes. Les filtres Carte et Stock se combinent aussi ; Stock propose Tout le stock, Alerte de stock bas et En rupture de stock selon la disponibilité calculée pour la série sélectionnée. Point de vente reste limité au restaurant actif. Effacer retire les choix du filtre ouvert ; Appliquer les confirme. Fermer ce filtre ou Échap abandonne ses choix non appliqués. Effacer tous les filtres restaure toute la liste, sans modifier les articles cochés ni la recherche. Si aucun article ne correspond, adaptez la recherche ou effacez les filtres. Une erreur de chargement des catégories propose Réessayer ; ne la confondez pas avec une catégorie vide. Terminé ferme la sélection en conservant les changements locaux ; enregistrez ensuite le brouillon et publiez explicitement. Créer un nouvel article ouvre la fiche commune et protège d’abord les changements de carte non enregistrés.
 
 <span id="section-4" />
 
@@ -88,6 +104,84 @@ Les canaux et horaires déterminent si le groupe peut être affiché. La disponi
 
 <span id="section-7" />
 
-## Démarrage rapide
+## Contrôler la publication
 
-Créez et enregistrez les articles. Ouvrez le menu puis le groupe et ajoutez les articles avec le sélecteur, ou affectez les groupes depuis la rubrique latérale Cartes de l’article. Vérifiez les canaux POS/Web, les horaires, le masquage et les établissements du menu. Pour un menu tournant, vérifiez aussi la semaine sélectionnée. Contrôlez le résultat sur le canal voulu après enregistrement.
+Enregistrez les articles dans la bibliothèque puis ajoutez-les au brouillon. Vérifiez la série, les canaux web et caisse, les horaires et la visibilité des groupes, puis ouvrez l’aperçu et publiez. Chaque série a sa propre publication. Dès que ce mode est actif, seules les séries publiées sont proposées. Les noms, prix, recettes et statuts actif/inactif restent communs. Les changements de disponibilité marqués immédiats sont appliqués et historisés aussitôt.
+
+<span id="publish-unchanged-series" />
+
+## Publier la même carte pour une nouvelle série
+
+Avec le droit de modifier les cartes, choisissez la date. Si la carte indique « À publier », vérifiez les articles repris, cliquez sur Publier et confirmez. Dans Nouvelle commande, ouvrez la carte à la même date pour vérifier la série publiée. Les stocks sont propres à chaque date.
+
+<span id="draft-leave-and-conflict" />
+
+## Quitter et résoudre un conflit
+
+Si vous quittez ou changez de série avec des modifications non enregistrées, choisissez Enregistrer et quitter, Abandonner ou Continuer la modification. Abandonner dans ce dialogue retire seulement les changements non enregistrés ; un brouillon déjà enregistré est conservé. Supprimer le brouillon sur la carte efface le brouillon enregistré après confirmation et conserve la carte publiée. En cas d’échec, restez dans l’éditeur et vérifiez l’erreur : vos changements y restent disponibles. Une révision dépassée, un réglage de stock modifié, une quantité invalide ou inférieure aux engagements empêche la publication. Recharger le brouillon enregistré récupère explicitement la dernière version du serveur et abandonne les changements locaux non enregistrés.
+
+<span id="series-sale-stock" />
+
+## Préparer le stock d’une nouvelle série
+
+Avec le droit de modifier le menu, ouvrez la carte tournante et choisissez la série. Dans « … », ouvrez Préparer les stocks de cette série. Saisissez le quota initial, commandes engagées incluses (disponible = initial − engagé). Choisissez unités, g/ml, compteurs par taille ou aucune limite prédéfinie. Reprendre les quotas copie le stock initial de la série passée. Les cartes et les jours de la même série partagent les compteurs même après un report. Enregistrer garde le stock en brouillon. Publier applique les compteurs et préserve les réservations. La première activation conserve le disponible et les commandes programmées du compteur global. Les séries suivantes utilisent leurs propres quotas. Une recette, une règle ou un statut manuel peut encore limiter la disponibilité.
+
+<span id="table-actions" />
+
+## Utiliser le tableau et les actions des articles
+
+Avec la permission de modifier le menu, cochez un ou plusieurs articles d’un groupe : la barre de sélection permet de les déplacer vers un autre groupe ou de les retirer du groupe. Le menu « … » d’une ligne propose aussi Monter, Descendre et Retirer du groupe. Le glisser-déposer réordonne les lignes et les groupes. Ces opérations modifient le brouillon, sans supprimer les fiches de la bibliothèque. Le nom d’un article ouvre sa fiche commune ; Sélectionner dans Modificateurs ouvre aussi la fiche commune : utilisez sa section Personnalisations pour les modifier. Le retour de la fiche ramène à la carte. Une sortie avec des modifications non enregistrées propose de les enregistrer, de les abandonner ou de continuer. Les colonnes montrent le point de vente, les canaux configurés, les modificateurs et le prix ; une colonne Disponibilité reprend les badges de la page Articles, avec la quantité sous le badge. Les canaux configurés ne garantissent pas la possibilité de commander : les horaires, le statut actif et la disponibilité restent applicables. Sur mobile, les colonnes secondaires sont masquées ; le nom, le stock, le prix et le menu « … » restent accessibles.
+
+<span id="contextual-availability" />
+
+## Changer la disponibilité et lire l’historique
+
+Avec la permission de modifier le menu, ouvrez un produit enregistré → Stock & disponibilité → Modifier le stock et la disponibilité. Le badge Disponibilité d’Articles ou d’une Carte ouvre le même éditeur pour le stock courant. Une simple ouverture ne modifie rien. Choisissez Disponible sans limite, Indisponible, Quantité définie manuellement ou Quantité calculée depuis la recette. La quantité manuelle est un reliquat saisi en unités, en g/ml ou par taille ; les commandes déjà engagées restent réservées. Le calcul depuis la recette utilise les ingrédients et préparations disponibles et cesse d’appliquer le compteur manuel. Les anciens compteurs et réservations restent conservés pour les commandes existantes. Sans ingrédients dans la recette, aucune limite de quantité ne peut être calculée : un message vous invite à compléter la recette. Si la vente du stock déjà préparé est active, désactivez-la dans les réglages de préparation et enregistrez la fiche avant de choisir le calcul par recette. Appliquer enregistre directement tous les réglages de ce modal : disponibilité, source, mode de suivi, unité, quantités et profil. Cela fonctionne avec ou sans séries, sans cliquer sur Enregistrer dans la fiche. Le nom, les prix et les réglages de préparation encore en brouillon restent indépendants et ne sont pas enregistrés. Une modification de profil seule ne réécrit pas le stock ni les réservations, même si le stock est nul ou le produit inactif. Un ajustement de stock et un profil modifiés ensemble sont validés dans une transaction : un échec annule les deux et conserve les saisies. Les commandes du modal sont bloquées pendant l’enregistrement. Annuler ou Escape avant validation abandonne les choix ; après confirmation, quitter la fiche ne révoque pas les réglages appliqués. Si l’enregistrement réussit mais que l’actualisation échoue, Réessayer recharge uniquement les données sans rejouer l’ajustement. Les profils réutilisables se modifient dans Paramètres → Stock → Disponibilité. Dans un brouillon de carte, un stock appliqué remplace seulement la préparation de stock de cet article ; les autres brouillons restent privés. Les stocks sont rechargés à l’ouverture. En cas de conflit, rechargez, vérifiez vos quantités et validez explicitement.
+
+<span id="sale-stock-history-page" />
+
+## Consulter uniquement l’historique des stocks
+
+Ouvrez Articles et cartes → Historique des stocks. Cette page est consacrée uniquement au journal des mouvements, visible dès l’ouverture : elle ne liste pas les stocks actuels et ne propose pas de corrections. Choisissez un Article ou Tous les articles, une date de Série ou Toutes les séries, et un Mouvement ou Tous les mouvements. Une date de série passée est acceptée. Les filtres se combinent et sont conservés avec Afficher la suite. Le journal indique la date et la série, l’article, le mouvement, les quantités avant/après et l’auteur ; un lien ouvre la commande lorsqu’elle est associée. Un résultat vide signifie qu’aucun mouvement n’est enregistré pour les filtres choisis. Les imports initiaux sont identifiés comme des imports ; les modifications antérieures à l’activation du suivi ne sont pas reconstituées. En cas d’erreur du filtre des articles, Réessayer recharge ce filtre et le journal reste consultable. Depuis un produit, le bouton Historique du stock ouvre les mouvements de cet article uniquement, toutes séries confondues, dans une fenêtre dédiée. Dans une carte, l’accès Historique de la ligne ou son menu « … » ouvre aussi ce dialogue. Pour préparer ou ajuster les quantités initiales d’une série, ouvrez la carte, choisissez la série puis Préparer les stocks de cette série, enregistrez le brouillon et publiez après vérification. Les disponibilités marquées immédiates conservent leur action séparée et historisée. Une annulation avant production recrédite le compteur d’origine ; un produit déjà préparé reste consommé. Si le chargement du journal échoue, Réessayer recharge les mouvements sans modifier les filtres ; cette erreur n’est pas présentée comme un historique vide.
+
+<span id="library-availability" />
+
+## Changer la disponibilité depuis Articles
+
+Avec la permission de modifier le menu, ouvrez un produit enregistré → Stock & disponibilité → Modifier le stock et la disponibilité. Le badge Disponibilité d’Articles ou d’une Carte ouvre le même éditeur pour le stock courant. Une simple ouverture ne modifie rien. Choisissez Disponible sans limite, Indisponible, Quantité définie manuellement ou Quantité calculée depuis la recette. La quantité manuelle est un reliquat saisi en unités, en g/ml ou par taille ; les commandes déjà engagées restent réservées. Le calcul depuis la recette utilise les ingrédients et préparations disponibles et cesse d’appliquer le compteur manuel. Les anciens compteurs et réservations restent conservés pour les commandes existantes. Sans ingrédients dans la recette, aucune limite de quantité ne peut être calculée : un message vous invite à compléter la recette. Si la vente du stock déjà préparé est active, désactivez-la dans les réglages de préparation et enregistrez la fiche avant de choisir le calcul par recette. Appliquer enregistre directement tous les réglages de ce modal : disponibilité, source, mode de suivi, unité, quantités et profil. Cela fonctionne avec ou sans séries, sans cliquer sur Enregistrer dans la fiche. Le nom, les prix et les réglages de préparation encore en brouillon restent indépendants et ne sont pas enregistrés. Une modification de profil seule ne réécrit pas le stock ni les réservations, même si le stock est nul ou le produit inactif. Un ajustement de stock et un profil modifiés ensemble sont validés dans une transaction : un échec annule les deux et conserve les saisies. Les commandes du modal sont bloquées pendant l’enregistrement. Annuler ou Escape avant validation abandonne les choix ; après confirmation, quitter la fiche ne révoque pas les réglages appliqués. Si l’enregistrement réussit mais que l’actualisation échoue, Réessayer recharge uniquement les données sans rejouer l’ajustement. Les profils réutilisables se modifient dans Paramètres → Stock → Disponibilité. Dans un brouillon de carte, un stock appliqué remplace seulement la préparation de stock de cet article ; les autres brouillons restent privés. Les stocks sont rechargés à l’ouverture. En cas de conflit, rechargez, vérifiez vos quantités et validez explicitement.
+
+<span id="conditional-item-choices" />
+
+## Vérifier les choix conditionnels d’un article
+
+Un article configuré avec des positions répétées demande un choix distinct par emplacement selon le format sélectionné. Par exemple, un Number Cake à deux caractères accepte 11, AB ou A7. Le prix du format remplace le prix de base ; les modificateurs ajoutent uniquement leurs suppléments configurés. Réduire le nombre de positions retire les choix devenus invisibles. Les positions restent distinctes dans le panier, les commandes et le ticket cuisine ; vérifiez-les avant validation. Ces personnalisations ne changent pas les règles de livraison, de disponibilité, de recette, de remise ou d’annulation. Leur configuration nécessite les versions compatibles et la permission de modifier le menu. Consultez [Variantes et tailles](/fr/help/menu/variants-and-sizes#conditional-positions) pour la procédure et les contrôles en cas de refus.
+
+<span id="mobile-terminal-pages" />
+
+## Parcourir la bibliothèque sur mobile
+
+Sur un terminal mobile, ouvrez Bibliothèque. Le bouton de filtres permet de choisir Articles, Formules ou Remises. Dans Articles, choisissez une catégorie dans le sélecteur au-dessus de la liste, recherchez un produit puis touchez sa ligne pour ouvrir l’éditeur existant. Le prix et la disponibilité restent visibles, avec un interrupteur distinct pour les utilisateurs autorisés. Cette liste interne n’affecte pas les groupes de menu publiés, les ingrédients, les portions ni les règles de variante configurées dans Admin.
+
+<span id="measured-stock-input" />
+
+## Choisir une unité et un stock partagé ou par taille
+
+Avec la permission de modifier le menu, ouvrez un produit suivi par série → Stock & disponibilité → Modifier le stock et la disponibilité, ou le badge Disponibilité dans Articles ou une Carte. Sélectionnez Quantité définie manuellement. Choisissez le mode, y compris sur une série avec des commandes déjà engagées : Compteur commun en unités retire une unité par article ; Mesure commune partage un budget entre les tailles ; Compteur par taille réserve un compteur distinct pour chaque variante. Les tailles numériques compatibles proposent g/kg ou ml/l dans Unité de saisie. Par exemple, 2 000 g en mesure commune sont partagés entre les formats 250 g et 500 g. En compteur par taille, saisir 1 000 g pour chacun donne 4 portions de 250 g et 2 portions de 500 g, sans partage entre les compteurs. Vérifiez les équivalents affichés : chaque budget par taille doit correspondre à un nombre entier de portions. Une taille laissée vide reste illimitée ; saisissez 0 pour l’épuiser, avec au moins une autre taille positive. Utilisez Indisponible pour épuiser tout l’article. Changer g en kg ou ml en l conserve la quantité ; changer de mode vide les champs pour éviter de transformer des portions en grammes. Lors d’un changement de mode, les réservations existantes sont recalculées d’après chaque taille commandée, puis ajoutées à la quantité restante que vous saisissez : 2 portions de 250 g et 1 de 500 g représentent 1 000 g engagés ; saisir 2 000 g disponibles donne un quota initial de 3 000 g. Les quantités déjà préparées restent consommées. Les réservations libérées restent libérées ; leur rétablissement ultérieur utilise le nouveau mode. Les prix, quantités commandées et autres séries ne changent pas. La conversion et son historique sont enregistrés ensemble. Si une taille historique ou une réservation ne peut pas être reconstituée de façon fiable, la conversion est refusée sans changement ; contrôlez les tailles et l’historique. Une commande en cours de modification peut provoquer un conflit : rechargez puis réessayez. Ouvrir, choisir ou Annuler n’écrit rien. Appliquer enregistre immédiatement le stock restant de la série affichée, conserve les commandes engagées et journalise le changement, sans attendre Enregistrer sur le produit ou Publier sur la carte. En cas de conflit, vos valeurs restent visibles ; vérifiez les nouvelles quantités avec Recharger les stocks avant de réappliquer.
+
+<span id="stock-editor-layout" />
+
+## Afficher et faire défiler l’éditeur de stock
+
+Depuis la fiche produit, Articles ou une Carte, l’éditeur de disponibilité s’ouvre dans une grande fenêtre centrée. Sa position ne dépend pas de celle du bouton dans la page. Sur ordinateur, les quantités par taille sont réparties en deux colonnes ; sur un écran étroit elles restent sur une colonne. Faites défiler le contenu pour atteindre les dernières tailles ou les messages de récupération : le titre, la fermeture et les boutons Annuler et Appliquer restent visibles. La fenêtre s’adapte à la hauteur disponible, y compris sur mobile en mode paysage. Les choix restent provisoires jusqu’à Appliquer ; Annuler ou Escape ferme sans enregistrer et rend le focus au bouton d’ouverture.
+
+<span id="availability-rule-in-stock-modal" />
+
+## Choisir la source du stock et son profil
+
+Avec la permission de modifier le menu, ouvrez un produit enregistré → Stock & disponibilité → Modifier le stock et la disponibilité. Le badge Disponibilité d’Articles ou d’une Carte ouvre le même éditeur pour le stock courant. Une simple ouverture ne modifie rien. Choisissez Disponible sans limite, Indisponible, Quantité définie manuellement ou Quantité calculée depuis la recette. La quantité manuelle est un reliquat saisi en unités, en g/ml ou par taille ; les commandes déjà engagées restent réservées. Le calcul depuis la recette utilise les ingrédients et préparations disponibles et cesse d’appliquer le compteur manuel. Les anciens compteurs et réservations restent conservés pour les commandes existantes. Sans ingrédients dans la recette, aucune limite de quantité ne peut être calculée : un message vous invite à compléter la recette. Si la vente du stock déjà préparé est active, désactivez-la dans les réglages de préparation et enregistrez la fiche avant de choisir le calcul par recette. Les Réglages avancés du stock sont repliés au départ. Ouvrez-les pour choisir le Profil de stock. Utiliser le réglage par défaut hérite du profil de la catégorie, puis de celui du restaurant ; un profil nommé tel que Standard est un choix explicite. Le profil précise le suivi du stock, le seuil de stock faible, l’affichage du nombre restant et le choix de masquer le produit ou de l’afficher épuisé en rupture. Le résumé montre les réglages du profil sélectionné. Si le profil ne suit pas le stock, un message visible indique que les ventes ne sont pas limitées par le stock. Disponible sans limite et Indisponible restent prioritaires. Le profil appartient au produit pour toutes les séries ; les quantités et le choix de la source concernent la série affichée, ou le stock du produit hors séries. Appliquer enregistre directement tous les réglages de ce modal : disponibilité, source, mode de suivi, unité, quantités et profil. Cela fonctionne avec ou sans séries, sans cliquer sur Enregistrer dans la fiche. Le nom, les prix et les réglages de préparation encore en brouillon restent indépendants et ne sont pas enregistrés. Une modification de profil seule ne réécrit pas le stock ni les réservations, même si le stock est nul ou le produit inactif. Un ajustement de stock et un profil modifiés ensemble sont validés dans une transaction : un échec annule les deux et conserve les saisies. Les commandes du modal sont bloquées pendant l’enregistrement. Annuler ou Escape avant validation abandonne les choix ; après confirmation, quitter la fiche ne révoque pas les réglages appliqués. Si l’enregistrement réussit mais que l’actualisation échoue, Réessayer recharge uniquement les données sans rejouer l’ajustement. Les profils réutilisables se modifient dans Paramètres → Stock → Disponibilité.
+
+<span id="groups-from-item" />
+
+## Créer et affecter un groupe depuis la fiche article
+
+Depuis la fiche article, Cartes → Ajouter aux cartes permet de cocher des groupes ou de créer un groupe sous une carte existante. Le nouveau groupe est sélectionné automatiquement. Enregistrer l’article met à jour les brouillons ; chaque carte doit ensuite être publiée. Pour les séries, annulations et reprises après erreur, suivez [Créer un groupe depuis la fiche article](/fr/help/menu/creating-a-menu-item#groups-from-item).

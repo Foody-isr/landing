@@ -9,18 +9,30 @@ tags:
   - pickup
   - delivery
   - scheduled
-updatedAt: '2026-10-18'
+updatedAt: '2026-11-19'
 featureId: order-types
 audience: public
 releaseStatus: available
 ---
-Admin → Settings → Orders / POS → order entry
+Admin → Settings → Orders / POS → order entry. Tableless dine-in, whole-check method selection and optional customer prompts require compatible POS and API versions. Their Admin configuration also requires a compatible Admin version; an API update does not update either client.
+
+<span id="pos-cash-by-order-type" />
+
+## Collect cash for a POS order type
+
+Dine-in and counter pickup orders can be collected in cash only on an enrolled POS with an open cash drawer session. Open More → Reports → Cash drawer balance before taking the first cash payment, then settle the intended order or financial bill. A delivery or online pay-later order is not a recorded cash sale merely because cash is its intended tender; record only cash actually received. Card terminal deposits remain separate.
+
+<span id="weight-hold-margin" />
+
+## Review the by-weight authorization ceiling
+
+For online by-weight orders, open Settings → Payments & VAT with settings.edit. Set Weight hold buffer % from 0 to 100 and save; the default for new restaurants is 20. A failed save keeps the draft. Zero still authorizes the estimate. Only the weight-priced subtotal gets a margin: 100 weighted + 50 fixed at 20% authorizes 170; delivery has no extra margin. Checkout shows the estimate, temporary ceiling and Confirm and authorize, in the restaurant theme. A changed ceiling requires customer review and another confirmation before payment; unknown policy blocks authorization. Existing reviewed checkouts and holds keep their ceiling. Staff confirm measured weights before capture and progression; excess beyond the hold is flagged for a separate payment, never automatically charged. Cash/pay-later makes no hold promise. Requires a configured authorize/capture provider, with partial capture, release and expiry validated before production. This neither changes the catering deposit/balance policy nor enables new-card saving with a CST weighted hold.
 
 <span id="dine-in" />
 
 ## Dine-in and tables
 
-Select dine-in and the intended table/session when offered. Check seats and guest count separately; order type does not assign a physical table by itself.
+Dine-in describes onsite consumption, not a required table number. On the POS, a new sale can use an eligible table or a [named check without a table](#pos-tableless-dine-in), when supported and open checks are enabled. A physical table keeps its own service session, covers and seats; a check without a table does not create them. Guest QR ordering retains its table/session requirements.
 
 <span id="pickup" />
 
@@ -38,4 +50,140 @@ Require a usable delivery address and check zone, fee and fulfillment window. A 
 
 ## Scheduled and batch orders
 
-Review ordering windows, cutoff and fulfillment dates. With a batch calendar, use the restaurant-defined cycle instead of inventing a free date.
+Review ordering windows, cutoff and fulfillment dates. With a batch calendar, use the restaurant-defined cycle instead of inventing a free date. Scheduled orders require a date, including today; the label does not mean future dates only. Restaurant service/preparation rules remain common. Each delivery zone separately defines advance-order and same-day time choice. Staff may test the saved basket, address and receiving date in Orders & availability → Simulate an order without creating a new order.
+
+Authorized staff can explicitly accept a scheduled order before its slot. The restaurant workflow retains its stages; the date and slot stay unchanged. See [the acceptance procedure](/en/help/orders/managing-orders#accept-scheduled-order).
+
+Moving a planned delivery to another day releases its assignment for the new date. If the driver has departed, check the route status first.
+
+<span id="whatsapp-stage-attachment" />
+
+## Choose a stage attachment
+
+In Admin, open Settings → Restaurant → Order workflow and the required pickup or delivery stage. With Notify customer enabled, choose the message type, an approved Meta photo/PDF model and its attachment: a fixed file, or that order’s receipt for a PDF. Choose the sending time and save the workflow. Manual stage entry or its configured event uses this binding. Selecting a file changes neither progression, payment rules nor delivery eligibility. Correct an incompatible or missing model/file before relying on delivery. The model library and creation controls are in Settings → Communications → WhatsApp.
+
+<span id="courier-departure-sync" />
+
+## Follow an assigned delivery’s departure
+
+When the assigned courier starts their route in Admin, unfinished accepted, preparing and ready delivery orders change together to Out for delivery. Staff screens receive the updated statuses through their usual order refresh. This confirms actual departure; assigning a courier or choosing a fulfillment mode alone does not start a route. Held kitchen courses and unsettled weight orders must be resolved first. If starting fails, the previous statuses remain. The route action does not reopen finished or cancelled orders.
+
+<span id="internal-combo-substitution" />
+
+## Make a one-order combo exception
+
+For a one-order combo exception, an authorized Admin user opens the combo step and selects Choose another item. The replacement is included without a surcharge and is saved on that order only. Fulfillment, scheduling and delivery rules remain unchanged. Review the selected dish and portion in the order details. Guest and POS combo pickers retain the configured composition; arrange an exception through the internal Admin order editor. See the combo guide for quantities, eligibility and recovery.
+
+<span id="counter-terminal-payment-before-kitchen" />
+
+## Wait for counter card payment before kitchen preparation
+
+For a new counter pickup order paid by card, choose Pay, then Pay by card. Wait for terminal approval and for Foody to record the payment before preparation and the kitchen ticket start. During collection the payment remains pending and is excluded from the live order board. After a refusal or cancellation, keep the same checkout and retry there; do not send it to the kitchen to bypass payment. If approval succeeded but synchronization failed, reconcile the existing payment before starting another charge. Orders deliberately sent for table service before collection keep their existing send-then-pay flow.
+
+<span id="carte-series-stock" />
+
+## Use the original series stock pool
+
+Predefined item stocks now have a journal under Items & menus → Stock history and on each product. A rotating carte can prepare initial allowances per series and publish them without restoring already committed units. Previous remaining counts are not carried forward. Order changes and pre-production releases use the original frozen pool; a produced item remains consumed. Ingredient/preparation quantities and recipe costs remain separate. See [Availability](/en/help/kitchen/availability) for initial imports, corrections and history filters.
+
+<span id="staff-contact-and-courier-defaults" />
+
+## Staff contact details and courier destination
+
+Staff contact details are managed in Admin → Staff → employee → Edit contact details. The restaurant-scoped name and phone are used for courier assignment and upcoming delivery reminders; the sign-in email remains read-only. Couriers can save a default final destination or link it to their home address. New routes propose that destination and allow an explicit override or removal. It is the courier’s end-of-route destination, separate from the customer’s delivery address. Existing populated routes and completed delivery snapshots keep their saved data. See [staff profiles](/en/help/staff/invite-staff#edit-staff-contacts) for saving, permissions and recovery.
+
+<span id="delivery-test-departure-recovery" />
+
+## Recover a delivery after a test departure
+
+On the scheduled day, confirming departure marks assigned orders Out for delivery. To reverse a mistake, open Deliveries → Dispatch, choose the date and select Undo departure. Managers can review mistaken issue reports during this reset. A recorded arrival or delivery blocks it. Out for delivery orders return to In preparation. The courier can restart the same route or the manager can reassign it. Payments and previously sent messages are preserved. See [the dispatch procedure](/en/help/delivery/dispatch-and-routes#undo-departure).
+
+<span id="conditional-item-choices" />
+
+## Check conditional item choices
+
+An item configured with repeated positions requires one separate choice per position according to the selected format. For example, a two-character Number Cake accepts 11, AB or A7. The format price replaces the base price; modifiers add only their configured surcharges. Reducing the position count removes newly hidden choices. Positions remain distinct in the cart, orders and kitchen ticket; review them before confirming. These customizations do not change delivery, availability, recipe, discount or cancellation rules. Configuration requires compatible versions and menu editing permission. See [Variants and sizes](/en/help/menu/variants-and-sizes#conditional-positions) for setup and recovery after a rejected selection.
+
+<span id="pos-tableless-dine-in" />
+
+## Open a dine-in check without a table
+
+Requires compatible API/POS versions, orders.manage and open checks enabled for this POS mode. Select Dine-In for a new unassigned sale; this does not yet open a table or check. Complete any customer prompt and enter the items. At Send/Continue, choose Save check → New check → Custom check once: the name form opens directly, including when predefined names are enabled without a configured group. Enter the name, then Save. Back returns to destination selection without creating a check and preserves the source basket. The explicit Send then continues once with the fresh lines. A destination change during Pay does not automatically collect money: review and initiate payment explicitly. Cancel preserves the source basket. To create an empty check first on a compatible iPad, open Orders → Checks, then +. On a compact terminal, open Checks from the navigation, then New ticket. The preselected service type follows the current sale’s still-valid method, otherwise the restaurant’s enabled default; it is not forced to Takeaway. Review it and select Dine-In for this sale where offered. Then choose a group/name or Custom check. Configured groups and available names are retained: choosing a name creates the check, while a custom name needs Save. Without confirmed settings, an eligible method or loaded group, wait or retry; do not create another check to bypass the block. This is real onsite consumption, not renamed pickup. Further sends keep one bill and create separate kitchen batches. Payment, preparation and closing remain separate; close only with no unsent items or unpaid live batches. Saved orders remain in Orders on POS and Admin. No artificial table/session, covers or numbered seats are created. Financial splitting or moving this named check to a table is not supported here. An uncertain creation keeps its request identity: Retry the same request instead of creating another check.
+
+<span id="pos-whole-check" />
+
+## Choose the method for the whole POS check
+
+For an unsent sale, open **Actions → Fulfillment methods** in the check, tap the intended row in **Select fulfillment for this order**. The current method is highlighted with a green Selected badge. Tapping a row continues immediately, without a separate Save button; closing before choosing leaves the sale unchanged. This is the check's overall method, not a choice for the selected item. Choices come from the restaurant's [POS fulfillment settings](/en/help/settings/pos-behavior#fulfillment-methods). Items without an explicit choice follow the check; items with their own preparation choice keep it. Once the check is sent, its recorded overall method is retained. A table check remains attached to its table/session and a named check retains its dine-in, pickup or delivery type; the method selector is not a table-transfer, check-merge or financial-split tool. If the method requests customer information, confirm the optional name/phone form too; cancelling it cancels the staged mode choice. The Client tab shows the recorded contact. See [customer information](/en/help/settings/pos-behavior#fulfillment-customer). For a new onsite sale, choose the method and any customer details before adding items; the table/check is requested only at Send/Continue. Save check provides search, sorting and sections. Choose an existing unpaid onsite check with no other unsent lines, or New check → section → free table. Required covers are requested only after that table choice. New check → Custom check or a configured group/name creates a named onsite check without a physical table, requiring open checks enabled and the matching API. A retry retains one creation identity; an uncertain response freezes that request. Cancellation keeps the source basket. An existing destination retains its customer, discounts and saved lines; only fresh lines become the next kitchen batch. Paid, pending-payment, allocated, uncertain-total or conflicting-customer checks are rejected without moving the source. Explicitly remove a source check-level discount before changing destination. A changed destination during Pay does not automatically charge: review it and initiate payment explicitly. For a sale already attached to a table without financial splitting, the normal flow uses its sole allowed method directly instead of showing a one-row choice. If that method requests customer information, its form still appears and must be completed or skipped; cancellation retains the draft. This simplification does not apply to counter sales, named or financial checks, or when multiple methods are available. Explicitly opening Actions → Fulfillment methods keeps the selector, even with one option.
+
+<span id="default-onsite-without-prompt" />
+
+## Start an onsite sale without a method prompt
+
+On compatible API/POS versions, turn off the staff fulfillment prompt and keep the intended onsite method first among the enabled methods in Admin. Start a new sale in Menu: that enabled default applies without selecting Takeaway merely because no table has been chosen yet. If customer details are configured for the method, its optional form still applies. With courses enabled, the first configured named course receives ordinary new items; items from the configured immediate-send library categories use Straight fire. An explicit later course choice remains selected. Add the items, then tap Send, or Continue when the mode offers it. Save check asks for the real destination: select an eligible existing onsite check, or New check → section → free table. Open checks enabled also permits a supported named check without a table; disabling that module does not disable sending an onsite sale to a physical table. Cancelling the destination preserves the draft and sends nothing. Saved checks retain their recorded method, and restoring a draft does not replace an explicit method choice with a newly changed default. A new-sale reset clears only that sale’s provisional course/hold/fire choices, not another open check. Review the destination before any payment; choosing it does not collect automatically.
+
+<span id="pos-item-method" />
+
+## Give one item a different preparation instruction
+
+In the item sheet's **Options → Fulfillment methods**, choose an enabled method and confirm the item with **Done**. For example, an item marked takeaway in a dine-in check indicates how that item should be prepared or packed; it does not move the check away from its table. Selecting Delivery on one line does not create another delivery, recipient, address, charge or courier task. Use a separate Delivery order when goods must actually go to another destination. Staff POS customer name/phone remain optional; this form does not require a street/city address. Guest online ordering retains its own delivery validation. The available methods are restaurant-wide; there is no separate matrix of allowed item choices for each parent service. These choices do not change printer assignments or category rules: verify [printer routing](/en/help/printers/profiles-and-routing) separately.
+
+<span id="pos-change-draft" />
+
+## Change an unassigned draft's service safely
+
+An unpaid, wholly unsent anonymous draft can change pickup/delivery lifecycle or be assigned to an eligible onsite destination at Send/Continue. Empty destinations keep their own table/session identity. A saved, unpaid, unsplit onsite check can accept fresh lines only if it has no other unsent work, confirmed totals and a compatible guest snapshot; its saved lines, customer and discount policy remain unchanged. No paid/pending, allocated, uncertain or conflicting destination is overwritten. A source check-level discount must be removed explicitly before moving to a table/named check; do not silently discard or transfer that policy. On cancellation or a changed restaurant, permission, configuration, source or target, keep the source and review the error instead of recreating or paying for the same food twice. Source consumption occurs only after the destination local draft is confirmed. The explicit Send continues once after a successful choice; changing destination in Pay requires another explicit payment initiation. Table services with financial allocations are not silently converted by this flow.
+
+<span id="pos-private-guest-context" />
+
+## Keep private guest context on the check
+
+In the customer screen offered after fulfillment selection, first name, last name, guest identifier and note describe the whole check, not an item or a separate delivery. These details remain staff-only and are retained across successive sends on that check. They do not create a customer account and are not included in public tracking/payment responses or notification variables. Private fields require a compatible API version; if the POS requests an update, retain the check and have the server updated before continuing, without repeating a payment.
+
+<span id="manual-weekly-ordering" />
+
+## Control weekly ordering manually
+
+Weekly batch restaurants can choose Manual opening under Settings → Ordering & delivery → Orders & availability, with settings.edit. Save, then explicitly open or pause online orders using the pause control. Automatic opening/cutoff times do not control intake in this mode. Delivery days/windows, the restaurant timezone, preparation and stock rules remain in effect; existing orders are untouched. The website stays browsable during a pause. Active temporary test access must be disabled before reopening publicly. See the fulfillment settings guide for the complete procedure.
+
+<span id="operational-progress-by-type" />
+
+## Check operational progress for each order type
+
+For dine-in, pickup or delivery, review preparation and the actual recorded service, pickup or delivery separately from payment. A prepaid order can still be held or in preparation. Do not confirm handoff to settle a payment. QR customers at one table retain separate orders and payments. See [the four order axes](/en/help/orders/payment-preparation-and-handoff).
+
+<span id="prepared-sumit-checkout-integration" />
+
+## Prepared Sumit checkout integration
+
+With compatible Sumit internal checkout, staff choose pickup or delivery and the service date before creating the private basket link. The recipient completes contacts; delivery checks the address, fee, minimum and date before payment. See [Sumit prepared orders](/en/help/orders/internal-sumit-checkout).
+
+<span id="independent-lifecycle-confirmations" />
+
+## Review independent confirmations
+
+In a saved order’s actions, review preparation and handoff separately from payment. Handoff review selects the actual physical units; financial splitting does not multiply them. Before closure, review the exact check or financial portion and its confirmed balance. A closed scope refuses new commercial changes; another open batch is not closed by that action. See [tracking and confirmations](/en/help/orders/payment-preparation-and-handoff).
+
+<span id="ordering-simulation-clock" />
+
+## Test when an order is placed
+
+In Orders & availability → Simulate an order, select Order date and time in the displayed timezone, then the receiving date and basket. Now reloads the server time. Preparation and same-day rules are evaluated at this reference using current saved settings and ready stock. A past date does not reconstruct history; this test neither reserves a courier nor creates an order. Customer orders retain the real server clock. See [the simulation procedure](/en/help/orders/preorders-and-batches#simulate-order).
+
+<span id="card-collection-recovery" />
+
+## Respect a pending card collection
+
+An unresolved native card collection keeps its original order and terminal reserved. Do not change its financial contents or start another tender; kitchen progression and fulfillment settings remain independent. See [Mini/Portable selection and recovery](/en/help/payments/victa-mini#explicit-terminal-selection).
+
+<span id="versioned-commercial-access" />
+
+## Commercial access in development
+
+For a restaurant enrolled in the versioned development catalogue, this function must be included in its offer or active trial as well as permitted by the staff role. An excluded feature is rejected by the server. Check Billing for modules and licences, then ask the owner to review an addition. Account and physical POS quotas are separate; exceeding a quota requires the corresponding licences. Historical contracts are not automatically changed.
+
+<span id="order-and-handover-dates" />
+
+## Identify the service date
+
+For scheduled delivery or pickup, use the order’s fulfillment date. At a restaurant with weekly batches, orders taken for a series also carry that batch’s reference.

@@ -1,8 +1,72 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "e1a9fff05573d305ea8356706731aa7523e65aae",
+  "ref": "5e83f69a248314dd6bf1a2e6f9a838c9175229ad",
   "observations": [
+    {
+      "id": "table-status-descriptions-source-contract",
+      "source": "src/lib/i18n.tsx",
+      "required": [
+        "tableSettingsColorHint: \"Used for an occupied table, even before the first order is sent, until a time or checkout indicator applies.\",",
+        "tableSettingsFreeHint: \"No active table service and no active order\",",
+        "tableSettingsOccupiedHint: \"Table in use, even before the first order is sent\",",
+        "tableSettingsSettleHint: \"Checkout requested and at least one order remains to be paid\",",
+        "tableStatusDesc: 'Set the occupied table colour and time thresholds on the floor plan.',",
+        "tableStatusColorIndicatorsDesc: 'Change occupied table colours according to elapsed time.',",
+        "tableStatusInServiceColor: 'Occupied table colour',",
+        "tableSettingsColorHint: \"משמש לשולחן תפוס, גם לפני שליחת ההזמנה הראשונה, כל עוד לא חל חיווי זמן או חיווי לתשלום.\",",
+        "tableSettingsFreeHint: \"אין שירות פעיל בשולחן ואין הזמנה פעילה\",",
+        "tableSettingsOccupiedHint: \"השולחן בשימוש, גם לפני שליחת ההזמנה הראשונה\",",
+        "tableSettingsSettleHint: \"הוגשה בקשת חשבון ולפחות הזמנה אחת טרם שולמה\",",
+        "tableStatusDesc: 'הגדירו את הצבע לשולחנות תפוסים ואת ספי הזמן במפת הישיבה.',",
+        "tableStatusColorIndicatorsDesc: 'שינוי צבע של שולחנות תפוסים לפי הזמן שחלף.',",
+        "tableStatusInServiceColor: 'צבע לשולחנות תפוסים',",
+        "tableSettingsColorHint: \"Utilisée pour une table occupée, même avant le premier envoi, tant qu’aucun indicateur de durée ou d’encaissement ne s’applique.\",",
+        "tableSettingsFreeHint: \"Aucun service de table en cours ni commande active\",",
+        "tableSettingsOccupiedHint: \"Service de table en cours, même avant le premier envoi\",",
+        "tableSettingsSettleHint: \"Règlement demandé et au moins une commande restant à payer\",",
+        "tableStatusDesc: \"Définissez la couleur des tables occupées et les seuils de durée sur le plan de salle.\",",
+        "tableStatusColorIndicatorsDesc: \"Faire évoluer la couleur des tables occupées selon la durée.\",",
+        "tableStatusInServiceColor: 'Couleur des tables occupées',"
+      ],
+      "forbidden": [
+        "tableSettingsColorHint: \"Used while a table has an active order, before any time or checkout indicator applies.\",",
+        "tableSettingsFreeHint: \"No active order\",",
+        "tableSettingsOccupiedHint: \"An active order\",",
+        "tableSettingsSettleHint: \"Checkout requested and unpaid tickets served\",",
+        "tableStatusDesc: 'Colour floor-plan tables by how long the order has been open.',",
+        "tableStatusColorIndicatorsDesc: 'Show occupancy state by colour on the floor plan',",
+        "tableStatusInServiceColor: 'Order started colour',",
+        "tableSettingsColorHint: \"מוצג כשיש לשולחן הזמנה פעילה, לפני שחיווי זמן או תשלום חל.\",",
+        "tableSettingsFreeHint: \"אין הזמנה פעילה\",",
+        "tableSettingsOccupiedHint: \"הזמנה פעילה\",",
+        "tableSettingsSettleHint: \"התבקש תשלום וההזמנות שטרם שולמו הוגשו\",",
+        "tableStatusDesc: 'צביעת שולחנות במפת הישיבה לפי הזמן שחלף מפתיחת ההזמנה.',",
+        "tableStatusColorIndicatorsDesc: 'הצגת מצב התפוסה בצבע במפת הישיבה',",
+        "tableStatusInServiceColor: 'צבע להזמנה שהתחילה',",
+        "tableSettingsColorHint: \"Utilisée lorsqu’une table a une commande active, avant les indicateurs de durée ou d’encaissement.\",",
+        "tableSettingsFreeHint: \"Aucune commande active\",",
+        "tableSettingsOccupiedHint: \"Une commande active\",",
+        "tableSettingsSettleHint: \"Encaissement demandé et tickets impayés servis\",",
+        "tableStatusDesc: \"Colorez les tables du plan de salle en fonction du temps écoulé depuis l'ouverture de la commande.\",",
+        "tableStatusColorIndicatorsDesc: \"Afficher l'état d'occupation par couleur sur le plan de salle\",",
+        "tableStatusInServiceColor: 'Couleur de prise en cours',"
+      ]
+    },
+    {
+      "id": "table-session-clock-hint-source-contract",
+      "source": "src/lib/i18n.tsx",
+      "required": [
+        "La durée est calculée depuis le début de la session de table.",
+        "Time is measured from the start of the table session.",
+        "הזמן נמדד מתחילת מפגש השולחן."
+      ],
+      "forbidden": [
+        "La durée est calculée depuis la création de la commande active, et non depuis l’ouverture de la table.",
+        "Time is measured from creation of the active order, not from opening the table.",
+        "הזמן נמדד מיצירת ההזמנה הפעילה, ולא מפתיחת השולחן."
+      ]
+    },
     {
       "id": "items-library",
       "source": "src/app/[restaurantId]/menu/items/page.tsx",
@@ -11,12 +75,14 @@
         "<DataTable",
         "t('createItem')",
         "value: 'active'",
-        "value: 'inactive'"
+        "value: 'inactive'",
+        "<ItemAvailabilityPopover"
       ],
       "forbidden": [
         "<ArticlesKpiRow",
         "<Kpi ",
-        "<KPI"
+        "<KPI",
+        "handleAvailabilityToggle"
       ]
     },
     {
@@ -93,14 +159,15 @@
       "id": "item-stock-availability",
       "source": "src/components/menu-item/ItemAvailabilityPanel.tsx",
       "required": [
-        "t('itemStockTracking')",
-        "t('itemStockViewCalculation')",
+        "<ProductSalesStock",
+        "t(\"itemStockViewCalculation\")",
         "settings/stock/availability",
-        "setOverride(statusDraft!)",
-        "stock_quantity:",
-        "value: 'auto'"
+        "preparation_lead_time_minutes: preparation.leadMinutes"
       ],
-      "forbidden": []
+      "forbidden": [
+        "setOverride(statusDraft!)",
+        "StockDraft"
+      ]
     },
     {
       "id": "editor-responsive-distribution",
@@ -190,6 +257,400 @@
       "forbidden": []
     },
     {
+      "id": "library-availability-popover",
+      "source": "src/components/menu/ItemAvailabilityPopover.tsx",
+      "required": [
+        "<AvailabilityPopover",
+        "getSalesStock(",
+        "restockSalesStock(",
+        "setSalesStockAvailability("
+      ],
+      "forbidden": [
+        "availabilityToggleTarget"
+      ]
+    },
+    {
+      "id": "stock-dialog-rule-label-and-save-scope",
+      "source": "src/lib/i18n.tsx",
+      "required": [
+        "carteChoiceStock: \"Manually defined quantity\",",
+        "carteChoiceAutomatic: \"Quantity calculated from recipe\",",
+        "itemStockAdvanced: \"Advanced stock settings\",",
+        "itemStockProfile: \"Stock profile\",",
+        "itemStockInheritedProfile: \"Use the default setting\",",
+        "itemStockRuleScopeHint: \"Applies to this product across all series. The default setting uses the category profile, then the restaurant profile.\",",
+        "itemStockRuleApplyHint: \"These settings are saved immediately. Other product changes stay in draft.\",",
+        "itemStockSavedRefreshError: \"Saved. The display could not refresh. Retry to reload without applying the change again.\",",
+        "carteChoiceStock: \"כמות מוגדרת ידנית\",",
+        "carteChoiceAutomatic: \"כמות מחושבת לפי המתכון\",",
+        "itemStockAdvanced: \"הגדרות מלאי מתקדמות\",",
+        "itemStockProfile: \"פרופיל מלאי\",",
+        "itemStockInheritedProfile: \"שימוש בהגדרת ברירת המחדל\",",
+        "itemStockRuleScopeHint: \"חל על הפריט בכל הסדרות. ללא כלל ייעודי, הכלל עובר בירושה מהקטגוריה ואחריה מהמסעדה.\",",
+        "itemStockRuleApplyHint: \"ההגדרות האלה נשמרות מיד. שינויים אחרים בפריט נשארים בטיוטה.\",",
+        "itemStockSavedRefreshError: \"נשמר. לא ניתן לרענן את התצוגה. נסו שוב כדי לטעון בלי להחיל את השינוי מחדש.\",",
+        "carteChoiceStock: \"Quantité définie manuellement\",",
+        "carteChoiceAutomatic: \"Quantité calculée depuis la recette\",",
+        "itemStockAdvanced: \"Réglages avancés du stock\",",
+        "itemStockProfile: \"Profil de stock\",",
+        "itemStockInheritedProfile: \"Utiliser le réglage par défaut\",",
+        "itemStockRuleScopeHint: \"S’applique au produit, toutes séries confondues. Le réglage par défaut utilise celui de la catégorie, puis du restaurant.\",",
+        "itemStockRuleApplyHint: \"Ces réglages sont enregistrés immédiatement. Les autres modifications de la fiche restent en brouillon.\",",
+        "itemStockSavedRefreshError: \"Enregistré. Impossible d’actualiser l’affichage. Réessayez pour recharger sans appliquer le changement une seconde fois.\","
+      ],
+      "forbidden": [
+        "Automatic (existing rules)",
+        "Automatique (règles existantes)",
+        "Other stock settings still need Save on the product page."
+      ]
+    },
+    {
+      "id": "stock-dialog-product-rule-immediate-save",
+      "source": "src/components/menu/publication/AvailabilityPopover.tsx",
+      "required": [
+        "if (ruleOnlyEdit)",
+        "await onApply(undefined, undefined, ruleId)",
+        "aria-label={t(\"itemStockProfile\")}",
+        "itemStockRecipeDescription",
+        "itemStockAdvanced",
+        "mode: \"\""
+      ],
+      "forbidden": [
+        "ruleSelection?.onApply(ruleId)"
+      ]
+    },
+    {
+      "id": "product-rule-selector-relocation",
+      "source": "src/components/menu-item/ItemAvailabilityPanel.tsx",
+      "required": [
+        "value: row.item.availability_rule_id ?? 0",
+        "options: rules",
+        "getSalesStock(rid, \"\", itemId)"
+      ],
+      "forbidden": [
+        "itemStockTracking",
+        "availability_rule_id: ruleId || undefined",
+        "StockDraft"
+      ]
+    },
+    {
+      "id": "stock-rule-confirmation-and-read-only-recovery",
+      "source": "src/components/menu/ItemAvailabilityPopover.tsx",
+      "required": [
+        "availability_rule_id: ruleId",
+        "ruleSelection?.onSaved(ruleId)",
+        "setRefreshError(true)",
+        "itemStockSavedRefreshError"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "stock-calculation-selected-series",
+      "source": "src/components/menu-item/ItemAvailabilityPanel.tsx",
+      "required": [
+        "previewItemAvailability(rid, itemId, seriesKey)",
+        "current.managed ? overview.series_key : \"\"",
+        "row?.managed ? date : \"\""
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "zone-weekdays-use-restaurant-slots",
+      "source": "src/components/delivery/ZoneScheduleFields.tsx",
+      "required": [
+        "deliveryScheduleWeekdays",
+        "zoneDeliveryDays",
+        "days, offer_pickup: value?.offer_pickup"
+      ],
+      "forbidden": [
+        "deliveryAddWindow"
+      ]
+    },
+    {
+      "id": "cash-eligibility-uses-provider-capability",
+      "source": "src/app/[restaurantId]/settings/payments/page.tsx",
+      "required": [
+        "guaranteeSupported ? 'cashAllCustomersEnabled' : 'cashPaymentEligibility'",
+        "<option value=\"all\">{t('yes')}</option><option value=\"disabled\">{t('no')}</option>",
+        "!guaranteeSupported && draft.cash_payment_policy === 'trusted_only'",
+        "cash_card_guarantee_required: event.target.checked"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "pink-coffee-template-control",
+      "source": "src/lib/website-v3/restaurant-themes.ts",
+      "required": [
+        "id: \"pink-coffee\", name: \"Pink Coffee\""
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "campaign-slide-controls",
+      "source": "src/components/website-v3/CampaignSlidesEditor.tsx",
+      "required": [
+        "t(\"campaignSlides\")",
+        "t(\"campaignAutoplay\")",
+        "min={5} max={30}",
+        "MAX_CAMPAIGN_SLIDES"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "campaign-compatible-renderer-controls",
+      "source": "src/components/website-v3/SiteDesign.tsx",
+      "required": [
+        "useCampaignCapability(\"campaign_hero\")",
+        "useCampaignCapability(\"campaign_products\")",
+        "useCampaignCapability(\"display_typography\")",
+        "disabled={theme.id === \"pink-coffee\" && !campaignSupported}"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "campaign-layout-panel-controls",
+      "source": "src/components/website-v3/CampaignSlidesEditor.tsx",
+      "required": [
+        "useCampaignCapability(\"campaign_layout_controls\")",
+        "t(\"campaignLayoutControls\")",
+        "data-field-id=\"section.settings.controls_alignment\"",
+        "fieldId=\"section.settings.show_counter\"",
+        "fieldId=\"section.settings.show_playback_control\"",
+        "\"card_width_percent_mobile\"",
+        "\"card_gap\"",
+        "t(\"campaignPlaybackSafeguard\")",
+        "t(\"campaignResetGap\")"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "header-menu-icon-presentation-controls",
+      "source": "src/components/website-v3/HeaderInspector.tsx",
+      "required": [
+        "useCampaignCapability(\"campaign_layout_controls\")",
+        "data-field-id=\"site.header.navigation.hamburger_style\"",
+        "fieldId=\"site.header.navigation.hamburger_size\"",
+        "fieldId=\"site.header.navigation.hamburger_stroke\"",
+        "min={16} max={40}",
+        "min={1} max={4}"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "featured-grid-product-controls",
+      "source": "src/components/website-v3/FeaturedItemsEditor.tsx",
+      "required": [
+        "fieldId=\"section.settings.content_max_width\"",
+        "fieldId=\"section.settings.row_spacing\"",
+        "t(\"featuredSelectAllVisible\")",
+        "t(\"featuredClearSelection\")",
+        "selectAllFeaturedItems(current, visibleItems)",
+        "<ItemImageBackgroundEditor"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "individual-product-background-reset",
+      "source": "src/components/website-v3/ItemImageBackgroundEditor.tsx",
+      "required": [
+        "normalizeFeaturedImageBackgrounds(value)",
+        "data-field-id=\"section.settings.item_image_backgrounds\"",
+        "data-field-id=\"section.featured.reset_item_background\"",
+        "t(\"featuredResetItemBackground\")"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "campaign-layout-compatible-renderer",
+      "source": "src/lib/website-v3/runtime-capabilities.ts",
+      "required": [
+        "campaign_layout_controls?: 1",
+        "capabilities?.campaign_layout_controls !== 1",
+        "navigation.hamburger_stroke !== 1.5",
+        "campaignUnsupportedLayoutControls"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "campaign-layout-translated-control-labels",
+      "source": "src/lib/i18n.tsx",
+      "required": [
+        "Disposition du carrousel",
+        "Carousel layout",
+        "פריסת הקרוסלה",
+        "Traits décalés",
+        "Staggered lines",
+        "קווים מדורגים",
+        "Utiliser le fond commun ou alterné",
+        "Use shared or alternating background",
+        "שימוש ברקע המשותף או המתחלף"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "bounded-layout-number-input",
+      "source": "src/components/website-v3/BoundedNumberInput.tsx",
+      "required": [
+        "data-field-id={fieldId}",
+        "number>=min && number<=max",
+        "onBlur=",
+        "onChange(bounded(number))"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "zone-same-day-calendar",
+      "source": "src/components/delivery/ZoneScheduleFields.tsx",
+      "required": [
+        "sameDaySupported",
+        "t('zoneFutureTimeChoice')",
+        "same_day:",
+        "rule.days.filter(d => next.includes(d))",
+        "t('zoneSameDayTransit')"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "saved-ordering-simulation",
+      "source": "src/app/[restaurantId]/settings/orders/OrderingSimulation.tsx",
+      "required": [
+        "simulateOrderingAvailability(rid, input)",
+        "t('orderingSimulationTitle')",
+        "result?.signature === signature",
+        "disabled={busy || (input.service === 'delivery' && addressResolving) || !valid || dirty}",
+        "<RouteAddressField key={rid} restaurantId={rid} locale={locale}",
+        "onResolvingChange={setAddressResolving}"
+      ],
+      "forbidden": [
+        "createOrder("
+      ]
+    },
+    {
+      "id": "delivery-workspace-legacy-visibility",
+      "source": "src/app/[restaurantId]/settings/delivery/page.tsx",
+      "required": [
+        "legacySameDay&&<SameDayDeliverySettings",
+        "sameDaySupported={zoneRulesSupported&&!legacySameDay}"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "ordering-simulation-reference-clock",
+      "source": "src/app/[restaurantId]/settings/orders/OrderingSimulation.tsx",
+      "required": [
+        "getOrderingSimulationClock(rid)",
+        "t('orderingSimulationOrderedAt')",
+        "t('orderingSimulationNow')",
+        "type=\"datetime-local\"",
+        "input.date >= input.orderedAt.slice(0, 10)"
+      ],
+      "forbidden": [
+        "timeZone: 'UTC', year: 'numeric'"
+      ]
+    },
+    {
+      "id": "manual-order-step-navigation",
+      "source": "src/components/orders/NewOrderCheckoutPanel.tsx",
+      "required": [
+        "const steps: CheckoutStep[] = eventConfig ? ['reception', 'event', 'payment'] : ['reception', 'payment'];",
+        "function goToStep(target: CheckoutStep)",
+        "setFocusRequest",
+        "name=\"production-plan\"",
+        "addToProduction === true",
+        "addToProduction === false"
+      ],
+      "forbidden": [
+        "disabled={!canConfirm}",
+        "data-production-summary"
+      ]
+    },
+    {
+      "id": "manual-order-invalid-control-outline",
+      "source": "src/components/orders/order-checkout.module.css",
+      "required": [
+        "[aria-invalid='true']",
+        "outline: 2px solid var(--danger-500)"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "configurable-prepared-stock-and-zone-deadline-controls",
+      "source": "src/lib/i18n.tsx",
+      "required": [
+        "preparedStockUntil: \"Prepared stock usable through\",",
+        "zoneDeadlineTitle: \"Order deadlines\",",
+        "preparedStockTitle: \"Products already prepared\",",
+        "preparedStockEnable: \"Use an independent shelf counter\",",
+        "preparedStockUntil: \"ניתן להשתמש במלאי המוכן עד\",",
+        "zoneDeadlineTitle: \"מועדי סגירת הזמנות\",",
+        "preparedStockTitle: \"מוצרים שכבר הוכנו\",",
+        "preparedStockEnable: \"שימוש במונה נפרד למלאי מוכן\",",
+        "preparedStockUntil: \"Stock prêt utilisable jusqu’au\",",
+        "zoneDeadlineTitle: \"Échéances de commande\",",
+        "preparedStockTitle: \"Produits déjà préparés\",",
+        "preparedStockEnable: \"Utiliser un compteur de stock prêt indépendant\","
+      ]
+    },
+    {
+      "id": "prepared-pool-independent-save-and-revision",
+      "source": "src/components/menu-item/PreparedStockEditor.tsx",
+      "required": [
+        "setPreparedStock(rid,itemId,next,saved.revision,until)",
+        "hasAnyPermission('menu.edit')",
+        "type=\"date\""
+      ]
+    },
+    {
+      "id": "zone-ordering-deadline-capability-and-fields",
+      "source": "src/components/delivery/ZoneScheduleFields.tsx",
+      "required": [
+        "{deadlinesSupported && <fieldset",
+        "order_deadlines",
+        "days_before"
+      ]
+    },
+    {
+      "id": "simulation-ready-stock-explanation",
+      "source": "src/lib/i18n.tsx",
+      "required": [
+        "orderingSimulationReadyStock: \"The calculation includes already available stock. Basket quantities, service hours and delivery rules still apply.\",",
+        "orderingSimulationReadyStock: \"החישוב כולל מלאי שכבר זמין. כמויות הסל, שעות השירות וכללי המשלוח עדיין חלים.\",",
+        "orderingSimulationReadyStock: \"Le calcul tient compte du stock déjà disponible. Les quantités du panier, les horaires et les règles de livraison restent applicables.\","
+      ]
+    },
+    {
+      "id": "simulation-stock-exception-response",
+      "source": "src/app/[restaurantId]/settings/orders/OrderingSimulation.tsx",
+      "required": [
+        "calendar?.prepared_stock_applied",
+        "t('orderingSimulationReadyStock')"
+      ]
+    },
+    {
+      "id": "courier-stop-result-gate",
+      "source": "src/components/delivery/CourierItineraryView.tsx",
+      "required": [
+        "await beginStopNavigation",
+        "const actionStop = awaitingResult ??",
+        "onClick={onReportIssue}",
+        "courierStartAndNavigate",
+        "t('courierOpenStop')",
+        "t('courierViewPlannedStops')",
+        "t(kind === 'start' ? 'courierPlannedDeparture' : 'routeTimelineTerminus')",
+        "awaitingResult && !awaitingResult.destination_locked",
+        "{openStop && ("
+      ]
+    },
+    {
+      "id": "dispatcher-courier-reminder",
+      "source": "src/components/delivery/DispatcherView.tsx",
+      "required": [
+        "await remindRouteCourier(rid, routeId)",
+        "courierResultPending",
+        "courierReportedIssues"
+      ]
+    },
+    {
       "id": "whatsapp-default-assignment",
       "source": "src/components/settings/MetaWhatsAppTemplates.tsx",
       "required": [
@@ -225,10 +686,10 @@
       "id": "partial-payment-balance-action",
       "source": "src/components/orders/detail/context/MoneyPanel.tsx",
       "required": [
-        "(editedAfterPayment || (hasPartialPaidAmount && hasBalanceDue))",
-        "canManage && !isCancelled && hasBalanceDue",
-        "collectOrderBalance(order.restaurant_id, order.id)",
-        "generateBalanceLink"
+        "lifecycleCollectionAllowed(order)",
+        "collectOrderBalance(order.restaurant_id, order.id,",
+        "generateBalanceLink",
+        "balanceLinkReady"
       ],
       "forbidden": []
     },
@@ -247,42 +708,102 @@
   ],
   "guides": [
     {
+      "article": "tables-floors/floor-plans",
+      "required": {
+        "fr": [
+          "service-time-and-state",
+          "La durée affichée sur le plan et dans la liste des additions provient du début de la session de table",
+          "une table ouverte ne devient pas libre parce que son nombre de couverts est absent.",
+          "Scanner seul un QR ne prouve pas que la table est occupée.",
+          "Les états cuisine, paiement et demande d’addition restent distincts de cette durée."
+        ],
+        "en": [
+          "service-time-and-state",
+          "The duration on the floor plan and checks list starts with the table session",
+          "an open table is not free merely because its cover count is absent.",
+          "Scanning a QR alone does not prove occupancy.",
+          "Kitchen, payment and checkout-request states remain distinct from this duration."
+        ],
+        "he": [
+          "service-time-and-state",
+          "המשך המוצג במפת המסעדה וברשימת החשבונות מתחיל במפגש השולחן",
+          "שולחן פתוח אינו פנוי רק משום שמספר הסועדים חסר.",
+          "סריקת QR בלבד אינה מוכיחה תפוסה.",
+          "מצבי מטבח, תשלום ובקשת חשבון נפרדים ממשך זה."
+        ]
+      },
+      "forbidden": {
+        "fr": [],
+        "en": [],
+        "he": []
+      }
+    },
+    {
       "article": "menu/categories-and-items",
       "required": {
         "fr": [
           "liste sous forme de tableau",
           "État",
           "Créer un article",
-          "Articles et cartes → Articles"
+          "Articles et cartes → Articles",
+          "Enregistrer",
+          "toutes les séries",
+          "Quantité définie manuellement",
+          "Quantité calculée depuis la recette",
+          "Réglages avancés du stock",
+          "Profil de stock",
+          "Utiliser le réglage par défaut",
+          "Appliquer enregistre directement tous les réglages"
         ],
         "en": [
           "table-based library",
           "Status",
           "Create item",
-          "Items & menus → Item library"
+          "Items & menus → Item library",
+          "Save",
+          "all series",
+          "Manually defined quantity",
+          "Quantity calculated from recipe",
+          "Advanced stock settings",
+          "Stock profile",
+          "Use the default setting",
+          "Apply directly saves every setting"
         ],
         "he": [
           "בצורת טבלה",
           "מצב",
           "צור פריט",
-          "פריטים ותפריטים → ספריית פריטים"
+          "פריטים ותפריטים → ספריית פריטים",
+          "בכל הסדרות",
+          "כמות מוגדרת ידנית",
+          "כמות מחושבת לפי המתכון",
+          "הגדרות מלאי מתקדמות",
+          "פרופיל מלאי",
+          "שימוש בהגדרת ברירת המחדל",
+          "החלה שומרת ישירות את כל ההגדרות"
         ]
       },
       "forbidden": {
         "fr": [
           "Trois cartes de synthèse s’affichent",
           "Menu → Articles",
-          "Menu → Cartes"
+          "Menu → Cartes",
+          "Automatique (règles existantes)",
+          "ses autres réglages de stock restent à enregistrer avec la fiche"
         ],
         "en": [
           "Three KPI cards are shown",
           "Menu → Items",
-          "Menu → Menus"
+          "Menu → Menus",
+          "Automatic (existing rules)",
+          "its other stock settings still need product Save"
         ],
         "he": [
           "מוצגים שלושה כרטיסי KPI",
           "תפריט → פריטים",
-          "תפריט → תפריטים"
+          "תפריט → תפריטים",
+          "אוטומטי (כללים קיימים)",
+          "הגדרות המלאי האחרות שלה עדיין דורשות שמירה עם הפריט"
         ]
       }
     },
@@ -451,32 +972,56 @@
       "required": {
         "fr": [
           "Stock & disponibilité",
-          "Suivre une règle",
           "Appliquer",
-          "Enregistrer"
+          "Enregistrer",
+          "toutes les séries",
+          "Quantité définie manuellement",
+          "Quantité calculée depuis la recette",
+          "Réglages avancés du stock",
+          "Profil de stock",
+          "Utiliser le réglage par défaut",
+          "Appliquer enregistre directement tous les réglages"
         ],
         "en": [
           "Stock & availability",
-          "Follow a rule",
           "Apply",
-          "Save"
+          "Save",
+          "all series",
+          "Manually defined quantity",
+          "Quantity calculated from recipe",
+          "Advanced stock settings",
+          "Stock profile",
+          "Use the default setting",
+          "Apply directly saves every setting"
         ],
         "he": [
           "מלאי וזמינות",
-          "פעל לפי כלל",
           "החל",
-          "שמור"
+          "שמור",
+          "בכל הסדרות",
+          "כמות מוגדרת ידנית",
+          "כמות מחושבת לפי המתכון",
+          "הגדרות מלאי מתקדמות",
+          "פרופיל מלאי",
+          "שימוש בהגדרת ברירת המחדל",
+          "החלה שומרת ישירות את כל ההגדרות"
         ]
       },
       "forbidden": {
         "fr": [
-          "Recette → Disponibilité"
+          "Recette → Disponibilité",
+          "Automatique (règles existantes)",
+          "ses autres réglages de stock restent à enregistrer avec la fiche"
         ],
         "en": [
-          "Recipe → Availability"
+          "Recipe → Availability",
+          "Automatic (existing rules)",
+          "its other stock settings still need product Save"
         ],
         "he": [
-          "מתכון → זמינות"
+          "מתכון → זמינות",
+          "אוטומטי (כללים קיימים)",
+          "הגדרות המלאי האחרות שלה עדיין דורשות שמירה עם הפריט"
         ]
       }
     },
@@ -521,27 +1066,56 @@
       "article": "menu/menus-and-groups",
       "required": {
         "fr": [
-          "Articles et cartes → Cartes"
+          "Articles et cartes → Cartes",
+          "Enregistrer",
+          "toutes les séries",
+          "Quantité définie manuellement",
+          "Quantité calculée depuis la recette",
+          "Réglages avancés du stock",
+          "Profil de stock",
+          "Utiliser le réglage par défaut",
+          "Appliquer enregistre directement tous les réglages"
         ],
         "en": [
-          "Items & menus → Menus"
+          "Items & menus → Menus",
+          "Save",
+          "all series",
+          "Manually defined quantity",
+          "Quantity calculated from recipe",
+          "Advanced stock settings",
+          "Stock profile",
+          "Use the default setting",
+          "Apply directly saves every setting"
         ],
         "he": [
-          "פריטים ותפריטים → תפריטים"
+          "פריטים ותפריטים → תפריטים",
+          "בכל הסדרות",
+          "כמות מוגדרת ידנית",
+          "כמות מחושבת לפי המתכון",
+          "הגדרות מלאי מתקדמות",
+          "פרופיל מלאי",
+          "שימוש בהגדרת ברירת המחדל",
+          "החלה שומרת ישירות את כל ההגדרות"
         ]
       },
       "forbidden": {
         "fr": [
           "Menu → Articles",
-          "Menu → Cartes"
+          "Menu → Cartes",
+          "Automatique (règles existantes)",
+          "ses autres réglages de stock restent à enregistrer avec la fiche"
         ],
         "en": [
           "Menu → Items",
-          "Menu → Menus"
+          "Menu → Menus",
+          "Automatic (existing rules)",
+          "its other stock settings still need product Save"
         ],
         "he": [
           "תפריט → פריטים",
-          "תפריט → תפריטים"
+          "תפריט → תפריטים",
+          "אוטומטי (כללים קיימים)",
+          "הגדרות המלאי האחרות שלה עדיין דורשות שמירה עם הפריט"
         ]
       }
     },
@@ -584,62 +1158,270 @@
       }
     },
     {
-      "article": "communications/templates-and-automation",
+      "article": "delivery/zones-and-schedules",
       "required": {
         "fr": [
-          "Paramètres → Communications → WhatsApp",
-          "Parcours des commandes",
-          "Prévenir le client sur Oui",
-          "Modèle WhatsApp",
-          "La veille de la livraison"
+          "Aucune heure ne se saisit dans la zone.",
+          "Commandes et disponibilité",
+          "Livraison le jour même"
         ],
         "en": [
-          "Settings → Communications → WhatsApp",
-          "Order journey",
-          "Notify the customer to Yes",
-          "WhatsApp template",
-          "The day before delivery"
+          "Zone settings no longer ask for hours.",
+          "Orders & availability",
+          "Same-day delivery"
         ],
         "he": [
-          "הגדרות → תקשורת → WhatsApp",
-          "מסלול ההזמנות",
-          "הודעה ללקוח על כן",
-          "תבנית WhatsApp",
-          "יום לפני המשלוח"
+          "אין להזין שעות באזור.",
+          "הזמנות וזמינות",
+          "משלוח באותו יום"
         ]
-      },
-      "forbidden": {
-        "fr": [],
-        "he": [],
-        "en": []
       }
     },
     {
-      "article": "payments/payment-links-and-balance",
+      "article": "payments/cash-card-guarantee",
       "required": {
         "fr": [
-          "Générer un lien de paiement",
-          "Partiellement payé",
-          "100 ₪",
-          "150 ₪"
+          "Accepter les espèces pour tous les clients",
+          "Le réglage Exiger une garantie par carte pour les espèces reste indépendant",
+          "modifier la TVA ou les pourboires ne le remplace pas"
         ],
         "en": [
-          "Generate payment link",
-          "Partially paid",
-          "100 ILS",
-          "150 ILS"
+          "Accept cash from all customers",
+          "Require a card guarantee for cash remains independent",
+          "changing VAT or tips does not replace it"
         ],
         "he": [
-          "צור קישור תשלום",
-          "שולם חלקית",
-          "100 ₪",
-          "150 ₪"
+          "קבלת מזומן מכל הלקוחות",
+          "דרישת ערבות בכרטיס למזומן נשארת הגדרה נפרדת",
+          "שינוי מע״מ או טיפים אינו מחליף אותה"
         ]
       },
       "forbidden": {
         "fr": [],
-        "he": [],
-        "en": []
+        "en": [],
+        "he": []
+      }
+    },
+    {
+      "article": "website-qr/design-and-branding",
+      "required": {
+        "en": [
+          "Pink Coffee requires the compatible Website and Admin release.",
+          "Applying a template changes the draft only."
+        ],
+        "fr": [
+          "Pink Coffee nécessite les versions compatibles du site client et de l’Admin.",
+          "Appliquer un modèle modifie uniquement le brouillon."
+        ],
+        "he": [
+          "Pink Coffee דורשת גרסאות תואמות של אתר הלקוחות ושל Admin.",
+          "החלת תבנית משנה רק את הטיוטה."
+        ]
+      },
+      "forbidden": {}
+    },
+    {
+      "article": "website-qr/sections-and-media",
+      "required": {
+        "en": [
+          "add up to six slides",
+          "Autoplay is off by default",
+          "5 to 30 seconds",
+          "campaign-layout-controls",
+          "Carousel layout",
+          "Navigation controls alignment",
+          "Individual product backgrounds",
+          "Select all visible products",
+          "Use shared or alternating background"
+        ],
+        "fr": [
+          "ajoutez jusqu’à six diapositives",
+          "La lecture automatique est désactivée par défaut",
+          "5 à 30 secondes",
+          "campaign-layout-controls",
+          "Disposition du carrousel",
+          "Alignement des commandes",
+          "Fonds individuels des produits",
+          "Sélectionner tous les produits affichés",
+          "Utiliser le fond commun ou alterné"
+        ],
+        "he": [
+          "הוסיפו עד שש שקופיות",
+          "ההפעלה האוטומטית כבויה כברירת מחדל",
+          "5 עד 30 שניות",
+          "campaign-layout-controls",
+          "פריסת הקרוסלה",
+          "יישור פקדי הניווט",
+          "רקע נפרד לכל מוצר",
+          "בחירת כל המוצרים המוצגים",
+          "שימוש ברקע המשותף או המתחלף"
+        ]
+      },
+      "forbidden": {}
+    },
+    {
+      "article": "website-qr/customize-your-site",
+      "required": {
+        "en": [
+          "before Admin enables their controls",
+          "Existing presentations retain their normal editing and publication flow."
+        ],
+        "fr": [
+          "avant l’activation de leurs contrôles dans l’Admin",
+          "Les présentations existantes conservent leur parcours habituel de modification et publication."
+        ],
+        "he": [
+          "לפני הפעלת הפקדים ב-Admin",
+          "תצוגות קיימות שומרות על מסלול העריכה והפרסום הרגיל."
+        ]
+      },
+      "forbidden": {}
+    },
+    {
+      "article": "website-qr/navigation-and-footer",
+      "required": {
+        "fr": [
+          "Style de l’icône menu",
+          "Traits classiques",
+          "Traits décalés",
+          "Taille de l’icône menu",
+          "Épaisseur des traits du menu"
+        ],
+        "en": [
+          "Menu icon style",
+          "Standard lines",
+          "Staggered lines",
+          "Menu icon size",
+          "Menu line thickness"
+        ],
+        "he": [
+          "סגנון סמל התפריט",
+          "קווים רגילים",
+          "קווים מדורגים",
+          "גודל סמל התפריט",
+          "עובי קווי התפריט"
+        ]
+      },
+      "forbidden": {}
+    },
+    {
+      "article": "orders/preorders-and-batches",
+      "required": {
+        "fr": [
+          "Date et heure de la commande",
+          "Maintenant recharge l’heure courante du serveur",
+          "stock historique",
+          "Les suggestions d’adresse apparaissent après trois caractères"
+        ],
+        "en": [
+          "Order date and time",
+          "Now reloads the current server time",
+          "historical stock",
+          "Address suggestions appear after three characters"
+        ],
+        "he": [
+          "תאריך ושעת ההזמנה",
+          "עכשיו טוען מחדש את השעה הנוכחית מהשרת",
+          "מלאי היסטורי",
+          "הצעות כתובת מופיעות אחרי שלושה תווים"
+        ]
+      },
+      "forbidden": {
+        "fr": [
+          "les règles enregistrées pour une commande passée maintenant"
+        ],
+        "en": [
+          "saved rules for an order placed now"
+        ],
+        "he": [
+          "בכללים השמורים להזמנה שתבוצע עכשיו"
+        ]
+      }
+    },
+    {
+      "article": "orders/order-details",
+      "required": {
+        "fr": [
+          "Réception et client",
+          "Précédent",
+          "bordure rouge"
+        ],
+        "en": [
+          "Handover and customer",
+          "Previous",
+          "red outline"
+        ],
+        "he": [
+          "קבלת ההזמנה ופרטי לקוח",
+          "הקודם",
+          "מסגרת אדומה"
+        ]
+      }
+    },
+    {
+      "article": "orders/internal-sumit-checkout",
+      "required": {
+        "fr": [
+          "Réception et client",
+          "Précédent",
+          "bordure rouge"
+        ],
+        "en": [
+          "Handover and customer",
+          "Previous",
+          "red outline"
+        ],
+        "he": [
+          "קבלת ההזמנה ופרטי לקוח",
+          "הקודם",
+          "מסגרת אדומה"
+        ]
+      }
+    },
+    {
+      "article": "orders/event-orders",
+      "required": {
+        "fr": [
+          "Réception et client",
+          "Précédent",
+          "bordure rouge"
+        ],
+        "en": [
+          "Handover and customer",
+          "Previous",
+          "red outline"
+        ],
+        "he": [
+          "קבלת ההזמנה ופרטי לקוח",
+          "הקודם",
+          "מסגרת אדומה"
+        ]
+      }
+    },
+    {
+      "article": "delivery/courier-workspace",
+      "required": {
+        "en": [
+          "Start and open Waze",
+          "Open this stop",
+          "Report a problem",
+          "Enable route reminders",
+          "View planned stops"
+        ],
+        "fr": [
+          "Démarrer et ouvrir Waze",
+          "Ouvrir cet arrêt",
+          "Signaler un problème",
+          "Activer les rappels de tournée",
+          "Voir les arrêts prévus"
+        ],
+        "he": [
+          "התחלת מסלול ופתיחת Waze",
+          "פתחו את העצירה",
+          "דיווח על בעיה",
+          "הפעלת תזכורות למסלול",
+          "הצגת העצירות המתוכננות"
+        ]
       }
     },
     {
@@ -662,6 +1444,59 @@
           "הורדה",
           "במייל (דרך Summit)",
           "משלימים"
+        ]
+      },
+      "forbidden": {
+        "fr": [],
+        "he": [],
+        "en": []
+      }
+    },
+    {
+      "article": "communications/templates-and-automation",
+      "required": {
+        "fr": [
+          "Prévenir le client",
+          "Modèle WhatsApp",
+          "Enregistrer ce parcours"
+        ],
+        "en": [
+          "Notify the customer",
+          "WhatsApp template",
+          "Save this flow"
+        ],
+        "he": [
+          "הודעה ללקוח",
+          "תבנית WhatsApp",
+          "שמור מסלול זה"
+        ]
+      },
+      "forbidden": {
+        "fr": [],
+        "he": [],
+        "en": []
+      }
+    },
+    {
+      "article": "payments/payment-links-and-balance",
+      "required": {
+        "fr": [
+          "Créer le lien de paiement",
+          "Obtenir le lien de paiement",
+          "Générer un lien de paiement",
+          "100 ₪"
+        ],
+        "en": [
+          "Create payment link",
+          "Get payment link",
+          "Generate payment link",
+          "₪100"
+        ],
+        "he": [
+          "יצירת קישור לתשלום",
+          "קבלת קישור לתשלום",
+          "צור קישור תשלום",
+          "100 ₪"
         ]
       },
       "forbidden": {
