@@ -31,7 +31,11 @@
       "foodypos": [
         "lib/features/auth/**",
         "lib/features/splash/**",
-        "lib/services/network/api_service.dart"
+        "lib/services/network/api_service.dart",
+        "ios/Runner/Assets.xcassets/LaunchBackground.colorset/Contents.json",
+        "ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json",
+        "lib/core/routing/app_router.dart",
+        "lib/shared/widgets/foody_spinner.dart"
       ]
     },
     "operations": [
@@ -72,6 +76,19 @@
           "en": "After a rejected POS code or failed save, reopen the same still-valid email link and retry; failed activation does not consume it. A duplicate code message means a POS operator must choose a different 4–6 digit code. A courier without POS permissions does not need to try more combinations. If the link is expired, lacks restaurant context or says it was already used and activation did not finish, ask a staff manager to open Staff → Employees → the member → Resend setup invitation. Use the newest email; resending invalidates previous unused links without recreating the member. If activation already succeeded, sign in with the password you chose, or use password recovery. Removed restaurant access must be reviewed by the manager. Never share activation links or credentials with the assistant.\n\nIf your session has been revoked, sign in again with your own account when Foody asks. On an already enrolled terminal, use your personal passcode. Signing in again does not replace a rejected device authorization. Keep pending operations and verify their status before submitting them again.",
           "fr": "Après un refus de code caisse ou un échec d’enregistrement, rouvrez le même lien e-mail encore valide et réessayez ; une activation échouée ne le consomme pas. Un code déjà utilisé impose à l’utilisateur de la caisse de choisir un autre code de 4 à 6 chiffres. Un livreur sans droits caisse n’a pas à essayer d’autres combinaisons. Si le lien a expiré, ne permet pas d’identifier le restaurant ou indique avoir déjà été utilisé alors que l’activation n’a pas abouti, demandez à un responsable autorisé d’ouvrir Personnel → Employés → le membre → Renvoyer l’invitation de configuration. Utilisez le dernier e-mail reçu ; le renvoi invalide les anciens liens inutilisés sans recréer le membre. Si l’activation a déjà réussi, connectez-vous avec le mot de passe choisi ou utilisez la récupération de mot de passe. Un accès retiré doit être vérifié par le responsable. Ne partagez jamais de lien d’activation ni d’identifiants avec l’assistant.\n\nSi votre session a été révoquée, reconnectez-vous avec votre propre compte lorsque Foody le demande. Sur un terminal déjà enrôlé, utilisez votre code personnel. Cette nouvelle connexion ne remplace pas une autorisation d’appareil refusée. Conservez les opérations en attente et vérifiez leur état avant de les renvoyer.",
           "he": "לאחר דחיית קוד קופה או כשל בשמירה, פתחו שוב את אותו קישור דוא״ל שעדיין בתוקף ונסו שוב; הפעלה שנכשלה אינה מנצלת אותו. הודעה שהקוד כבר בשימוש מחייבת משתמש קופה לבחור קוד אחר בן 4–6 ספרות. שליח ללא הרשאות קופה אינו צריך לנסות צירופים נוספים. אם תוקף הקישור פג, לא ניתן לזהות בו את המסעדה, או שהוא מסומן כמשומש למרות שההפעלה לא הושלמה, בקשו ממנהל מורשה לפתוח צוות ← עובדים ← העובד ← שליחה מחדש של הזמנת הגדרה. השתמשו בדוא״ל האחרון; שליחה מחדש מבטלת קישורים קודמים שלא נוצלו בלי ליצור את העובד מחדש. אם ההפעלה הצליחה, התחברו עם הסיסמה שנבחרה או השתמשו בשחזור סיסמה. גישה שהוסרה דורשת בדיקת מנהל. אין לשתף קישור הפעלה או פרטי התחברות עם העוזר.\n\nאם הכניסה שלכם בוטלה, התחברו שוב לחשבון האישי כאשר Foody מבקש זאת. במסוף שכבר נרשם, השתמשו בקוד האישי שלכם. התחברות מחדש אינה מחליפה הרשאת מכשיר שנדחתה. שמרו פעולות ממתינות ובדקו את מצבן לפני שליחתן מחדש."
+        }
+      },
+      {
+        "id": "pos-cold-start",
+        "title": {
+          "en": "Open Foody POS",
+          "fr": "Ouvrir Foody POS",
+          "he": "פתיחת Foody POS"
+        },
+        "instructions": {
+          "en": "Tap the Foody POS icon on your home screen. On versions that display startup progress, wait for 100% and then follow the screen that opens. Foody POS may restore your session or ask you to sign in with your account or staff PIN. The opening screen follows your device’s light or dark appearance. The white symbol then turns and fills on a black background as Foody finishes loading.",
+          "fr": "Touchez l’icône Foody POS sur votre écran d’accueil. Sur les versions qui affichent la progression au démarrage, attendez 100 %, puis suivez l’écran qui s’ouvre. Foody POS peut reprendre votre session ou vous demander de vous connecter avec votre compte ou votre code caisse. L’écran de lancement suit le thème clair ou sombre de votre appareil. Pendant le chargement, le symbole blanc tourne et se dessine sur fond noir.",
+          "he": "הקישו על הסמל של Foody POS במסך הבית. בגרסאות המציגות את התקדמות ההפעלה, המתינו עד להגעה ל־100% והמשיכו לפי המסך שנפתח. Foody POS עשויה לשחזר את החיבור הקיים או לבקש התחברות עם החשבון או עם קוד הקופה האישי. מסך הפתיחה מתאים את עצמו למצב הבהיר או הכהה של המכשיר. בזמן הטעינה הסמל הלבן מסתובב ומצטייר בהדרגה על רקע שחור."
         }
       },
       {
@@ -143,7 +160,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": true,
-    "procedureUpdatedAt": "2026-11-19"
+    "procedureUpdatedAt": "2026-11-28"
   },
   {
     "id": "account-security",
