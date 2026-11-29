@@ -125,7 +125,7 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
       (service === 'foodypos' && file === 'lib/services/devices/payment_terminal_identifiers.dart');
     const ashraitCSTModule = (service === 'foodyserver' && (
       /^internal\/(?:orders|common)\/ashrait_adjustment\.go$/.test(file) ||
-      file === 'internal/orders/transactions_ashrait.go'
+      file === 'internal/orders/transactions_ashrait.go' || file === 'internal/orders/pos_card_refund_evidence.go'
     )) || (service === 'foodypos' && file === 'lib/services/payments/ashrait_adjustment_repository.dart');
     // Receipt archives use the order database and shared printer transport.
     // Their contracts cover the payment details and receipt copies only.
