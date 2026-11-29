@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-117 fiches de fonctionnalités, 1120 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2817 fichiers applicatifs et 2420 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+117 fiches de fonctionnalités, 1122 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2821 fichiers applicatifs et 2425 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,11 +10,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 853 | 855 | fc883a13ec0a ; versioned |
+| foodyadmin | 853 | 855 | 35767e73c61c ; versioned |
 | foodybackoffice | 56 | 52 | 68b7b6c9b0fa ; versioned |
 | foodylanding | 158 | 31 | 33c92c3e1440 ; versioned |
-| foodypos | 447 | 187 | aaecd0873b4c ; versioned |
-| foodyserver | 905 | 1086 | 7f645e7a7d9a ; versioned |
+| foodypos | 447 | 187 | 5287f1d9900a ; versioned |
+| foodyserver | 909 | 1091 | 6ca3d4f5bb51 ; versioned |
 | foodyweb | 398 | 209 | 0937806e5099 ; versioned |
 
 ## getting-started
@@ -108,6 +108,8 @@ Identifiant : `account-security`. Public : public. Disponibilité : available. S
 - [Retirer une clé inutilisée](../../src/content/help/fr/account/security.mdx#remove)
 - [Utiliser une application d’authentification](../../src/content/help/fr/account/security.mdx#authenticator)
 - [Remplacer une application perdue](../../src/content/help/fr/account/security.mdx#replace-authenticator)
+- [Choisir un code par e-mail](../../src/content/help/fr/account/security.mdx#email-verification)
+- [Rester connecté pendant un service](../../src/content/help/fr/account/security.mdx#admin-session)
 
 ### [Abonnement et facturation](../../src/content/help/fr/account/subscription.mdx)
 

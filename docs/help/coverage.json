@@ -41,7 +41,11 @@
           "src/app/[restaurantId]/settings/security/**",
           "src/components/settings/*Passkey*",
           "src/components/MFA*.tsx",
-          "src/lib/mfa*.ts"
+          "src/lib/mfa*.ts",
+          "src/lib/use-idle-timeout.ts",
+          "src/components/IdleModal.tsx",
+          "src/lib/portal-session.ts",
+          "src/app/layout.tsx"
         ],
         "foodyserver": [
           "internal/auth/webauthn*",
@@ -50,7 +54,12 @@
           "internal/common/auth_security.go",
           "internal/crypto/keyring.go",
           "migrations/329_auth_security.sql",
-          "config/auth_security_file.go"
+          "config/auth_security_file.go",
+          "internal/auth/email_mfa.go",
+          "internal/auth/portal_session.go",
+          "internal/websocket/handler.go",
+          "migrations/358_staff_email_mfa.sql",
+          "migrations/359_admin_portal_sessions.sql"
         ],
         "foodypos": [
           "lib/features/auth/presentation/mfa_dialog.dart"
