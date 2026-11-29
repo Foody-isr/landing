@@ -1082,6 +1082,19 @@
         }
       },
       {
+        "id": "request-cancellation-or-refund",
+        "title": {
+          "en": "Request a cancellation or billing correction",
+          "fr": "Demander une résiliation ou la correction d’un débit",
+          "he": "בקשת ביטול מנוי או תיקון חיוב"
+        },
+        "instructions": {
+          "en": "Check the billing cycle and the version of the agreement you accepted. The public [Foody business policy](/en/refunds) explains how to contact Foody about a renewal, a duplicate charge or equipment purchased directly from Foody. You can reach this page and its email contact after losing access to the account.",
+          "fr": "Vérifiez le cycle de paiement et la version de votre accord accepté. La [politique de Foody pour les professionnels](/fr/refunds) indique qui contacter pour un renouvellement, un double débit ou du matériel acheté directement à Foody. La page et son contact e-mail restent accessibles après la fermeture du compte.",
+          "he": "בדקו את מחזור החיוב ואת גרסת ההסכם שאישרתם. [המדיניות העסקית של Foody](/he/refunds) מסבירה למי לפנות בנושא חידוש, חיוב כפול או ציוד שנרכש ישירות מ־Foody. אפשר לפתוח את העמוד ולפנות בדוא״ל גם לאחר סגירת החשבון."
+        }
+      },
+      {
         "id": "subscription-test-invoices",
         "title": {
           "fr": "Retrouver une facture d’abonnement de test",
@@ -1111,7 +1124,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-22"
+    "procedureUpdatedAt": "2026-11-29"
   },
   {
     "id": "foody-billing-sandbox",
@@ -15670,7 +15683,9 @@
         "src/app/[lang]/**",
         "src/lib/marketing/**",
         "src/components/marketing/**",
-        "src/components/Contact*.tsx"
+        "src/components/Contact*.tsx",
+        "src/components/Footer.tsx",
+        "src/app/sitemap.ts"
       ]
     },
     "operations": [
@@ -15725,12 +15740,25 @@
           "en": "In the version connected to the commercial catalogue, Pricing displays modules, public plans, their features and included quantities. Prices are in shekels excluding VAT. Account and physical-device licences are separate. Quotation means an amount must be agreed with Foody. Displayed rates belong to the environment being viewed and can take one minute to update after publication. An unavailable catalogue displays a contact message. Catalogue edits do not rewrite an accepted offer; viewing the page starts no payment.",
           "he": "בגרסה המחוברת לקטלוג המסחרי, דף המחירים מציג מודולים, מסלולים ציבוריים, יכולות וכמויות כלולות. המחירים בשקלים לפני מע״מ. רישיונות לחשבונות ולמכשירים פיזיים נפרדים. הצעת מחיר פירושה שיש להסכים על הסכום עם Foody. המחירים שייכים לסביבה הנצפית ועשויים להתעדכן עד דקה לאחר הפרסום. קטלוג שאינו זמין מציג הודעת יצירת קשר. עריכת קטלוג אינה משנה הצעה שכבר אושרה; צפייה בדף אינה מתחילה תשלום."
         }
+      },
+      {
+        "id": "business-cancellations",
+        "title": {
+          "en": "Find the business cancellation and returns policy",
+          "fr": "Trouver la politique de résiliation et de retour des professionnels",
+          "he": "איתור מדיניות הביטול וההחזרות לעסקים"
+        },
+        "instructions": {
+          "en": "From the footer or Pricing, open [Cancellations, returns and refunds](/en/refunds). Check which policy version your accepted offer refers to. Earlier agreements may require 30 days’ notice. Use the email link on the policy page for a cancellation, equipment return or billing correction. Include your establishment name and the relevant reference if available.",
+          "fr": "Dans le pied de page ou depuis les tarifs, ouvrez [Résiliation, retours et remboursements](/fr/refunds). Vérifiez la version mentionnée dans votre offre acceptée. Un contrat antérieur peut prévoir 30 jours de préavis. Pour une résiliation, un retour de matériel ou une correction de débit, utilisez le lien e-mail de la page et précisez votre établissement et la référence si vous en disposez.",
+          "he": "בתחתית האתר או בעמוד המחירים פתחו את [מדיניות הביטול, ההחזרות וההחזרים הכספיים](/he/refunds). בדקו לאיזו גרסה מפנה ההצעה שאישרתם. בהסכמים קודמים עשויה לחול הודעה מוקדמת של 30 יום. לביטול, להחזרת ציוד או לתיקון חיוב פנו בדוא״ל דרך הקישור בעמוד וציינו את שם העסק ומספר אסמכתה אם יש."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-19"
+    "procedureUpdatedAt": "2026-11-29"
   },
   {
     "id": "backoffice-access",
