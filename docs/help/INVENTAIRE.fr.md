@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-117 fiches de fonctionnalités, 1125 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2825 fichiers applicatifs et 2426 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+117 fiches de fonctionnalités, 1127 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2840 fichiers applicatifs et 2447 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 853 | 856 | 8e9e6ccd465d ; versioned |
-| foodybackoffice | 56 | 52 | 68b7b6c9b0fa ; versioned |
-| foodylanding | 158 | 31 | 33c92c3e1440 ; versioned |
-| foodypos | 447 | 187 | b174ec111d83 ; versioned |
-| foodyserver | 912 | 1092 | 21286b8e43ed ; versioned |
-| foodyweb | 398 | 209 | 0937806e5099 ; versioned |
+| foodyadmin | 860 | 863 | eeff1a058b8a ; versioned |
+| foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
+| foodyserver | 920 | 1102 | 4ec7bff51924 ; versioned |
+| foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
+| foodypos | 447 | 189 | 1aa719808698 ; versioned |
+| foodylanding | 158 | 31 | 40f0b2b7e844 ; versioned |
 
 ## getting-started
 
@@ -32,6 +32,7 @@ Identifiant : `account-access`. Public : public. Disponibilité : available. Ser
 - [Accès commercial en développement](../../src/content/help/fr/getting-started/first-login.mdx#versioned-commercial-access)
 - [Terminer une connexion protégée](../../src/content/help/fr/getting-started/first-login.mdx#second-factor)
 - [Redéfinir un code caisse oublié](../../src/content/help/fr/getting-started/first-login.mdx#replace-personal-pos-code)
+- [Choisir le mot de passe d’un compte propriétaire existant](../../src/content/help/fr/getting-started/first-login.mdx#owner-password-link)
 
 ### [Configurer votre restaurant avec Foody](../../src/content/help/fr/getting-started/complete-setup-guide.mdx)
 
@@ -110,6 +111,7 @@ Identifiant : `account-security`. Public : public. Disponibilité : available. S
 - [Remplacer une application perdue](../../src/content/help/fr/account/security.mdx#replace-authenticator)
 - [Choisir un code par e-mail](../../src/content/help/fr/account/security.mdx#email-verification)
 - [Rester connecté pendant un service](../../src/content/help/fr/account/security.mdx#admin-session)
+- [Reconnaître une intervention de l’assistance Foody](../../src/content/help/fr/account/security.mdx#restaurant-support-session)
 
 ### [Abonnement et facturation](../../src/content/help/fr/account/subscription.mdx)
 
@@ -147,6 +149,7 @@ Identifiant : `foody-billing-sandbox`. Public : internal. Disponibilité : local
 Identifiant : `staff-invitations`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
 
 - [Inviter un employé](../../src/content/help/fr/staff/invite-staff.mdx#invite)
+- [Modifier les postes d’un employé](../../src/content/help/fr/staff/invite-staff.mdx#employee-jobs)
 - [Renvoyer une invitation](../../src/content/help/fr/staff/invite-staff.mdx#resend)
 - [Vérifier et retirer un accès](../../src/content/help/fr/staff/invite-staff.mdx#review)
 - [Modifier les coordonnées et la destination du livreur](../../src/content/help/fr/staff/invite-staff.mdx#edit-staff-contacts)
@@ -1605,6 +1608,7 @@ Identifiant : `backoffice-access`. Public : internal. Disponibilité : available
 - [Accès aux nouveaux réglages](internal/fr/access-and-dashboard.md#related-service-controls)
 - [Retrouver un outil du Backoffice](internal/fr/access-and-dashboard.md#navigation)
 - [Application et journal de connexion](internal/fr/access-and-dashboard.md#connection-security)
+- [Assister un restaurant avec son compte nominatif](internal/fr/access-and-dashboard.md#assist-restaurant)
 
 ### [Création interne de restaurants et utilisateurs](internal/fr/restaurant-onboarding.md)
 
@@ -1615,6 +1619,7 @@ Identifiant : `backoffice-onboarding`. Public : internal. Disponibilité : avail
 - [Accès aux nouveaux réglages](internal/fr/restaurant-onboarding.md#related-service-controls)
 - [Rechercher des restaurants et des utilisateurs](internal/fr/restaurant-onboarding.md#search)
 - [Accès commercial en développement](internal/fr/restaurant-onboarding.md#versioned-commercial-access)
+- [Envoyer un lien de mot de passe au propriétaire](internal/fr/restaurant-onboarding.md#send-owner-password-link)
 
 ### [Fonctions, abonnements et paiements internes](internal/fr/features-and-payments.md)
 
@@ -1719,7 +1724,7 @@ Identifiant : `platform-api`. Public : internal. Disponibilité : available. Ser
 - [Contrat de navigation et de résultat livreur](internal/fr/api-and-release.md#courier-stop-results)
 - [Réinitialiser les données de commande et de caisse d’un restaurant de test](internal/fr/api-and-release.md#reset-order-and-cash-test-data)
 - [Vérifier le catalogue logiciel et les droits côté Backoffice](internal/fr/api-and-release.md#backoffice-module-access-contract)
-- [Retirer du matériel depuis Backoffice](internal/fr/api-and-release.md#forget-device-inventory)
+- [Oublier un appareil ou le supprimer de l’inventaire](internal/fr/api-and-release.md#forget-device-inventory)
 - [Déployer la protection des accès en développement](internal/fr/api-and-release.md#authentication-security-rollout)
 - [Limiter les documents fiscaux natifs aux essais](internal/fr/api-and-release.md#native-fiscal-test-scope)
 

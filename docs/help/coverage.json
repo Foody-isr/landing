@@ -48,7 +48,10 @@
           "src/app/layout.tsx",
           "src/components/PlatformSupport.tsx",
           "src/components/SupportPresence.tsx",
-          "src/app/[restaurantId]/layout.tsx"
+          "src/app/[restaurantId]/layout.tsx",
+          "src/components/SupportWorkspace.tsx",
+          "src/app/[restaurantId]/support/**",
+          "src/lib/ws-context.tsx"
         ],
         "foodyserver": [
           "internal/auth/webauthn*",
@@ -66,7 +69,9 @@
           "internal/platformsupport/**",
           "internal/auth/platform_support.go",
           "internal/common/support_session.go",
-          "migrations/366_platform_support_sessions.sql"
+          "migrations/366_platform_support_sessions.sql",
+          "internal/auth/support_portal.go",
+          "internal/websocket/hub.go"
         ],
         "foodypos": [
           "lib/features/auth/presentation/mfa_dialog.dart",
