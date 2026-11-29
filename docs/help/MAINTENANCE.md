@@ -10,7 +10,7 @@ Les contrats API, Admin et POS épinglent le commit Landing de cette recette. Pu
 
 ## SNBC BTP-R880NPV en Ethernet (24 novembre 2026)
 
-Associer la migration 358 et la version FoodyPOS compatible aux procédures
+Associer la migration 364 et la version FoodyPOS compatible aux procédures
 FR/HE/EN de connexion, de routage et de diagnostic. Sur iPad et Android/Victa,
 vérifier l’ajout par IP privée, le profil de reçus et de cuisine, un seul ticket
 long en hébreu, la coupe et la reprise après une coupure. La vérification
