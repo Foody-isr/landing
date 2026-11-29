@@ -131,6 +131,8 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
     // Their contracts cover the payment details and receipt copies only.
     const ashraitReceiptOwnership = {
       'foodyserver:internal/common/ashrait_receipt.go': ['payments-transactions'],
+      'foodyserver:internal/orders/transactions_fiscal.go': ['payments-transactions'],
+      'foodyserver:internal/printing/receipt_card.go': ['pos-payments', 'payments-transactions'],
       'foodyserver:internal/orders/ashrait_receipt.go': ['payments-transactions'],
       'foodyserver:internal/orders/ashrait_receipt_handler.go': ['payments-transactions'],
       'foodypos:lib/services/printing/ashrait_receipt_fields.dart': ['payments-transactions', 'pos-ashrait-terminal-inspection'],
