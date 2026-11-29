@@ -288,6 +288,8 @@ On iPad, choose Card on the existing order or financial bill, review the payment
 
 If the result is unknown, preserve the original POS and terminal and recover the existing operation. Neither elapsed time nor restarting the app authorizes another debit. A definitive refusal or cancellation permits a new reviewed attempt. A confirmed approval must be recorded with its original reservation before it is released. This changes the destination review, not the existing receipt-printing settings; validate hardware, remote Portable operation and integrated printing with Verifone.
 
+When terminal_refund_evidence is enabled, the enrolled register can include terminal references when it confirms a card payment. The API checks the sale, amount, terminal and installation, then encrypts the matching references. Retrying retains the first archive. Refunds follow the restaurant’s CST procedure.
+
 <span id="scoped-end-of-day-report-history" />
 
 ## Read finalized POS report identities

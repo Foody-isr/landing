@@ -10691,9 +10691,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "a107fd0f580a8700c31504f339b778bcfeace2a1",
+      "sourceCommit": "a44fa2a700df024bd5dccad2ab38f242a564d75a",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "f03fab25584af483556dc06f688c79e2014a572c36043251de9a140e3aa375b6",
+      "sourceSnapshot": "92d6a2c9b517ad2f24559b073b9b3cd8692c16f125b2c1fde6050989fe1d4889",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -11792,7 +11792,7 @@
           ]
         },
         "internal/common/pos_card_collection.go": {
-          "sha256": "98cee821bb016b094dc29faca25c3567d16ef54172629d5c9fcb19797d26b797",
+          "sha256": "9ba1b2c236ebe7a59edd15d4157ab3a103ccfa9edb9273468711414d962e0b6d",
           "features": [
             "pos-payments",
             "platform-api"
@@ -14438,7 +14438,7 @@
           ]
         },
         "internal/orders/financial_check_payment.go": {
-          "sha256": "eb92eea62c14f999836209a17b9db98c4a4533670fb8416b2d78477006620f27",
+          "sha256": "c1304397015e3d24fdd53188d2ca9f2c7103f6e20ae1a51e6cf8057a9f1987d8",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -14572,7 +14572,7 @@
           ]
         },
         "internal/orders/full_service_handler.go": {
-          "sha256": "47032a788a58559ba1b092d53beb5110335ddc057e6dcd0d234bd76e7252c151",
+          "sha256": "d748b2eb7d37d87575bbce0a3457b93d3a4546623c160591afe15fd88039ea23",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -14583,7 +14583,7 @@
           ]
         },
         "internal/orders/handler.go": {
-          "sha256": "5b5e39c250b0824ec8a0a85c9b69cee92355b8d919a15c9e57770fa9f95f14ca",
+          "sha256": "83c06f4d1084f89acfb7fe7e89015697665ee2c8d9628ce63dca96e616a3a28c",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -15180,7 +15180,7 @@
           ]
         },
         "internal/orders/pos_card_collection.go": {
-          "sha256": "f08961b8e613196e48783d77ccb8db4e390b480f232281c57408f7f0acee2deb",
+          "sha256": "bb8ab8482fce29f8cb8ad1ea6143fe3ebb04533e8e34723f37ae6236c3899705",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -15191,13 +15191,19 @@
           ]
         },
         "internal/orders/pos_card_collection_handler.go": {
-          "sha256": "0c8332c54b8b4a4f2c1300a57aa866af0cfc43d4246bb166c8ad7d436d8aa8bb",
+          "sha256": "2807e90d12a2a7a2af4b8392f3f64659795b4a22c739ac6998a13f6b3fba9ba5",
           "features": [
             "orders-managing-orders",
             "order-types",
             "pos-order-entry",
             "fulfillment-policy",
             "pos-payments",
+            "platform-api"
+          ]
+        },
+        "internal/orders/pos_card_refund_evidence.go": {
+          "sha256": "13e2ff5e348f64d22c168da57e2d985bb2fbc6f0429cb39f270067b3a3795af1",
+          "features": [
             "platform-api"
           ]
         },
@@ -15310,7 +15316,7 @@
           ]
         },
         "internal/orders/service.go": {
-          "sha256": "65c85a0473c5b78e7be76b7400688e2d09ce52c9a1f580547fdd3330926e6523",
+          "sha256": "e6020e865d37ad1776ca7cd557d7397d840dbfe4abd3ff3c9be2763570bfdcd3",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -17067,7 +17073,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "ec98d2fc0d3ffb49b0d57c7f869e27b28027591edb0277bd93bbcd4187c30061",
+          "sha256": "be3bc0c149712def6a9ee288aba6ee9ec9be90cb9a4199e03d5f60073ffabc26",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -55475,9 +55481,9 @@
             "he": "שריון גבייה פיזית לפני שליחה למכשיר"
           },
           "instructions": {
-            "en": "On iPad, choose Card on the existing order or financial bill, review the payment-terminal dialog, and explicitly confirm Mini or Portable. The configured default is initially selected; there is no automatic fallback to another connected device. Cancelling sends no payment. On a Victa Portable running FoodyPOS, open that same saved order/check and use its integrated reader. Do not recreate the sale. A server reservation protects the physical terminal and the selected orders while collection is in progress. Another device or tender must wait. QR orders keep their separate IDs and payments.\n\nIf the result is unknown, preserve the original POS and terminal and recover the existing operation. Neither elapsed time nor restarting the app authorizes another debit. A definitive refusal or cancellation permits a new reviewed attempt. A confirmed approval must be recorded with its original reservation before it is released. This changes the destination review, not the existing receipt-printing settings; validate hardware, remote Portable operation and integrated printing with Verifone.",
-            "fr": "Sur iPad, choisissez Carte sur la commande ou l’addition financière existante, vérifiez la fenêtre du terminal de paiement puis confirmez explicitement Mini ou Portable. Le terminal configuré par défaut est présélectionné ; aucun autre appareil connecté ne le remplace automatiquement. Annuler n’envoie aucun paiement. Sur un Victa Portable exécutant FoodyPOS, ouvrez cette même commande ou addition enregistrée et utilisez son lecteur intégré. Ne recréez pas la vente. Une réservation serveur protège le terminal physique et les commandes sélectionnées pendant l’encaissement. Un autre appareil ou moyen de paiement doit attendre. Les commandes QR conservent leurs identifiants et paiements séparés.\n\nSi le résultat est inconnu, conservez le POS et le terminal d’origine puis reprenez l’opération existante. Ni le temps écoulé ni un redémarrage n’autorisent un nouveau débit. Un refus ou une annulation définitive permet un nouvel essai revu. Une approbation confirmée doit être enregistrée avec sa réservation d’origine avant libération. Ce changement concerne le choix de destination, sans modifier les réglages d’impression existants ; validez le matériel, le contrôle distant du Portable et l’impression intégrée avec Verifone.",
-            "he": "באייפד, בחרו כרטיס בהזמנה או בחשבון הכספי הקיימים, בדקו את חלון מסוף התשלום ואשרו במפורש Mini או Portable. ברירת המחדל שהוגדרה מסומנת בתחילה; אין מעבר אוטומטי למכשיר מחובר אחר. ביטול אינו שולח תשלום. ב-Victa Portable שמריץ FoodyPOS, פתחו את אותה הזמנה או חשבון שמורים והשתמשו בקורא המובנה. אין ליצור מכירה נוספת. שריון שרת מגן על המסוף הפיזי ועל ההזמנות שנבחרו בזמן הגבייה. מכשיר אחר או אמצעי תשלום אחר צריכים להמתין. הזמנות QR שומרות על מזהים ותשלומים נפרדים.\n\nאם התוצאה אינה ידועה, שמרו על הקופה והמסוף המקוריים והמשיכו את הפעולה הקיימת. זמן שחלף או הפעלה מחדש אינם מתירים חיוב נוסף. סירוב או ביטול ודאיים מאפשרים ניסיון חדש לאחר בדיקה. אישור תשלום ודאי חייב להירשם עם השריון המקורי לפני שחרורו. השינוי נוגע לבחירת היעד ואינו משנה הגדרות הדפסה קיימות; יש לאמת חומרה, שליטה מרחוק ב-Portable והדפסה מובנית עם Verifone."
+            "en": "On iPad, choose Card on the existing order or financial bill, review the payment-terminal dialog, and explicitly confirm Mini or Portable. The configured default is initially selected; there is no automatic fallback to another connected device. Cancelling sends no payment. On a Victa Portable running FoodyPOS, open that same saved order/check and use its integrated reader. Do not recreate the sale. A server reservation protects the physical terminal and the selected orders while collection is in progress. Another device or tender must wait. QR orders keep their separate IDs and payments.\n\nIf the result is unknown, preserve the original POS and terminal and recover the existing operation. Neither elapsed time nor restarting the app authorizes another debit. A definitive refusal or cancellation permits a new reviewed attempt. A confirmed approval must be recorded with its original reservation before it is released. This changes the destination review, not the existing receipt-printing settings; validate hardware, remote Portable operation and integrated printing with Verifone.\n\nWhen terminal_refund_evidence is enabled, the enrolled register can include terminal references when it confirms a card payment. The API checks the sale, amount, terminal and installation, then encrypts the matching references. Retrying retains the first archive. Refunds follow the restaurant’s CST procedure.",
+            "fr": "Sur iPad, choisissez Carte sur la commande ou l’addition financière existante, vérifiez la fenêtre du terminal de paiement puis confirmez explicitement Mini ou Portable. Le terminal configuré par défaut est présélectionné ; aucun autre appareil connecté ne le remplace automatiquement. Annuler n’envoie aucun paiement. Sur un Victa Portable exécutant FoodyPOS, ouvrez cette même commande ou addition enregistrée et utilisez son lecteur intégré. Ne recréez pas la vente. Une réservation serveur protège le terminal physique et les commandes sélectionnées pendant l’encaissement. Un autre appareil ou moyen de paiement doit attendre. Les commandes QR conservent leurs identifiants et paiements séparés.\n\nSi le résultat est inconnu, conservez le POS et le terminal d’origine puis reprenez l’opération existante. Ni le temps écoulé ni un redémarrage n’autorisent un nouveau débit. Un refus ou une annulation définitive permet un nouvel essai revu. Une approbation confirmée doit être enregistrée avec sa réservation d’origine avant libération. Ce changement concerne le choix de destination, sans modifier les réglages d’impression existants ; validez le matériel, le contrôle distant du Portable et l’impression intégrée avec Verifone.\n\nLorsque la capacité terminal_refund_evidence est active, la caisse enregistrée peut joindre les références du terminal à la confirmation du paiement. L’API vérifie la vente, le montant, le terminal et l’installation, puis chiffre les références concordantes. Une nouvelle tentative conserve la première archive. Les décisions de remboursement suivent la procédure CST du restaurant.",
+            "he": "באייפד, בחרו כרטיס בהזמנה או בחשבון הכספי הקיימים, בדקו את חלון מסוף התשלום ואשרו במפורש Mini או Portable. ברירת המחדל שהוגדרה מסומנת בתחילה; אין מעבר אוטומטי למכשיר מחובר אחר. ביטול אינו שולח תשלום. ב-Victa Portable שמריץ FoodyPOS, פתחו את אותה הזמנה או חשבון שמורים והשתמשו בקורא המובנה. אין ליצור מכירה נוספת. שריון שרת מגן על המסוף הפיזי ועל ההזמנות שנבחרו בזמן הגבייה. מכשיר אחר או אמצעי תשלום אחר צריכים להמתין. הזמנות QR שומרות על מזהים ותשלומים נפרדים.\n\nאם התוצאה אינה ידועה, שמרו על הקופה והמסוף המקוריים והמשיכו את הפעולה הקיימת. זמן שחלף או הפעלה מחדש אינם מתירים חיוב נוסף. סירוב או ביטול ודאיים מאפשרים ניסיון חדש לאחר בדיקה. אישור תשלום ודאי חייב להירשם עם השריון המקורי לפני שחרורו. השינוי נוגע לבחירת היעד ואינו משנה הגדרות הדפסה קיימות; יש לאמת חומרה, שליטה מרחוק ב-Portable והדפסה מובנית עם Verifone.\n\nכאשר היכולת terminal_refund_evidence פעילה, הקופה הרשומה יכולה לצרף את אסמכתאות המסוף לאישור התשלום בכרטיס. השרת בודק את המכירה, הסכום, המסוף וההתקנה ומצפין את האסמכתאות התואמות. שליחה חוזרת שומרת על הרשומה המקורית. הזיכוי מתבצע לפי נוהל ה־CST של המסעדה."
           }
         },
         {
@@ -57752,6 +57758,10 @@
         {
           "service": "foodyserver",
           "file": "internal/orders/pos_card_collection_handler.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/orders/pos_card_refund_evidence.go"
         },
         {
           "service": "foodyserver",
@@ -64614,9 +64624,9 @@
             "he": "הדפסה או שיתוף של קבלה חדשה מתוך FoodyPOS"
           },
           "instructions": {
-            "fr": "Ouvrez Transactions dans la barre du POS. Sur un terminal mobile compatible, ouvrez Plus → Transactions. Sélectionnez une vente confirmée, puis Nouveau reçu. Imprimer le reçu utilise les imprimantes par défaut de cette caisse. Autres imprimantes… permet de choisir une destination compatible pour cette copie. Partager le reçu prépare une image et ouvre le menu de partage de l’appareil. Choisissez E-mail ou une autre application disponible, puis confirmez l’envoi dans celle-ci. Terminé ou Aucun reçu ferme la page. Les autorisations de lecture des paiements et de gestion des commandes déterminent les actions disponibles. Le reçu reprend le montant de la transaction sélectionnée. Pour un paiement partiel ou des articles d’origine indisponibles, il reprend les données de paiement disponibles. Vérifiez le papier avant de demander une copie si l’impression est incertaine.\n\nL’image partagée et le reçu papier utilisent la langue du pays du restaurant. Sur une addition de 10 réglée en deux fois, sélectionnez le paiement de 6 pour obtenir un reçu de 6. Les articles figurent sur le reçu lorsque les données conservées les rattachent au montant total de cette vente.",
-            "en": "Open Transactions from the POS bar. On a compatible handheld, use More → Transactions. Select a completed sale, then New receipt. Print receipt uses this POS’s default printers. Other printers… lets you select an eligible destination for this copy. Share receipt prepares an image and opens the device’s share menu. Choose email or another available app, then confirm sending there. Done or No receipt closes the page. Payment read and order management permissions govern the available actions. The receipt shows the selected transaction’s amount. For a partial payment or unavailable original items, it uses the available payment details. Check the paper before requesting a copy if printing is uncertain.\n\nThe shared image and the printed receipt use the language of the restaurant’s country. For a bill of 10 paid in two parts, select the payment of 6 to get a receipt for 6. Items appear when the saved records link them to the full amount of the selected sale.",
-            "he": "פתחו עסקאות בסרגל הקופה. במסוף נייד תואם, השתמשו בעוד ← עסקאות. בחרו מכירה שאושרה ואז קבלה חדשה. הדפסת קבלה משתמשת במדפסות ברירת המחדל של הקופה. מדפסות אחרות… מאפשר לבחור יעד מתאים לעותק הזה. שיתוף הקבלה מכין תמונה ופותח את תפריט השיתוף של המכשיר. בחרו דוא״ל או אפליקציה זמינה אחרת ואשרו את השליחה בה. סיום או ללא קבלה סוגר את המסך. הרשאות לקריאת תשלומים ולניהול הזמנות קובעות את הפעולות הזמינות. הקבלה מציגה את סכום העסקה שנבחרה. בתשלום חלקי או כשהפריטים המקוריים אינם זמינים, היא מציגה את פרטי התשלום הזמינים. אם ההדפסה אינה ודאית, בדקו את הנייר לפני בקשת עותק.\n\nהתמונה לשיתוף והקבלה המודפסת מוצגות בשפה של מדינת המסעדה. בחשבון של 10 ששולם בשני חלקים, בחרו בתשלום של 6 כדי להפיק קבלה על 6. הפריטים יופיעו בקבלה כאשר הרשומות שנשמרו מקשרות אותם למלוא הסכום של המכירה שנבחרה."
+            "fr": "Ouvrez Transactions dans la barre du POS. Sur un terminal mobile compatible, ouvrez Plus → Transactions. Sélectionnez une vente confirmée, puis Nouveau reçu. Imprimer le reçu utilise les imprimantes par défaut de cette caisse. Autres imprimantes… permet de choisir une destination compatible pour cette copie. Partager le reçu prépare une image et ouvre le menu de partage de l’appareil. Choisissez E-mail ou une autre application disponible, puis confirmez l’envoi dans celle-ci. Terminé ou Aucun reçu ferme la page. Les autorisations de lecture des paiements et de gestion des commandes déterminent les actions disponibles. Le reçu reprend le montant de la transaction sélectionnée. Pour un paiement partiel ou des articles d’origine indisponibles, il reprend les données de paiement disponibles. Vérifiez le papier avant de demander une copie si l’impression est incertaine.\n\nL’image partagée et le reçu papier utilisent la langue du pays du restaurant. Sur une addition de 10 réglée en deux fois, sélectionnez le paiement de 6 pour obtenir un reçu de 6. Les articles figurent sur le reçu lorsque les données conservées les rattachent au montant total de cette vente.\n\nPour une addition séparée encaissée depuis une caisse qui gère ses imprimantes, seules les destinations choisies reçoivent le reçu. Il reste disponible dans Transactions si vous devez le remettre plus tard.",
+            "en": "Open Transactions from the POS bar. On a compatible handheld, use More → Transactions. Select a completed sale, then New receipt. Print receipt uses this POS’s default printers. Other printers… lets you select an eligible destination for this copy. Share receipt prepares an image and opens the device’s share menu. Choose email or another available app, then confirm sending there. Done or No receipt closes the page. Payment read and order management permissions govern the available actions. The receipt shows the selected transaction’s amount. For a partial payment or unavailable original items, it uses the available payment details. Check the paper before requesting a copy if printing is uncertain.\n\nThe shared image and the printed receipt use the language of the restaurant’s country. For a bill of 10 paid in two parts, select the payment of 6 to get a receipt for 6. Items appear when the saved records link them to the full amount of the selected sale.\n\nWhen you pay a split bill on a register that manages its printers, only the selected destinations receive the receipt. The receipt stays available in Transactions if you need to issue it later.",
+            "he": "פתחו עסקאות בסרגל הקופה. במסוף נייד תואם, השתמשו בעוד ← עסקאות. בחרו מכירה שאושרה ואז קבלה חדשה. הדפסת קבלה משתמשת במדפסות ברירת המחדל של הקופה. מדפסות אחרות… מאפשר לבחור יעד מתאים לעותק הזה. שיתוף הקבלה מכין תמונה ופותח את תפריט השיתוף של המכשיר. בחרו דוא״ל או אפליקציה זמינה אחרת ואשרו את השליחה בה. סיום או ללא קבלה סוגר את המסך. הרשאות לקריאת תשלומים ולניהול הזמנות קובעות את הפעולות הזמינות. הקבלה מציגה את סכום העסקה שנבחרה. בתשלום חלקי או כשהפריטים המקוריים אינם זמינים, היא מציגה את פרטי התשלום הזמינים. אם ההדפסה אינה ודאית, בדקו את הנייר לפני בקשת עותק.\n\nהתמונה לשיתוף והקבלה המודפסת מוצגות בשפה של מדינת המסעדה. בחשבון של 10 ששולם בשני חלקים, בחרו בתשלום של 6 כדי להפיק קבלה על 6. הפריטים יופיעו בקבלה כאשר הרשומות שנשמרו מקשרות אותם למלוא הסכום של המכירה שנבחרה.\n\nכאשר משלמים חשבון מפוצל בקופה המנהלת את המדפסות שלה, הקבלה נשלחת רק ליעדי ההדפסה שנבחרו. אפשר להפיק אותה גם מאוחר יותר במסך העסקאות."
           }
         },
         {
@@ -121662,7 +121672,7 @@
     "sharedRuntimeFiles": 432,
     "features": 117,
     "operations": 1125,
-    "sourceFiles": 2822,
+    "sourceFiles": 2823,
     "surfaces": 2426,
     "unclassifiedRoutes": []
   }
