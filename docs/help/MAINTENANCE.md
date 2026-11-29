@@ -2009,3 +2009,9 @@ Revoir explicitement les configurations historiques dont la taille ne peut pas
 être déduite de la mesure. Tester aussi une étape sans choix et un article
 manuel hors carte avec supplément. Déployer l’API et sa migration avant les
 clients. Épingler la révision Landing revue avant la validation distante.
+
+## Profils cuisine et pilote Windows (29 novembre 2026)
+
+Publier les procédures des cinq onglets de FoodyAdmin avec le client compatible. Tester un changement de rôle, un filtre de catégorie et la correction de deux seuils de minuterie dans un même brouillon, puis enregistrer et rouvrir le profil. Vérifier aussi l’affectation de tablettes existantes.
+
+Le guide interne des écrans Windows décrit l’association d’un écran KDS de développement, ses droits cuisine, son dernier contact et la reprise après coupure. L’index public et le corpus de l’assistant excluent ce guide. Appliquer la migration 359 en développement, tester le parcours avec une commande synthétique, puis vérifier l’écran Windows, le certificat et la reprise après redémarrage du matériel pour qualifier le pilote.

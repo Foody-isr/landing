@@ -14,6 +14,7 @@ const features = JSON.parse(fs.readFileSync(path.join(landing, 'docs/help/catalo
 const languages = ['en', 'fr', 'he'];
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 const sourceExtension = /\.(?:tsx?|jsx?|mjs|css|go|dart|swift|kt|m|h|json|arb)$/;
+const deviceSource = /^(?:apps|packages)\/[^/]+\/src\//;
 const sourceRoots = /^(?:src|app|components|lib|services|store|internal|config|cmd|ios\/Runner|ios\/AppIntents|android\/app\/src)\//;
 const excluded = /(?:^|\/)(?:__tests__|test|tests|node_modules|build|Pods|\.dart_tool|generated|l10n\/app_localizations[^/]*)(?:\/|$)|(?:\.test|\.spec|_test|\.g|\.freezed)\./;
 const glob = value => new RegExp('^' + value.split('**').map(part => part.split('*').map(x => x.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*')).join('.*') + '$');
@@ -53,7 +54,7 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
   const explicitMigration = file => service === 'foodyserver'
     && /^migrations\/[^/]+\.sql$/.test(file)
     && selectors.some(feature => feature.compiled[service]?.some(pattern => pattern.test(file)));
-  const files = listed.filter(file => ((sourceRoots.test(file) && sourceExtension.test(file)) || explicitMigration(file)) && !excluded.test(file) && fs.existsSync(path.join(root, file))).sort();
+  const files = listed.filter(file => (((sourceRoots.test(file) || (service === 'foodydevices' && deviceSource.test(file))) && sourceExtension.test(file)) || explicitMigration(file)) && !excluded.test(file) && fs.existsSync(path.join(root, file))).sort();
   const classes = new Map();
   for (const file of files.filter(f => f.endsWith('.dart'))) for (const match of fs.readFileSync(path.join(root, file), 'utf8').matchAll(/\bclass\s+(\w+)/g)) classes.set(match[1], [...(classes.get(match[1]) || []), file]);
   const sources = {};
@@ -148,6 +149,11 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
       : ashraitReceiptOwnership[`${service}:${file}`] ?? currentPOSProofOwnership[`${service}:${file}`]
         ?? focusedStockOwnership[`${service}:${file}`] ?? rescheduledDelivery ?? mobileHomeOwnership ?? ids;
     if (walletStudioModule) ids = ['customers-wallet-studio'];
+    // Standalone web-device code and migrations implement the development
+    // pilot. Shared POS/menu modules keep their existing feature coverage.
+    const dedicatedWebDevice = service === 'foodydevices' || (service === 'foodyserver' &&
+      /^(?:internal\/webdevices\/|migrations\/359_web_device_pilot\.sql$)/.test(file));
+    if (dedicatedWebDevice && matched.includes('web-devices-pilot')) ids = ['web-devices-pilot'];
     // This confirmation only removes hardware from the device inventory.
     if (service === 'foodypos' && file === 'lib/features/settings/presentation/device_forget_confirmation.dart') ids = ['device-kds'];
     if (service === 'foodyadmin' && file === 'src/lib/combo-size.ts') ids = ['combos'];
