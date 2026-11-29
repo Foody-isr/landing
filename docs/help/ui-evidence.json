@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "8e9e6ccd465da2b0498b7e3eeed46735c11f880e",
+  "ref": "523d114f966926c408316b51906931a4210b32d7",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -722,6 +722,16 @@
         "user?.role === 'superadmin'",
         "listAccessibleRestaurants()",
         "restaurantHomePath"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "restaurant-role-mfa-policy",
+      "source": "src/app/[restaurantId]/roles/page.tsx",
+      "required": [
+        "minimumMfa === 'optional' && canManage",
+        "t('roleMfaEnforce')",
+        "require_mfa: requireMfa"
       ],
       "forbidden": []
     }
