@@ -40,7 +40,7 @@ For online by-weight orders, open Settings → Payments & VAT with settings.edit
 
 On an enrolled POS with an active PIN shift, first open More → Reports → Cash drawer balance and enter the physical opening float. Then choose cash on the intended order or financial bill, enter the amount received and check the change before confirming. Only record money actually received. A pending cash collection must be retried with its existing identity, not recreated as another sale. Split bills keep their own receipt and paid status. A Pending payment state can simply mean payment is expected before any attempt; it does not prove an operation is in progress. Existing payment actions retain their conditions and permissions. A card authorization or an actual operation with an uncertain result must instead be resolved through its existing flow, without creating a replacement collection. Unknown kitchen progress does not authorize payment.
 
-On an empty check, selecting the first item lets you enter the opening float. Count the cash already in the drawer before confirming the amount.
+In FoodyPOS 1.1.6 or later, on an empty check, selecting the first item lets you enter the opening float. Count the cash already in the drawer before confirming the amount.
 
 <span id="cash-report-unconfirmed" />
 
@@ -52,7 +52,7 @@ If Cash drawer balance or Cash movements cannot be read, do not infer that no dr
 
 ## Count and close the cash drawer
 
-If the cash drawer session is closed, select the first item on the check to enter the starting cash. On a full-size iPad screen, **Cash in drawer** has focus and the number pad opens at the bottom. To enter 12.50, tap **1**, **2**, **5**, **0** in order. Check the amount in the restaurant’s currency. Tap **Save** or the checkmark on the pad to open the session and continue adding that item. Closing the form returns you to the check without adding the item.
+In FoodyPOS 1.1.6 or later, if the cash drawer session is closed, select the first item on the check to enter the starting cash. On a full-size iPad screen, **Cash in drawer** has focus and the number pad opens at the bottom. To enter 12.50, tap **1**, **2**, **5**, **0** in order. Check the amount in the restaurant’s currency. Tap **Save** or the checkmark on the pad to open the session and continue adding that item. Closing the form returns you to the check without adding the item.
 
 In More → Reports → Cash drawer balance, enter the starting cash and tap Open cash drawer session. With a session open, review its balances, use Paid in/out with payment permissions, or choose Close drawer session to prepare the count. Open Reports → End of day for card collections and the Mini, including on a card-only day.
 
@@ -118,7 +118,7 @@ On an ordinary check on the updated terminal, open Check then Pay at the bottom.
 
 ## Read transactions and reports on mobile
 
-To find a recorded payment on the handheld, tap More in the bottom bar, then Transactions. The list uses the full screen width. Tap a row to open details and use Back to return to the list. Filters, pagination and access permissions remain those of the journal. On compact screens, details and the cash-drawer report use terminal-sized insets. The visual change starts no collection, refund or deposit.
+On a handheld with FoodyPOS 1.1.6, find recorded payments under More → Transactions in the bottom bar. The list uses the full screen width. Tap a row to open details and use Back to return to the list. Filters, pagination and access permissions remain those of the journal. On compact screens, details and the cash-drawer report use terminal-sized insets. The visual change starts no collection, refund or deposit.
 
 <span id="prepared-sumit-checkout-integration" />
 
