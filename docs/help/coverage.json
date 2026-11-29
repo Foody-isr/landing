@@ -1589,6 +1589,28 @@
       }
     },
     {
+      "id": "web-devices-pilot",
+      "article": "internal/web-devices-pilot",
+      "audience": "internal",
+      "selectors": {
+        "foodyserver": [
+          "internal/webdevices/**",
+          "internal/orders/device_kitchen.go",
+          "internal/orders/kitchen_release.go",
+          "migrations/359_web_device_pilot.sql"
+        ],
+        "foodyadmin": [
+          "src/app/[restaurantId]/settings/kitchen-displays/page.tsx",
+          "src/components/settings/KitchenStationSettings.tsx",
+          "src/components/settings/WebDevicePilot.tsx"
+        ],
+        "foodydevices": [
+          "apps/kds/src/**",
+          "packages/device-ui/src/**"
+        ]
+      }
+    },
+    {
       "id": "stock-units-policy",
       "article": "kitchen/units-and-stock-settings",
       "audience": "public",
