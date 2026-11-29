@@ -5,7 +5,7 @@ apps: both
 tags:
   - settings
   - pos-behavior
-updatedAt: '2026-11-27'
+updatedAt: '2026-11-29'
 featureId: pos-behavior
 audience: public
 releaseStatus: available
@@ -98,7 +98,7 @@ On mobile, settings use one page stack. Back first leaves the current subpage, t
 
 ## Navigate the terminal
 
-The handheld terminal has three unlabeled buttons: the signed-in user’s initials open More, the house opens Overview and the receipt opens Checks, subject to permissions. iPad keeps its configured navigation destinations. In Checks, the selector offers All checks and available floor plans; selecting a radio option changes the view immediately. Drag the floor plan when it extends beyond the screen. Overview contains collapsible cards for permitted availability, orders and tables. The full list supports item search; Not provided means availability was not supplied, not that an item is available. Refresh retries a failed read. These views change neither the assigned checkout mode nor printing profiles. The bar stays above Android navigation and hides while typing. Inside a sale, Menu/Check/Actions and the return to checks retain their own controls.
+On a compatible handheld, the bottom bar defaults to Floor plan, Menu, Overview and More, subject to your checkout mode and permissions. Open More for Orders and Transactions. A badge on More signals incoming orders if you can access Orders. Open Floor plan to browse tables or access All checks. Tap Overview in the bar to check availability. Overview contains collapsible cards for permitted availability, orders and tables. The full list supports item search; Not provided means availability was not supplied, not that an item is available. Refresh retries a failed read. These views change neither the assigned checkout mode nor printing profiles. The bar stays above Android navigation and hides while typing. Inside a sale, Menu/Check/Actions and the return to checks retain their own controls.
 
 <span id="end-of-day-terminal-navigation" />
 
@@ -115,6 +115,10 @@ The Mini paired to this iPad appears in both **Restaurant devices** and **Paymen
 In the compatible version, Hardware → Payment terminals lists terminals saved on this iPad alongside the restaurant’s inventory. Open a terminal’s details to edit its IP address or test the connection. When adding a terminal or changing its IP, tap **Save** and confirm the serial number shown. See [Victa Mini connection](/en/help/payments/victa-mini#connection).
 
 With permission to manage payments, open **Terminal identifiers** in the device details to read the serial number, DID, ten-digit SHVA terminal number and installment settings. Foody manages these values in Backoffice. Keep leading zeros in the SHVA number. If the Mini has no active SHVA assignment, ask Foody to check its fleet record before starting a new card operation.
+
+The connection test identifies problems with the local network, the SHVA number or the Ashrait parameters. Follow the [Victa Mini connection checks](/en/help/payments/victa-mini#connection).
+
+When pairing a Mini, the iPad shows the restaurant for the connection. Match it to the terminal’s Backoffice record before saving. See [Victa Mini setup and registration](/en/help/payments/victa-mini#connection).
 
 <span id="physical-card-destination" />
 

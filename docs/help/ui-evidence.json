@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "5e83f69a248314dd6bf1a2e6f9a838c9175229ad",
+  "ref": "6c7ef3dac0f910b7c06b3289fe014bcc98e37367",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -702,6 +702,54 @@
         "invoiceDownload",
         "invoiceSendEmail",
         "SupplementInvoiceRow"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "staff-invite-role-access-and-sign-in",
+      "source": "src/components/team/EmployeeInvitation.tsx",
+      "required": [
+        "roleMfaLabel(",
+        "const steps = ['teamProfile', 'teamJobs', 'teamAccess', 'teamReview']",
+        "await inviteStaff(rid,",
+        "onRoleSaved(saved); setRoleId(saved.id)",
+        "roleKeys.map("
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "platform-support-restaurant-selector",
+      "source": "src/app/select-restaurant/page.tsx",
+      "required": [
+        "user?.role === 'superadmin'",
+        "<PlatformSupport />",
+        "restaurantHomePath"
+      ],
+      "forbidden": [
+        "listAccessibleRestaurants()"
+      ]
+    },
+    {
+      "id": "platform-support-ticket-and-diagnostics",
+      "source": "src/components/PlatformSupport.tsx",
+      "required": [
+        "listSupportRestaurants()",
+        "startSupportVisit(Number(selected), ticket.trim())",
+        "renameSupportDevice(visit.session.id",
+        "endSupportVisit(active.session.id)",
+        "supportUntil"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "restaurant-role-mfa-policy",
+      "source": "src/components/team/PermissionSetEditor.tsx",
+      "required": [
+        "minimum === 'optional' && canManage",
+        "t('roleMfaEnforce')",
+        "require_mfa: requireMfa",
+        "['Standard', 'Advanced', 'Full']",
+        "permissionDomainLabel(t, current.domain)"
       ],
       "forbidden": []
     }
@@ -1503,6 +1551,28 @@
         "fr": [],
         "he": [],
         "en": []
+      }
+    },
+    {
+      "article": "getting-started/first-login",
+      "required": {
+        "fr": [
+          "choisit le restaurant dans Assistance Foody",
+          "saisit la référence du ticket"
+        ],
+        "en": [
+          "choose the restaurant in Foody support",
+          "enter the support ticket reference"
+        ],
+        "he": [
+          "בוחרים מסעדה במסך תמיכת Foody",
+          "מספר פניית התמיכה"
+        ]
+      },
+      "forbidden": {
+        "fr": [],
+        "en": [],
+        "he": []
       }
     }
   ]

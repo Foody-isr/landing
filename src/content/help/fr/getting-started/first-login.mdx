@@ -6,7 +6,7 @@ tags:
   - getting-started
   - account-access
   - first-login
-updatedAt: '2026-11-28'
+updatedAt: '2026-11-29'
 featureId: account-access
 audience: public
 releaseStatus: available
@@ -28,6 +28,10 @@ Le code personnel doit être distinct de ceux des autres comptes configurés dan
 Connectez-vous avec votre compte puis choisissez un restaurant autorisé. Vérifiez son nom avant toute modification ou export.
 
 Un compte livreur accède à ses tournées affectées dans le mode livreur. Les coordonnées du client apparaissent pour l’arrêt ouvert après le départ.
+
+Le superadmin Foody se connecte avec son compte personnel et son application d’authentification. Dans Foody Admin ou FoodyPOS, il choisit le restaurant dans Assistance Foody et saisit la référence du ticket. Sur une caisse déjà autorisée, la connexion par compte est accessible depuis l’écran du PIN. Il termine la session d’assistance pour choisir un autre établissement. Après déconnexion, la caisse autorisée retrouve l’écran du PIN du personnel.
+
+Dans Foody Admin, démarrer l’intervention ouvre le tableau de bord du restaurant choisi. Utilisez le menu habituel pour ouvrir les autres rubriques. Le bandeau d’assistance indique le restaurant, le ticket et l’heure de fin. Si vous rechargez une page pendant l’intervention, vous restez dans ce restaurant.
 
 <span id="recover" />
 
@@ -73,10 +77,18 @@ Pour un restaurant inscrit au catalogue versionné de développement, cette fonc
 
 ## Terminer une connexion protégée
 
-Si un écran de second facteur apparaît, suivez [la procédure de sécurité du compte](/fr/help/account/security#authenticator). Les connexions par mot de passe, clé d’accès ou invitation doivent terminer cette étape avant d’ouvrir l’espace. Si vous annulez après avoir confirmé le mot de passe d’une invitation, revenez à la connexion avec ce mot de passe pour finir la configuration. Fermer la fenêtre ne vous connecte pas. Après la mise à jour de sécurité des sessions, reconnectez-vous sur cet appareil et saisissez le code Authenticator si le portail le demande. Autorisez les cookies du portail et de l’API Foody. Sur un appareil partagé, décochez « Rester connecté » et utilisez « Se déconnecter » en fin de session.
+Si un écran de second facteur apparaît, suivez [la procédure de sécurité du compte](/fr/help/account/security#authenticator). Les connexions par mot de passe, clé d’accès ou invitation doivent terminer cette étape avant d’ouvrir l’espace. Si vous annulez après avoir confirmé le mot de passe d’une invitation, revenez à la connexion avec ce mot de passe pour finir la configuration. Fermer la fenêtre ne vous connecte pas. Après la mise à jour de sécurité des sessions, reconnectez-vous sur cet appareil et saisissez le code Authenticator si le portail le demande. Autorisez les cookies du portail et de l’API Foody. Sur un appareil partagé, décochez « Rester connecté » et utilisez « Se déconnecter » en fin de session. Sur un compte restaurant personnel, vous pouvez aussi choisir [le code par e-mail](/fr/help/account/security#email-verification) lorsque ce choix apparaît. FoodyAdmin vous déconnecte après 30 minutes d’inactivité ou 24 heures depuis la connexion.
 
 <span id="replace-personal-pos-code" />
 
 ## Redéfinir un code caisse oublié
 
 Sur la version compatible de FoodyPOS, choisissez Configurer ce terminal avec email et mot de passe depuis l’écran du code. Connectez-vous avec votre propre compte et terminez le second facteur s’il est demandé. Dans Configurer cet iPad, cochez Redéfinir mon code caisse, puis autorisez l’appareil. Confirmez votre mot de passe et saisissez deux fois un nouveau code personnel de 4 à 6 chiffres. Après l’enregistrement, entrez ce nouveau code sur l’écran de connexion pour démarrer votre shift. Seul votre code dans le restaurant sélectionné est remplacé. Sans cocher cette option, Foody attend le code déjà enregistré ; essayer un nouveau nombre ne crée pas de code. Développement et production ont des données et des codes distincts. Ne partagez aucun code ni mot de passe avec le support.
+
+Sur un terminal déjà autorisé, un employé peut aussi cocher Redéfinir mon code caisse et choisir Continuer avec mon code caisse. Foody vérifie l’autorisation existante pour le restaurant avant de demander le mot de passe et le nouveau code. Si elle manque, un responsable doit d’abord autoriser le terminal.
+
+<span id="owner-password-link" />
+
+## Choisir le mot de passe d’un compte propriétaire existant
+
+Quand Foody modifie ton adresse de connexion propriétaire, ton mot de passe actuel reste valable. Pour en choisir un nouveau, demande à Foody d’envoyer le lien à l’adresse enregistrée. Ouvre le message **Foody - Reset Your Password** et clique sur **Reset My Password** dans les 24 h. Saisis et confirme ton nouveau mot de passe, puis valide le second facteur demandé avec ta propre méthode. Si tu annules cette vérification, reviens à la connexion avec le nouveau mot de passe.

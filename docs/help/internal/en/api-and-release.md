@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - platform-api
-updatedAt: '2026-11-24'
+updatedAt: '2026-11-29'
 featureId: platform-api
 audience: internal
 releaseStatus: available
@@ -262,6 +262,12 @@ The lifecycle v1 field is retained. Capability order_lifecycle_v2 advertises lif
 
 The end-of-day v1 contract and additive migration 285 add begin, current, ID read, terminal-result and finalize under /orders/end-of-day. Writes retain UUIDs and check restaurant, actor, physical authorization and installation. The end_of_day capability declares support without granting payment permission. The server transaction reserves the count and terminal identities; it contacts no provider. Dispatched precedes the native call, and an unknown outcome never becomes permission to transmit again. A durable confirmation may be recorded again with the same identity. Finalize atomically creates the immutable operational report and closes its reserved drawer without attendance or commercial closure. Release the API before the POS, validate development and promote the same artifacts. Current Ashrait callbacks justify no invented totals, batch number or fiscal certificate. Preserve old journals and permission/provenance checks. See docs/contracts/end-of-day-v1.json and public payments/end-of-day guidance.
 
+<span id="end-of-day-shva-counts" />
+
+## Verify SHVA counts in the Z report
+
+Deploy the API that advertises end_of_day_ashrait_counts, then restart the compatible POS. After a confirmed CST Ashrait deposit, compare the debit and credit counts with the terminal report. Finalize and reopen the Z report in Drawer history. It retains both counts, including an explicit zero. An earlier Z report retains the data recorded at closing. To verify the paper copy, use Reprint SHVA report on the original POS and compare the reference and totals.
+
 <span id="ordering-simulation-clock" />
 
 ## Evaluate a basket with a private simulated clock
@@ -281,6 +287,8 @@ The lifecycle_v2.actions descriptor permits accept for scheduled as well as pend
 On iPad, choose Card on the existing order or financial bill, review the payment-terminal dialog, and explicitly confirm Mini or Portable. The configured default is initially selected; there is no automatic fallback to another connected device. Cancelling sends no payment. On a Victa Portable running FoodyPOS, open that same saved order/check and use its integrated reader. Do not recreate the sale. A server reservation protects the physical terminal and the selected orders while collection is in progress. Another device or tender must wait. QR orders keep their separate IDs and payments.
 
 If the result is unknown, preserve the original POS and terminal and recover the existing operation. Neither elapsed time nor restarting the app authorizes another debit. A definitive refusal or cancellation permits a new reviewed attempt. A confirmed approval must be recorded with its original reservation before it is released. This changes the destination review, not the existing receipt-printing settings; validate hardware, remote Portable operation and integrated printing with Verifone.
+
+When terminal_refund_evidence is enabled, the enrolled register can include terminal references when it confirms a card payment. The API checks the sale, amount, terminal and installation, then encrypts the matching references. Retrying retains the first archive. Refunds follow the restaurant’s CST procedure.
 
 <span id="scoped-end-of-day-report-history" />
 
@@ -302,6 +310,8 @@ POST /api/v1/orders accepts the optional staff-only boolean production_plan. Omi
 
 Local preparation: apply migration 289 and deploy the compatible API before POS. Receipt capabilities advertise device_receipts_version=1; updated clients send receipt_on_request=true for ordinary single/batch settlements. Payment uses its existing journals without an additional automatic receipt. Staff POST /restaurants/:id/printing/spooler/receipts requires orders.manage and identical restaurant context. It binds request_id, spooler_id, paid order_ids, assigned printer_ids and locale to one immutable request; an exact replay returns the original jobs and a changed intent returns 409. Integrated-terminal ownership proof remains required. The status GET is read-only and sends no document. Older clients and financial shares retain their contracts; kitchen dispatch remains separate. Synthetic tests do not certify physical installation or production delivery. Validate development before approved promotion of the same artifact.
 
+The transaction_receipts capability advertises receipts from transaction history. The API checks restaurant access and payment permissions before returning a PNG. For paper, the register submits the selected transaction and one stable request ID for its destinations. Retrying the request returns the existing jobs.
+
 <span id="terminal-fleet-declarations" />
 
 ## Global terminal declarations
@@ -311,6 +321,8 @@ In **Payments & devices → Terminal fleet**, find the terminal by restaurant, n
 The staff-scoped device inventory can include a payment_terminal component with a physical_key derived from the fleet serial. Compatible POS builds use it to link a verified LAN profile to the same device. Inventory returns only the derived key for this purpose.
 
 FoodyPOS displays the fleet identifiers and installment rules in read-only mode. In **Terminal fleet → Terminal settings → Installment payments**, select **Offer installments on this terminal**, enter the minimum and maximum sale in ILS and optionally the maximum number of payments allowed at checkout (2–999). Leave the count blank for terminal selection. Choose **Save**. To disable installments, clear the checkbox and save. The change takes effect when the POS reads the rules for the next sale. An active payment or closing can require reconciliation before saving a fleet change.
+
+After **Forget device**, use **Register a Mini** with the same serial. Numeric Verifone serials work with or without the printed hyphens. Registering the Mini again at its last restaurant restores its record and settings. To move it, forget it at the old restaurant, then register it at the destination and enter the banking identifiers assigned to that restaurant. Prior batches stay with the original restaurant.
 
 <span id="terminal-fleet-change-requests" />
 
@@ -322,7 +334,9 @@ Open Verifone maintenance on the original device. Choose a bank configuration ch
 
 ## Test Ashrait maintenance on one CST terminal
 
-Internal CST procedure. Allowlist the verified physical terminals on the API with migrations 309–312 and use a compatible diagnostic POS build. Resolve pending payments and the previous batch. In Backoffice → Terminal fleet → Verifone maintenance, prepare a change for the same device and restaurant with values assigned by Verifone. Keep the existing login as the starting configuration. Authorize DID assignment only if it changes; FoodyPOS sends SetVhqDeviceId with the requested DID. After acknowledgement, or directly for a SHVA-only change, authorize the parameter download. The POS uses the new SHVA number for DownloadAshraitParameters when it changes. No direct VHQ API account is needed. Read the applied values on the intended terminal and record the verification in Backoffice. Only then does the new configuration become active for normal POS synchronization. If an outcome is unknown, record a saved result or verify the state on the original terminal before authorizing another command. Replacement and transfer remain separate procedures.
+Internal CST procedure. Allowlist the verified physical terminals on the API with migrations 309–312 and use a compatible diagnostic POS build. To demonstrate a refund or recover a sale on a CST-enrolled Victa Mini, use its saved profile and the iPad that started the sale. You can start the sale directly. If a refresh of those same settings is already underway, the Mini’s acknowledgement automatically closes the request.
+
+To change bank identifiers, resolve pending payments and close the previous batch. In Backoffice → Terminal fleet → Verifone maintenance, prepare a change for the same device and restaurant with values assigned by Verifone. Keep the existing login as the starting configuration. Authorize DID assignment only if it changes; FoodyPOS sends SetVhqDeviceId with the requested DID. After acknowledgement, or directly for a SHVA-only change, authorize the parameter download. The POS uses the new SHVA number for DownloadAshraitParameters when it changes. No direct VHQ API account is needed. Read the applied values on the intended terminal and record the verification in Backoffice. Only then does the new configuration become active for normal POS synchronization. If an outcome is unknown, record a saved result or verify the state on the original terminal before authorizing another command. Replacement and transfer remain separate procedures.
 
 On the Mini and Portable, verify recovery from an interrupted CST sale on its original check. A matched debit triggers Void 400. Wait for confirmation before collecting again. From Transactions on the originating POS, verify a full or partial refund and check 53 / MTI 100 in the CST trace.
 
@@ -362,11 +376,13 @@ As a Foody superadmin, load the feature catalogue and verify that the software c
 
 <span id="forget-device-inventory" />
 
-## Remove hardware from Backoffice
+## Forget a device or delete it from inventory
 
-In a compatible Backoffice build, open **Terminal fleet → All devices**. Search by restaurant or device name. On the row for the correct restaurant and device, select **Forget device** and confirm. Removed entries are hidden by default. Enable **Show forgotten devices** to review them. For payment terminals, the same action is available in **Payment terminals**.
+Open **Terminal fleet → All devices**, find the device and check its restaurant. Select **Forget device** and confirm to disconnect it and remove its assignments. Forgotten devices disappear from the active list. For a payment terminal you can also use **Payment terminals**. Finish any pending terminal operations or print jobs and resolve the dependencies shown before forgetting the device.
 
-This uses the same restaurant-scoped removal as FoodyPOS. It preserves completed business records and blocks automatic re-registration by existing connections. It does not reset bank settings. Resolve pending terminal operations and printing dependencies before trying again. Finish or cancel any prepared terminal change before removing the terminal.
+To remove its entry as well, select **Show forgotten devices** (or **Show forgotten terminals**), then **Delete from inventory** on the device’s row and confirm. This removes it from both inventory views. Past transactions, closings and their device references are preserved.
+
+To use a forgotten Mini again, choose **Register a Mini** and enter its printed serial number. Deleting it from the inventory first is optional. After deletion a new registration starts with a fresh terminal declaration.
 
 <span id="authentication-security-rollout" />
 

@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-ashrait-terminal-inspection
-updatedAt: '2026-11-24'
+updatedAt: '2026-11-29'
 featureId: pos-ashrait-terminal-inspection
 audience: public
 releaseStatus: available
@@ -41,6 +41,8 @@ If the gateway blocks a request before it reaches the bank, select **Check Ashra
 Ashrait retains the last stored transaction across a terminal restart. Review the payment on its original check before starting a new sale or running End of Day on that terminal. A new sale can become the last transaction, and End of Day clears the transactions stored on the terminal. Foody checks the identifiers on the original payment, its type, amount and currency. An empty response or conflicting identifier leaves the attempt pending review.
 
 On a compatible iPad build, if the Mini was switched off, turn it back on and open More → Settings → Hardware → Payment terminals → the saved Mini. Tap Check Ashrait gateway. FoodyPOS reconnects to the verified Mini and reads its status. When the gateway is ready, return to the check. If a card was already presented for that check, use Review the card payment to recover the original attempt. If the POS cannot reach the Mini, check that both devices are on the same local network and that the saved IP matches the address on the terminal.
+
+If the connection fails, open the Mini’s details in Hardware and follow the [Victa Mini connection checks](/en/help/payments/victa-mini#connection). Once the connection is restored, return to the original check to review the payment.
 
 <span id="ashrait-portable-card-copy" />
 

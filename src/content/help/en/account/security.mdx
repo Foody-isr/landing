@@ -34,13 +34,35 @@ Select an unused passkey in security settings and confirm removal. Keep a workin
 
 ## Use an authenticator app
 
-When Foody has enabled this protection for your environment, owners, managers and accounts with administration or fiscal permissions must verify a second factor. Sign in with your password or passkey. On first use in FoodyAdmin or FoodyPOS, open your authenticator app on your phone, choose to add an account, and scan the QR code. In FoodyAdmin you can also choose “Enter the setup key manually”, for example if you are signing in on the same phone. If your screen only shows a setup key, enter it in the app. Enter the six-digit code shown for FoodyPOS, then save the ten recovery codes privately before continuing. On later sign-ins, use the existing entry in your app. Each recovery code works once. Never send setup keys or codes to support. The setup prompt expires after five minutes. After five refused factors, wait 15 minutes and restart sign-in. Wait for a new app code if one was already used. Cashiers without these responsibilities keep their existing sign-in. An existing session may require sign-in again when this protection is activated or permissions change; protected sessions last at most 12 hours.
+When Foody has enabled this protection for your environment, owners, managers and accounts with administration or fiscal permissions must verify a second factor. Sign in with your password or passkey. On first use in FoodyAdmin or FoodyPOS, open your authenticator app on your phone, choose to add an account, and scan the QR code. In FoodyAdmin you can also choose “Enter the setup key manually”, for example if you are signing in on the same phone. If your screen only shows a setup key, enter it in the app. Enter the six-digit code shown for FoodyPOS, then save the ten recovery codes privately before continuing. On later sign-ins, use the existing entry in your app. Each recovery code works once. Never send setup keys or codes to support. The setup prompt expires after five minutes. After five refused factors, wait 15 minutes and restart sign-in. Wait for a new app code if one was already used.
+
+The owner, managers and members with permission to manage roles or staff or edit settings must complete a second factor. Other roles require it when the restaurant enables it under Team → Permissions, or when another responsibility or the member’s account already requires it. Fiscal operations and Foody platform superadmins require an authenticator app.
 
 <span id="replace-authenticator" />
 
 ## Replace a lost authenticator
 
 If the authenticator is lost, sign in with a recovery code, then within five minutes open Admin → Settings → Security → Authenticator app. Enter your current password and choose Replace my authenticator. Configure the new app, confirm its code and save the new recovery codes. Confirmation revokes the old authenticator, old recovery codes and other sessions; cancellation before confirmation leaves the old app active. If every factor is lost, contact your authorized Foody administrator for verified account recovery. A password reset alone does not remove the second factor. This section is usable only after activation; an unavailable message means the current session cannot manage an authenticator.
+
+<span id="email-verification" />
+
+## Choose an email code
+
+Use your own Foody account with a working email address that only you control. On first setup, select “Use a code by email” to receive a six-digit code. For optional protection, select “Enable two-step verification for my account” when signing in with a password. Enter the latest code within five minutes of starting the request. You can request a new code after one minute. If you already use an authenticator, sign in with it, then open Settings → Security within five minutes. Choose “Add email verification”, enter your current password and confirm the email code. Next time you can choose either method. Fiscal access and Foody Backoffice require the authenticator app.
+
+<span id="admin-session" />
+
+## Stay signed in during a shift
+
+A FoodyAdmin session lasts up to 24 hours from sign-in. After 29 minutes without interaction a warning appears. Select “I’m here!” to continue. At 30 minutes of inactivity FoodyAdmin signs you out, including on a shared computer or after it wakes from sleep. Refreshing the page or receiving new orders in the background does not extend these limits. After either deadline, sign in again and verify your second factor if your account uses it. Protected FoodyPOS and Foody Backoffice sessions last up to 12 hours.
+
+<span id="restaurant-support-session" />
+
+## Identify a Foody support session
+
+During a visit, the restaurant workspace in Foody Admin and the signed-in shared POS show “Foody support session in progress”. The operator can check which terminals accept staff PINs, the last device contact and permissions by role. The operator can rename a device. Foody records the operator, restaurant and ticket for the visit and the device involved in a name change. The visit ends when closed, when the same operator opens another visit, or after 30 minutes. Sales, refunds and cash closing use the restaurant staff’s own accounts.
+
+The operator can use the restaurant’s regular Foody Admin pages and save everyday changes, such as correcting an item, a staff profile or website settings. Foody records each authorized portal request with the operator, restaurant and ticket. Select Device diagnostics in the support banner for terminal and role details, or End support session to leave. Device enrollment and payment credentials use their dedicated workflows.
 
 ## If the operation fails
 

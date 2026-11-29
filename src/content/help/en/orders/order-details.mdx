@@ -16,6 +16,12 @@ Admin → Orders → select an order
 
 Order changes require orders.manage; read access alone does not permit edits.
 
+<span id="collect-remaining-balance" />
+
+## Collect the remaining balance
+
+For a partially paid order, [send a link for the remaining balance](/en/help/orders/managing-orders#collect-remaining-balance).
+
 <span id="verifone-admin-money-operations" />
 
 ## Refund or void a Verifone online payment
@@ -106,7 +112,7 @@ When adding an item configured with positions, choose a character or option in e
 
 Prerequisites: permission to manage orders. Sending from Foody requires an already configured, active business number and approved model. Creating or editing models still requires settings access.
 
-1. In order details, click **Send a WhatsApp message** beneath the customer’s contact details or in **Actions**. For several orders, select list rows and click the same button. Selection covers only the displayed page, up to 25 orders; changing filters, date, page or restaurant clears it.
+1. In order details, open **Send a WhatsApp message** beneath the customer’s contact details or in **Actions**. For a batch, choose **Edit orders** in the list, tick the rows and choose **Send a WhatsApp message** beside the selected count. The selection covers up to 25 orders on the page. Changing filters, pages or restaurants clears it.
 2. Choose **WhatsApp Business** to send from Foody, or **WhatsApp app** to prepare editable text and send it yourself.
 3. With Business, choose **Order confirmation**, **Delivery reminder** or **Satisfaction after an order**. Foody uses the configured approved global model, including its actual language and attachment. This panel cannot send free text through the API or choose an arbitrary library model. Select each recipient to check the phone, sender and exact content. Click an attachment’s filename to preview it.
 4. Only ready previews can be sent. Missing details, reminders that are not due and previous attempts stay visible. Reminders retain their sending-date policy and need the saved delivery window and assigned courier; satisfaction requires a completed delivery or pickup order and active configuration. Click **Send message** or **Send N messages**. For multiple selected orders, confirm the eligible count. Each order produces a separate message; one customer with several orders may receive several messages.

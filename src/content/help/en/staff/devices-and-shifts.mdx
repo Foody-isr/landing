@@ -5,7 +5,7 @@ apps: both
 tags:
   - staff
   - staff-devices-shifts
-updatedAt: '2026-11-26'
+updatedAt: '2026-11-29'
 featureId: staff-devices-shifts
 audience: public
 releaseStatus: available
@@ -76,6 +76,8 @@ On a tablet, More → Reports opens Cash drawer balance when your role permits, 
 
 Review the restaurant device list and follow the device setup pairing flow. Confirm the device belongs to the intended restaurant before authorizing access.
 
+On first use, the owner or a member with Manage shifts signs in by email and password, selects the restaurant if asked, names the iPad and authorizes it. Staff then enter their own POS code. If a staff member signs in by email on an authorized iPad, Continue to my POS code checks the existing grant before opening code entry or personal code setup. If the iPad needs authorization, choose Sign in with an authorized account. A manager can renew authorization from terminal setup. A rejected PIN can also mean the grant needs renewal for this restaurant. After a lockout, wait five minutes.
+
 <span id="pin" />
 
 ## Use a personal POS code
@@ -87,6 +89,8 @@ After an update or an employee change, an online profile read may be needed to r
 The personal passcode must differ from those of other accounts configured in this restaurant. The same code may be used in a different restaurant. The displayed profile must belong to the employee whose personal code was recognized. If a code matches several accounts configured in the same restaurant, sign-in and time tracking are refused with a generic error: no new sales session or clock-in is created. The refusal does not identify those accounts. Ask a manager or support to check access, without repeated attempts or erasing terminal data.
 
 If you forgot an already configured code, use the [password-authenticated reset flow](/en/help/getting-started/first-login#replace-personal-pos-code) in the compatible POS version. The sign-in keypad checks an existing code; it does not create a new one.
+
+On a paired POS, staff sign in with their personal PIN to start their shift. A Foody support operator uses account sign-in and an authenticator. Closing support and signing out returns the terminal to the staff PIN screen.
 
 <span id="report" />
 
@@ -130,4 +134,4 @@ For a restaurant enrolled in the versioned development catalogue, this function 
 
 ## Managers signing in by POS code
 
-When authenticator protection is enabled, a responsible account must also supply an app code or recovery code after its personal POS code. Set up the authenticator first using email and password if the POS asks you to do so. The protected PIN sign-in starts no session or shift before the factor succeeds. The limited attendance-only time clock does not grant a POS session or fiscal access. Ordinary cashier accounts keep the existing PIN flow. See [Account security](/en/help/account/security#authenticator).
+After entering your personal POS code, complete the second factor if prompted. Use the code from your authenticator or a recovery code. If you have enabled email verification on your individual restaurant account, you can choose a code sent to that address. Fiscal access requires the authenticator. For first-time setup, sign in with your email and password. Foody opens the register and starts or resumes your shift once verification succeeds. Attendance-only clock-in grants no register session. [Account security](/en/help/account/security#email-verification).

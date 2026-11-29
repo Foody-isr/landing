@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-entitlements
-updatedAt: '2026-11-22'
+updatedAt: '2026-11-29'
 featureId: backoffice-entitlements
 audience: internal
 releaseStatus: available
@@ -50,7 +50,7 @@ In Backoffice open Restaurants → restaurant → Payment. To compare both flows
 
 ## Enable Verifone iframe for a restaurant
 
-In Backoffice, open Restaurants → restaurant → Payment. Save the Verifone Cloud (GreenBox) Checkout settings for the ILS restaurant. Under Card payment flow, choose Verifone iframe. The choice saves immediately. Use Verifone Checkout appearance to link or synchronize the restaurant’s theme if needed. In CST Sandbox, test a new prepaid pickup or delivery order on the restaurant website. Confirm that the form displays on desktop and mobile, the exact amount is paid once, and the paid order arrives in POS. Check that a reload and a slow confirmation both keep the same order. Use Verifone Checkout in the same selector to switch future sessions to the external page. Confirm eligibility with Verifone and the acquirer before using the iframe in production.
+In Backoffice, open Restaurants → restaurant → Payment. Save the Verifone Cloud (GreenBox) Checkout settings for the ILS restaurant. Under Card payment flow, choose Verifone iframe. The choice saves immediately. Use Verifone Checkout appearance to link or synchronize the restaurant’s theme if needed. In CST Sandbox, test a new prepaid pickup or delivery order on the restaurant website. Select Open payment form. Confirm that the form opens in the Payment section of the same checkout on desktop and mobile. Verify that the exact amount is paid once and the paid order arrives in POS. Check that a reload and a slow confirmation both keep the same order. Use Verifone Checkout in the same selector to switch future sessions to the external page. Confirm eligibility with Verifone and the acquirer before using the iframe in production.
 
 <span id="configure-verifone-direct-wallets" />
 

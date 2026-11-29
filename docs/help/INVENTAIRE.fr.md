@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-117 fiches de fonctionnalités, 1116 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2806 fichiers applicatifs et 2417 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+117 fiches de fonctionnalités, 1127 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2840 fichiers applicatifs et 2447 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 851 | 854 | 5e83f69a2483 ; versioned |
-| foodybackoffice | 56 | 52 | 68b7b6c9b0fa ; versioned |
-| foodylanding | 158 | 31 | 33c92c3e1440 ; versioned |
-| foodypos | 443 | 187 | db69832b83b9 ; versioned |
-| foodyserver | 905 | 1086 | 1b558f2025ab ; versioned |
-| foodyweb | 393 | 207 | 67fecae3d815 ; versioned |
+| foodyadmin | 860 | 863 | eeff1a058b8a ; versioned |
+| foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
+| foodyserver | 920 | 1102 | 4ec7bff51924 ; versioned |
+| foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
+| foodypos | 447 | 189 | 1aa719808698 ; versioned |
+| foodylanding | 158 | 31 | 40f0b2b7e844 ; versioned |
 
 ## getting-started
 
@@ -32,6 +32,7 @@ Identifiant : `account-access`. Public : public. Disponibilité : available. Ser
 - [Accès commercial en développement](../../src/content/help/fr/getting-started/first-login.mdx#versioned-commercial-access)
 - [Terminer une connexion protégée](../../src/content/help/fr/getting-started/first-login.mdx#second-factor)
 - [Redéfinir un code caisse oublié](../../src/content/help/fr/getting-started/first-login.mdx#replace-personal-pos-code)
+- [Choisir le mot de passe d’un compte propriétaire existant](../../src/content/help/fr/getting-started/first-login.mdx#owner-password-link)
 
 ### [Configurer votre restaurant avec Foody](../../src/content/help/fr/getting-started/complete-setup-guide.mdx)
 
@@ -108,6 +109,9 @@ Identifiant : `account-security`. Public : public. Disponibilité : available. S
 - [Retirer une clé inutilisée](../../src/content/help/fr/account/security.mdx#remove)
 - [Utiliser une application d’authentification](../../src/content/help/fr/account/security.mdx#authenticator)
 - [Remplacer une application perdue](../../src/content/help/fr/account/security.mdx#replace-authenticator)
+- [Choisir un code par e-mail](../../src/content/help/fr/account/security.mdx#email-verification)
+- [Rester connecté pendant un service](../../src/content/help/fr/account/security.mdx#admin-session)
+- [Reconnaître une intervention de l’assistance Foody](../../src/content/help/fr/account/security.mdx#restaurant-support-session)
 
 ### [Abonnement et facturation](../../src/content/help/fr/account/subscription.mdx)
 
@@ -145,6 +149,7 @@ Identifiant : `foody-billing-sandbox`. Public : internal. Disponibilité : local
 Identifiant : `staff-invitations`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
 
 - [Inviter un employé](../../src/content/help/fr/staff/invite-staff.mdx#invite)
+- [Modifier les postes d’un employé](../../src/content/help/fr/staff/invite-staff.mdx#employee-jobs)
 - [Renvoyer une invitation](../../src/content/help/fr/staff/invite-staff.mdx#resend)
 - [Vérifier et retirer un accès](../../src/content/help/fr/staff/invite-staff.mdx#review)
 - [Modifier les coordonnées et la destination du livreur](../../src/content/help/fr/staff/invite-staff.mdx#edit-staff-contacts)
@@ -589,6 +594,7 @@ Identifiant : `orders-managing-orders`. Public : public. Disponibilité : availa
 - [Consulter les additions ouvertes sur iPad](../../src/content/help/fr/orders/managing-orders.mdx#ipad-open-checks)
 - [Ouvrir une commande dans Menu sans fusionner les paiements QR](../../src/content/help/fr/orders/managing-orders.mdx#open-saved-order-in-menu)
 - [Ouvrir la commande liée à une transaction](../../src/content/help/fr/orders/managing-orders.mdx#open-order-from-transaction)
+- [Encaisser le solde restant](../../src/content/help/fr/orders/managing-orders.mdx#collect-remaining-balance)
 - [Rembourser ou annuler un paiement en ligne Verifone](../../src/content/help/fr/orders/managing-orders.mdx#verifone-admin-money-operations)
 - [Vérifier le plafond de préautorisation au poids](../../src/content/help/fr/orders/managing-orders.mdx#weight-hold-margin)
 - [Qu'est-ce que c'est ?](../../src/content/help/fr/orders/managing-orders.mdx#section-1)
@@ -607,7 +613,7 @@ Identifiant : `orders-managing-orders`. Public : public. Disponibilité : availa
 - [Vérifier les choix conditionnels d’un article](../../src/content/help/fr/orders/managing-orders.mdx#conditional-item-choices)
 - [Suivre toutes les commandes enregistrées entre caisse et Admin](../../src/content/help/fr/orders/managing-orders.mdx#all-channel-order-tracking)
 - [Retrouver une vente caisse après paiement](../../src/content/help/fr/orders/managing-orders.mdx#paid-counter-orders)
-- [Contacter les clients par WhatsApp](../../src/content/help/fr/orders/managing-orders.mdx#unified-order-whatsapp-selection)
+- [Sélectionner des commandes et choisir une action](../../src/content/help/fr/orders/managing-orders.mdx#unified-order-whatsapp-selection)
 - [Naviguer dans une vente mobile](../../src/content/help/fr/orders/managing-orders.mdx#mobile-terminal)
 - [Image du modèle WhatsApp](../../src/content/help/fr/orders/managing-orders.mdx#meta-template-image-preview)
 - [Choisir le destinataire WhatsApp du client](../../src/content/help/fr/orders/managing-orders.mdx#customer-whatsapp-recipient)
@@ -689,6 +695,7 @@ Identifiant : `pos-order-entry`. Public : public. Disponibilité : available. Se
 
 Identifiant : `order-detail`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb.
 
+- [Encaisser le solde restant](../../src/content/help/fr/orders/order-details.mdx#collect-remaining-balance)
 - [Rembourser ou annuler un paiement en ligne Verifone](../../src/content/help/fr/orders/order-details.mdx#verifone-admin-money-operations)
 - [Retrouver la bonne commande](../../src/content/help/fr/orders/order-details.mdx#filter)
 - [Créer une commande du personnel](../../src/content/help/fr/orders/order-details.mdx#create)
@@ -1269,6 +1276,7 @@ Identifiant : `device-kds`. Public : public. Disponibilité : available. Service
 - [Configurer les appareils](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#devices)
 - [Régler les postes cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#stations)
 - [Traiter les tickets cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#service)
+- [Vérifier l’impression sur iPad après une mise à jour](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#ipad-printing-after-update)
 - [Associer un iPad ou une tablette Android à la cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#pair-android)
 - [Changer de poste ou configurer une vue d’ensemble au passe](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#station-selection)
 - [Lire et régler le tableau cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#board-display)
@@ -1332,7 +1340,7 @@ Identifiant : `floor-plans`. Public : public. Disponibilité : available. Servic
 - [Utiliser la vue des tables](../../src/content/help/fr/tables-floors/floor-plans.mdx#live)
 - [Vérifier un plan enregistré après une mise à jour](../../src/content/help/fr/tables-floors/floor-plans.mdx#saved-layout-preservation)
 - [Suivre la durée et l’état du service](../../src/content/help/fr/tables-floors/floor-plans.mdx#service-time-and-state)
-- [Utiliser Additions sur mobile](../../src/content/help/fr/tables-floors/floor-plans.mdx#mobile-terminal)
+- [Passer de la liste au plan sur mobile](../../src/content/help/fr/tables-floors/floor-plans.mdx#mobile-terminal)
 
 ### [Accès aux tables, statuts et assistance](../../src/content/help/fr/tables-floors/staff-and-assistance.mdx)
 
@@ -1600,6 +1608,7 @@ Identifiant : `backoffice-access`. Public : internal. Disponibilité : available
 - [Accès aux nouveaux réglages](internal/fr/access-and-dashboard.md#related-service-controls)
 - [Retrouver un outil du Backoffice](internal/fr/access-and-dashboard.md#navigation)
 - [Application et journal de connexion](internal/fr/access-and-dashboard.md#connection-security)
+- [Assister un restaurant avec son compte nominatif](internal/fr/access-and-dashboard.md#assist-restaurant)
 
 ### [Création interne de restaurants et utilisateurs](internal/fr/restaurant-onboarding.md)
 
@@ -1610,6 +1619,7 @@ Identifiant : `backoffice-onboarding`. Public : internal. Disponibilité : avail
 - [Accès aux nouveaux réglages](internal/fr/restaurant-onboarding.md#related-service-controls)
 - [Rechercher des restaurants et des utilisateurs](internal/fr/restaurant-onboarding.md#search)
 - [Accès commercial en développement](internal/fr/restaurant-onboarding.md#versioned-commercial-access)
+- [Envoyer un lien de mot de passe au propriétaire](internal/fr/restaurant-onboarding.md#send-owner-password-link)
 
 ### [Fonctions, abonnements et paiements internes](internal/fr/features-and-payments.md)
 
@@ -1699,6 +1709,7 @@ Identifiant : `platform-api`. Public : internal. Disponibilité : available. Ser
 - [Contrat des choix de variante facultatifs](internal/fr/api-and-release.md#option-choice-requirement)
 - [Contrat additif des confirmations de commande](internal/fr/api-and-release.md#order-lifecycle-v2-contract)
 - [Publier le contrat EOD avant le POS](internal/fr/api-and-release.md#end-of-day-protocol)
+- [Vérifier les compteurs SHVA dans le Z](internal/fr/api-and-release.md#end-of-day-shva-counts)
 - [Évaluer un panier avec une heure simulée privée](internal/fr/api-and-release.md#ordering-simulation-clock)
 - [Compatibilité de l’acceptation programmée](internal/fr/api-and-release.md#scheduled-acceptance-capability)
 - [Réserver l’encaissement physique avant l’envoi natif](internal/fr/api-and-release.md#pos-terminal-collection-contract)
@@ -1713,7 +1724,7 @@ Identifiant : `platform-api`. Public : internal. Disponibilité : available. Ser
 - [Contrat de navigation et de résultat livreur](internal/fr/api-and-release.md#courier-stop-results)
 - [Réinitialiser les données de commande et de caisse d’un restaurant de test](internal/fr/api-and-release.md#reset-order-and-cash-test-data)
 - [Vérifier le catalogue logiciel et les droits côté Backoffice](internal/fr/api-and-release.md#backoffice-module-access-contract)
-- [Retirer du matériel depuis Backoffice](internal/fr/api-and-release.md#forget-device-inventory)
+- [Oublier un appareil ou le supprimer de l’inventaire](internal/fr/api-and-release.md#forget-device-inventory)
 - [Déployer la protection des accès en développement](internal/fr/api-and-release.md#authentication-security-rollout)
 - [Limiter les documents fiscaux natifs aux essais](internal/fr/api-and-release.md#native-fiscal-test-scope)
 

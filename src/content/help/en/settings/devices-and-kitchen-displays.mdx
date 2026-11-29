@@ -5,7 +5,7 @@ apps: both
 tags:
   - settings
   - device-kds
-updatedAt: '2026-11-27'
+updatedAt: '2026-11-29'
 featureId: device-kds
 audience: public
 releaseStatus: available
@@ -26,17 +26,29 @@ The Mini paired to this iPad appears in both **Restaurant devices** and **Paymen
 
 Find the correct device, review its identity, active state and selected POS profile. Do not reuse an activation code across restaurants. A staff role and a device profile have different responsibilities; check both if a screen or action is unavailable. After forgetting or replacing a device, check the current device's mode assignment explicitly. Cleanup of a forgotten assignment does not transfer the profile to a replacement; see [saving settings after a forgotten device](/en/help/settings/pos-behavior#forgotten-device-assignment) for compatible-version requirements and recovery.
 
+The connection test identifies problems with the local network, the SHVA number or the Ashrait parameters. Follow the [Victa Mini connection checks](/en/help/payments/victa-mini#connection).
+
+When pairing a Mini, the iPad shows the restaurant for the connection. Match it to the terminal’s Backoffice record before saving. See [Victa Mini setup and registration](/en/help/payments/victa-mini#connection).
+
 <span id="stations" />
 
 ## Set kitchen stations
 
 In FoodyPOS, open More → Kitchen display and open the station settings from the menu. For a new station, select the device, choose Prep or Expo, and save. When the pilot is enabled, a manager can add a tablet from General. Under Routing, select source registers, online orders, dining options and kitchen categories. Each list controls its current choices and future additions separately. To receive nothing from a list, turn off future additions and choose Deselect all. Routing an internal category to a station keeps the public menu layout intact.
 
+On this tablet, More → Settings → Appearance sets the theme for kitchen display settings and pairing. Choose Light or Dark, or select System to follow the tablet’s appearance.
+
 <span id="service" />
 
 ## Work with kitchen tickets
 
 Open the assigned KDS, inspect released tickets and advance or complete them using permitted controls. Held food is not a released ticket. Recall/priority actions must target the displayed ticket; do not re-send an order merely because its station is offline.
+
+<span id="ipad-printing-after-update" />
+
+## Check iPad printing after an update
+
+With the updated API, an active FoodyPOS installation keeps its printer assignments if an iPad update reports the identity of an older, merged device record. Open **More → Settings → Hardware**, refresh the list and check the assigned printers. If **Authorize this iPad** appears on an iPad that should still be active, ask a manager to check its device record and the API version. A manager must authorize the iPad again after intentionally forgetting it.
 
 <span id="pair-android" />
 
@@ -60,7 +72,9 @@ Switch between open and completed tickets using the two tabs. Use the arrows to 
 
 ## Complete by touch and recover after disconnection
 
-Touch an item to mark that line, or the ticket header to complete the routed items at this station. Undo during the three-second delay to cancel the touch. The completed tab offers recall. At the pass, prep marks help coordinate the rest of the ticket. A held course or an advance preview of a scheduled pickup becomes actionable after kitchen release. Setting an alert time, priority or ticket completion affects kitchen work. Cash settlement and table occupancy use their respective FoodyPOS workflows. During a network outage the display shows the age of its last update and suspends actions. Reconnect, refresh and read the confirmed state before touching again. A normal app restart restores the association. For a lost or replaced device, check last contact in Admin, revoke its identity and pair the replacement. At Expo, recall can target prep stations, expo stations or all stations, according to the available options and the configured completion scope.
+Tap a dish to gray out its line immediately. Tap it again to mark it as still in preparation. Tapping the last unfinished dish or the ticket header turns the header blue and shows “Completing” with a three-second progress ring. Tap that header during the countdown to cancel and keep previously marked dishes. When the countdown ends, the ticket moves to Completed once the station confirms completion of all its dishes. The completed tab offers recall. At the pass, prep marks help coordinate the rest of the ticket. A held course or an advance preview of a scheduled pickup becomes actionable after kitchen release. Setting an alert time, priority or ticket completion affects kitchen work. Cash settlement and table occupancy use their respective FoodyPOS workflows. During a network outage the display shows the age of its last update and suspends actions. Reconnect, refresh and read the confirmed state before touching again. A normal app restart restores the association. For a lost or replaced device, check last contact in Admin, revoke its identity and pair the replacement. At Expo, recall can target prep stations, expo stations or all stations, according to the available options and the configured completion scope.
+
+If a dish changes while you are checking off items, read the refreshed line. Check it off again when the dish matches the updated request.
 
 <span id="forget-hardware" />
 

@@ -41,7 +41,17 @@
           "src/app/[restaurantId]/settings/security/**",
           "src/components/settings/*Passkey*",
           "src/components/MFA*.tsx",
-          "src/lib/mfa*.ts"
+          "src/lib/mfa*.ts",
+          "src/lib/use-idle-timeout.ts",
+          "src/components/IdleModal.tsx",
+          "src/lib/portal-session.ts",
+          "src/app/layout.tsx",
+          "src/components/PlatformSupport.tsx",
+          "src/components/SupportPresence.tsx",
+          "src/app/[restaurantId]/layout.tsx",
+          "src/components/SupportWorkspace.tsx",
+          "src/app/[restaurantId]/support/**",
+          "src/lib/ws-context.tsx"
         ],
         "foodyserver": [
           "internal/auth/webauthn*",
@@ -50,10 +60,24 @@
           "internal/common/auth_security.go",
           "internal/crypto/keyring.go",
           "migrations/329_auth_security.sql",
-          "config/auth_security_file.go"
+          "config/auth_security_file.go",
+          "internal/auth/email_mfa.go",
+          "internal/auth/portal_session.go",
+          "internal/websocket/handler.go",
+          "migrations/358_staff_email_mfa.sql",
+          "migrations/359_admin_portal_sessions.sql",
+          "internal/platformsupport/**",
+          "internal/auth/platform_support.go",
+          "internal/common/support_session.go",
+          "migrations/366_platform_support_sessions.sql",
+          "internal/auth/support_portal.go",
+          "internal/websocket/hub.go"
         ],
         "foodypos": [
-          "lib/features/auth/presentation/mfa_dialog.dart"
+          "lib/features/auth/presentation/mfa_dialog.dart",
+          "lib/features/auth/data/platform_support_repository.dart",
+          "lib/features/auth/presentation/platform_support_page.dart",
+          "lib/features/auth/presentation/support_presence.dart"
         ]
       }
     },
@@ -73,7 +97,9 @@
           "internal/restaurants/staff_profile.go",
           "internal/common/staff_profile.go",
           "cmd/server/boot_models.go",
-          "cmd/server/main.go"
+          "cmd/server/main.go",
+          "internal/restaurants/staff_jobs.go",
+          "migrations/365_staff_jobs.sql"
         ],
         "foodypos": [
           "lib/features/staff/**"
@@ -87,7 +113,8 @@
       "selectors": {
         "foodyadmin": [
           "src/app/[restaurantId]/roles/**",
-          "src/lib/route-permissions.ts"
+          "src/lib/route-permissions.ts",
+          "src/components/team/PermissionSetEditor.tsx"
         ],
         "foodyserver": [
           "internal/rbac/**",
@@ -635,7 +662,9 @@
           "app/r/[restaurantId]/payment/**",
           "lib/i18n.tsx",
           "app/order/payment/**",
-          "lib/verifone-iframe.ts"
+          "lib/verifone-iframe.ts",
+          "app/order/checkout/CheckoutIframe.tsx",
+          "components/VerifoneIframePayment.tsx"
         ],
         "foodypos": [
           "lib/features/payment/**"
@@ -2116,7 +2145,8 @@
           "app/r/[restaurantId]/payment/failed/page.tsx",
           "app/order/payment/**",
           "lib/verifone-iframe.ts",
-          "lib/customer-api-proxy.ts"
+          "lib/customer-api-proxy.ts",
+          "components/VerifoneIframePayment.tsx"
         ],
         "foodyserver": [
           "internal/common/phone.go",
@@ -2264,7 +2294,8 @@
         "foodybackoffice": [
           "src/app/dashboard/restaurants/**",
           "src/app/dashboard/onboard/**",
-          "src/app/dashboard/users/**"
+          "src/app/dashboard/users/**",
+          "src/components/OwnerEmailActions.tsx"
         ],
         "foodyserver": [
           "internal/onboarding/**",
@@ -2368,6 +2399,7 @@
           "migrations/317_verifone_direct_card.sql",
           "internal/payment/verifone_wallet.go",
           "migrations/318_verifone_direct_wallets.sql",
+          "migrations/363_pos_card_refund_evidence.sql",
           "internal/common/terminal_fleet_maintenance.go",
           "scripts/cleanup_orders.sh"
         ],

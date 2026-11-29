@@ -5,7 +5,7 @@ apps: both
 tags:
   - staff
   - staff-devices-shifts
-updatedAt: '2026-11-26'
+updatedAt: '2026-11-29'
 featureId: staff-devices-shifts
 audience: public
 releaseStatus: available
@@ -76,6 +76,8 @@ Sur tablette, Plus → Rapports ouvre le Solde en caisse si votre rôle l’auto
 
 Vérifiez la liste des appareils du restaurant et suivez l’association proposée au démarrage. Confirmez le bon restaurant avant d’autoriser l’accès.
 
+Pour la première utilisation, le propriétaire ou un membre ayant Gérer les shifts se connecte par e-mail et mot de passe, choisit le restaurant si nécessaire, nomme l’iPad et l’autorise. Chaque employé saisit ensuite son propre code caisse. Si un employé se connecte par e-mail sur un iPad autorisé, Continuer avec mon code caisse vérifie l’autorisation avant la saisie ou la configuration du code personnel. Si l’iPad doit être autorisé, choisissez Se connecter avec un compte autorisé. Un responsable peut renouveler cette autorisation depuis la configuration du terminal. Si un code est refusé, vérifiez aussi que l’iPad est autorisé pour ce restaurant. Après un blocage temporaire, attendez cinq minutes.
+
 <span id="pin" />
 
 ## Utiliser un code POS personnel
@@ -87,6 +89,8 @@ Après une mise à jour ou un changement d’employé, une lecture en ligne de v
 Le code personnel doit être distinct de ceux des autres comptes configurés dans ce restaurant. Le même code peut être utilisé dans un autre restaurant. Le profil affiché doit être celui de l’employé dont le code personnel a été reconnu. Si un code correspond à plusieurs comptes configurés dans le même restaurant, la connexion et l’enregistrement des heures sont refusés avec une erreur générique : aucune nouvelle session de vente ni aucun début de pointage n’est créé. Le refus n’identifie pas les comptes concernés. Faites vérifier l’accès avec un responsable ou l’assistance, sans multiplier les essais ni effacer les données du terminal.
 
 Si vous avez oublié un code déjà configuré, utilisez le [parcours de redéfinition après connexion par mot de passe](/fr/help/getting-started/first-login#replace-personal-pos-code) dans la version compatible du POS. La saisie sur le clavier de connexion vérifie un code existant ; elle n’en crée pas un nouveau.
+
+Sur une caisse autorisée, chaque employé ouvre son service avec son propre PIN. Pour une intervention, le superadmin Foody utilise la connexion par compte et son application d’authentification. Après fermeture de l’assistance et déconnexion, le terminal revient à l’écran du PIN du personnel.
 
 <span id="report" />
 
@@ -130,4 +134,4 @@ Pour un restaurant inscrit au catalogue versionné de développement, cette fonc
 
 ## Responsables utilisant leur code de caisse
 
-Lorsque la protection est activée, un compte responsable doit aussi saisir un code de l’application ou un code de secours après son code personnel de caisse. Configurez d’abord l’application par e-mail et mot de passe si la caisse vous le demande. Cette connexion protégée ne crée ni session ni prise de service avant validation du facteur. Le pointage limité à la présence ne donne aucune session de caisse ni aucun accès fiscal. Les comptes caissiers ordinaires conservent le parcours PIN habituel. Voir [Sécurité du compte](/fr/help/account/security#authenticator).
+Après avoir saisi votre code personnel de caisse, confirmez le second facteur si la caisse le demande. Utilisez le code de votre application ou un code de secours. Si vous avez activé la vérification par e-mail sur votre compte restaurant individuel, vous pouvez choisir un code envoyé à cette adresse. Les accès fiscaux nécessitent l’application. Pour la première configuration, connectez-vous par e-mail et mot de passe. Foody ouvre la caisse et démarre ou reprend votre service après validation. Le pointage de présence seul ne donne aucun accès à la caisse. [Sécurité du compte](/fr/help/account/security#email-verification).
