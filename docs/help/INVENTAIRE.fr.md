@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-117 fiches de fonctionnalités, 1119 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2812 fichiers applicatifs et 2417 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+117 fiches de fonctionnalités, 1120 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2812 fichiers applicatifs et 2417 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -14,7 +14,7 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 | foodybackoffice | 56 | 52 | 68b7b6c9b0fa ; versioned |
 | foodylanding | 158 | 31 | 33c92c3e1440 ; versioned |
 | foodypos | 447 | 187 | aaecd0873b4c ; versioned |
-| foodyserver | 905 | 1086 | 5c13efa361af ; versioned |
+| foodyserver | 905 | 1086 | 1d8e6a5ab073 ; versioned |
 | foodyweb | 395 | 207 | 1de0276b5ce3 ; versioned |
 
 ## getting-started
@@ -1271,6 +1271,7 @@ Identifiant : `device-kds`. Public : public. Disponibilité : available. Service
 - [Configurer les appareils](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#devices)
 - [Régler les postes cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#stations)
 - [Traiter les tickets cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#service)
+- [Vérifier l’impression sur iPad après une mise à jour](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#ipad-printing-after-update)
 - [Associer un iPad ou une tablette Android à la cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#pair-android)
 - [Changer de poste ou configurer une vue d’ensemble au passe](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#station-selection)
 - [Lire et régler le tableau cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#board-display)
