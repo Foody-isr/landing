@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "5e83f69a248314dd6bf1a2e6f9a838c9175229ad",
+  "ref": "8e9e6ccd465da2b0498b7e3eeed46735c11f880e",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -702,6 +702,26 @@
         "invoiceDownload",
         "invoiceSendEmail",
         "SupplementInvoiceRow"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "staff-invite-role-access-and-sign-in",
+      "source": "src/app/[restaurantId]/staff/page.tsx",
+      "required": [
+        "roleMfaLabel(",
+        "inviteRole.permissions.map(",
+        "t('viewRolePermissions')"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "platform-support-restaurant-selector",
+      "source": "src/app/select-restaurant/page.tsx",
+      "required": [
+        "user?.role === 'superadmin'",
+        "listAccessibleRestaurants()",
+        "restaurantHomePath"
       ],
       "forbidden": []
     }

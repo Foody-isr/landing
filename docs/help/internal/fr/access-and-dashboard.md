@@ -50,4 +50,4 @@ Après activation coordonnée, les superadministrateurs doivent confirmer l’ap
 
 ## Assister un restaurant avec son compte nominatif
 
-Connecte-toi avec ton compte superadmin Foody et ton application d’authentification. Backoffice → Restaurants ouvre la fiche gérée par Foody. Pour intervenir dans les écrans du restaurant, connecte-toi à FoodyAdmin et sélectionne son nom s’il est rattaché à ton compte. Le menu du restaurant propose Changer de restaurant si plusieurs établissements y sont rattachés. Pour voir l’écran exact d’un employé, demande-lui un partage d’écran. Le propriétaire garde son mot de passe, son application et ses codes de secours.
+Connectez-vous avec votre compte superadmin Foody et votre application d’authentification. Backoffice → Restaurants ouvre la fiche interne. Pour intervenir dans FoodyAdmin, connectez-vous avec ce même compte Foody, choisissez le restaurant dans le sélecteur et vérifiez son nom. Changer de restaurant reste disponible dans le menu du compte. Toutes les actions utilisent votre propre identité. Pour observer ce que voit un employé, demandez-lui un partage d’écran. Le propriétaire conserve son mot de passe et ses codes.

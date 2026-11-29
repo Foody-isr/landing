@@ -52,4 +52,4 @@ After coordinated activation, superadmins must complete the authenticator prompt
 
 ## Assist a restaurant with a named account
 
-Use your own Foody superadmin credentials and authenticator. Backoffice → Restaurants opens the platform record. To work in the restaurant’s own administration screens, sign in to FoodyAdmin and choose its name if it is linked to your account. The restaurant menu includes Switch restaurant when several establishments are linked. To see the exact screen an employee sees, ask them to share their screen. Keep the owner’s password, authenticator and recovery codes private.
+Sign in with your Foody platform superadmin account and authenticator app. Backoffice → Restaurants opens the internal record. For support in FoodyAdmin, sign in with your own Foody account, choose the restaurant in the selector and check its name. Switch restaurant stays available in the account menu. Actions use your own identity. To see an employee’s exact view, ask for screen sharing. The owner keeps their password and codes.
