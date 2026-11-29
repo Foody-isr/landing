@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-117 fiches de fonctionnalités, 1120 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2814 fichiers applicatifs et 2418 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+117 fiches de fonctionnalités, 1122 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2818 fichiers applicatifs et 2419 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,11 +10,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 853 | 855 | fc883a13ec0a ; versioned |
+| foodyadmin | 853 | 855 | 12eb7a7e59f2 ; versioned |
 | foodybackoffice | 56 | 52 | 68b7b6c9b0fa ; versioned |
 | foodylanding | 158 | 31 | 33c92c3e1440 ; versioned |
-| foodypos | 447 | 187 | aaecd0873b4c ; versioned |
-| foodyserver | 905 | 1086 | 9624c9e45ecb ; versioned |
+| foodypos | 449 | 188 | 489d1fb5bd9e ; versioned |
+| foodyserver | 907 | 1086 | 986d1eb6d4e4 ; versioned |
 | foodyweb | 395 | 207 | 1de0276b5ce3 ; versioned |
 
 ## getting-started
@@ -1038,6 +1038,7 @@ Identifiant : `printers-epson-tm-u220iib`. Public : public. Disponibilité : ava
 Identifiant : `printer-profiles`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
 
 - [Trouver une imprimante Epson sur le réseau local](../../src/content/help/fr/printers/profiles-and-routing.mdx#discover-epson)
+- [Connecter une SNBC BTP-R880NPV en Ethernet](../../src/content/help/fr/printers/profiles-and-routing.mdx#connect-snbc)
 - [Créer ou modifier un profil partagé](../../src/content/help/fr/printers/profiles-and-routing.mdx#profile)
 - [Régler les options des tickets](../../src/content/help/fr/printers/profiles-and-routing.mdx#ticket-options)
 - [Affecter la bonne imprimante](../../src/content/help/fr/printers/profiles-and-routing.mdx#assign)
@@ -1055,6 +1056,7 @@ Identifiant : `printer-diagnostics`. Public : public. Disponibilité : available
 - [Vérifier les positions de variante imprimées](../../src/content/help/fr/printers/status-and-history.mdx#variant-position-labels)
 - [Consulter l’historique sur mobile](../../src/content/help/fr/printers/status-and-history.mdx#mobile-terminal-pages)
 - [Reprendre seulement l’imprimante en échec](../../src/content/help/fr/printers/status-and-history.mdx#independent-receipt-results)
+- [Vérifier un ticket SNBC après l’envoi](../../src/content/help/fr/printers/status-and-history.mdx#snbc-result)
 
 ## website-qr
 
