@@ -347,7 +347,9 @@
         "internal/restaurants/staff_profile.go",
         "internal/common/staff_profile.go",
         "cmd/server/boot_models.go",
-        "cmd/server/main.go"
+        "cmd/server/main.go",
+        "internal/restaurants/staff_jobs.go",
+        "migrations/365_staff_jobs.sql"
       ],
       "foodypos": [
         "lib/features/staff/**"
@@ -362,9 +364,22 @@
           "he": "הזמנת עובד"
         },
         "instructions": {
-          "en": "Enter the name, email, optional phone and restaurant role, then submit. Read the invitation delivery result separately from employee creation. Review the selected role and its two-factor requirement in the invitation. Expand Permissions to see its rights, or open the role editor in a new tab.",
-          "fr": "Saisissez nom, e-mail, téléphone éventuel et rôle du restaurant, puis envoyez. Vérifiez l’envoi de l’invitation séparément de la création de l’employé. Consultez le détail du poste et la double authentification dans l’invitation. Dépliez Autorisations pour voir les droits, ou utilisez le lien pour ouvrir les rôles dans un autre onglet.",
-          "he": "הזינו שם, דוא״ל, טלפון לפי הצורך ותפקיד במסעדה ושלחו. בדקו את תוצאת משלוח ההזמנה בנפרד מיצירת העובד. בהזמנה אפשר לבדוק את התפקיד ואת דרישת האימות הדו־שלבי. הרחיבו את ההרשאות לצפייה בזכויות או פתחו את עורך התפקידים בלשונית חדשה."
+          "fr": "Dans Équipe → Employés, choisissez Ajouter un employé. Dans Profil, saisissez le prénom d’usage et l’e-mail qui recevra l’invitation. Vous pouvez ajouter le nom de famille, le téléphone et le matricule. Dans Postes, sélectionnez un poste principal et ajoutez d’autres postes au besoin. Créer un poste enregistre un intitulé réutilisable dans ce restaurant. Dans Accès, choisissez un ensemble d’autorisations et dépliez le nombre de droits pour les lire. Vérifiez le point de vente, la règle de double authentification et le code caisse prévu à l’activation. Dans Passer en revue, cliquez sur une rubrique pour la corriger. Envoyer l’invitation crée le membre et affiche le résultat d’envoi de l’e-mail.",
+          "en": "In Team → Employees, choose Add employee. In Profile, enter the preferred first name and the email address that will receive the invitation. You can also enter a last name, phone and employee ID. In Jobs, select a primary job and add further jobs as needed. Create a job saves a reusable title in this restaurant. In Access, select a permission set and expand the permission count to read its rights. Check the location, two-factor rule and whether a personal register code is required during setup. In Review, select a section to correct it. Send invitation creates the employee and reports the email delivery result.",
+          "he": "בצוות → עובדים בחרו בהוספת עובד. בפרופיל הזינו שם פרטי מועדף וכתובת דוא״ל לקבלת ההזמנה. אפשר להוסיף שם משפחה, טלפון ומספר עובד. בחרו תפקיד עיקרי והוסיפו תפקידים לפי הצורך. יצירת תפקיד שומרת שם לשימוש חוזר במסעדה זו. בשלב הגישה בחרו ערכת הרשאות ולחצו על מספר ההרשאות כדי לקרוא את הפירוט. בדקו את בית העסק, דרישת האימות הדו־שלבי והצורך בקוד קופה אישי בהפעלה. בסקירה בחרו סעיף כדי לתקן אותו. שליחת ההזמנה יוצרת את העובד ומציגה את תוצאת משלוח הדוא״ל."
+        }
+      },
+      {
+        "id": "employee-jobs",
+        "title": {
+          "fr": "Modifier les postes d’un employé",
+          "en": "Change an employee’s jobs",
+          "he": "שינוי תפקידים לעובד"
+        },
+        "instructions": {
+          "fr": "Dans Employés, ouvrez la fiche puis Modifier le profil. Sélectionnez les postes dans l’ordre souhaité et enregistrez. Le premier est le poste principal. Modifier le poste renomme cet intitulé pour tous les employés qui l’occupent dans le restaurant. L’ensemble d’autorisations se règle séparément dans la fiche. La liste et l’export des employés affichent les postes attribués.",
+          "en": "In Employees, open the employee and edit their profile. Select the jobs in the desired order and save. The first is the primary job. Edit job renames that title for everyone who holds it in the restaurant. Assign the permission set separately in the employee details. The employee list and export show assigned jobs.",
+          "he": "ברשימת העובדים פתחו את כרטיס העובד וערכו את הפרופיל. בחרו את התפקידים בסדר הרצוי ושמרו. התפקיד הראשון הוא העיקרי. עריכת שם התפקיד מעדכנת את הכותרת לכל העובדים המשויכים אליו במסעדה. את ערכת ההרשאות משייכים בנפרד בכרטיס העובד. רשימת העובדים והייצוא מציגים את התפקידים ששויכו."
         }
       },
       {
@@ -454,7 +469,7 @@
       "fr": "Les invitations et modifications nécessitent la permission de gestion de l’équipe.",
       "he": "הזמנות ושינויים דורשים הרשאת ניהול צוות."
     },
-    "procedureUpdatedAt": "2026-11-18"
+    "procedureUpdatedAt": "2026-11-29"
   },
   {
     "id": "staff-roles",
@@ -473,7 +488,8 @@
     "selectors": {
       "foodyadmin": [
         "src/app/[restaurantId]/roles/**",
-        "src/lib/route-permissions.ts"
+        "src/lib/route-permissions.ts",
+        "src/components/team/PermissionSetEditor.tsx"
       ],
       "foodyserver": [
         "internal/rbac/**",
@@ -492,9 +508,9 @@
           "he": "יצירת תפקיד"
         },
         "instructions": {
-          "en": "Open the role library, create a named role and select the required permissions. Save before assigning employees.\n\nIn FoodyAdmin, open Team → Permissions, or use Settings → Staff & roles. Select a permission set to inspect its individual permissions. Manage roles allows creation and editing. The two-factor authentication column shows what this role requires on its own.",
-          "fr": "Ouvrez la bibliothèque des rôles, créez un rôle nommé et sélectionnez les permissions nécessaires. Enregistrez avant d’affecter les employés.\n\nDans FoodyAdmin, ouvrez Équipe → Autorisations ou passez par Paramètres → Équipe & rôles. Cliquez sur le nom d’un ensemble pour voir ses autorisations une par une. Le droit Gérer les rôles permet de créer ou de modifier ces ensembles. La colonne Double authentification indique ce que chaque rôle impose à lui seul.",
-          "he": "פתחו את ספריית התפקידים, צרו תפקיד בשם ובחרו הרשאות דרושות. שמרו לפני הקצאת עובדים.\n\nב‑FoodyAdmin פתחו צוות ← הרשאות, או עברו דרך הגדרות ← צוות ותפקידים. לחצו על שם קבוצת ההרשאות כדי לראות כל הרשאה. הרשאת ניהול תפקידים מאפשרת ליצור ולערוך קבוצות. בעמודת האימות הדו־שלבי מופיעה הדרישה של התפקיד עצמו."
+          "fr": "Ouvrez Équipe → Autorisations, puis Créer un ensemble d’autorisations. Nommez-le et choisissez Standard, Avancé ou Complet. Standard regroupe les droits de caisse courants, Avancé y ajoute la supervision du service et Complet sélectionne le catalogue de droits du restaurant. Pour ajuster le modèle, cliquez sur Personnaliser, recherchez une autorisation ou ouvrez son domaine, puis cochez les opérations souhaitées. Suivant affiche les points d’accès liés à ce choix. Vérifiez la double authentification et enregistrez. Le droit Gérer les rôles permet de créer et de modifier ces ensembles.",
+          "en": "Open Team → Permissions and choose Create permission set. Name it and select Standard, Advanced or Full. Standard includes everyday register operations, Advanced adds service supervision, and Full selects the restaurant permission catalogue. To change the selection, choose Customize, search for a permission or open its domain, and select the operations needed. Next shows the sign-in access for that selection. Check the two-factor rule and save. Manage Roles is required to create or edit sets.",
+          "he": "פתחו צוות → הרשאות ובחרו ביצירת ערכת הרשאות. תנו לה שם ובחרו רמה רגילה, מתקדמת או מלאה. רגילה כוללת פעולות קופה שוטפות, מתקדמת מוסיפה ניהול שירות ומלאה בוחרת את כלל הרשאות המסעדה שבקטלוג. להתאמה אישית חפשו הרשאה או פתחו תחום וסמנו את הפעולות הנדרשות. לחצו על הבא כדי לראות את אפשרויות הכניסה. בדקו את דרישת האימות הדו־שלבי ושמרו. יצירה ועריכה מחייבות הרשאה לניהול תפקידים."
         }
       },
       {
@@ -505,9 +521,9 @@
           "he": "הקצאה ובדיקה"
         },
         "instructions": {
-          "en": "Assign the role from the employee profile. Verify the permitted pages and actions with that employee; menu visibility alone is not proof of authorization. The Verifone Terminal deposits screen and its batch-changing actions require payments.manage; payments.view is not enough. Each employee can manage their own sign-in methods in Settings → Security. [Account security](/en/help/account/security#email-verification).\n\nWhen inviting a member, select the role, then expand Permissions to see its current rights for this restaurant. View roles and permissions opens the editor in a new tab. The account may also need a second factor because of roles in other restaurants or its personal security settings.",
-          "fr": "Affectez le rôle depuis la fiche employé. Vérifiez les pages et actions permises avec l’employé ; un menu visible ne prouve pas l’autorisation. L’écran Dépôts du terminal Verifone et ses actions sur les lots exigent payments.manage ; payments.view ne suffit pas. Chaque employé peut gérer ses propres méthodes de connexion dans Paramètres → Sécurité. [Sécurité du compte](/fr/help/account/security#email-verification).\n\nDans l’invitation d’un membre, choisissez son poste, puis dépliez Autorisations pour consulter les droits actuels du restaurant. Consulter les rôles et les autorisations ouvre l’éditeur dans un nouvel onglet. Les autres restaurants du membre et ses réglages de sécurité personnels peuvent aussi imposer un second facteur.",
-          "he": "הקצו את התפקיד מכרטיס העובד. בדקו עם העובד אילו מסכים ופעולות מותרים; הופעת תפריט אינה הוכחה להרשאה. מסך הפקדות מסוף Verifone והפעולות המשנות אצווה דורשים payments.manage; הרשאת payments.view לבדה אינה מספיקה. כל עובד יכול לנהל את אמצעי ההתחברות האישיים שלו דרך הגדרות ← אבטחה. [אבטחת החשבון](/he/help/account/security#email-verification).\n\nבהזמנת עובד בחרו תפקיד והרחיבו את סעיף ההרשאות כדי לעיין בהרשאות העדכניות במסעדה. הקישור להצגת תפקידים והרשאות פותח את העורך בלשונית חדשה. גם תפקידים במסעדות אחרות והגדרות האבטחה האישיות יכולים לחייב אימות דו־שלבי."
+          "en": "Assign the role from the employee profile. Verify the permitted pages and actions with that employee; menu visibility alone is not proof of authorization. The Verifone Terminal deposits screen and its batch-changing actions require payments.manage; payments.view is not enough. Each employee can manage their own sign-in methods in Settings → Security. [Account security](/en/help/account/security#email-verification).\n\nIn the Access step, the selector shows how many rights each set grants. With Manage Roles you can create a set here. Saving selects it and returns to the employee with their profile and jobs intact. Other restaurant roles or the account’s own security settings may also require a second factor.",
+          "fr": "Affectez le rôle depuis la fiche employé. Vérifiez les pages et actions permises avec l’employé ; un menu visible ne prouve pas l’autorisation. L’écran Dépôts du terminal Verifone et ses actions sur les lots exigent payments.manage ; payments.view ne suffit pas. Chaque employé peut gérer ses propres méthodes de connexion dans Paramètres → Sécurité. [Sécurité du compte](/fr/help/account/security#email-verification).\n\nÀ l’étape Accès de l’invitation, le sélecteur affiche le nombre de droits de chaque ensemble. Vous pouvez en créer un sur place avec Gérer les rôles. Après son enregistrement, il est sélectionné et vous retrouvez les coordonnées et les postes déjà saisis. Les autres restaurants du membre et sa sécurité personnelle peuvent également imposer un second facteur.",
+          "he": "הקצו את התפקיד מכרטיס העובד. בדקו עם העובד אילו מסכים ופעולות מותרים; הופעת תפריט אינה הוכחה להרשאה. מסך הפקדות מסוף Verifone והפעולות המשנות אצווה דורשים payments.manage; הרשאת payments.view לבדה אינה מספיקה. כל עובד יכול לנהל את אמצעי ההתחברות האישיים שלו דרך הגדרות ← אבטחה. [אבטחת החשבון](/he/help/account/security#email-verification).\n\nבשלב הגישה מוצג מספר ההרשאות בכל ערכה. בעלי הרשאה לניהול תפקידים יכולים ליצור כאן ערכה חדשה. לאחר השמירה היא נבחרת וחוזרים להזמנה עם הפרופיל והתפקידים שכבר הוזנו. גם תפקידים במסעדות אחרות או הגדרות האבטחה האישיות עשויים לחייב אימות נוסף."
         }
       },
       {

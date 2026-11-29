@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "523d114f966926c408316b51906931a4210b32d7",
+  "ref": "7ab8a713e502af584ae779671d4362a41f38011c",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -707,11 +707,13 @@
     },
     {
       "id": "staff-invite-role-access-and-sign-in",
-      "source": "src/app/[restaurantId]/staff/page.tsx",
+      "source": "src/components/team/EmployeeInvitation.tsx",
       "required": [
         "roleMfaLabel(",
-        "inviteRole.permissions.map(",
-        "t('viewRolePermissions')"
+        "const steps = ['teamProfile', 'teamJobs', 'teamAccess', 'teamReview']",
+        "await inviteStaff(rid,",
+        "onRoleSaved(saved); setRoleId(saved.id)",
+        "roleKeys.map("
       ],
       "forbidden": []
     },
@@ -727,11 +729,13 @@
     },
     {
       "id": "restaurant-role-mfa-policy",
-      "source": "src/app/[restaurantId]/roles/page.tsx",
+      "source": "src/components/team/PermissionSetEditor.tsx",
       "required": [
-        "minimumMfa === 'optional' && canManage",
+        "minimum === 'optional' && canManage",
         "t('roleMfaEnforce')",
-        "require_mfa: requireMfa"
+        "require_mfa: requireMfa",
+        "['Standard', 'Advanced', 'Full']",
+        "permissionDomainLabel(t, current.domain)"
       ],
       "forbidden": []
     }

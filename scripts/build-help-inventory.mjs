@@ -98,6 +98,8 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
       : service === 'foodyserver' && /^internal\/orders\/transactions(?:_handler|_adjustments)?\.go$/.test(file)
         ? ['pos-payments'] : service === 'foodyserver' && file === 'internal/menu/item_photos.go'
           ? ['menu-product-photos'] : matched.length ? matched : ['shared-runtime'];
+    // The job catalogue is implemented in the restaurants package and belongs to the employee workflow.
+    if (service === 'foodyserver' && file === 'internal/restaurants/staff_jobs.go') ids = ['staff-invitations'];
     if (service === 'foodyserver' && file === 'internal/payment/verifone_iframe.go') {
       ids = ['guest-ordering', 'payments-how-payments-work', 'backoffice-entitlements'];
     }
