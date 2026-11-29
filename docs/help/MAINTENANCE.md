@@ -2018,3 +2018,7 @@ Revoir explicitement les configurations historiques dont la taille ne peut pas
 être déduite de la mesure. Tester aussi une étape sans choix et un article
 manuel hors carte avec supplément. Déployer l’API et sa migration avant les
 clients. Épingler la révision Landing revue avant la validation distante.
+
+## Références du terminal associées à une vente (29 novembre 2026)
+
+Le contrat interne de collecte décrit en français, anglais et hébreu la conservation chiffrée des références d’un paiement confirmé. La recette sur restaurant de démonstration vérifie la vente simple, le paiement d’une addition séparée et la reprise sur la même caisse. Une référence absente ou incohérente laisse le champ d’archive vide. Les opérateurs gardent le parcours de remboursement CST décrit dans le guide Transactions.

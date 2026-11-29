@@ -288,6 +288,8 @@ Sur iPad, choisissez Carte sur la commande ou l’addition financière existante
 
 Si le résultat est inconnu, conservez le POS et le terminal d’origine puis reprenez l’opération existante. Ni le temps écoulé ni un redémarrage n’autorisent un nouveau débit. Un refus ou une annulation définitive permet un nouvel essai revu. Une approbation confirmée doit être enregistrée avec sa réservation d’origine avant libération. Ce changement concerne le choix de destination, sans modifier les réglages d’impression existants ; validez le matériel, le contrôle distant du Portable et l’impression intégrée avec Verifone.
 
+Lorsque la capacité terminal_refund_evidence est active, la caisse enregistrée peut joindre les références du terminal à la confirmation du paiement. L’API vérifie la vente, le montant, le terminal et l’installation, puis chiffre les références concordantes. Une nouvelle tentative conserve la première archive. Les décisions de remboursement suivent la procédure CST du restaurant.
+
 <span id="scoped-end-of-day-report-history" />
 
 ## Lire les références des rapports POS finalisés
