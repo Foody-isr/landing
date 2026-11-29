@@ -8,6 +8,16 @@ Publier le guide Appareils et écrans cuisine dans les trois langues avec les ve
 
 Les contrats API, Admin et POS épinglent le commit Landing de cette recette. Publier les guides FR, HE et EN avec les versions compatibles des trois services.
 
+## SNBC BTP-R880NPV en Ethernet (24 novembre 2026)
+
+Associer la migration 358 et la version FoodyPOS compatible aux procédures
+FR/HE/EN de connexion, de routage et de diagnostic. Sur iPad et Android/Victa,
+vérifier l’ajout par IP privée, le profil de reçus et de cuisine, un seul ticket
+long en hébreu, la coupe et la reprise après une coupure. La vérification
+sur papier est requise après l’envoi TCP. Publier les procédures avec les
+versions validées sur l’imprimante. Épingler ensuite la révision Landing
+immuable dans les contrats consommateurs avant leur validation distante.
+
 ## Sous-groupes de carte (22 novembre 2026)
 
 Publier ensemble les guides en français, hébreu et anglais avec l’API, les clients Admin et Web et la version POS compatibles. Vérifier une carte synthétique avec un parent vide, deux sous-groupes et un groupe simple. Contrôler la deuxième ligne sur Commander, le brouillon et son aperçu dans Admin, ainsi que l’ouverture des tuiles et le retour d’un niveau en caisse. Vérifier aussi une disposition de caisse personnalisée. Épingler la révision Landing immuable revue dans les contrats consommateurs avant la validation distante.

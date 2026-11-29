@@ -5486,9 +5486,9 @@
       "he": "התקנת Epson TM-U220IIB עם Foody"
     },
     "entry": {
-      "en": "Open the corresponding Foody workspace described below.",
-      "fr": "Ouvrez l’espace Foody correspondant décrit ci-dessous.",
-      "he": "פתחו את סביבת Foody המתאימה המתוארת למטה."
+      "en": "Open the corresponding Foody workspace described below.\n\nTo connect a SNBC BTP-R880NPV on the local network, follow the [SNBC Ethernet setup](/en/help/printers/profiles-and-routing#connect-snbc).",
+      "fr": "Ouvrez l’espace Foody correspondant décrit ci-dessous.\n\nPour connecter une SNBC BTP-R880NPV au réseau local, suivez la [procédure SNBC en Ethernet](/fr/help/printers/profiles-and-routing#connect-snbc).",
+      "he": "פתחו את סביבת Foody המתאימה המתוארת למטה.\n\nלחיבור SNBC BTP-R880NPV לרשת המקומית, ראו את [הוראות החיבור של SNBC בכבל רשת](/he/help/printers/profiles-and-routing#connect-snbc)."
     },
     "selectors": {
       "foodyadmin": [
@@ -5755,7 +5755,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": true,
-    "procedureUpdatedAt": "2026-11-07"
+    "procedureUpdatedAt": "2026-11-24"
   },
   {
     "id": "website-qr-customize-your-site",
@@ -13658,7 +13658,9 @@
         "lib/services/printing/print_spooler_repository.dart",
         "ios/Runner/EpsonPrinterBridge.m",
         "lib/services/printing/receipt_bitmap_renderer.dart",
-        "lib/services/printing/printer_fleet_service.dart"
+        "lib/services/printing/printer_fleet_service.dart",
+        "lib/services/printing/snbc_printer_driver.dart",
+        "lib/services/printing/print_spooler_models.dart"
       ],
       "foodyadmin": [
         "src/app/[restaurantId]/settings/printers/**",
@@ -13677,7 +13679,11 @@
         "internal/printing/ticket.go",
         "internal/upload/service.go",
         "internal/common/receipt_locale.go",
-        "internal/printing/sale_receipt_raster.go"
+        "internal/printing/sale_receipt_raster.go",
+        "internal/printing/snbc.go",
+        "internal/common/printing_models.go",
+        "cmd/server/printing_schema.go",
+        "migrations/358_snbc_lan_printers.sql"
       ]
     },
     "operations": [
@@ -13692,6 +13698,19 @@
           "en": "1. Connect the iPad or Victa and the supported Epson printer to the same local network. Switch on the printer and check its paper and cover. Your account must have access to printer settings.\n2. Open POS → More → Settings → Hardware → Printers and select **Scan network**. Opening the page can also start a scan. Wait until the scan finishes.\n3. On iPad, allow **Local Network** access when iOS asks. If the first scan is empty after granting permission, run **Scan network** again. If access was denied, enable it for FoodyPOS in iPad Settings, then retry.\n4. Check the discovered model and IP address. Users with printer-management permission can register discovered printers and assign their profiles; read-only printer access does not register devices.\n5. If **Scan network** is disabled with a notice, the installed build does not enable automatic discovery. Existing configured printers still work. Use **Connect a printer → Select a printer → Advanced printer configuration → Epson printer** to enter its IP address, or install the supported update when distributed.\n\nIf no printer is found, check that the Wi-Fi allows local device communication and that the devices are not on isolated guest networks. Manual IP entry remains available when broadcast discovery is blocked. Discovery does not prove printing: deliberately run one test and check the paper before requesting another copy.",
           "fr": "1. Connectez l’iPad ou le Victa et l’imprimante Epson compatible au même réseau local. Allumez l’imprimante et vérifiez le papier et le capot. Votre compte doit pouvoir accéder aux paramètres des imprimantes.\n2. Ouvrez POS → Plus → Paramètres → Matériel → Imprimantes et sélectionnez **Analyser le réseau**. L’ouverture de la page peut aussi lancer une recherche. Attendez sa fin.\n3. Sur iPad, autorisez l’accès au **Réseau local** lorsque iOS le demande. Si la première recherche reste vide après l’autorisation, relancez **Analyser le réseau**. Si l’accès a été refusé, activez-le pour FoodyPOS dans les réglages de l’iPad, puis réessayez.\n4. Vérifiez le modèle et l’adresse IP détectés. Les comptes disposant du droit de gestion des imprimantes peuvent enregistrer les appareils détectés et affecter leurs profils ; un accès en lecture seule n’enregistre aucun appareil.\n5. Si **Analyser le réseau** est désactivé avec un message explicatif, la version installée n’active pas la détection automatique. Les imprimantes déjà configurées restent utilisables. Passez par **Connecter une imprimante → Sélectionnez une imprimante → Configuration avancée de l’imprimante → Imprimante Epson** pour saisir son adresse IP, ou installez la mise à jour compatible lorsqu’elle sera distribuée.\n\nSi aucune imprimante n’est trouvée, vérifiez que le Wi-Fi autorise les échanges entre appareils et qu’ils ne sont pas sur des réseaux invités isolés. L’ajout par IP reste disponible lorsque la découverte par diffusion est bloquée. La détection ne confirme pas l’impression : lancez volontairement un seul test et vérifiez le papier avant de demander une autre copie.",
           "he": "1. חברו את ה-iPad או ה-Victa ואת מדפסת Epson הנתמכת לאותה רשת מקומית. הפעילו את המדפסת ובדקו את הנייר והמכסה. לחשבון נדרשת גישה להגדרות המדפסות.\n2. פתחו קופה → עוד → הגדרות → חומרה → מדפסות ובחרו **סריקת הרשת**. גם פתיחת הדף עשויה להתחיל סריקה. המתינו לסיום.\n3. ב-iPad, אשרו גישה ל**רשת המקומית** כאשר iOS מבקש. אם הסריקה הראשונה ריקה לאחר האישור, הפעילו שוב **סריקת הרשת**. אם הגישה נדחתה, הפעילו אותה עבור FoodyPOS בהגדרות ה-iPad ונסו שוב.\n4. בדקו את הדגם ואת כתובת ה-IP שנמצאו. משתמשים בעלי הרשאת ניהול מדפסות יכולים לרשום מדפסות שהתגלו ולשייך פרופילים; גישה לקריאה בלבד אינה רושמת מכשירים.\n5. אם **סריקת הרשת** מושבתת ומוצגת הודעה, הגרסה המותקנת אינה מאפשרת גילוי אוטומטי. המדפסות שכבר הוגדרו עדיין זמינות. השתמשו ב**חיבור מדפסת → בחירת מדפסת → הגדרת מדפסת מתקדמת → מדפסת Epson** להזנת כתובת IP, או התקינו את העדכון התומך כאשר יופץ.\n\nאם לא נמצאה מדפסת, בדקו שה-Wi-Fi מאפשר תקשורת מקומית בין מכשירים ושהם אינם ברשתות אורחים מבודדות. הוספה לפי IP נשארת זמינה כשגילוי בשידור חסום. גילוי אינו מוכיח הדפסה: הפעילו בדיקה אחת במכוון ובדקו את הנייר לפני בקשת עותק נוסף."
+        }
+      },
+      {
+        "id": "connect-snbc",
+        "title": {
+          "en": "Connect a SNBC BTP-R880NPV over Ethernet",
+          "fr": "Connecter une SNBC BTP-R880NPV en Ethernet",
+          "he": "חיבור מדפסת SNBC BTP-R880NPV בכבל רשת"
+        },
+        "instructions": {
+          "en": "This setup applies when the SNBC BTP-R880NPV option appears on your iPad or Android POS. It requires compatible FoodyPOS and Foody Cloud versions and printer-management permission.\n\n1. Load an 80 mm thermal roll. Connect the printer by Ethernet to the POS local network. Find its private IPv4 address on the network configuration sheet or in the router’s device list. If possible, reserve that address in the router for the printer.\n2. Open **More → Settings → Hardware → Printers → Connect a printer → Select a printer → Advanced printer configuration → SNBC BTP-R880NPV**. Enter the address and choose **Done**. The POS checks TCP port 9100. On iPad, allow FoodyPOS to access the local network if asked.\n3. Choose **Done** on the result screen, name the printer and select **Save settings**. Use the default profile or assign the receipt and kitchen profiles for this POS installation. Use the corresponding kitchen categories to route tickets to the correct station. To make SNBC the default for checkout receipts, select it under **Receipts from this device**.\n4. Open the printer’s details and select **Test print**. Check the paper for legible text, including Hebrew, and a cut. If the connection fails, check the address, cable and port 9100. If sending was uncertain, inspect the paper and [print history](/en/help/printers/status-and-history#snbc-result) before asking for another copy.",
+          "fr": "Cette procédure s’applique quand l’option SNBC BTP-R880NPV apparaît sur votre caisse iPad ou Android. Elle nécessite des versions compatibles de FoodyPOS et de Foody Cloud ainsi que le droit de gérer les imprimantes.\n\n1. Installez un rouleau thermique de 80 mm. Branchez l’imprimante en Ethernet sur le réseau local de la caisse. Repérez son adresse IPv4 privée sur la feuille de configuration réseau ou dans la liste des appareils du routeur. Si possible, réservez cette adresse à l’imprimante dans le routeur.\n2. Ouvrez **Plus → Paramètres → Matériel → Imprimantes → Connecter une imprimante → Sélectionnez une imprimante → Configuration avancée de l’imprimante → SNBC BTP-R880NPV**. Saisissez l’adresse et choisissez **Terminé**. La caisse vérifie le port TCP 9100. Sur iPad, autorisez FoodyPOS à accéder au réseau local si iOS le demande.\n3. Choisissez **Terminé** sur l’écran de résultat, nommez l’imprimante puis sélectionnez **Enregistrer**. Utilisez le profil par défaut ou attribuez les profils de reçus et de cuisine à cette installation. Choisissez les catégories de cuisine qui doivent sortir à ce poste. Pour imprimer les reçus d’encaissement sur la SNBC par défaut, choisissez-la dans **Reçus de cet appareil**.\n4. Ouvrez les détails de l’imprimante et choisissez **Test d’impression**. Vérifiez sur le papier que le texte, notamment l’hébreu, est lisible et que le ticket a été coupé. En cas d’échec de connexion, vérifiez l’adresse, le câble et le port 9100. Si l’envoi est incertain, consultez le papier et [l’historique d’impression](/fr/help/printers/status-and-history#snbc-result) avant de demander un autre exemplaire.",
+          "he": "ההוראות מתאימות כאשר האפשרות SNBC BTP-R880NPV מופיעה בקופת iPad או Android. נדרשות גרסאות תואמות של FoodyPOS ושל Foody Cloud, וכן הרשאת ניהול מדפסות.\n\n1. התקינו גליל נייר תרמי ברוחב 80 מ״מ. חברו את המדפסת בכבל רשת לרשת המקומית של הקופה. חפשו את כתובת ה־IPv4 הפרטית שלה בדף הגדרות הרשת או ברשימת המכשירים בנתב. אם אפשר, שמרו את הכתובת למדפסת בנתב.\n2. פתחו **עוד ← הגדרות ← חומרה ← מדפסות ← חיבור מדפסת ← בחירת מדפסת ← הגדרת מדפסת מתקדמת ← SNBC BTP-R880NPV**. הזינו את הכתובת ובחרו **סיום**. הקופה בודקת את יציאת TCP 9100. ב־iPad אשרו ל־FoodyPOS גישה לרשת המקומית אם מופיעה בקשה.\n3. בחרו **סיום** במסך התוצאה, תנו שם למדפסת ובחרו **שמור הגדרות**. השתמשו בפרופיל ברירת המחדל או שייכו לקופה זו פרופילים לקבלות ולכרטיסי מטבח. בחרו את קטגוריות המטבח שיש להדפיס בעמדה זו. כדי להדפיס קבלות תשלום ב־SNBC כברירת מחדל, בחרו בה תחת **קבלות ממכשיר זה**.\n4. פתחו את פרטי המדפסת ובחרו **הדפסת ניסיון**. ודאו על הנייר שהטקסט קריא, כולל העברית, ושהכרטיס נחתך. אם החיבור נכשל, בדקו את הכתובת, הכבל ויציאה 9100. אם תוצאת השליחה אינה ודאית, בדקו את הנייר ואת [היסטוריית ההדפסה](/he/help/printers/status-and-history#snbc-result) לפני בקשת עותק נוסף."
         }
       },
       {
@@ -13776,7 +13795,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-18"
+    "procedureUpdatedAt": "2026-11-24"
   },
   {
     "id": "printer-diagnostics",
@@ -13883,12 +13902,25 @@
           "en": "From Transactions → New receipt, follow each printer’s result. Choose Done to leave the screen. Requested jobs remain in the queue.\n\nRetry is offered only for a confirmed failure before dispatch and resumes the same job on that printer alone. An already printed destination is not printed again. Unconfirmed printing requires checking paper and history before any additional copy; never repeat payment. After restart, the saved request resumes with its original identity and destinations, without creating a new copy. Selecting a receipt destination neither deletes nor cancels older queued Epson jobs.",
           "he": "במסך עסקאות ← קבלה חדשה עקבו אחר התוצאה של כל מדפסת. בחרו סיום כדי לצאת. משימות שהתבקשו נשארות בתור.\n\nניסיון נוסף מוצע רק כשאושר כישלון לפני שליחת המסמך, והוא ממשיך את אותה משימה במדפסת הזו בלבד. יעד שכבר הודפס אינו מודפס שוב. הדפסה לא מאושרת מחייבת בדיקת הנייר וההיסטוריה לפני עותק נוסף; אין לחזור על התשלום. אחרי הפעלה מחדש, הבקשה השמורה ממשיכה עם אותו מזהה ואותם יעדים בלי ליצור עותק חדש. בחירת יעד לקבלות אינה מוחקת או מבטלת משימות Epson ישנות שכבר ממתינות."
         }
+      },
+      {
+        "id": "snbc-result",
+        "title": {
+          "en": "Check a SNBC ticket after sending",
+          "fr": "Vérifier un ticket SNBC après l’envoi",
+          "he": "בדיקת כרטיס SNBC לאחר השליחה"
+        },
+        "instructions": {
+          "en": "On a compatible POS, **Test local printer** checks the Ethernet path directly. **Test print** goes through the Foody queue. For a SNBC BTP-R880NPV, a successful result means the POS finished sending the ticket. Confirm that it came out on paper. When the result is uncertain, check the paper, cover and history before requesting a replacement. Foody keeps an uncertain queue job and does not resend it automatically. To check the configured address, use the [SNBC connection steps](/en/help/printers/profiles-and-routing#connect-snbc).",
+          "fr": "Sur une caisse compatible, **Tester en local** vérifie le chemin Ethernet depuis la caisse. **Test d’impression** passe par la file Foody. Pour une SNBC BTP-R880NPV, un envoi réussi indique que la caisse a terminé la transmission. Vérifiez que le ticket est sorti sur papier. Si le résultat est incertain, vérifiez le papier, le capot et l’historique avant de demander un autre exemplaire. Foody conserve cette tâche dans la file sans la renvoyer automatiquement. Pour vérifier l’adresse configurée, suivez la [procédure de connexion SNBC](/fr/help/printers/profiles-and-routing#connect-snbc).",
+          "he": "בקופה תואמת, **בדיקת מדפסת מקומית** בודקת את החיבור בכבל רשת ישירות מהקופה. **הדפסת ניסיון** עוברת דרך תור ההדפסה של Foody. במדפסת SNBC BTP-R880NPV, הצלחה מציינת שהקופה סיימה לשלוח את הכרטיס. ודאו שהוא יצא על הנייר. אם התוצאה אינה ודאית, בדקו את הנייר, המכסה וההיסטוריה לפני בקשת עותק נוסף. Foody שומרת את המשימה בתור ללא שליחה אוטומטית חוזרת. לבדיקת הכתובת שהוגדרה, ראו את [הוראות החיבור של SNBC](/he/help/printers/profiles-and-routing#connect-snbc)."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-07"
+    "procedureUpdatedAt": "2026-11-24"
   },
   {
     "id": "catering-catalog",

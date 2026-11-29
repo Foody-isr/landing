@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - printers
   - printer-diagnostics
-updatedAt: '2026-11-07'
+updatedAt: '2026-11-24'
 featureId: printer-diagnostics
 audience: public
 releaseStatus: available
@@ -49,3 +49,9 @@ Hardware → Printers → select the printer → View history opens a mobile lis
 From Transactions → New receipt, follow each printer’s result. Choose Done to leave the screen. Requested jobs remain in the queue.
 
 Retry is offered only for a confirmed failure before dispatch and resumes the same job on that printer alone. An already printed destination is not printed again. Unconfirmed printing requires checking paper and history before any additional copy; never repeat payment. After restart, the saved request resumes with its original identity and destinations, without creating a new copy. Selecting a receipt destination neither deletes nor cancels older queued Epson jobs.
+
+<span id="snbc-result" />
+
+## Check a SNBC ticket after sending
+
+On a compatible POS, **Test local printer** checks the Ethernet path directly. **Test print** goes through the Foody queue. For a SNBC BTP-R880NPV, a successful result means the POS finished sending the ticket. Confirm that it came out on paper. When the result is uncertain, check the paper, cover and history before requesting a replacement. Foody keeps an uncertain queue job and does not resend it automatically. To check the configured address, use the [SNBC connection steps](/en/help/printers/profiles-and-routing#connect-snbc).
