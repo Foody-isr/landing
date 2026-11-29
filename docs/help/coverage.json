@@ -643,6 +643,37 @@
       }
     },
     {
+      "id": "sumit-invoices",
+      "article": "payments/sumit-invoices",
+      "audience": "public",
+      "selectors": {
+        "foodyadmin": [
+          "src/components/orders/detail/context/InvoicePanel.tsx",
+          "src/components/orders/detail/context/OrderReferences.tsx",
+          "src/components/orders/detail/menus/OrderOverflowMenu.tsx"
+        ],
+        "foodyserver": [
+          "internal/payment/invoice_handler.go"
+        ]
+      }
+    },
+    {
+      "id": "order-payment-links",
+      "article": "payments/payment-links-and-balance",
+      "audience": "public",
+      "selectors": {
+        "foodyadmin": [
+          "src/components/orders/NewOrderCheckoutPanel.tsx",
+          "src/components/orders/TakePaymentDialog.tsx",
+          "src/components/orders/detail/context/MoneyPanel.tsx"
+        ],
+        "foodyserver": [
+          "internal/payment/handler.go",
+          "internal/orders/billing.go"
+        ]
+      }
+    },
+    {
       "id": "printers-epson-tm-u220iib",
       "article": "printers/epson-tm-u220iib",
       "audience": "public",

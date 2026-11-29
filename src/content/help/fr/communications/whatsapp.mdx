@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - communications
   - whatsapp
-updatedAt: '2026-11-18'
+updatedAt: '2026-11-29'
 featureId: whatsapp
 audience: public
 releaseStatus: available
@@ -87,3 +87,13 @@ Si le client utilise un autre numéro pour WhatsApp, ouvrez Clients → sa fiche
 ## Débloquer un aperçu avec un numéro invalide
 
 Avec les versions compatibles de l’API et de l’Admin, les modes WhatsApp Business et Application WhatsApp retirent automatiquement les espaces insécables et les marqueurs invisibles de copier-coller avant de vérifier le destinataire. Cela fonctionne aussi pour un ancien numéro enregistré ; la préparation ne réécrit pas la fiche client. Si le numéro reste manquant ou invalide, le destinataire et l’aperçu affichent Numéro de téléphone invalide et l’envoi reste bloqué. Dans Clients → fiche du client → Numéros de téléphone, saisissez le numéro complet avec son indicatif pays, choisissez Utiliser pour WhatsApp et enregistrez. Revenez à la commande, cliquez sur Actualiser et relisez le destinataire et le message avant l’envoi. Un échec de lecture de la fiche ou de configuration conserve son erreur générale et ne doit pas être présenté comme un numéro invalide. Le nettoyage ne confirme pas l’existence du compte WhatsApp ; l’envoi demande toujours votre action explicite.
+
+<span id="assign-notification" />
+
+## Affecter un modèle WhatsApp approuvé à une notification
+
+1. Ouvrez Paramètres → Communications → WhatsApp avec le droit de modifier les réglages. Pour la connexion Meta directe, vérifiez que le numéro est prêt et les notifications actives. Connecter le numéro seul ne les active pas.
+2. Dans les messages clients, cliquez Configurer sur la notification souhaitée, par exemple Statut de commande. Choisissez le modèle dans la bonne langue, approuvé en catégorie Utility et compatible avec les variables attendues. Un modèle en attente ou refusé ne peut pas être activé.
+3. Vérifiez l’aperçu, puis cliquez Terminé pour revenir à l’espace WhatsApp. Le choix reste un brouillon local : cliquez Activer les notifications Meta, ou Enregistrer si elles sont déjà actives. Les modèles de confirmation et de rappel de livraison sont tous deux requis pour l’activation ; statut et reçu sont facultatifs. Vérifiez l’état actif enregistré.
+4. Pour une notification liée à une étape, poursuivez dans Paramètres → Restaurant → Parcours des commandes et activez Prévenir le client sur l’étape voulue. Affecter le modèle par défaut ici n’active pas toutes les étapes. Voir [Modèles et automatisations](/fr/help/communications/templates-and-automation#stage).
+Avec une connexion Twilio seule, utilisez les modèles Content approuvés dans ses réglages de connexion. La sélection de modèles Meta natifs exige une connexion Meta ; aucun basculement automatique entre prestataires n’est prévu.

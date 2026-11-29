@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "fda43266449ccc1c37b860462eb78b83692fc61f",
+  "ref": "5e83f69a248314dd6bf1a2e6f9a838c9175229ad",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -649,6 +649,61 @@
         "courierResultPending",
         "courierReportedIssues"
       ]
+    },
+    {
+      "id": "whatsapp-default-assignment",
+      "source": "src/components/settings/MetaWhatsAppTemplates.tsx",
+      "required": [
+        "setEditor(kind)",
+        "waWorkspaceDone",
+        "waMetaActivate",
+        "configureMetaWhatsAppNotifications"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "workflow-customer-switch",
+      "source": "src/app/[restaurantId]/settings/orders/OrderWorkflowBuilder.tsx",
+      "required": [
+        "checked={stage.notify_customer}",
+        "<WorkflowStageMessage",
+        "wfSaveFlow"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "workflow-template-and-timing",
+      "source": "src/app/[restaurantId]/settings/orders/WorkflowStageMessage.tsx",
+      "required": [
+        "wfWhatsAppMessageType",
+        "wfWhatsAppTemplate",
+        "wfWhatsAppDayBefore",
+        "wfWhatsAppTime"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "partial-payment-balance-action",
+      "source": "src/components/orders/detail/context/MoneyPanel.tsx",
+      "required": [
+        "lifecycleCollectionAllowed(order)",
+        "collectOrderBalance(order.restaurant_id, order.id,",
+        "generateBalanceLink",
+        "balanceLinkReady"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "sumit-document-actions",
+      "source": "src/components/orders/detail/context/InvoicePanel.tsx",
+      "required": [
+        "getOrderInvoice(order.restaurant_id, order.id)",
+        "invoiceView",
+        "invoiceDownload",
+        "invoiceSendEmail",
+        "SupplementInvoiceRow"
+      ],
+      "forbidden": []
     }
   ],
   "guides": [
@@ -1367,6 +1422,87 @@
           "הפעלת תזכורות למסלול",
           "הצגת העצירות המתוכננות"
         ]
+      }
+    },
+    {
+      "article": "payments/sumit-invoices",
+      "required": {
+        "fr": [
+          "Actions → Voir la facture",
+          "Télécharger",
+          "Par email (via Summit)",
+          "complémentaires"
+        ],
+        "en": [
+          "Actions → View invoice",
+          "Download",
+          "By email (via Summit)",
+          "Supplementary"
+        ],
+        "he": [
+          "פעולות → הצגת חשבונית",
+          "הורדה",
+          "במייל (דרך Summit)",
+          "משלימים"
+        ]
+      },
+      "forbidden": {
+        "fr": [],
+        "he": [],
+        "en": []
+      }
+    },
+    {
+      "article": "communications/templates-and-automation",
+      "required": {
+        "fr": [
+          "Prévenir le client",
+          "Modèle WhatsApp",
+          "Enregistrer ce parcours"
+        ],
+        "en": [
+          "Notify the customer",
+          "WhatsApp template",
+          "Save this flow"
+        ],
+        "he": [
+          "הודעה ללקוח",
+          "תבנית WhatsApp",
+          "שמור מסלול זה"
+        ]
+      },
+      "forbidden": {
+        "fr": [],
+        "he": [],
+        "en": []
+      }
+    },
+    {
+      "article": "payments/payment-links-and-balance",
+      "required": {
+        "fr": [
+          "Créer le lien de paiement",
+          "Obtenir le lien de paiement",
+          "Générer un lien de paiement",
+          "100 ₪"
+        ],
+        "en": [
+          "Create payment link",
+          "Get payment link",
+          "Generate payment link",
+          "₪100"
+        ],
+        "he": [
+          "יצירת קישור לתשלום",
+          "קבלת קישור לתשלום",
+          "צור קישור תשלום",
+          "100 ₪"
+        ]
+      },
+      "forbidden": {
+        "fr": [],
+        "he": [],
+        "en": []
       }
     }
   ]

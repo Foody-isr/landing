@@ -11,7 +11,7 @@ tags:
   - tips
   - scheduled
   - order-approval
-updatedAt: '2026-10-25'
+updatedAt: '2026-11-29'
 featureId: order-workflow
 audience: public
 releaseStatus: available
@@ -53,3 +53,9 @@ In Admin, open Settings → Restaurant → Order workflow and the required picku
 ## WhatsApp template image
 
 Approved WhatsApp Utility templates with a photo automatically use the image retrieved from Meta when no local file was selected. The preview displays that image; a change before a manual send requires another review. Retrieval failure blocks sending without a text-only fallback. Configure or refresh the template in Settings → Communications → WhatsApp. See the [WhatsApp guide](../communications/whatsapp#meta-template-image-sync).
+
+<span id="whatsapp-notifications" />
+
+## Enable customer messages for a stage
+
+First save the approved template and activate notifications in Settings → Communications → WhatsApp. In Settings → Restaurant → Order journey choose the service, expand the stage, review its automatic event, set Notify the customer to Yes, then select Message type and WhatsApp template/language. Delivery reminder templates offer stage-entry or day-before delivery with a time. Save each service journey explicitly. See the [complete WhatsApp trigger procedure](/en/help/communications/templates-and-automation#stage), including prerequisites, default templates and message history. Saving does not send to previous orders.
