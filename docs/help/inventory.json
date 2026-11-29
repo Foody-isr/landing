@@ -6460,10 +6460,10 @@
     },
     "foodylanding": {
       "repository": "https://github.com/Foody-isr/landing",
-      "sourceCommit": "33c92c3e1440f4b130ae6d81507208be033d0b79",
+      "sourceCommit": "f4ab7d23f67d2c7cbb27fc19e5d50cc3e3e01ea5",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "7872182414e2c2bc08e3f0e2b65e52d1f5419988d4e77ebd46afb77180470947",
-      "workingTreeHasChanges": true,
+      "sourceSnapshot": "a104f9738218f3166be97ff47f6a47c32f446e7b0c6d38cdf073fb6e5c11a400",
+      "workingTreeHasChanges": false,
       "sourceFiles": {
         "src/app/[lang]/about/page.tsx": {
           "sha256": "ed592053bdc8472e8d3fede74c08fe0cda7ebf2aa6226350676b16fa07ef2c39",
@@ -6556,7 +6556,7 @@
           ]
         },
         "src/app/[lang]/pricing/page.tsx": {
-          "sha256": "9ee6c9155a6b08147f827fcb3a487fbf309e4e57e165273499cdad80b2bd03a0",
+          "sha256": "2ce47b07fc97ceaed20a1efa0e41ab8c7107f485a2765b7be6a894d326e0060e",
           "features": [
             "landing-offers"
           ]
@@ -6571,6 +6571,18 @@
           "sha256": "abe7c8dd6985b4286c962970d12c82cafb3544cf004259ed5440928340c46b1a",
           "features": [
             "guest-account-tracking",
+            "landing-offers"
+          ]
+        },
+        "src/app/[lang]/refunds/page.tsx": {
+          "sha256": "2cd281528a5ac883dc6247133a9fa82f1349db4268b45f20e4e9c1b62e4e9584",
+          "features": [
+            "landing-offers"
+          ]
+        },
+        "src/app/[lang]/refunds/policy.ts": {
+          "sha256": "5769dd6d5d086016de5fdfe354f4fafcb9a8e9d30cacc092245c2dfff54c95f9",
+          "features": [
             "landing-offers"
           ]
         },
@@ -6641,7 +6653,7 @@
           ]
         },
         "src/app/[lang]/terms/page.tsx": {
-          "sha256": "154fe1a7fa2da0f482540ec152545191981042c8769997edcbe42a19ad5e061b",
+          "sha256": "5dd9857733b89885d5ffc893a2ed351322a2708ea441f220c175eb163791e34b",
           "features": [
             "landing-offers"
           ]
@@ -6677,15 +6689,15 @@
           ]
         },
         "src/app/sitemap.ts": {
-          "sha256": "b476cd58998743c0dcad6e2c888c8cf450d7e556f3a4ba71ff1750528aa0fb2d",
+          "sha256": "8856457f4a494f5280bbf41238476e179f1a78bcaae374d913e44d983ae9da6a",
           "features": [
-            "shared-runtime"
+            "landing-offers"
           ]
         },
         "src/components/Footer.tsx": {
-          "sha256": "c5cd272147503d1a84a77f1224bd80ef4a2ca9672b7bfc3c48e315af8b38aaab",
+          "sha256": "b51ab493c10501710cdb5acad568df75d0d834bbb909f3bcf188947580a48d6a",
           "features": [
-            "shared-runtime"
+            "landing-offers"
           ]
         },
         "src/components/GoogleAnalytics.tsx": {
@@ -7434,7 +7446,7 @@
           ]
         },
         "src/lib/marketing/ui.ts": {
-          "sha256": "4877fb08373d8ea31d41df00478b0a5e0fc015d6124155643842b5991431f5dd",
+          "sha256": "31b7513a74643cdae187fff1fe73a7f7e231cab7c5b3008d8dcfe2ce92aa30e5",
           "features": [
             "landing-offers",
             "shared-runtime"
@@ -10681,9 +10693,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "9624c9e45ecbab7ee82e3a828992a8610c70eeae",
+      "sourceCommit": "8f716084cc5fe73be00409f75b4de376f1304e99",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "b2b186f5ccd9ba2caebb60d5740ff0cdd5df5528b3dcac9345d950a4124af725",
+      "sourceSnapshot": "a20e01efec38bc2eee628b98a0d9dac883152ef08017cb78f7720fe49205dcc0",
       "workingTreeHasChanges": false,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -17039,7 +17051,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "524b45f4479d6c305c0f115ac139ae54c236b5e1fdde8d98b54f04b7c2d9e39e",
+          "sha256": "ea52bbfea77e1611620b5b52c361a4d2768ff1e99345bebf92d158304ce95983",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -22123,6 +22135,19 @@
           }
         },
         {
+          "id": "request-cancellation-or-refund",
+          "title": {
+            "en": "Request a cancellation or billing correction",
+            "fr": "Demander une résiliation ou la correction d’un débit",
+            "he": "בקשת ביטול מנוי או תיקון חיוב"
+          },
+          "instructions": {
+            "en": "Check the billing cycle and the version of the agreement you accepted. The public [Foody business policy](/en/refunds) explains how to contact Foody about a renewal, a duplicate charge or equipment purchased directly from Foody. You can reach this page and its email contact after losing access to the account.",
+            "fr": "Vérifiez le cycle de paiement et la version de votre accord accepté. La [politique de Foody pour les professionnels](/fr/refunds) indique qui contacter pour un renouvellement, un double débit ou du matériel acheté directement à Foody. La page et son contact e-mail restent accessibles après la fermeture du compte.",
+            "he": "בדקו את מחזור החיוב ואת גרסת ההסכם שאישרתם. [המדיניות העסקית של Foody](/he/refunds) מסבירה למי לפנות בנושא חידוש, חיוב כפול או ציוד שנרכש ישירות מ־Foody. אפשר לפתוח את העמוד ולפנות בדוא״ל גם לאחר סגירת החשבון."
+          }
+        },
+        {
           "id": "subscription-test-invoices",
           "title": {
             "fr": "Retrouver une facture d’abonnement de test",
@@ -22152,7 +22177,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-11-22",
+      "procedureUpdatedAt": "2026-11-29",
       "evidence": [
         {
           "service": "foodyadmin",
@@ -53175,7 +53200,9 @@
           "src/app/[lang]/**",
           "src/lib/marketing/**",
           "src/components/marketing/**",
-          "src/components/Contact*.tsx"
+          "src/components/Contact*.tsx",
+          "src/components/Footer.tsx",
+          "src/app/sitemap.ts"
         ]
       },
       "operations": [
@@ -53230,12 +53257,25 @@
             "en": "In the version connected to the commercial catalogue, Pricing displays modules, public plans, their features and included quantities. Prices are in shekels excluding VAT. Account and physical-device licences are separate. Quotation means an amount must be agreed with Foody. Displayed rates belong to the environment being viewed and can take one minute to update after publication. An unavailable catalogue displays a contact message. Catalogue edits do not rewrite an accepted offer; viewing the page starts no payment.",
             "he": "בגרסה המחוברת לקטלוג המסחרי, דף המחירים מציג מודולים, מסלולים ציבוריים, יכולות וכמויות כלולות. המחירים בשקלים לפני מע״מ. רישיונות לחשבונות ולמכשירים פיזיים נפרדים. הצעת מחיר פירושה שיש להסכים על הסכום עם Foody. המחירים שייכים לסביבה הנצפית ועשויים להתעדכן עד דקה לאחר הפרסום. קטלוג שאינו זמין מציג הודעת יצירת קשר. עריכת קטלוג אינה משנה הצעה שכבר אושרה; צפייה בדף אינה מתחילה תשלום."
           }
+        },
+        {
+          "id": "business-cancellations",
+          "title": {
+            "en": "Find the business cancellation and returns policy",
+            "fr": "Trouver la politique de résiliation et de retour des professionnels",
+            "he": "איתור מדיניות הביטול וההחזרות לעסקים"
+          },
+          "instructions": {
+            "en": "From the footer or Pricing, open [Cancellations, returns and refunds](/en/refunds). Check which policy version your accepted offer refers to. Earlier agreements may require 30 days’ notice. Use the email link on the policy page for a cancellation, equipment return or billing correction. Include your establishment name and the relevant reference if available.",
+            "fr": "Dans le pied de page ou depuis les tarifs, ouvrez [Résiliation, retours et remboursements](/fr/refunds). Vérifiez la version mentionnée dans votre offre acceptée. Un contrat antérieur peut prévoir 30 jours de préavis. Pour une résiliation, un retour de matériel ou une correction de débit, utilisez le lien e-mail de la page et précisez votre établissement et la référence si vous en disposez.",
+            "he": "בתחתית האתר או בעמוד המחירים פתחו את [מדיניות הביטול, ההחזרות וההחזרים הכספיים](/he/refunds). בדקו לאיזו גרסה מפנה ההצעה שאישרתם. בהסכמים קודמים עשויה לחול הודעה מוקדמת של 30 יום. לביטול, להחזרת ציוד או לתיקון חיוב פנו בדוא״ל דרך הקישור בעמוד וציינו את שם העסק ומספר אסמכתה אם יש."
+          }
         }
       ],
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-11-19",
+      "procedureUpdatedAt": "2026-11-29",
       "evidence": [
         {
           "service": "foodylanding",
@@ -53524,6 +53564,22 @@
         {
           "service": "foodylanding",
           "file": "src/lib/marketing/ui.ts"
+        },
+        {
+          "service": "foodylanding",
+          "file": "src/app/[lang]/refunds/page.tsx"
+        },
+        {
+          "service": "foodylanding",
+          "file": "src/app/[lang]/refunds/policy.ts"
+        },
+        {
+          "service": "foodylanding",
+          "file": "src/app/sitemap.ts"
+        },
+        {
+          "service": "foodylanding",
+          "file": "src/components/Footer.tsx"
         }
       ]
     },
@@ -60226,14 +60282,6 @@
         {
           "service": "foodylanding",
           "file": "src/app/robots.ts"
-        },
-        {
-          "service": "foodylanding",
-          "file": "src/app/sitemap.ts"
-        },
-        {
-          "service": "foodylanding",
-          "file": "src/components/Footer.tsx"
         },
         {
           "service": "foodylanding",
@@ -121271,14 +121319,25 @@
         "submitted"
       ],
       "line": 1
+    },
+    {
+      "id": "foodylanding:src/app/[lang]/refunds/page.tsx:next-page:1",
+      "service": "foodylanding",
+      "source": "src/app/[lang]/refunds/page.tsx",
+      "features": [
+        "landing-offers"
+      ],
+      "kind": "next-page",
+      "route": "/[lang]/refunds",
+      "line": 1
     }
   ],
   "coverage": {
-    "sharedRuntimeFiles": 434,
+    "sharedRuntimeFiles": 432,
     "features": 117,
-    "operations": 1120,
-    "sourceFiles": 2814,
-    "surfaces": 2418,
+    "operations": 1122,
+    "sourceFiles": 2816,
+    "surfaces": 2419,
     "unclassifiedRoutes": []
   }
 }

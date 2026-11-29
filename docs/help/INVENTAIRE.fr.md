@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-117 fiches de fonctionnalités, 1120 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2814 fichiers applicatifs et 2418 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+117 fiches de fonctionnalités, 1122 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2816 fichiers applicatifs et 2419 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,9 +12,9 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 853 | 855 | fc883a13ec0a ; versioned |
 | foodybackoffice | 56 | 52 | 68b7b6c9b0fa ; versioned |
-| foodylanding | 158 | 31 | 33c92c3e1440 ; versioned |
+| foodylanding | 160 | 32 | f4ab7d23f67d ; versioned |
 | foodypos | 447 | 187 | aaecd0873b4c ; versioned |
-| foodyserver | 905 | 1086 | 9624c9e45ecb ; versioned |
+| foodyserver | 905 | 1086 | 8f716084cc5f ; versioned |
 | foodyweb | 395 | 207 | 1de0276b5ce3 ; versioned |
 
 ## getting-started
@@ -88,6 +88,7 @@ Identifiant : `landing-offers`. Public : public. Disponibilité : available. Ser
 - [Comparer le paiement mensuel et annuel](../../src/content/help/fr/getting-started/offers-and-contact.mdx#billing-frequency)
 - [Demander une démonstration ou de l’aide](../../src/content/help/fr/getting-started/offers-and-contact.mdx#contact)
 - [Consulter la grille publiée](../../src/content/help/fr/getting-started/offers-and-contact.mdx#published-catalogue)
+- [Trouver la politique de résiliation et de retour des professionnels](../../src/content/help/fr/getting-started/offers-and-contact.mdx#business-cancellations)
 
 ### [Rechercher et naviguer dans FoodyAdmin](../../src/content/help/fr/getting-started/search-and-navigation.mdx)
 
@@ -118,6 +119,7 @@ Identifiant : `billing`. Public : public. Disponibilité : available. Services :
 - [Consulter les événements de facturation](../../src/content/help/fr/account/subscription.mdx#events)
 - [Ajouter un module ou des licences en sandbox](../../src/content/help/fr/account/subscription.mdx#versioned-sandbox-additions)
 - [Choisir le renouvellement annuel lors d’un test d’abonnement Foody](../../src/content/help/fr/account/subscription.mdx#sandbox-annual-renewal)
+- [Demander une résiliation ou la correction d’un débit](../../src/content/help/fr/account/subscription.mdx#request-cancellation-or-refund)
 - [Retrouver une facture d’abonnement de test](../../src/content/help/fr/account/subscription.mdx#subscription-test-invoices)
 - [Choisir sa formule à la fin de l’essai](../../src/content/help/fr/account/subscription.mdx#self-service-trial)
 
