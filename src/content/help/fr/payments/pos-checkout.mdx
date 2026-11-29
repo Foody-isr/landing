@@ -32,13 +32,15 @@ Lorsque Foody synchronise le logo et les couleurs publiés du restaurant, la pag
 
 ## Vérifier le plafond de préautorisation au poids
 
-Pour les commandes en ligne au poids, ouvrez Réglages → Paiements & TVA avec settings.edit. Saisissez Marge d’empreinte au poids % de 0 à 100 puis enregistrez ; la valeur par défaut des nouveaux restaurants est 20. Un échec conserve la saisie. À 0 %, le montant estimé reste préautorisé. Seul le sous-total au poids reçoit une marge : 100 au poids + 50 fixes à 20 % donnent 170 préautorisés ; aucune marge sur la livraison. Le checkout affiche estimation, plafond temporaire et Confirmer et préautoriser, dans le thème du restaurant. Un plafond modifié exige une nouvelle revue et confirmation avant paiement ; une politique inconnue bloque l’autorisation. Les commandes déjà revues et empreintes existantes gardent leur plafond. Le personnel confirme les poids mesurés avant capture et progression ; un dépassement est signalé pour un paiement complémentaire, jamais débité automatiquement. Espèces/paiement ultérieur n’annoncent pas d’empreinte. Un prestataire autorisation/capture configuré est nécessaire ; validez capture partielle, libération et expiration avant production. Ce réglage ne change ni acompte/solde traiteur ni la restriction de sauvegarde d’une nouvelle carte pour une empreinte CST au poids.
+Pour les commandes en ligne au poids, ouvrez Réglages → Paiements & TVA avec settings.edit. Saisissez Marge d’empreinte au poids % de 0 à 100 puis enregistrez ; la valeur par défaut des nouveaux restaurants est 20. Un échec conserve la saisie. À 0 %, le montant estimé reste préautorisé. Seul le sous-total au poids reçoit une marge : 100 au poids + 50 fixes à 20 % donnent 170 préautorisés ; aucune marge sur la livraison. Le checkout affiche estimation, plafond temporaire et Confirmer et préautoriser, dans le thème du restaurant. Un plafond modifié exige une nouvelle revue et confirmation avant paiement ; une politique inconnue bloque l’autorisation. Les commandes déjà revues et empreintes existantes gardent leur plafond. Le personnel confirme les poids mesurés avant capture et progression ; un dépassement est signalé pour un paiement complémentaire, jamais débité automatiquement. Espèces/paiement ultérieur n’annoncent pas d’empreinte. Un prestataire autorisation/capture configuré est nécessaire ; validez capture partielle, libération et expiration avant production. Avec un contrat Verifone compatible, un client connecté peut cocher Enregistrer la carte au moment de confirmer l’empreinte. Le restaurant débite le montant final après la pesée, dans la limite du plafond confirmé. Les acomptes et soldes traiteur suivent les règles de l’événement.
 
 <span id="cash" />
 
 ## Enregistrer les espèces
 
 Sur un POS autorisé avec un shift PIN actif, ouvrez d’abord Plus → Rapports → Solde en caisse et saisissez le fonds initial réellement présent. Choisissez ensuite Espèces sur la bonne commande ou addition financière, saisissez le montant reçu et vérifiez la monnaie avant de confirmer. N’enregistrez que l’argent réellement reçu. Une collecte en attente doit être reprise avec son identité existante, pas recréée comme une nouvelle vente. Les additions partagées conservent chacune reçu et statut de paiement. Le statut de paiement En attente peut simplement indiquer un paiement attendu avant tout essai ; il ne prouve pas qu’une opération est déjà en cours. Les actions de paiement existantes restent soumises à leurs conditions et permissions. En revanche, une autorisation bancaire ou le résultat incertain d’une véritable opération doit être résolu par son parcours existant, sans recréer de collecte. Une progression cuisine inconnue n’est pas une autorisation d’encaisser.
+
+Pour une addition vide, la sélection du premier article permet déjà de saisir le fonds. Comptez les espèces présentes dans le tiroir avant de valider ce montant.
 
 <span id="cash-report-unconfirmed" />
 
@@ -116,7 +118,7 @@ Sur une addition ordinaire du terminal mis à jour, ouvrez Addition puis Payer e
 
 ## Lire les transactions et rapports sur mobile
 
-Sur un terminal mobile compatible, ouvrez Plus → Transactions. Le journal occupe toute la largeur de l’écran. Touchez une ligne pour ouvrir son détail, puis utilisez le bouton de retour pour retrouver la liste. Les filtres, la pagination et les droits d’accès restent ceux du journal. Sur un écran compact, les détails et le rapport du tiroir utilisent des marges adaptées au terminal. Le changement visuel ne déclenche aucun encaissement, remboursement ou dépôt.
+Pour retrouver un règlement sur le terminal, touchez Plus dans la barre du bas, puis Transactions. Le journal occupe toute la largeur de l’écran. Touchez une ligne pour ouvrir son détail, puis utilisez le bouton de retour pour retrouver la liste. Les filtres, la pagination et les droits d’accès restent ceux du journal. Sur un écran compact, les détails et le rapport du tiroir utilisent des marges adaptées au terminal. Le changement visuel ne déclenche aucun encaissement, remboursement ou dépôt.
 
 <span id="prepared-sumit-checkout-integration" />
 
@@ -140,7 +142,7 @@ Sur l’iPad principal, vérifiez d’abord toute vente interrompue. Si Ashrait 
 
 Après la remise à zéro d’un Mini CST de test, ouvrez sa fiche dans Matériel et touchez Tester la connexion. Si Foody confirme que l’essai mémorisé sur cet iPad a été supprimé, le test de connexion peut reprendre. Vérifier la passerelle Ashrait affiche ensuite la réponse du Mini.
 
-Le test de connexion précise si le problème concerne le réseau local, le numéro SHVA ou les paramètres Ashrait. Suivez les [vérifications de connexion du Victa Mini](/fr/help/payments/victa-mini#connection).
+Dans la fiche du Mini, lancez le test de connexion. Pour un problème de réseau local, vérifiez l’alimentation, l’adresse IP et l’autorisation Réseau local de l’iPad. Les [vérifications du Victa Mini](/fr/help/payments/victa-mini#connection) détaillent aussi les messages SHVA et Ashrait.
 
 <span id="physical-card-destination" />
 
