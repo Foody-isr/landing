@@ -66,5 +66,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   const guides = [BUYING_GUIDE_PATH, INVENTORY_GUIDE_PATH].flatMap(path => SUPPORTED_LANGS.map(lang => ({ url: `${SITE_URL}/${lang}${path}`, priority: 0.7, alternates: { languages: languageAlternates(path) } })));
   const resources = [ABOUT_PATH, FOOD_COST_PATH, SUPPLIER_VARIANCE_PATH, PRODUCT_DEMOS_PATH].flatMap(path => SUPPORTED_LANGS.map(lang => ({ url: `${SITE_URL}/${lang}${path}`, priority: 0.7, alternates: { languages: languageAlternates(path) } })));
-  return [...pages, ...comparisons, ...guides, ...resources, ...help];
+  const refunds = SUPPORTED_LANGS.map(lang => ({
+    url: `${SITE_URL}/${lang}/refunds`,
+    priority: 0.5,
+    alternates: { languages: languageAlternates("/refunds") },
+  }));
+  return [...pages, ...comparisons, ...guides, ...resources, ...refunds, ...help];
 }

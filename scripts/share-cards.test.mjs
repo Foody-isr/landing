@@ -50,6 +50,7 @@ test('search titles and the approved home image stay unchanged while Open Graph 
 
 test('every published help source and current marketing resource has its exact generated PNG in the artifact input', async () => {
   const keys=new Set(resources.map(resource=>`${resource.lang}:${resource.path}`));
+  for (const lang of ['fr','he','en']) assert.ok(keys.has(`${lang}:/refunds`));
   for (const article of readCorpus()) assert.ok(keys.has(`${article.lang}:/help/${article.topic}/${article.slug}`),article.url);
   assert.equal(new Set(resources.map(resource=>resource.card.image)).size,resources.length);
   for (const resource of resources) {

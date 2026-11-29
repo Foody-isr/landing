@@ -333,6 +333,7 @@ export default async function PricingPage({
  {q:catalogueCopy[lang].faqExtras,a:catalogueCopy[lang].faqExtraAnswer},
  {q:catalogueCopy[lang].faqContract,a:catalogueCopy[lang].faqContractAnswer},
  ] : t.faq} />
+        <p className="shell pricing-detail"><Link href={`/${lang}/refunds`}>{u.refunds}</Link></p>
         <CallToAction lang={lang} />
       </main>
       <Footer />
