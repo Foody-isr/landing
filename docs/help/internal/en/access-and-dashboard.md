@@ -7,7 +7,7 @@ apps: both
 tags:
   - internal
   - backoffice-access
-updatedAt: '2026-11-24'
+updatedAt: '2026-11-29'
 featureId: backoffice-access
 audience: internal
 releaseStatus: available
@@ -47,3 +47,9 @@ Check the API label below Foody Backoffice, then use **Management** for restaura
 ## Authenticator and connection journal
 
 After coordinated activation, superadmins must complete the authenticator prompt for Backoffice and for a separate development-environment sign-in during cloning. Account security allows replacement after a fresh sign-in and current password. The connection journal requires a superadmin session verified with MFA, a time interval of at most 31 days and at most 1,000 entries; narrow the interval if asked. Viewing records is itself audited. Data are decrypted only for this authorized display; never paste records into support chat. Retention is at least 12 calendar months. Production keys, backups and alert delivery must be provisioned and tested before claiming operational compliance.
+
+<span id="assist-restaurant" />
+
+## Assist a restaurant with a named account
+
+Use your own Foody superadmin credentials and authenticator. Backoffice → Restaurants opens the platform record. To work in the restaurant’s own administration screens, sign in to FoodyAdmin and choose its name if it is linked to your account. The restaurant menu includes Switch restaurant when several establishments are linked. To see the exact screen an employee sees, ask them to share their screen. Keep the owner’s password, authenticator and recovery codes private.
