@@ -395,3 +395,9 @@ Deploy the compatible API with protection disabled, then Admin, Backoffice and P
 ## Keep native fiscal documents within the test scope
 
 Native receipts, invoices, credits and exports remain limited to nonproduction tests, an authorized administrator and explicitly configured demonstration restaurants. They are disabled by default. Documents are marked TEST and use their own numbering series. Verify archives, integrity, restoration and the export simulator before changing the scope. Simulator acceptance is not software registration; Invoice4U remains the operational issuer until fiscal commissioning is approved.
+
+<span id="confirm-account-pos-sign-in" />
+
+## Complete POS account sign-in
+
+Deploy the API before the compatible POS client. After account verification, POST /restaurants/:id/pos-devices/current/confirm-pin checks the current staff session, the enrolled device for that restaurant and the PIN of that same user. Success returns 204 and starts or resumes the user’s shift using the existing session. Validate with a synthetic user by completing MFA once, confirming their PIN, retrying the request, and checking that a different user’s PIN is refused. The shared PIN screen continues to use /auth/pos/pin-login and the account’s second-factor policy.

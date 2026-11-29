@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-117 fiches de fonctionnalités, 1127 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2840 fichiers applicatifs et 2447 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+117 fiches de fonctionnalités, 1128 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2843 fichiers applicatifs et 2448 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,10 +12,10 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 860 | 863 | eeff1a058b8a ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 920 | 1102 | 4ec7bff51924 ; versioned |
+| foodyserver | 920 | 1103 | 368667a13c8a ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
-| foodypos | 447 | 189 | 1aa719808698 ; versioned |
-| foodylanding | 158 | 31 | 40f0b2b7e844 ; versioned |
+| foodypos | 450 | 189 | ea8f7a9e84ea ; versioned |
+| foodylanding | 158 | 31 | c5c68a8a9cf6 ; versioned |
 
 ## getting-started
 
@@ -1727,6 +1727,7 @@ Identifiant : `platform-api`. Public : internal. Disponibilité : available. Ser
 - [Oublier un appareil ou le supprimer de l’inventaire](internal/fr/api-and-release.md#forget-device-inventory)
 - [Déployer la protection des accès en développement](internal/fr/api-and-release.md#authentication-security-rollout)
 - [Limiter les documents fiscaux natifs aux essais](internal/fr/api-and-release.md#native-fiscal-test-scope)
+- [Terminer la connexion par compte à la caisse](internal/fr/api-and-release.md#confirm-account-pos-sign-in)
 
 ### [Aperçus internes et alias de routes](internal/fr/design-previews.md)
 
