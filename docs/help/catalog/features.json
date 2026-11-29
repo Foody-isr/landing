@@ -138,9 +138,9 @@
           "he": "השלמת התחברות מוגנת"
         },
         "instructions": {
-          "en": "If a second-factor screen appears, follow the authenticator and recovery instructions in [Account security](/en/help/account/security#authenticator). Password, passkey and invitation flows must complete this step before opening the workspace. If you cancel after confirming an invitation password, return to sign-in using that password to finish enrollment. Closing the dialog does not sign you in. After the browser session security update, sign in again on this device and complete Authenticator if prompted. Allow cookies for the Foody portal and API. On a shared device, leave Keep me signed in unchecked and use Sign out when finished.",
-          "fr": "Si un écran de second facteur apparaît, suivez [la procédure de sécurité du compte](/fr/help/account/security#authenticator). Les connexions par mot de passe, clé d’accès ou invitation doivent terminer cette étape avant d’ouvrir l’espace. Si vous annulez après avoir confirmé le mot de passe d’une invitation, revenez à la connexion avec ce mot de passe pour finir la configuration. Fermer la fenêtre ne vous connecte pas. Après la mise à jour de sécurité des sessions, reconnectez-vous sur cet appareil et saisissez le code Authenticator si le portail le demande. Autorisez les cookies du portail et de l’API Foody. Sur un appareil partagé, décochez « Rester connecté » et utilisez « Se déconnecter » en fin de session.",
-          "he": "אם מופיע מסך גורם נוסף, פעלו לפי [הוראות אבטחת החשבון](/he/help/account/security#authenticator). כניסה בסיסמה, במפתח גישה או בהזמנה מחייבת השלמת שלב זה לפני פתיחת סביבת העבודה. אם ביטלתם לאחר אישור סיסמה בהזמנה, חזרו להתחברות עם אותה סיסמה להשלמת ההגדרה. סגירת החלון אינה משלימה התחברות. לאחר עדכון אבטחת החיבור, התחברו מחדש במכשיר והזינו קוד מאפליקציית האימות אם תתבקשו. יש לאפשר עוגיות של הפורטל ושל ממשק ה־API של Foody. במכשיר משותף השאירו את אפשרות שמירת החיבור כבויה ובחרו בהתנתקות בסיום."
+          "en": "If a second-factor screen appears, follow the authenticator and recovery instructions in [Account security](/en/help/account/security#authenticator). Password, passkey and invitation flows must complete this step before opening the workspace. If you cancel after confirming an invitation password, return to sign-in using that password to finish enrollment. Closing the dialog does not sign you in. After the browser session security update, sign in again on this device and complete Authenticator if prompted. Allow cookies for the Foody portal and API. On a shared device, leave Keep me signed in unchecked and use Sign out when finished. For a named restaurant account you can also choose [email verification](/en/help/account/security#email-verification) when offered. FoodyAdmin signs you out after 30 minutes of inactivity or 24 hours from sign-in.",
+          "fr": "Si un écran de second facteur apparaît, suivez [la procédure de sécurité du compte](/fr/help/account/security#authenticator). Les connexions par mot de passe, clé d’accès ou invitation doivent terminer cette étape avant d’ouvrir l’espace. Si vous annulez après avoir confirmé le mot de passe d’une invitation, revenez à la connexion avec ce mot de passe pour finir la configuration. Fermer la fenêtre ne vous connecte pas. Après la mise à jour de sécurité des sessions, reconnectez-vous sur cet appareil et saisissez le code Authenticator si le portail le demande. Autorisez les cookies du portail et de l’API Foody. Sur un appareil partagé, décochez « Rester connecté » et utilisez « Se déconnecter » en fin de session. Sur un compte restaurant personnel, vous pouvez aussi choisir [le code par e-mail](/fr/help/account/security#email-verification) lorsque ce choix apparaît. FoodyAdmin vous déconnecte après 30 minutes d’inactivité ou 24 heures depuis la connexion.",
+          "he": "אם מופיע מסך גורם נוסף, פעלו לפי [הוראות אבטחת החשבון](/he/help/account/security#authenticator). כניסה בסיסמה, במפתח גישה או בהזמנה מחייבת השלמת שלב זה לפני פתיחת סביבת העבודה. אם ביטלתם לאחר אישור סיסמה בהזמנה, חזרו להתחברות עם אותה סיסמה להשלמת ההגדרה. סגירת החלון אינה משלימה התחברות. לאחר עדכון אבטחת החיבור, התחברו מחדש במכשיר והזינו קוד מאפליקציית האימות אם תתבקשו. יש לאפשר עוגיות של הפורטל ושל ממשק ה־API של Foody. במכשיר משותף השאירו את אפשרות שמירת החיבור כבויה ובחרו בהתנתקות בסיום. בחשבון אישי של המסעדה אפשר גם לבחור [קוד בדוא״ל](/he/help/account/security#email-verification) כאשר האפשרות מופיעה. FoodyAdmin מנתק את החשבון לאחר 30 דקות ללא פעולה או 24 שעות מהכניסה."
         }
       },
       {
@@ -160,7 +160,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": true,
-    "procedureUpdatedAt": "2026-11-28"
+    "procedureUpdatedAt": "2026-11-29"
   },
   {
     "id": "account-security",
@@ -181,7 +181,10 @@
         "src/app/[restaurantId]/settings/security/**",
         "src/components/settings/*Passkey*",
         "src/components/MFA*.tsx",
-        "src/lib/mfa*.ts"
+        "src/lib/mfa*.ts",
+        "src/lib/use-idle-timeout.ts",
+        "src/components/IdleModal.tsx",
+        "src/lib/portal-session.ts"
       ],
       "foodyserver": [
         "internal/auth/webauthn*",
@@ -190,7 +193,12 @@
         "internal/common/auth_security.go",
         "internal/crypto/keyring.go",
         "migrations/329_auth_security.sql",
-        "config/auth_security_file.go"
+        "config/auth_security_file.go",
+        "internal/auth/email_mfa.go",
+        "internal/auth/portal_session.go",
+        "internal/websocket/handler.go",
+        "migrations/358_staff_email_mfa.sql",
+        "migrations/359_admin_portal_sessions.sql"
       ],
       "foodypos": [
         "lib/features/auth/presentation/mfa_dialog.dart"
@@ -244,9 +252,9 @@
           "he": "שימוש באפליקציית אימות"
         },
         "instructions": {
-          "en": "When Foody has enabled this protection for your environment, owners, managers and accounts with administration or fiscal permissions must verify a second factor. Sign in with your password or passkey. On first use in FoodyAdmin or FoodyPOS, open your authenticator app on your phone, choose to add an account, and scan the QR code. In FoodyAdmin you can also choose “Enter the setup key manually”, for example if you are signing in on the same phone. If your screen only shows a setup key, enter it in the app. Enter the six-digit code shown for FoodyPOS, then save the ten recovery codes privately before continuing. On later sign-ins, use the existing entry in your app. Each recovery code works once. Never send setup keys or codes to support. The setup prompt expires after five minutes. After five refused factors, wait 15 minutes and restart sign-in. Wait for a new app code if one was already used. Cashiers without these responsibilities keep their existing sign-in. An existing session may require sign-in again when this protection is activated or permissions change; protected sessions last at most 12 hours.",
-          "fr": "Lorsque Foody a activé cette protection dans votre environnement, les propriétaires, responsables et comptes disposant de permissions d’administration ou fiscales doivent confirmer un second facteur. Connectez-vous avec votre mot de passe ou votre clé d’accès. À la première connexion sur FoodyAdmin ou FoodyPOS, ouvrez votre application d’authentification sur votre téléphone, choisissez d’ajouter un compte et scannez le QR code. Sur FoodyAdmin, vous pouvez aussi choisir « Saisir la clé de configuration manuellement », par exemple si vous vous connectez depuis le même téléphone. Si votre écran affiche uniquement une clé, saisissez-la dans l’application. Entrez le code à six chiffres affiché pour FoodyPOS, puis conservez les dix codes de secours en privé avant de continuer. Aux connexions suivantes, utilisez le compte déjà enregistré dans votre application. Chaque code de secours sert une seule fois. Ne transmettez jamais ces clés ou codes au support. La demande expire après cinq minutes. Après cinq codes refusés, attendez 15 minutes puis recommencez la connexion. Attendez un nouveau code de l’application si le précédent a déjà servi. Les caissiers sans ces responsabilités conservent leur connexion habituelle. Une activation ou un changement de permissions peut imposer une nouvelle connexion ; les sessions protégées durent au plus 12 heures.",
-          "he": "כאשר Foody הפעילה את ההגנה בסביבה שלכם, בעלים, מנהלים ובעלי הרשאות ניהול או מס נדרשים לאמת גורם נוסף. התחברו עם סיסמה או מפתח גישה. בכניסה הראשונה ל־FoodyAdmin או ל־FoodyPOS, פתחו את אפליקציית האימות בטלפון, בחרו באפשרות להוספת חשבון וסרקו את קוד ה־QR. ב־FoodyAdmin אפשר גם לבחור באפשרות ״הזנה ידנית של מפתח ההגדרה״, למשל כשמתחברים מאותו טלפון. אם במסך מוצג רק מפתח הגדרה, הזינו אותו באפליקציה. הזינו את הקוד בן שש הספרות שמופיע עבור FoodyPOS ושמרו את עשרת קודי הגיבוי במקום פרטי לפני ההמשך. בכניסות הבאות השתמשו בחשבון שכבר רשום באפליקציה. כל קוד גיבוי תקף פעם אחת. אין לשלוח מפתחות או קודים לתמיכה. הבקשה פגה אחרי חמש דקות. לאחר חמישה קודים שנדחו המתינו 15 דקות והתחילו מחדש. אם קוד כבר שימש, המתינו לקוד חדש באפליקציה. קופאים ללא אחריות זו ממשיכים להתחבר כרגיל. הפעלה או שינוי הרשאות עשויים לחייב התחברות מחדש; חיבור מוגן תקף עד 12 שעות."
+          "en": "When Foody has enabled this protection for your environment, owners, managers and accounts with administration or fiscal permissions must verify a second factor. Sign in with your password or passkey. On first use in FoodyAdmin or FoodyPOS, open your authenticator app on your phone, choose to add an account, and scan the QR code. In FoodyAdmin you can also choose “Enter the setup key manually”, for example if you are signing in on the same phone. If your screen only shows a setup key, enter it in the app. Enter the six-digit code shown for FoodyPOS, then save the ten recovery codes privately before continuing. On later sign-ins, use the existing entry in your app. Each recovery code works once. Never send setup keys or codes to support. The setup prompt expires after five minutes. After five refused factors, wait 15 minutes and restart sign-in. Wait for a new app code if one was already used. Cashiers without these responsibilities keep their existing sign-in.",
+          "fr": "Lorsque Foody a activé cette protection dans votre environnement, les propriétaires, responsables et comptes disposant de permissions d’administration ou fiscales doivent confirmer un second facteur. Connectez-vous avec votre mot de passe ou votre clé d’accès. À la première connexion sur FoodyAdmin ou FoodyPOS, ouvrez votre application d’authentification sur votre téléphone, choisissez d’ajouter un compte et scannez le QR code. Sur FoodyAdmin, vous pouvez aussi choisir « Saisir la clé de configuration manuellement », par exemple si vous vous connectez depuis le même téléphone. Si votre écran affiche uniquement une clé, saisissez-la dans l’application. Entrez le code à six chiffres affiché pour FoodyPOS, puis conservez les dix codes de secours en privé avant de continuer. Aux connexions suivantes, utilisez le compte déjà enregistré dans votre application. Chaque code de secours sert une seule fois. Ne transmettez jamais ces clés ou codes au support. La demande expire après cinq minutes. Après cinq codes refusés, attendez 15 minutes puis recommencez la connexion. Attendez un nouveau code de l’application si le précédent a déjà servi. Les caissiers sans ces responsabilités conservent leur connexion habituelle.",
+          "he": "כאשר Foody הפעילה את ההגנה בסביבה שלכם, בעלים, מנהלים ובעלי הרשאות ניהול או מס נדרשים לאמת גורם נוסף. התחברו עם סיסמה או מפתח גישה. בכניסה הראשונה ל־FoodyAdmin או ל־FoodyPOS, פתחו את אפליקציית האימות בטלפון, בחרו באפשרות להוספת חשבון וסרקו את קוד ה־QR. ב־FoodyAdmin אפשר גם לבחור באפשרות ״הזנה ידנית של מפתח ההגדרה״, למשל כשמתחברים מאותו טלפון. אם במסך מוצג רק מפתח הגדרה, הזינו אותו באפליקציה. הזינו את הקוד בן שש הספרות שמופיע עבור FoodyPOS ושמרו את עשרת קודי הגיבוי במקום פרטי לפני ההמשך. בכניסות הבאות השתמשו בחשבון שכבר רשום באפליקציה. כל קוד גיבוי תקף פעם אחת. אין לשלוח מפתחות או קודים לתמיכה. הבקשה פגה אחרי חמש דקות. לאחר חמישה קודים שנדחו המתינו 15 דקות והתחילו מחדש. אם קוד כבר שימש, המתינו לקוד חדש באפליקציה. קופאים ללא אחריות זו ממשיכים להתחבר כרגיל."
         }
       },
       {
@@ -260,6 +268,32 @@
           "en": "If the authenticator is lost, sign in with a recovery code, then within five minutes open Admin → Settings → Security → Authenticator app. Enter your current password and choose Replace my authenticator. Configure the new app, confirm its code and save the new recovery codes. Confirmation revokes the old authenticator, old recovery codes and other sessions; cancellation before confirmation leaves the old app active. If every factor is lost, contact your authorized Foody administrator for verified account recovery. A password reset alone does not remove the second factor. This section is usable only after activation; an unavailable message means the current session cannot manage an authenticator.",
           "fr": "Si l’application est perdue, connectez-vous avec un code de secours puis, dans les cinq minutes, ouvrez Admin → Paramètres → Sécurité → Application d’authentification. Saisissez votre mot de passe actuel et choisissez Remplacer mon application. Configurez la nouvelle application, confirmez son code et gardez les nouveaux codes de secours. La confirmation révoque l’ancienne application, les anciens codes et les autres sessions ; une annulation avant confirmation conserve l’ancienne application. Si tous les facteurs sont perdus, contactez l’administrateur Foody habilité pour une récupération avec contrôle d’identité. Réinitialiser le mot de passe ne supprime pas le second facteur. Cette section est utilisable après activation ; un message d’indisponibilité signifie que la session ne permet pas de gérer l’application.",
           "he": "אם האפליקציה אבדה, התחברו באמצעות קוד גיבוי ובתוך חמש דקות פתחו ניהול → הגדרות → אבטחה → אפליקציית אימות. הזינו את הסיסמה הנוכחית ובחרו החלפת אפליקציית האימות. הגדירו אפליקציה חדשה, אשרו קוד ושמרו את קודי הגיבוי החדשים. האישור מבטל את האפליקציה הישנה, את הקודים הישנים ואת יתר החיבורים; ביטול לפני האישור משאיר את האפליקציה הישנה פעילה. אם אבדו כל אמצעי האימות, פנו למנהל Foody מורשה לשחזור לאחר בדיקת זהות. איפוס סיסמה אינו מסיר את הגורם הנוסף. הסעיף זמין לאחר הפעלה; הודעת אי־זמינות מציינת שלא ניתן לנהל אפליקציה בחיבור הנוכחי."
+        }
+      },
+      {
+        "id": "email-verification",
+        "title": {
+          "en": "Choose an email code",
+          "fr": "Choisir un code par e-mail",
+          "he": "בחירת קוד בדוא״ל"
+        },
+        "instructions": {
+          "en": "Use your own Foody account with a working email address that only you control. On first setup, select “Use a code by email” to receive a six-digit code. For optional protection, select “Enable two-step verification for my account” when signing in with a password. Enter the latest code within five minutes of starting the request. You can request a new code after one minute. If you already use an authenticator, sign in with it, then open Settings → Security within five minutes. Choose “Add email verification”, enter your current password and confirm the email code. Next time you can choose either method. Fiscal access and Foody Backoffice require the authenticator app.",
+          "fr": "Utilisez un compte Foody personnel associé à une adresse réelle dont vous êtes le seul utilisateur. À la première configuration, choisissez « Recevoir un code par e-mail ». Si la protection est facultative pour votre compte, cochez « Activer la double authentification pour mon compte » à la connexion par mot de passe. Saisissez le dernier code à six chiffres dans les cinq minutes suivant le début de la demande. Vous pouvez en demander un nouveau après une minute. Si vous utilisez déjà une application, connectez-vous avec elle puis, dans les cinq minutes, ouvrez Paramètres → Sécurité. Choisissez « Ajouter la vérification par e-mail », saisissez votre mot de passe actuel et confirmez le code reçu. Vous aurez ensuite le choix entre les deux méthodes. Les accès fiscaux et Foody Backoffice nécessitent l’application d’authentification.",
+          "he": "השתמשו בחשבון Foody אישי עם כתובת דוא״ל פעילה שרק לכם יש גישה אליה. בהגדרה הראשונה בחרו ״קבלת קוד בדוא״ל״. אם האימות הוא לבחירתכם, סמנו ״הפעלת אימות דו־שלבי לחשבון שלי״ בכניסה עם סיסמה. הזינו את הקוד האחרון בן שש הספרות בתוך חמש דקות מתחילת הבקשה. אפשר לבקש קוד חדש לאחר דקה. אם כבר הגדרתם אפליקציית אימות, התחברו בעזרתה ופתחו הגדרות ← אבטחה בתוך חמש דקות. בחרו ״הוספת אימות בדוא״ל״, הזינו את הסיסמה ואשרו את הקוד שהתקבל. בכניסה הבאה תוכלו לבחור בין שתי השיטות. לגישה לשירותי המס ול־Foody Backoffice נדרשת אפליקציית אימות."
+        }
+      },
+      {
+        "id": "admin-session",
+        "title": {
+          "en": "Stay signed in during a shift",
+          "fr": "Rester connecté pendant un service",
+          "he": "שמירה על החיבור במהלך משמרת"
+        },
+        "instructions": {
+          "en": "A FoodyAdmin session lasts up to 24 hours from sign-in. After 29 minutes without interaction a warning appears. Select “I’m here!” to continue. At 30 minutes of inactivity FoodyAdmin signs you out, including on a shared computer or after it wakes from sleep. Refreshing the page or receiving new orders in the background does not extend these limits. After either deadline, sign in again and verify your second factor if your account uses it. Protected FoodyPOS and Foody Backoffice sessions last up to 12 hours.",
+          "fr": "Une session FoodyAdmin dure au maximum 24 heures à partir de la connexion. Après 29 minutes sans interaction, un avertissement apparaît. Choisissez « Je suis là ! » pour continuer. Après 30 minutes d’inactivité, FoodyAdmin vous déconnecte, y compris sur un poste partagé ou à la sortie de veille. Une actualisation de la page ou une commande reçue en arrière-plan ne prolonge pas ces délais. À la première des deux échéances, reconnectez-vous et confirmez le second facteur si votre compte en utilise un. Les sessions protégées de FoodyPOS et de Foody Backoffice durent au maximum 12 heures.",
+          "he": "משך החיבור ב־FoodyAdmin הוא עד 24 שעות מרגע הכניסה. לאחר 29 דקות ללא פעולה תופיע התראה. בחרו ״אני כאן!״ כדי להמשיך. לאחר 30 דקות ללא פעולה תנותקו, גם במחשב משותף או לאחר חזרה ממצב שינה. רענון הדף וקבלת הזמנות ברקע אינם מאריכים את הזמנים. כאשר מגיעים לאחד משני המועדים, התחברו מחדש ואשרו את הגורם הנוסף אם הוגדר בחשבון. משך החיבור המאומת ב־FoodyPOS וב־Foody Backoffice הוא עד 12 שעות."
         }
       }
     ],
