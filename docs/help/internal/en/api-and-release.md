@@ -308,6 +308,8 @@ POST /api/v1/orders accepts the optional staff-only boolean production_plan. Omi
 
 Local preparation: apply migration 289 and deploy the compatible API before POS. Receipt capabilities advertise device_receipts_version=1; updated clients send receipt_on_request=true for ordinary single/batch settlements. Payment uses its existing journals without an additional automatic receipt. Staff POST /restaurants/:id/printing/spooler/receipts requires orders.manage and identical restaurant context. It binds request_id, spooler_id, paid order_ids, assigned printer_ids and locale to one immutable request; an exact replay returns the original jobs and a changed intent returns 409. Integrated-terminal ownership proof remains required. The status GET is read-only and sends no document. Older clients and financial shares retain their contracts; kitchen dispatch remains separate. Synthetic tests do not certify physical installation or production delivery. Validate development before approved promotion of the same artifact.
 
+The transaction_receipts capability advertises receipts from transaction history. The API checks restaurant access and payment permissions before returning a PNG. For paper, the register submits the selected transaction and one stable request ID for its destinations. Retrying the request returns the existing jobs.
+
 <span id="terminal-fleet-declarations" />
 
 ## Global terminal declarations
