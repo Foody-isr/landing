@@ -10691,10 +10691,10 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "8a36a8a41b5b5262b9be921edb8b204a4bba2ca6",
+      "sourceCommit": "3aea6242aff265f53c3320afd0728b7ee317542f",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "65054f2311a1331e7b85bb893c91715bdf8fd6015f75a3616c8feb3d36535149",
-      "workingTreeHasChanges": true,
+      "sourceSnapshot": "68939c0b35b04a0a58f61bb9b41e70e970510f2e80124b26d5d6d104d1d3bb82",
+      "workingTreeHasChanges": false,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
           "sha256": "33cf30b683837b76977ed47c14d5d91ccb1b34bd60e9f62d124b8cc1079231aa",
@@ -11792,7 +11792,7 @@
           ]
         },
         "internal/common/pos_card_collection.go": {
-          "sha256": "98cee821bb016b094dc29faca25c3567d16ef54172629d5c9fcb19797d26b797",
+          "sha256": "9ba1b2c236ebe7a59edd15d4157ab3a103ccfa9edb9273468711414d962e0b6d",
           "features": [
             "pos-payments",
             "platform-api"
@@ -14438,7 +14438,7 @@
           ]
         },
         "internal/orders/financial_check_payment.go": {
-          "sha256": "eb92eea62c14f999836209a17b9db98c4a4533670fb8416b2d78477006620f27",
+          "sha256": "c1304397015e3d24fdd53188d2ca9f2c7103f6e20ae1a51e6cf8057a9f1987d8",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -14572,7 +14572,7 @@
           ]
         },
         "internal/orders/full_service_handler.go": {
-          "sha256": "47032a788a58559ba1b092d53beb5110335ddc057e6dcd0d234bd76e7252c151",
+          "sha256": "d748b2eb7d37d87575bbce0a3457b93d3a4546623c160591afe15fd88039ea23",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -14583,7 +14583,7 @@
           ]
         },
         "internal/orders/handler.go": {
-          "sha256": "5b5e39c250b0824ec8a0a85c9b69cee92355b8d919a15c9e57770fa9f95f14ca",
+          "sha256": "83c06f4d1084f89acfb7fe7e89015697665ee2c8d9628ce63dca96e616a3a28c",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -15180,7 +15180,7 @@
           ]
         },
         "internal/orders/pos_card_collection.go": {
-          "sha256": "f08961b8e613196e48783d77ccb8db4e390b480f232281c57408f7f0acee2deb",
+          "sha256": "bb8ab8482fce29f8cb8ad1ea6143fe3ebb04533e8e34723f37ae6236c3899705",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -15191,13 +15191,19 @@
           ]
         },
         "internal/orders/pos_card_collection_handler.go": {
-          "sha256": "0c8332c54b8b4a4f2c1300a57aa866af0cfc43d4246bb166c8ad7d436d8aa8bb",
+          "sha256": "2807e90d12a2a7a2af4b8392f3f64659795b4a22c739ac6998a13f6b3fba9ba5",
           "features": [
             "orders-managing-orders",
             "order-types",
             "pos-order-entry",
             "fulfillment-policy",
             "pos-payments",
+            "platform-api"
+          ]
+        },
+        "internal/orders/pos_card_refund_evidence.go": {
+          "sha256": "13e2ff5e348f64d22c168da57e2d985bb2fbc6f0429cb39f270067b3a3795af1",
+          "features": [
             "platform-api"
           ]
         },
@@ -15310,7 +15316,7 @@
           ]
         },
         "internal/orders/service.go": {
-          "sha256": "65c85a0473c5b78e7be76b7400688e2d09ce52c9a1f580547fdd3330926e6523",
+          "sha256": "e6020e865d37ad1776ca7cd557d7397d840dbfe4abd3ff3c9be2763570bfdcd3",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -17067,7 +17073,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "ec98d2fc0d3ffb49b0d57c7f869e27b28027591edb0277bd93bbcd4187c30061",
+          "sha256": "be3bc0c149712def6a9ee288aba6ee9ec9be90cb9a4199e03d5f60073ffabc26",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -17839,6 +17845,12 @@
           "sha256": "ae80f369876197fb49cc0261a8b7e3adc687b82885d0f7498be463dab6fd7690",
           "features": [
             "account-security"
+          ]
+        },
+        "migrations/363_pos_card_refund_evidence.sql": {
+          "sha256": "69424881a22ae7fe769f7839212d5ce391742544b49bfe92cee9fe8dac9dfc9e",
+          "features": [
+            "platform-api"
           ]
         }
       }
@@ -48572,9 +48584,9 @@
             "he": "חיבור ושחזור החיבור ל־Victa Mini ב־iPad"
           },
           "instructions": {
-            "fr": "Sur l’iPad, avec le droit de gérer les paiements, ouvrez **Plus → Paramètres → Matériel → Terminaux de paiement**. Choisissez **Ajouter un terminal** ou ouvrez la fiche du terminal enregistré et touchez **Adresse IP du terminal**. Saisissez son adresse IPv4 sur le réseau local de l’iPad.\n\nAvec le droit de gérer les paiements, ouvrez **Identifiants du terminal** dans sa fiche pour consulter le numéro de série, le DID, le numéro SHVA à dix chiffres et les règles de paiement en plusieurs fois. Foody gère ces valeurs dans le Backoffice. Conservez les zéros initiaux du numéro SHVA. Si le Mini n’a pas de numéro SHVA actif, demandez à Foody de vérifier sa fiche avant toute nouvelle opération carte.\n\nSi FoodyPOS indique qu’il ne peut pas vérifier si la caisse autorise le paiement, vérifiez sa connexion à Foody. Si le Mini affiche « paramètres demandés », consultez le suivi de la transmission du Mini dans Solde en caisse.\n\nAprès **Vérifier la passerelle Ashrait**, si le Mini actif demande ses paramètres ou une clôture, un responsable peut toucher **Ouvrir la clôture du Mini**. Dans Solde en caisse, utilisez l’action affichée sous ce Mini.\n\nSur l’iPad principal, vérifiez d’abord toute vente interrompue. Si Ashrait demande encore une clôture, un responsable qui gère les réglages et les paiements peut sélectionner **Clôturer le lot courant du Mini**. Lisez la confirmation : le Mini transmet toutes les ventes encore présentes, y compris celles de la période précédente si elles figurent toujours dans son lot. Confirmez une seule fois. Foody conserve une ligne distincte pour le nouvel envoi et la référence précédente reste à vérifier. Après la réponse OK d’Ashrait, reprenez les encaissements. En cas de coupure, utilisez **Reprendre l’enregistrement** pour rechercher le résultat. Le rapport SHVA du nouveau lot est consultable et imprimable lorsque le Mini le fournit.\n\nAprès la remise à zéro d’un Mini CST de test, ouvrez sa fiche dans Matériel et touchez Tester la connexion. Si Foody confirme que l’essai mémorisé sur cet iPad a été supprimé, le test de connexion peut reprendre. Vérifier la passerelle Ashrait affiche ensuite la réponse du Mini.\n\nLe test de connexion précise si le problème concerne le réseau local, le numéro SHVA ou les paramètres Ashrait. Suivez les [vérifications de connexion du Victa Mini](/fr/help/payments/victa-mini#connection).",
-            "en": "On the iPad, open **More → Settings → Hardware → Payment terminals** with permission to manage payments. Choose **Add a terminal**, or open the registered terminal and select **Terminal IP address**. Enter its local IPv4 address on the same network as the iPad.\n\nWith permission to manage payments, open **Terminal identifiers** in the device details to read the serial number, DID, ten-digit SHVA terminal number and installment settings. Foody manages these values in Backoffice. Keep leading zeros in the SHVA number. If the Mini has no active SHVA assignment, ask Foody to check its fleet record before starting a new card operation.\n\nIf FoodyPOS cannot check whether the register allows the payment, check its connection to Foody. If the Mini reports that parameters are required, open its transmission in Cash balance.\n\nAfter **Check Ashrait gateway**, if the active Mini requests parameters or settlement, a manager can choose **Open Mini closing** to reach Cash balance. Use the action on that Mini’s row.\n\nOn the main iPad, check any interrupted card payment first. If Ashrait still requires an end of day, a manager with settings and payment permissions can choose **Close the Mini’s current batch**. Review the confirmation. The Mini sends all sales still in its batch, including earlier sales if they remain. Confirm once. Foody records a separate transmission and keeps the earlier one under review. Resume payments when Ashrait returns OK. If the connection drops, use **Resume recording** to check the result. You can view and print the new SHVA report when the Mini supplies it.\n\nAfter a CST test register is reset, open its Mini in Hardware and tap Test connection. When Foody confirms that the exact attempt stored on this iPad was removed, the connection test can proceed. Check Ashrait gateway then shows the Mini’s response.\n\nThe connection test identifies problems with the local network, the SHVA number or the Ashrait parameters. Follow the [Victa Mini connection checks](/en/help/payments/victa-mini#connection).",
-            "he": "ב־iPad עם הרשאה לניהול תשלומים, פתחו **עוד ← הגדרות ← חומרה ← מסופי תשלום**. בחרו בהוספת מסוף או פתחו מסוף רשום ובחרו בכתובת ה־IP. הזינו את כתובת ה־IPv4 שלו ברשת המקומית המשותפת עם ה־iPad.\n\nבעלי הרשאה לניהול תשלומים יכולים לפתוח **מזהי המסוף** בכרטיס המכשיר ולראות את המספר הסידורי, ה־DID, מספר מסוף שב״א בן עשר ספרות והגדרות הפריסה לתשלומים. Foody מנהלת את הערכים ב־Backoffice. יש לשמור על אפסים בתחילת מספר המסוף. אם אין למיני מספר שב״א פעיל, בקשו מ־Foody לבדוק את הרישום לפני פעולת כרטיס חדשה.\n\nאם FoodyPOS אינה מצליחה לבדוק האם הקופה מאפשרת את התשלום, בדקו את החיבור שלה ל־Foody. אם מסוף ה־Mini מדווח שנדרשת הורדת פרמטרים, פתחו את פרטי השידור שלו במסך יתרת הקופה.\n\nלאחר בדיקת שער אשראית, אם המיני הפעיל דורש פרמטרים או סגירת יום, מנהל יכול לבחור **פתיחת סגירת יום למסוף המיני** כדי להגיע ליתרת הקופה. המשיכו דרך השורה של המיני.\n\nבאייפד הראשי בדקו קודם כל עסקת כרטיס שנקטעה. אם אשראית עדיין דורשת סגירת יום, מנהל בעל הרשאות לניהול תשלומים והגדרות יכול לבחור **סגירת האצווה הנוכחית של המיני**. האישור מתייחס לכל העסקאות שעדיין נמצאות במסוף, כולל עסקאות מהתקופה הקודמת אם נותרו. אשרו פעם אחת. השידור החדש נרשם בנפרד והשידור הקודם נשאר לבדיקה. לאחר שמתקבל OK מאשראית אפשר לחזור לסליקה. במקרה של ניתוק, בחרו באפשרות לחידוש הרישום כדי לבדוק את התוצאה. ניתן להציג ולהדפיס את דוח שב״א של האצווה החדשה אם המסוף סיפק אותו.\n\nלאחר איפוס של קופת בדיקות CST, פתחו את ה-Mini בחומרה ובחרו בבדיקת החיבור. כאשר Foody מאשר שהניסיון השמור באייפד הזה נמחק, בדיקת החיבור יכולה להמשיך. לאחר מכן אפשר לבדוק את שער אשראית ולראות את תשובת ה-Mini.\n\nבדיקת החיבור מציגה אם הבעיה קשורה לרשת המקומית, למספר השב״א או לפרמטרים של Ashrait. עקבו אחר [בדיקות החיבור של Victa Mini](/he/help/payments/victa-mini#connection)."
+            "fr": "Sur l’iPad, avec le droit de gérer les paiements, ouvrez **Plus → Paramètres → Matériel → Terminaux de paiement**. Choisissez **Ajouter un terminal** ou ouvrez la fiche du terminal enregistré et touchez **Adresse IP du terminal**. Saisissez son adresse IPv4 sur le réseau local de l’iPad.\n\nAvec le droit de gérer les paiements, ouvrez **Identifiants du terminal** dans sa fiche pour consulter le numéro de série, le DID, le numéro SHVA à dix chiffres et les règles de paiement en plusieurs fois. Foody gère ces valeurs dans le Backoffice. Conservez les zéros initiaux du numéro SHVA. Si le Mini n’a pas de numéro SHVA actif, demandez à Foody de vérifier sa fiche avant toute nouvelle opération carte.\n\nSi FoodyPOS indique qu’il ne peut pas vérifier si la caisse autorise le paiement, vérifiez sa connexion à Foody. Si le Mini affiche « paramètres demandés », consultez le suivi de la transmission du Mini dans Solde en caisse.\n\nAprès **Vérifier la passerelle Ashrait**, si le Mini actif demande ses paramètres ou une clôture, un responsable peut toucher **Ouvrir la clôture du Mini**. Dans Solde en caisse, utilisez l’action affichée sous ce Mini.\n\nSur l’iPad principal, vérifiez d’abord toute vente interrompue. Si Ashrait demande encore une clôture, un responsable qui gère les réglages et les paiements peut sélectionner **Clôturer le lot courant du Mini**. Lisez la confirmation : le Mini transmet toutes les ventes encore présentes, y compris celles de la période précédente si elles figurent toujours dans son lot. Confirmez une seule fois. Foody conserve une ligne distincte pour le nouvel envoi et la référence précédente reste à vérifier. Après la réponse OK d’Ashrait, reprenez les encaissements. En cas de coupure, utilisez **Reprendre l’enregistrement** pour rechercher le résultat. Le rapport SHVA du nouveau lot est consultable et imprimable lorsque le Mini le fournit.\n\nAprès la remise à zéro d’un Mini CST de test, ouvrez sa fiche dans Matériel et touchez Tester la connexion. Si Foody confirme que l’essai mémorisé sur cet iPad a été supprimé, le test de connexion peut reprendre. Vérifier la passerelle Ashrait affiche ensuite la réponse du Mini.\n\nDans la fiche du Mini, lancez le test de connexion. Pour un problème de réseau local, vérifiez l’alimentation, l’adresse IP et l’autorisation Réseau local de l’iPad. Les [vérifications du Victa Mini](/fr/help/payments/victa-mini#connection) détaillent aussi les messages SHVA et Ashrait.",
+            "en": "On the iPad, open **More → Settings → Hardware → Payment terminals** with permission to manage payments. Choose **Add a terminal**, or open the registered terminal and select **Terminal IP address**. Enter its local IPv4 address on the same network as the iPad.\n\nWith permission to manage payments, open **Terminal identifiers** in the device details to read the serial number, DID, ten-digit SHVA terminal number and installment settings. Foody manages these values in Backoffice. Keep leading zeros in the SHVA number. If the Mini has no active SHVA assignment, ask Foody to check its fleet record before starting a new card operation.\n\nIf FoodyPOS cannot check whether the register allows the payment, check its connection to Foody. If the Mini reports that parameters are required, open its transmission in Cash balance.\n\nAfter **Check Ashrait gateway**, if the active Mini requests parameters or settlement, a manager can choose **Open Mini closing** to reach Cash balance. Use the action on that Mini’s row.\n\nOn the main iPad, check any interrupted card payment first. If Ashrait still requires an end of day, a manager with settings and payment permissions can choose **Close the Mini’s current batch**. Review the confirmation. The Mini sends all sales still in its batch, including earlier sales if they remain. Confirm once. Foody records a separate transmission and keeps the earlier one under review. Resume payments when Ashrait returns OK. If the connection drops, use **Resume recording** to check the result. You can view and print the new SHVA report when the Mini supplies it.\n\nAfter a CST test register is reset, open its Mini in Hardware and tap Test connection. When Foody confirms that the exact attempt stored on this iPad was removed, the connection test can proceed. Check Ashrait gateway then shows the Mini’s response.\n\nRun the connection test from the Mini’s details. For a local network error, check the terminal’s power, IP address and the iPad’s Local Network permission. The [Victa Mini connection checks](/en/help/payments/victa-mini#connection) also cover SHVA and Ashrait messages.",
+            "he": "ב־iPad עם הרשאה לניהול תשלומים, פתחו **עוד ← הגדרות ← חומרה ← מסופי תשלום**. בחרו בהוספת מסוף או פתחו מסוף רשום ובחרו בכתובת ה־IP. הזינו את כתובת ה־IPv4 שלו ברשת המקומית המשותפת עם ה־iPad.\n\nבעלי הרשאה לניהול תשלומים יכולים לפתוח **מזהי המסוף** בכרטיס המכשיר ולראות את המספר הסידורי, ה־DID, מספר מסוף שב״א בן עשר ספרות והגדרות הפריסה לתשלומים. Foody מנהלת את הערכים ב־Backoffice. יש לשמור על אפסים בתחילת מספר המסוף. אם אין למיני מספר שב״א פעיל, בקשו מ־Foody לבדוק את הרישום לפני פעולת כרטיס חדשה.\n\nאם FoodyPOS אינה מצליחה לבדוק האם הקופה מאפשרת את התשלום, בדקו את החיבור שלה ל־Foody. אם מסוף ה־Mini מדווח שנדרשת הורדת פרמטרים, פתחו את פרטי השידור שלו במסך יתרת הקופה.\n\nלאחר בדיקת שער אשראית, אם המיני הפעיל דורש פרמטרים או סגירת יום, מנהל יכול לבחור **פתיחת סגירת יום למסוף המיני** כדי להגיע ליתרת הקופה. המשיכו דרך השורה של המיני.\n\nבאייפד הראשי בדקו קודם כל עסקת כרטיס שנקטעה. אם אשראית עדיין דורשת סגירת יום, מנהל בעל הרשאות לניהול תשלומים והגדרות יכול לבחור **סגירת האצווה הנוכחית של המיני**. האישור מתייחס לכל העסקאות שעדיין נמצאות במסוף, כולל עסקאות מהתקופה הקודמת אם נותרו. אשרו פעם אחת. השידור החדש נרשם בנפרד והשידור הקודם נשאר לבדיקה. לאחר שמתקבל OK מאשראית אפשר לחזור לסליקה. במקרה של ניתוק, בחרו באפשרות לחידוש הרישום כדי לבדוק את התוצאה. ניתן להציג ולהדפיס את דוח שב״א של האצווה החדשה אם המסוף סיפק אותו.\n\nלאחר איפוס של קופת בדיקות CST, פתחו את ה-Mini בחומרה ובחרו בבדיקת החיבור. כאשר Foody מאשר שהניסיון השמור באייפד הזה נמחק, בדיקת החיבור יכולה להמשיך. לאחר מכן אפשר לבדוק את שער אשראית ולראות את תשובת ה-Mini.\n\nהפעילו בדיקת חיבור מפרטי ה־Mini. בשגיאת רשת מקומית, בדקו שהמסוף דולק, שכתובת ה־IP נכונה ושב־iPad ניתנה הרשאת רשת מקומית. ב[בדיקות החיבור של Victa Mini](/he/help/payments/victa-mini#connection) מוסברות גם הודעות שב״א ו־Ashrait."
           }
         },
         {
@@ -54890,6 +54902,7 @@
           "migrations/317_verifone_direct_card.sql",
           "internal/payment/verifone_wallet.go",
           "migrations/318_verifone_direct_wallets.sql",
+          "migrations/363_pos_card_refund_evidence.sql",
           "internal/common/terminal_fleet_maintenance.go",
           "scripts/cleanup_orders.sh"
         ],
@@ -58792,6 +58805,14 @@
         {
           "service": "foodyweb",
           "file": "app/sw.js/route.ts"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/orders/pos_card_refund_evidence.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "migrations/363_pos_card_refund_evidence.sql"
         }
       ]
     },
@@ -63696,9 +63717,9 @@
             "he": "הפעלה חוזרת של סגירת יום במיני CST שהופעלה עבורו האפשרות"
           },
           "instructions": {
-            "fr": "Sur l’iPad de caisse, ouvrez **Plus → Rapports → Clôture de journée**. Pour un Mini de test activé, le bouton **Relancer End of Day sur le Mini CST** reste affiché après une transmission confirmée ou à vérifier. Touchez-le puis confirmez pour transmettre le lot courant avec le numéro SHVA enregistré dans le Backoffice. Vous pouvez recommencer après chaque résultat, sans limite de six essais. Pendant un envoi, le bouton reste visible et attend la réponse du Mini. **Voir les essais** permet de consulter les dates, les résultats et les réponses Verifone disponibles. Chaque envoi conserve son numéro SHVA et son résultat. Si aucune clôture de caisse n’est ouverte, le bouton ouvre sa préparation. Ces actions nécessitent les permissions de gestion des paiements et des paramètres.\n\nSi FoodyPOS signale un problème de connexion, ouvrez la fiche du terminal dans Matériel, testez la connexion et suivez les [vérifications du Victa Mini](/fr/help/payments/victa-mini#connection) avant de poursuivre.",
-            "en": "On the register iPad, open **More → Reports → End of day**. For an enrolled test Mini, **Run End of Day again on the CST Mini** stays visible after a confirmed transmission or a result that needs verification. Select it and confirm to send the current batch using the SHVA number saved in Backoffice. You can send again after each result, including after six attempts. During a transmission the button stays visible while the Mini responds. Select **View attempts** for dates, results and available Verifone responses. Each attempt keeps its own SHVA number and result. When no cash closing is open, the button opens closing preparation. These actions require payment and settings management permissions.\n\nIf FoodyPOS reports a connection failure, open the terminal in Hardware, test its connection and follow the [Victa Mini connection checks](/en/help/payments/victa-mini#connection) before continuing.",
-            "he": "באייפד של הקופה פותחים **עוד ← דוחות ← סגירת יום**. במיני בדיקות שהאפשרות הופעלה עבורו, הכפתור **הפעלה חוזרת של End of Day במיני CST** נשאר גלוי גם אחרי שידור שאושר או תוצאה שדורשת בדיקה. לוחצים עליו ומאשרים כדי לשדר את האצווה הנוכחית עם מספר שב״א שנשמר בבק אופיס. אפשר לשדר שוב לאחר כל תוצאה, גם אחרי שישה ניסיונות. בזמן השידור הכפתור נשאר גלוי וממתין לתשובת המיני. בוחרים **הצגת ניסיונות** כדי לראות תאריכים, תוצאות ותשובות זמינות של וריפון. כל ניסיון שומר את מספר שב״א והתוצאה שלו. אם אין סגירת קופה פעילה, הכפתור פותח את ההכנה לסגירה. הפעולות דורשות הרשאות לניהול תשלומים ועריכת הגדרות.\n\nאם FoodyPOS מציגה שגיאת חיבור, פתחו את פרטי המסוף במסך החומרה, בדקו את החיבור ובצעו את [בדיקות החיבור של Victa Mini](/he/help/payments/victa-mini#connection) לפני שתמשיכו."
+            "fr": "Sur l’iPad de caisse, ouvrez **Plus → Rapports → Clôture de journée**. Pour un Mini de test activé, le bouton **Relancer End of Day sur le Mini CST** reste affiché après une transmission confirmée ou à vérifier. Touchez-le puis confirmez pour transmettre le lot courant avec le numéro SHVA enregistré dans le Backoffice. Vous pouvez recommencer après chaque résultat, sans limite de six essais. Pendant un envoi, le bouton reste visible et attend la réponse du Mini. **Voir les essais** permet de consulter les dates, les résultats et les réponses Verifone disponibles. Chaque envoi conserve son numéro SHVA et son résultat. Si aucune clôture de caisse n’est ouverte, le bouton ouvre sa préparation. Ces actions nécessitent les permissions de gestion des paiements et des paramètres.\n\nSi le Mini se reconnecte, attendez la fin de la reconnexion. Ouvrez sa fiche dans Matériel et testez sa connexion avant de reprendre la clôture. Retrouvez la marche à suivre pour chaque message dans les [vérifications du Victa Mini](/fr/help/payments/victa-mini#connection).",
+            "en": "On the register iPad, open **More → Reports → End of day**. For an enrolled test Mini, **Run End of Day again on the CST Mini** stays visible after a confirmed transmission or a result that needs verification. Select it and confirm to send the current batch using the SHVA number saved in Backoffice. You can send again after each result, including after six attempts. During a transmission the button stays visible while the Mini responds. Select **View attempts** for dates, results and available Verifone responses. Each attempt keeps its own SHVA number and result. When no cash closing is open, the button opens closing preparation. These actions require payment and settings management permissions.\n\nIf the Mini is reconnecting, wait for it to reconnect. Open its details in Hardware and test the connection before resuming closing. Follow the steps for the displayed message in the [Victa Mini connection checks](/en/help/payments/victa-mini#connection).",
+            "he": "באייפד של הקופה פותחים **עוד ← דוחות ← סגירת יום**. במיני בדיקות שהאפשרות הופעלה עבורו, הכפתור **הפעלה חוזרת של End of Day במיני CST** נשאר גלוי גם אחרי שידור שאושר או תוצאה שדורשת בדיקה. לוחצים עליו ומאשרים כדי לשדר את האצווה הנוכחית עם מספר שב״א שנשמר בבק אופיס. אפשר לשדר שוב לאחר כל תוצאה, גם אחרי שישה ניסיונות. בזמן השידור הכפתור נשאר גלוי וממתין לתשובת המיני. בוחרים **הצגת ניסיונות** כדי לראות תאריכים, תוצאות ותשובות זמינות של וריפון. כל ניסיון שומר את מספר שב״א והתוצאה שלו. אם אין סגירת קופה פעילה, הכפתור פותח את ההכנה לסגירה. הפעולות דורשות הרשאות לניהול תשלומים ועריכת הגדרות.\n\nאם ה־Mini מתחבר מחדש, המתינו לסיום החיבור. פתחו את פרטיו במסך החומרה ובדקו את החיבור לפני החזרה לסגירת היום. ב[בדיקות החיבור של Victa Mini](/he/help/payments/victa-mini#connection) מפורטים הצעדים לכל הודעה."
           }
         },
         {
@@ -64844,9 +64865,9 @@
             "he": "בירור תשלום Ashrait שנקטע"
           },
           "instructions": {
-            "fr": "Si la réponse du terminal est perdue, ouvrez l’addition sur la caisse d’origine avec le même terminal connecté. Choisissez Payer, Carte puis Vérifier le paiement carte. Cette action reprend la tentative existante sans débiter à nouveau. Si Foody confirme que la tentative s’est arrêtée avant l’encaissement, qu’elle a été refusée ou annulée, vous pouvez recommencer. Une autorisation correspondante est enregistrée sur l’addition d’origine. Si le terminal renvoie une réponse vide ou différente, communiquez la référence affichée à un responsable pour consulter le journal Verifone. Le résultat reste à confirmer avant un nouvel encaissement de cette addition. Une autre caisse équipée d’un autre terminal peut encaisser une autre addition.\n\nSi la passerelle bloque la demande avant l’envoi à la banque, consultez **Vérifier la passerelle Ashrait** sur la fiche du terminal actif. Après une coupure survenue pendant un paiement, utilisez **Vérifier le paiement carte** sur l’addition d’origine. Le statut de la passerelle indique si elle accepte une nouvelle demande. Le résultat de la tentative précédente se vérifie sur l’addition.\n\nAshrait conserve la dernière transaction enregistrée après un redémarrage du terminal. Reprenez le paiement de l’addition avant toute nouvelle vente ou clôture EOD sur ce terminal. Une nouvelle vente peut devenir la dernière transaction et la clôture efface les transactions enregistrées sur le terminal. Foody compare les identifiants portés par le paiement d’origine, le type, le montant et la devise. Une réponse vide ou un identifiant contradictoire laisse la tentative à vérifier.\n\nSur la version iPad compatible, si le Mini a été éteint, rallumez-le et ouvrez Plus → Paramètres → Matériel → Terminaux de paiement → le Mini enregistré. Touchez Vérifier la passerelle Ashrait. FoodyPOS se reconnecte au Mini identifié et lit son état. Quand la passerelle est prête, rouvrez l’addition. Si une carte avait déjà été présentée pour cette addition, choisissez Vérifier le paiement carte pour reprendre la tentative d’origine. Si la caisse ne joint pas le Mini, vérifiez que les deux appareils sont sur le même réseau local et que l’adresse IP enregistrée correspond à celle du terminal.\n\nSi FoodyPOS signale un problème de connexion, ouvrez la fiche du terminal dans Matériel, testez la connexion et suivez les [vérifications du Victa Mini](/fr/help/payments/victa-mini#connection) avant de poursuivre.",
-            "en": "If the terminal response is lost, open the check on the original register with the same terminal connected. Choose Pay, Card, then Review the card payment. This checks the existing attempt without starting another debit. You can start again if Foody confirms the attempt stopped before collection, was declined, or was cancelled. A matching authorization is recorded against the original check. If the terminal returns an empty or different result, give the displayed reference to a manager to check the Verifone journal. The result needs confirmation before taking another payment on this check. A separate register with a different terminal can collect a different check.\n\nIf the gateway blocks a request before it reaches the bank, select **Check Ashrait gateway** in the active terminal’s details. For a connection lost during payment, use **Review the card payment** on the original check. Gateway readiness tells you whether a new request can start. Review the earlier attempt on its check.\n\nAshrait retains the last stored transaction across a terminal restart. Review the payment on its original check before starting a new sale or running End of Day on that terminal. A new sale can become the last transaction, and End of Day clears the transactions stored on the terminal. Foody checks the identifiers on the original payment, its type, amount and currency. An empty response or conflicting identifier leaves the attempt pending review.\n\nOn a compatible iPad build, if the Mini was switched off, turn it back on and open More → Settings → Hardware → Payment terminals → the saved Mini. Tap Check Ashrait gateway. FoodyPOS reconnects to the verified Mini and reads its status. When the gateway is ready, return to the check. If a card was already presented for that check, use Review the card payment to recover the original attempt. If the POS cannot reach the Mini, check that both devices are on the same local network and that the saved IP matches the address on the terminal.\n\nIf FoodyPOS reports a connection failure, open the terminal in Hardware, test its connection and follow the [Victa Mini connection checks](/en/help/payments/victa-mini#connection) before continuing.",
-            "he": "אם תשובת המסוף אבדה, פתחו את החשבון בקופה המקורית כשהמסוף המקורי מחובר. בחרו תשלום, כרטיס ואז בדיקת התשלום בכרטיס. הפעולה בודקת את ניסיון התשלום הקיים בלי להתחיל חיוב נוסף. אם Foody מאשרת שהניסיון נעצר לפני הגבייה, נדחה או בוטל, אפשר להתחיל מחדש. אישור תואם נרשם בחשבון המקורי. אם המסוף מחזיר תשובה ריקה או תוצאה אחרת, מסרו למנהל את האסמכתה שמוצגת כדי לבדוק את יומן העסקאות של Verifone. יש לאשר את התוצאה לפני גבייה נוספת בחשבון הזה. קופה אחרת עם מסוף אחר יכולה לגבות חשבון אחר.\n\nאם השער עצר בקשה לפני השידור לבנק, פתחו **בדיקת שער אשראית** בכרטיס המסוף הפעיל. לאחר ניתוק במהלך תשלום, חזרו לחשבון המקורי ובדקו את ניסיון התשלום בכרטיס. מצב השער מציין אם ניתן להתחיל בקשה חדשה. את תוצאת הניסיון הקודם בודקים בחשבון.\n\nאשראית שומרת את העסקה האחרונה שנרשמה גם לאחר הפעלה מחדש של המסוף. חזרו לתשלום בחשבון המקורי לפני עסקה נוספת או שידור סוף יום באותו מסוף. עסקה חדשה יכולה להפוך לעסקה האחרונה, ושידור סוף יום מוחק את העסקאות השמורות במסוף. Foody משווה את המזהים שבתשלום המקורי, את סוג העסקה, הסכום והמטבע. תשובה ריקה או מזהים סותרים משאירים את ניסיון התשלום בבדיקה.\n\nבגרסה התואמת ל־iPad, אם מסוף ה־Mini היה כבוי, הפעילו אותו ופתחו עוד ← הגדרות ← חומרה ← מסופי תשלום ← מסוף ה־Mini השמור. בחרו בדיקת שער אשראית. הקופה מתחברת מחדש למסוף המזוהה וקוראת את מצבו. כשהשער מוכן, חזרו לחשבון. אם כבר הוצג כרטיס עבור אותו חשבון, בחרו באימות התשלום בכרטיס כדי לבדוק את הניסיון המקורי. אם אין חיבור למסוף, בדקו ששני המכשירים מחוברים לאותה רשת מקומית ושכתובת ה־IP השמורה תואמת לכתובת במסוף.\n\nאם FoodyPOS מציגה שגיאת חיבור, פתחו את פרטי המסוף במסך החומרה, בדקו את החיבור ובצעו את [בדיקות החיבור של Victa Mini](/he/help/payments/victa-mini#connection) לפני שתמשיכו."
+            "fr": "Si la réponse du terminal est perdue, ouvrez l’addition sur la caisse d’origine avec le même terminal connecté. Choisissez Payer, Carte puis Vérifier le paiement carte. Cette action reprend la tentative existante sans débiter à nouveau. Si Foody confirme que la tentative s’est arrêtée avant l’encaissement, qu’elle a été refusée ou annulée, vous pouvez recommencer. Une autorisation correspondante est enregistrée sur l’addition d’origine. Si le terminal renvoie une réponse vide ou différente, communiquez la référence affichée à un responsable pour consulter le journal Verifone. Le résultat reste à confirmer avant un nouvel encaissement de cette addition. Une autre caisse équipée d’un autre terminal peut encaisser une autre addition.\n\nSi la passerelle bloque la demande avant l’envoi à la banque, consultez **Vérifier la passerelle Ashrait** sur la fiche du terminal actif. Après une coupure survenue pendant un paiement, utilisez **Vérifier le paiement carte** sur l’addition d’origine. Le statut de la passerelle indique si elle accepte une nouvelle demande. Le résultat de la tentative précédente se vérifie sur l’addition.\n\nAshrait conserve la dernière transaction enregistrée après un redémarrage du terminal. Reprenez le paiement de l’addition avant toute nouvelle vente ou clôture EOD sur ce terminal. Une nouvelle vente peut devenir la dernière transaction et la clôture efface les transactions enregistrées sur le terminal. Foody compare les identifiants portés par le paiement d’origine, le type, le montant et la devise. Une réponse vide ou un identifiant contradictoire laisse la tentative à vérifier.\n\nSur la version iPad compatible, si le Mini a été éteint, rallumez-le et ouvrez Plus → Paramètres → Matériel → Terminaux de paiement → le Mini enregistré. Touchez Vérifier la passerelle Ashrait. FoodyPOS se reconnecte au Mini identifié et lit son état. Quand la passerelle est prête, rouvrez l’addition. Si une carte avait déjà été présentée pour cette addition, choisissez Vérifier le paiement carte pour reprendre la tentative d’origine. Si la caisse ne joint pas le Mini, vérifiez que les deux appareils sont sur le même réseau local et que l’adresse IP enregistrée correspond à celle du terminal.\n\nSi la connexion échoue, ouvrez la fiche du Mini dans Matériel et suivez les [vérifications du Victa Mini](/fr/help/payments/victa-mini#connection). Une fois la connexion rétablie, revenez à l’addition d’origine pour vérifier le paiement.",
+            "en": "If the terminal response is lost, open the check on the original register with the same terminal connected. Choose Pay, Card, then Review the card payment. This checks the existing attempt without starting another debit. You can start again if Foody confirms the attempt stopped before collection, was declined, or was cancelled. A matching authorization is recorded against the original check. If the terminal returns an empty or different result, give the displayed reference to a manager to check the Verifone journal. The result needs confirmation before taking another payment on this check. A separate register with a different terminal can collect a different check.\n\nIf the gateway blocks a request before it reaches the bank, select **Check Ashrait gateway** in the active terminal’s details. For a connection lost during payment, use **Review the card payment** on the original check. Gateway readiness tells you whether a new request can start. Review the earlier attempt on its check.\n\nAshrait retains the last stored transaction across a terminal restart. Review the payment on its original check before starting a new sale or running End of Day on that terminal. A new sale can become the last transaction, and End of Day clears the transactions stored on the terminal. Foody checks the identifiers on the original payment, its type, amount and currency. An empty response or conflicting identifier leaves the attempt pending review.\n\nOn a compatible iPad build, if the Mini was switched off, turn it back on and open More → Settings → Hardware → Payment terminals → the saved Mini. Tap Check Ashrait gateway. FoodyPOS reconnects to the verified Mini and reads its status. When the gateway is ready, return to the check. If a card was already presented for that check, use Review the card payment to recover the original attempt. If the POS cannot reach the Mini, check that both devices are on the same local network and that the saved IP matches the address on the terminal.\n\nIf the connection fails, open the Mini’s details in Hardware and follow the [Victa Mini connection checks](/en/help/payments/victa-mini#connection). Once the connection is restored, return to the original check to review the payment.",
+            "he": "אם תשובת המסוף אבדה, פתחו את החשבון בקופה המקורית כשהמסוף המקורי מחובר. בחרו תשלום, כרטיס ואז בדיקת התשלום בכרטיס. הפעולה בודקת את ניסיון התשלום הקיים בלי להתחיל חיוב נוסף. אם Foody מאשרת שהניסיון נעצר לפני הגבייה, נדחה או בוטל, אפשר להתחיל מחדש. אישור תואם נרשם בחשבון המקורי. אם המסוף מחזיר תשובה ריקה או תוצאה אחרת, מסרו למנהל את האסמכתה שמוצגת כדי לבדוק את יומן העסקאות של Verifone. יש לאשר את התוצאה לפני גבייה נוספת בחשבון הזה. קופה אחרת עם מסוף אחר יכולה לגבות חשבון אחר.\n\nאם השער עצר בקשה לפני השידור לבנק, פתחו **בדיקת שער אשראית** בכרטיס המסוף הפעיל. לאחר ניתוק במהלך תשלום, חזרו לחשבון המקורי ובדקו את ניסיון התשלום בכרטיס. מצב השער מציין אם ניתן להתחיל בקשה חדשה. את תוצאת הניסיון הקודם בודקים בחשבון.\n\nאשראית שומרת את העסקה האחרונה שנרשמה גם לאחר הפעלה מחדש של המסוף. חזרו לתשלום בחשבון המקורי לפני עסקה נוספת או שידור סוף יום באותו מסוף. עסקה חדשה יכולה להפוך לעסקה האחרונה, ושידור סוף יום מוחק את העסקאות השמורות במסוף. Foody משווה את המזהים שבתשלום המקורי, את סוג העסקה, הסכום והמטבע. תשובה ריקה או מזהים סותרים משאירים את ניסיון התשלום בבדיקה.\n\nבגרסה התואמת ל־iPad, אם מסוף ה־Mini היה כבוי, הפעילו אותו ופתחו עוד ← הגדרות ← חומרה ← מסופי תשלום ← מסוף ה־Mini השמור. בחרו בדיקת שער אשראית. הקופה מתחברת מחדש למסוף המזוהה וקוראת את מצבו. כשהשער מוכן, חזרו לחשבון. אם כבר הוצג כרטיס עבור אותו חשבון, בחרו באימות התשלום בכרטיס כדי לבדוק את הניסיון המקורי. אם אין חיבור למסוף, בדקו ששני המכשירים מחוברים לאותה רשת מקומית ושכתובת ה־IP השמורה תואמת לכתובת במסוף.\n\nאם החיבור נכשל, פתחו את פרטי ה־Mini במסך החומרה ובצעו את [בדיקות החיבור של Victa Mini](/he/help/payments/victa-mini#connection). לאחר חידוש החיבור חזרו לחשבון המקורי כדי לבדוק את התשלום."
           }
         },
         {
@@ -92188,8 +92209,17 @@
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
-        "account-access",
-        "account-security"
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program"
       ],
       "kind": "api-registration",
       "method": "POST",
@@ -93754,8 +93784,17 @@
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
-        "account-access",
-        "account-security"
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program"
       ],
       "kind": "api-registration",
       "method": "GET",
@@ -93770,8 +93809,17 @@
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
-        "account-access",
-        "account-security"
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program"
       ],
       "kind": "api-registration",
       "method": "POST",
@@ -93811,8 +93859,17 @@
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
-        "account-access",
-        "account-security"
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program"
       ],
       "kind": "api-registration",
       "method": "POST",
@@ -121662,7 +121719,7 @@
     "sharedRuntimeFiles": 432,
     "features": 117,
     "operations": 1125,
-    "sourceFiles": 2822,
+    "sourceFiles": 2824,
     "surfaces": 2426,
     "unclassifiedRoutes": []
   }
