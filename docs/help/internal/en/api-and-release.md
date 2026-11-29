@@ -376,11 +376,13 @@ As a Foody superadmin, load the feature catalogue and verify that the software c
 
 <span id="forget-device-inventory" />
 
-## Remove hardware from Backoffice
+## Forget a device or delete it from inventory
 
-In a compatible Backoffice build, open **Terminal fleet → All devices**. Search by restaurant or device name. On the row for the correct restaurant and device, select **Forget device** and confirm. Removed entries are hidden by default. Enable **Show forgotten devices** to review them. For payment terminals, the same action is available in **Payment terminals**.
+Open **Terminal fleet → All devices**, find the device and check its restaurant. Select **Forget device** and confirm to disconnect it and remove its assignments. Forgotten devices disappear from the active list. For a payment terminal you can also use **Payment terminals**. Finish any pending terminal operations or print jobs and resolve the dependencies shown before forgetting the device.
 
-This uses the same restaurant-scoped removal as FoodyPOS. It preserves completed business records and blocks automatic re-registration by existing connections. It does not reset bank settings. Resolve pending terminal operations and printing dependencies before trying again. Finish or cancel any prepared terminal change before removing the terminal.
+To remove its entry as well, select **Show forgotten devices** (or **Show forgotten terminals**), then **Delete from inventory** on the device’s row and confirm. This removes it from both inventory views. Past transactions, closings and their device references are preserved.
+
+To use a forgotten Mini again, choose **Register a Mini** and enter its printed serial number. Deleting it from the inventory first is optional. After deletion a new registration starts with a fresh terminal declaration.
 
 <span id="authentication-security-rollout" />
 

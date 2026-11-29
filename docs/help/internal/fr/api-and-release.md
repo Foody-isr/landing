@@ -376,11 +376,13 @@ Comme superadmin Foody, chargez le catalogue de fonctions. Vérifiez que le cata
 
 <span id="forget-device-inventory" />
 
-## Retirer du matériel depuis Backoffice
+## Oublier un appareil ou le supprimer de l’inventaire
 
-Dans une version compatible de Backoffice, ouvrez **Terminal fleet → All devices**. Recherchez le restaurant ou le nom de l’appareil. Sur la bonne ligne, choisissez **Forget device**, vérifiez le restaurant et confirmez. Les appareils retirés sont masqués par défaut. Cochez **Show forgotten devices** pour les consulter. Pour les terminaux de paiement, la même action est accessible dans **Payment terminals**.
+Ouvrez **Terminal fleet → All devices**, recherchez l’appareil et vérifiez le restaurant indiqué sur sa ligne. Cliquez sur **Forget device** et confirmez pour déconnecter l’appareil et retirer ses affectations. Il disparaît alors de la liste active. Pour un terminal de paiement, cette action est aussi disponible dans **Payment terminals**. Avant de l’oublier, terminez les opérations de paiement ou d’impression en attente et résolvez les dépendances indiquées.
 
-Le retrait est le même que dans FoodyPOS et reste limité au restaurant. L’historique des opérations terminées est conservé et les connexions existantes ne réinscrivent pas l’appareil automatiquement. Ce parcours ne réinitialise pas la configuration bancaire. Résolvez les opérations terminal et les dépendances d’impression en attente avant de réessayer. Terminez ou annulez toute modification de terminal préparée avant de retirer ce terminal.
+Pour retirer aussi sa fiche, cochez **Show forgotten devices** (ou **Show forgotten terminals**), cliquez sur **Delete from inventory** sur sa ligne, puis confirmez. La fiche disparaît des deux vues de l’inventaire. Les transactions et les clôtures passées conservent leur référence à l’appareil.
+
+Pour réutiliser un Mini oublié, cliquez sur **Register a Mini** et saisissez le numéro de série imprimé sur le terminal. Vous pouvez le réinscrire dès l’oubli. Si vous avez aussi supprimé sa fiche, sa nouvelle inscription crée une déclaration de terminal vierge.
 
 <span id="authentication-security-rollout" />
 
