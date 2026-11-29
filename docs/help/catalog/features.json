@@ -184,7 +184,8 @@
         "src/lib/mfa*.ts",
         "src/lib/use-idle-timeout.ts",
         "src/components/IdleModal.tsx",
-        "src/lib/portal-session.ts"
+        "src/lib/portal-session.ts",
+        "src/app/layout.tsx"
       ],
       "foodyserver": [
         "internal/auth/webauthn*",
@@ -491,9 +492,9 @@
           "he": "הקצאה ובדיקה"
         },
         "instructions": {
-          "en": "Assign the role from the employee profile. Verify the permitted pages and actions with that employee; menu visibility alone is not proof of authorization. The Verifone Terminal deposits screen and its batch-changing actions require payments.manage; payments.view is not enough.",
-          "fr": "Affectez le rôle depuis la fiche employé. Vérifiez les pages et actions permises avec l’employé ; un menu visible ne prouve pas l’autorisation. L’écran Dépôts du terminal Verifone et ses actions sur les lots exigent payments.manage ; payments.view ne suffit pas.",
-          "he": "הקצו את התפקיד מכרטיס העובד. בדקו עם העובד אילו מסכים ופעולות מותרים; הופעת תפריט אינה הוכחה להרשאה. מסך הפקדות מסוף Verifone והפעולות המשנות אצווה דורשים payments.manage; הרשאת payments.view לבדה אינה מספיקה."
+          "en": "Assign the role from the employee profile. Verify the permitted pages and actions with that employee; menu visibility alone is not proof of authorization. The Verifone Terminal deposits screen and its batch-changing actions require payments.manage; payments.view is not enough. Each employee can manage their own sign-in methods in Settings → Security. [Account security](/en/help/account/security#email-verification).",
+          "fr": "Affectez le rôle depuis la fiche employé. Vérifiez les pages et actions permises avec l’employé ; un menu visible ne prouve pas l’autorisation. L’écran Dépôts du terminal Verifone et ses actions sur les lots exigent payments.manage ; payments.view ne suffit pas. Chaque employé peut gérer ses propres méthodes de connexion dans Paramètres → Sécurité. [Sécurité du compte](/fr/help/account/security#email-verification).",
+          "he": "הקצו את התפקיד מכרטיס העובד. בדקו עם העובד אילו מסכים ופעולות מותרים; הופעת תפריט אינה הוכחה להרשאה. מסך הפקדות מסוף Verifone והפעולות המשנות אצווה דורשים payments.manage; הרשאת payments.view לבדה אינה מספיקה. כל עובד יכול לנהל את אמצעי ההתחברות האישיים שלו דרך הגדרות ← אבטחה. [אבטחת החשבון](/he/help/account/security#email-verification)."
         }
       },
       {
@@ -557,7 +558,7 @@
       "fr": "Nécessite la permission de gestion des rôles ; le périmètre du restaurant s’applique toujours.",
       "he": "נדרשת הרשאת ניהול תפקידים; ההרשאות תמיד תחומות למסעדה."
     },
-    "procedureUpdatedAt": "2026-11-19"
+    "procedureUpdatedAt": "2026-11-29"
   },
   {
     "id": "staff-devices-shifts",
@@ -786,16 +787,16 @@
           "he": "מנהלים שמתחברים באמצעות קוד קופה"
         },
         "instructions": {
-          "en": "When authenticator protection is enabled, a responsible account must also supply an app code or recovery code after its personal POS code. Set up the authenticator first using email and password if the POS asks you to do so. The protected PIN sign-in starts no session or shift before the factor succeeds. The limited attendance-only time clock does not grant a POS session or fiscal access. Ordinary cashier accounts keep the existing PIN flow. See [Account security](/en/help/account/security#authenticator).",
-          "fr": "Lorsque la protection est activée, un compte responsable doit aussi saisir un code de l’application ou un code de secours après son code personnel de caisse. Configurez d’abord l’application par e-mail et mot de passe si la caisse vous le demande. Cette connexion protégée ne crée ni session ni prise de service avant validation du facteur. Le pointage limité à la présence ne donne aucune session de caisse ni aucun accès fiscal. Les comptes caissiers ordinaires conservent le parcours PIN habituel. Voir [Sécurité du compte](/fr/help/account/security#authenticator).",
-          "he": "כאשר ההגנה פעילה, חשבון אחראי נדרש להזין קוד מאפליקציית האימות או קוד גיבוי לאחר קוד הקופה האישי. הגדירו תחילה את האפליקציה באמצעות דוא״ל וסיסמה אם הקופה מבקשת זאת. התחברות מוגנת זו אינה יוצרת חיבור או תחילת משמרת לפני אימות הגורם. שעון הנוכחות המוגבל אינו מעניק חיבור לקופה או גישה לשירותי מס. חשבונות קופאי רגילים ממשיכים בתהליך הקוד הרגיל. ראו [אבטחת החשבון](/he/help/account/security#authenticator)."
+          "en": "After entering your personal POS code, complete the second factor if prompted. Use the code from your authenticator or a recovery code. If you have enabled email verification on your individual restaurant account, you can choose a code sent to that address. Fiscal access requires the authenticator. For first-time setup, sign in with your email and password. Foody opens the register and starts or resumes your shift once verification succeeds. Attendance-only clock-in grants no register session. [Account security](/en/help/account/security#email-verification).",
+          "fr": "Après avoir saisi votre code personnel de caisse, confirmez le second facteur si la caisse le demande. Utilisez le code de votre application ou un code de secours. Si vous avez activé la vérification par e-mail sur votre compte restaurant individuel, vous pouvez choisir un code envoyé à cette adresse. Les accès fiscaux nécessitent l’application. Pour la première configuration, connectez-vous par e-mail et mot de passe. Foody ouvre la caisse et démarre ou reprend votre service après validation. Le pointage de présence seul ne donne aucun accès à la caisse. [Sécurité du compte](/fr/help/account/security#email-verification).",
+          "he": "לאחר הזנת הקוד האישי בקופה, השלימו את האימות הנוסף אם תתבקשו. השתמשו בקוד מאפליקציית האימות או בקוד גיבוי. אם הפעלתם אימות בדוא״ל בחשבון המסעדה האישי שלכם, אפשר לבחור בקוד שנשלח לכתובת זו. גישה לשירותי מס מחייבת אפליקציית אימות. להגדרה הראשונה התחברו בדוא״ל ובסיסמה. לאחר האימות Foody פותחת את הקופה ומתחילה או מחדשת את המשמרת. החתמת נוכחות בלבד אינה פותחת את הקופה. [אבטחת החשבון](/he/help/account/security#email-verification)."
         }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-26"
+    "procedureUpdatedAt": "2026-11-29"
   },
   {
     "id": "customers-profiles",
