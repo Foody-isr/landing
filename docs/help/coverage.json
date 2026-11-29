@@ -45,7 +45,10 @@
           "src/lib/use-idle-timeout.ts",
           "src/components/IdleModal.tsx",
           "src/lib/portal-session.ts",
-          "src/app/layout.tsx"
+          "src/app/layout.tsx",
+          "src/components/PlatformSupport.tsx",
+          "src/components/SupportPresence.tsx",
+          "src/app/[restaurantId]/layout.tsx"
         ],
         "foodyserver": [
           "internal/auth/webauthn*",
@@ -59,10 +62,17 @@
           "internal/auth/portal_session.go",
           "internal/websocket/handler.go",
           "migrations/358_staff_email_mfa.sql",
-          "migrations/359_admin_portal_sessions.sql"
+          "migrations/359_admin_portal_sessions.sql",
+          "internal/platformsupport/**",
+          "internal/auth/platform_support.go",
+          "internal/common/support_session.go",
+          "migrations/366_platform_support_sessions.sql"
         ],
         "foodypos": [
-          "lib/features/auth/presentation/mfa_dialog.dart"
+          "lib/features/auth/presentation/mfa_dialog.dart",
+          "lib/features/auth/data/platform_support_repository.dart",
+          "lib/features/auth/presentation/platform_support_page.dart",
+          "lib/features/auth/presentation/support_presence.dart"
         ]
       }
     },
