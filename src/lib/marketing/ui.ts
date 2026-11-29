@@ -65,6 +65,7 @@ export const ui = {
     resources: "מידע ושירות",
     privacy: "פרטיות",
     terms: "תנאי שימוש",
+    refunds: "ביטול מנוי, החזרות והחזרים כספיים",
     allRights: "כל הזכויות שמורות.",
     country: "נבנה לעסקים בישראל",
     footer:
@@ -116,6 +117,7 @@ export const ui = {
     resources: "Ressources",
     privacy: "Confidentialité",
     terms: "Conditions d’utilisation",
+    refunds: "Résiliation, retours et remboursements",
     allRights: "Tous droits réservés.",
     country: "Pensé pour les entreprises en Israël",
     footer:
@@ -167,6 +169,7 @@ export const ui = {
     resources: "Resources",
     privacy: "Privacy",
     terms: "Terms of service",
+    refunds: "Cancellations, returns and refunds",
     allRights: "All rights reserved.",
     country: "Built for businesses in Israel",
     footer:

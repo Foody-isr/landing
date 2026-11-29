@@ -1,6 +1,8 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
+import { ui } from '@/lib/marketing/ui';
+import { resolveLang } from '@/lib/seo';
 
 export default async function TermsPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -43,6 +45,7 @@ export default async function TermsPage({ params }: { params: Promise<{ lang: st
             <li>Payment processing fees are separate and charged per transaction by the payment provider.</li>
             <li>You may cancel your software subscription with 30 days’ notice. No refunds are provided for partial billing periods. Hardware and payment provider agreements have their own terms.</li>
           </ul>
+          <p><Link href={`/${lang}/refunds`} lang={lang} dir="auto">{ui[resolveLang(lang)].refunds}</Link></p>
 
           <h2>5. Acceptable Use</h2>
           <p>You agree not to:</p>

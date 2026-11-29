@@ -2009,3 +2009,16 @@ Revoir explicitement les configurations historiques dont la taille ne peut pas
 être déduite de la mesure. Tester aussi une étape sans choix et un article
 manuel hors carte avec supplément. Déployer l’API et sa migration avant les
 clients. Épingler la révision Landing revue avant la validation distante.
+
+## Business cancellation, returns and refunds policy (local preparation, 19 November 2026)
+
+The public subscription and offers guides link to the policy in French, Hebrew
+and English. The page applies when the accepted business offer identifies the
+policy version. Earlier contracts retain the notice in their own terms. Verify
+the three locale routes, RTL, links from Pricing, Terms and the home footer,
+and the public support email before release. Customer notices can currently be
+sent by email. An online notice form and the billing portal redesign are planned.
+Before publishing, review the commercial terms and seller details and align the
+terms of service and quotation acceptance with the intended effective scope.
+Release the translated guides and identical API support corpus together, using
+the immutable Landing documentation commit in the API contract.
