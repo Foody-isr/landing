@@ -395,3 +395,9 @@ Déployez d’abord l’API compatible avec la protection désactivée, puis Adm
 ## Limiter les documents fiscaux natifs aux essais
 
 Les reçus, factures, avoirs et exports natifs du module fiscal restent réservés aux essais hors production, à un administrateur habilité et aux restaurants de démonstration explicitement configurés. Ils sont désactivés par défaut. Les documents portent la mention TEST et suivent leurs séries de numérotation propres. Vérifiez les archives, l’intégrité, la restauration et le simulateur d’export avant toute évolution du périmètre. Le succès du simulateur ne constitue pas l’enregistrement du logiciel ; Invoice4U reste l’émetteur opérationnel tant que la mise en service fiscale n’a pas été validée.
+
+<span id="confirm-account-pos-sign-in" />
+
+## Terminer la connexion par compte à la caisse
+
+Déployez l’API avant le client POS compatible. Après la vérification du compte, POST /restaurants/:id/pos-devices/current/confirm-pin contrôle la session du membre, l’autorisation de l’appareil pour le restaurant et le PIN du même compte. Le statut 204 confirme le démarrage ou la reprise du shift avec la session existante. Testez avec un compte fictif en validant le MFA une fois, en confirmant son PIN, en répétant la requête et en vérifiant le refus du PIN d’un autre compte. L’écran partagé utilise /auth/pos/pin-login et la politique de second facteur du compte.
