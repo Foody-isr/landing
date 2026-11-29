@@ -10689,9 +10689,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "7648d6035fb214ded82fff2f2d5852371d87f788",
+      "sourceCommit": "992dc73e73cb3fe859b269ebb11d820166e6e2d3",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "1f63202d6f73bd2b76e27c9dba9826fe2e6985455fa3f4d53a4fc42ef2dfa26c",
+      "sourceSnapshot": "6a447938dfcca228af57d40f28ea386dc5d1e80379c1a6c04b01269f5198730e",
       "workingTreeHasChanges": false,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -17821,7 +17821,7 @@
             "device-kds"
           ]
         },
-        "migrations/359_web_device_pilot.sql": {
+        "migrations/365_web_device_pilot.sql": {
           "sha256": "7fc56dc2be55e98dd71c991934739e2c67a38a103117ea22ea1add91128023dd",
           "features": [
             "web-devices-pilot"
@@ -46532,7 +46532,7 @@
           "internal/webdevices/**",
           "internal/orders/device_kitchen.go",
           "internal/orders/kitchen_release.go",
-          "migrations/359_web_device_pilot.sql"
+          "migrations/365_web_device_pilot.sql"
         ],
         "foodyadmin": [
           "src/app/[restaurantId]/settings/kitchen-displays/page.tsx",
@@ -46620,10 +46620,6 @@
           "file": "internal/webdevices/service.go"
         },
         {
-          "service": "foodyserver",
-          "file": "migrations/359_web_device_pilot.sql"
-        },
-        {
           "service": "foodydevices",
           "file": "apps/kds/src/main.tsx"
         },
@@ -46650,6 +46646,10 @@
         {
           "service": "foodydevices",
           "file": "packages/device-ui/src/style.css"
+        },
+        {
+          "service": "foodyserver",
+          "file": "migrations/365_web_device_pilot.sql"
         }
       ]
     },

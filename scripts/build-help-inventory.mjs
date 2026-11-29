@@ -152,7 +152,7 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
     // Standalone web-device code and migrations implement the development
     // pilot. Shared POS/menu modules keep their existing feature coverage.
     const dedicatedWebDevice = service === 'foodydevices' || (service === 'foodyserver' &&
-      /^(?:internal\/webdevices\/|migrations\/359_web_device_pilot\.sql$)/.test(file));
+      /^(?:internal\/webdevices\/|migrations\/365_web_device_pilot\.sql$)/.test(file));
     if (dedicatedWebDevice && matched.includes('web-devices-pilot')) ids = ['web-devices-pilot'];
     // This confirmation only removes hardware from the device inventory.
     if (service === 'foodypos' && file === 'lib/features/settings/presentation/device_forget_confirmation.dart') ids = ['device-kds'];
