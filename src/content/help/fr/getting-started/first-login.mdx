@@ -29,6 +29,10 @@ Connectez-vous avec votre compte puis choisissez un restaurant autorisé. Vérif
 
 Un compte livreur accède à ses tournées affectées dans le mode livreur. Les coordonnées du client apparaissent pour l’arrêt ouvert après le départ.
 
+Le superadmin Foody se connecte avec son compte personnel et son application d’authentification. Dans Foody Admin ou FoodyPOS, il choisit le restaurant dans Assistance Foody et saisit la référence du ticket. Sur une caisse déjà autorisée, la connexion par compte est accessible depuis l’écran du PIN. Il termine la session d’assistance pour choisir un autre établissement. Après déconnexion, la caisse autorisée retrouve l’écran du PIN du personnel.
+
+Dans Foody Admin, démarrer l’intervention ouvre le tableau de bord du restaurant choisi. Utilisez le menu habituel pour ouvrir les autres rubriques. Le bandeau d’assistance indique le restaurant, le ticket et l’heure de fin. Si vous rechargez une page pendant l’intervention, vous restez dans ce restaurant.
+
 <span id="recover" />
 
 ## Récupérer l’accès
@@ -80,6 +84,8 @@ Si un écran de second facteur apparaît, suivez [la procédure de sécurité du
 ## Redéfinir un code caisse oublié
 
 Sur la version compatible de FoodyPOS, choisissez Configurer ce terminal avec email et mot de passe depuis l’écran du code. Connectez-vous avec votre propre compte et terminez le second facteur s’il est demandé. Dans Configurer cet iPad, cochez Redéfinir mon code caisse, puis autorisez l’appareil. Confirmez votre mot de passe et saisissez deux fois un nouveau code personnel de 4 à 6 chiffres. Après l’enregistrement, entrez ce nouveau code sur l’écran de connexion pour démarrer votre shift. Seul votre code dans le restaurant sélectionné est remplacé. Sans cocher cette option, Foody attend le code déjà enregistré ; essayer un nouveau nombre ne crée pas de code. Développement et production ont des données et des codes distincts. Ne partagez aucun code ni mot de passe avec le support.
+
+Sur un terminal déjà autorisé, un employé peut aussi cocher Redéfinir mon code caisse et choisir Continuer avec mon code caisse. Foody vérifie l’autorisation existante pour le restaurant avant de demander le mot de passe et le nouveau code. Si elle manque, un responsable doit d’abord autoriser le terminal.
 
 <span id="owner-password-link" />
 

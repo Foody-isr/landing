@@ -34,7 +34,9 @@ Sélectionnez une clé inutilisée dans la sécurité et confirmez sa suppressio
 
 ## Utiliser une application d’authentification
 
-Lorsque Foody a activé cette protection dans votre environnement, les propriétaires, responsables et comptes disposant de permissions d’administration ou fiscales doivent confirmer un second facteur. Connectez-vous avec votre mot de passe ou votre clé d’accès. À la première connexion sur FoodyAdmin ou FoodyPOS, ouvrez votre application d’authentification sur votre téléphone, choisissez d’ajouter un compte et scannez le QR code. Sur FoodyAdmin, vous pouvez aussi choisir « Saisir la clé de configuration manuellement », par exemple si vous vous connectez depuis le même téléphone. Si votre écran affiche uniquement une clé, saisissez-la dans l’application. Entrez le code à six chiffres affiché pour FoodyPOS, puis conservez les dix codes de secours en privé avant de continuer. Aux connexions suivantes, utilisez le compte déjà enregistré dans votre application. Chaque code de secours sert une seule fois. Ne transmettez jamais ces clés ou codes au support. La demande expire après cinq minutes. Après cinq codes refusés, attendez 15 minutes puis recommencez la connexion. Attendez un nouveau code de l’application si le précédent a déjà servi. Les caissiers sans ces responsabilités conservent leur connexion habituelle.
+Lorsque Foody a activé cette protection dans votre environnement, les propriétaires, responsables et comptes disposant de permissions d’administration ou fiscales doivent confirmer un second facteur. Connectez-vous avec votre mot de passe ou votre clé d’accès. À la première connexion sur FoodyAdmin ou FoodyPOS, ouvrez votre application d’authentification sur votre téléphone, choisissez d’ajouter un compte et scannez le QR code. Sur FoodyAdmin, vous pouvez aussi choisir « Saisir la clé de configuration manuellement », par exemple si vous vous connectez depuis le même téléphone. Si votre écran affiche uniquement une clé, saisissez-la dans l’application. Entrez le code à six chiffres affiché pour FoodyPOS, puis conservez les dix codes de secours en privé avant de continuer. Aux connexions suivantes, utilisez le compte déjà enregistré dans votre application. Chaque code de secours sert une seule fois. Ne transmettez jamais ces clés ou codes au support. La demande expire après cinq minutes. Après cinq codes refusés, attendez 15 minutes puis recommencez la connexion. Attendez un nouveau code de l’application si le précédent a déjà servi.
+
+Le propriétaire, les gérants et les personnes qui gèrent les rôles, gèrent l’équipe ou modifient les paramètres doivent fournir un second facteur. Pour les autres rôles, il est demandé si le restaurant l’impose dans Équipe → Autorisations, si une autre responsabilité l’exige ou si le membre l’a déjà activé sur son compte. Les opérations fiscales et les superadmins Foody exigent une application d’authentification.
 
 <span id="replace-authenticator" />
 
@@ -53,6 +55,14 @@ Utilisez un compte Foody personnel associé à une adresse réelle dont vous êt
 ## Rester connecté pendant un service
 
 Une session FoodyAdmin dure au maximum 24 heures à partir de la connexion. Après 29 minutes sans interaction, un avertissement apparaît. Choisissez « Je suis là ! » pour continuer. Après 30 minutes d’inactivité, FoodyAdmin vous déconnecte, y compris sur un poste partagé ou à la sortie de veille. Une actualisation de la page ou une commande reçue en arrière-plan ne prolonge pas ces délais. À la première des deux échéances, reconnectez-vous et confirmez le second facteur si votre compte en utilise un. Les sessions protégées de FoodyPOS et de Foody Backoffice durent au maximum 12 heures.
+
+<span id="restaurant-support-session" />
+
+## Reconnaître une intervention de l’assistance Foody
+
+Pendant une intervention, la mention « Assistance Foody en cours » apparaît dans l’espace de travail Foody Admin du restaurant et sur sa caisse connectée. Le superadmin peut vérifier quels terminaux acceptent les PIN du personnel, le dernier contact des appareils et les autorisations par rôle. Il peut renommer un appareil. Foody consigne l’opérateur, le restaurant, le ticket et l’appareil renommé. L’intervention prend fin à sa fermeture, à l’ouverture d’une autre intervention par le même opérateur ou après 30 minutes. Les ventes, remboursements et clôtures de caisse se font avec les comptes du personnel du restaurant.
+
+Le superadmin peut parcourir les rubriques habituelles de Foody Admin et enregistrer des modifications, par exemple corriger un article, une fiche employé ou un réglage du site. Foody consigne chaque requête autorisée avec l’opérateur, le restaurant et le ticket. Dans le bandeau, « Diagnostic des appareils » ouvre le détail des terminaux et des rôles. « Terminer l’assistance » ferme l’intervention. L’autorisation des caisses et les identifiants de paiement disposent de leurs propres parcours.
 
 ## En cas d’échec
 
