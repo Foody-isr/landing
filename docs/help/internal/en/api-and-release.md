@@ -322,6 +322,8 @@ The staff-scoped device inventory can include a payment_terminal component with 
 
 FoodyPOS displays the fleet identifiers and installment rules in read-only mode. In **Terminal fleet → Terminal settings → Installment payments**, select **Offer installments on this terminal**, enter the minimum and maximum sale in ILS and optionally the maximum number of payments allowed at checkout (2–999). Leave the count blank for terminal selection. Choose **Save**. To disable installments, clear the checkbox and save. The change takes effect when the POS reads the rules for the next sale. An active payment or closing can require reconciliation before saving a fleet change.
 
+After **Forget device**, use **Register a Mini** with the same serial. Numeric Verifone serials work with or without the printed hyphens. Registering the Mini again at its last restaurant restores its record and settings. To move it, forget it at the old restaurant, then register it at the destination and enter the banking identifiers assigned to that restaurant. Prior batches stay with the original restaurant.
+
 <span id="terminal-fleet-change-requests" />
 
 ## Prepare a terminal change

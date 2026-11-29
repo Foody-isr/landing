@@ -322,6 +322,8 @@ L’inventaire réservé au personnel peut inclure un composant payment_terminal
 
 FoodyPOS affiche les identifiants et les règles de paiement en plusieurs fois en lecture seule. Dans **Terminal fleet → Terminal settings → Installment payments**, cochez **Offer installments on this terminal**, saisissez le minimum et le maximum de la vente en ILS et, si nécessaire, le nombre maximal d’échéances autorisé à la caisse (2 à 999). Laissez ce nombre vide pour choisir les échéances sur le terminal. Cliquez sur **Save**. Pour désactiver l’offre, décochez la case et enregistrez. La caisse lit ces règles lors de la prochaine vente. Un paiement ou une clôture en cours peut nécessiter un rapprochement avant la modification de la fiche.
 
+Après **Forget device**, utilisez **Register a Mini** avec le même numéro de série, avec ou sans les tirets du format numérique Verifone. Dans son dernier restaurant, le Mini retrouve sa fiche et ses réglages. Pour changer de restaurant, oubliez-le dans le restaurant d’origine, puis enregistrez-le dans le restaurant de destination. Saisissez dans sa nouvelle fiche les identifiants bancaires prévus pour cette destination. Les anciens lots restent associés à leur restaurant.
+
 <span id="terminal-fleet-change-requests" />
 
 ## Préparer un changement de terminal
