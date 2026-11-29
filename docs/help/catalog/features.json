@@ -155,6 +155,19 @@
           "en": "In the compatible FoodyPOS version, choose Set up this terminal with email and password from the passcode screen. Sign in with your own account and complete the second factor if requested. On Configure this iPad, select Reset my POS code, then authorize the device. Confirm your password and enter a new personal 4–6-digit code twice. After saving, enter that new code on the sign-in screen to start your shift. Only your code in the selected restaurant is replaced. Without selecting this option, Foody expects the code already saved; trying a new number does not create a code. Development and production have separate data and codes. Never share codes or passwords with support.",
           "he": "בגרסה התואמת של FoodyPOS, בחרו הגדרת המסוף עם אימייל וסיסמה במסך הקוד. התחברו לחשבון האישי והשלימו גורם נוסף אם נדרש. במסך הגדרת האייפד הזה, סמנו הגדרת קוד הקופה שלי מחדש ואשרו את המכשיר. אשרו את הסיסמה והזינו פעמיים קוד אישי חדש בן 4–6 ספרות. לאחר השמירה, הזינו את הקוד החדש במסך ההתחברות כדי להתחיל משמרת. רק הקוד שלכם במסעדה שנבחרה מוחלף. בלי לסמן אפשרות זו, Foody מצפה לקוד שכבר שמור; ניסיון להזין מספר חדש אינו יוצר קוד. לסביבת הפיתוח ולסביבת הייצור נתונים וקודים נפרדים. אין לשתף קודים או סיסמאות עם התמיכה."
         }
+      },
+      {
+        "id": "owner-password-link",
+        "title": {
+          "en": "Choose a password for an existing owner account",
+          "fr": "Choisir le mot de passe d’un compte propriétaire existant",
+          "he": "בחירת סיסמה לחשבון בעלים קיים"
+        },
+        "instructions": {
+          "en": "If Foody updates your owner login email, your existing password still works. Ask Foody to send a password link to the saved address if you need to set a new password. Open the email **Foody - Reset Your Password** and select **Reset My Password** within 24 hours. Enter and confirm the new password. Complete any second-factor prompt with your own method. If you cancel verification, return to sign-in and use the new password.",
+          "fr": "Quand Foody modifie ton adresse de connexion propriétaire, ton mot de passe actuel reste valable. Pour en choisir un nouveau, demande à Foody d’envoyer le lien à l’adresse enregistrée. Ouvre le message **Foody - Reset Your Password** et clique sur **Reset My Password** dans les 24 h. Saisis et confirme ton nouveau mot de passe, puis valide le second facteur demandé avec ta propre méthode. Si tu annules cette vérification, reviens à la connexion avec le nouveau mot de passe.",
+          "he": "כאשר Foody מעדכנת את כתובת הכניסה של בעל העסק, הסיסמה הקיימת ממשיכה לפעול. לבחירת סיסמה חדשה אפשר לבקש מ־Foody לשלוח קישור לכתובת השמורה. פותחים את ההודעה **Foody - Reset Your Password** ובוחרים **Reset My Password** בתוך 24 שעות. מזינים ומאשרים את הסיסמה החדשה ומשלימים את האימות הנוסף באמצעי האישי לפי הבקשה. אם מבטלים את האימות, חוזרים למסך הכניסה ומשתמשים בסיסמה החדשה."
+        }
       }
     ],
     "audience": "public",
@@ -15867,12 +15880,25 @@
           "fr": "Après activation coordonnée, les superadministrateurs doivent confirmer l’application pour le Backoffice et pour la connexion distincte à l’environnement de développement lors d’un clonage. Account security permet un remplacement après une connexion récente et confirmation du mot de passe. Le journal exige une session superadministrateur avec MFA, une période maximale de 31 jours et au plus 1 000 entrées ; réduisez la période si demandé. La consultation est elle-même journalisée. Les données sont déchiffrées uniquement pour cet affichage autorisé ; ne les copiez pas dans le support. La conservation est d’au moins 12 mois calendaires. Les clés, sauvegardes et alertes de production doivent être configurées et testées avant de déclarer la conformité opérationnelle.",
           "he": "לאחר הפעלה מתואמת, מנהלי מערכת משלימים אימות באפליקציה בכניסה ל־Backoffice וגם בכניסה הנפרדת לסביבת פיתוח לצורך שכפול. Account security מאפשר החלפה לאחר התחברות טרייה ואישור הסיסמה. היומן דורש חיבור מנהל מערכת מאומת ב־MFA, טווח של עד 31 ימים ועד 1,000 רשומות; צמצמו את הטווח לפי הצורך. גם הצפייה מתועדת. הנתונים מפוענחים לתצוגה מורשית בלבד; אין להעתיקם לצ׳אט תמיכה. השמירה היא לפחות 12 חודשים קלנדריים. יש להגדיר ולבדוק מפתחות, גיבויים והתראות בייצור לפני הצהרה על תאימות תפעולית."
         }
+      },
+      {
+        "id": "assist-restaurant",
+        "title": {
+          "en": "Assist a restaurant with a named account",
+          "fr": "Assister un restaurant avec son compte nominatif",
+          "he": "תמיכה במסעדה באמצעות חשבון אישי"
+        },
+        "instructions": {
+          "en": "Use your own Foody superadmin credentials and authenticator. Backoffice → Restaurants opens the platform record. To work in the restaurant’s own administration screens, sign in to FoodyAdmin and choose its name if it is linked to your account. The restaurant menu includes Switch restaurant when several establishments are linked. To see the exact screen an employee sees, ask them to share their screen. Keep the owner’s password, authenticator and recovery codes private.",
+          "fr": "Connecte-toi avec ton compte superadmin Foody et ton application d’authentification. Backoffice → Restaurants ouvre la fiche gérée par Foody. Pour intervenir dans les écrans du restaurant, connecte-toi à FoodyAdmin et sélectionne son nom s’il est rattaché à ton compte. Le menu du restaurant propose Changer de restaurant si plusieurs établissements y sont rattachés. Pour voir l’écran exact d’un employé, demande-lui un partage d’écran. Le propriétaire garde son mot de passe, son application et ses codes de secours.",
+          "he": "נכנסים בחשבון מנהל־העל האישי של Foody ומשלימים אימות באפליקציה האישית. ב־Backoffice ← Restaurants פותחים את כרטיס המסעדה. לעבודה במסכי הניהול של המסעדה נכנסים ל־FoodyAdmin ובוחרים בה אם היא משויכת לחשבון. בחשבון שאליו משויכות כמה מסעדות אפשר לעבור ביניהן מתפריט המסעדה. כדי לראות בדיוק מה שמופיע אצל עובד מבקשים ממנו לשתף מסך. הסיסמה, אפליקציית האימות וקודי השחזור של בעל העסק נשארים ברשותו."
+        }
       }
     ],
     "audience": "internal",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-24"
+    "procedureUpdatedAt": "2026-11-29"
   },
   {
     "id": "backoffice-onboarding",
@@ -15892,7 +15918,8 @@
       "foodybackoffice": [
         "src/app/dashboard/restaurants/**",
         "src/app/dashboard/onboard/**",
-        "src/app/dashboard/users/**"
+        "src/app/dashboard/users/**",
+        "src/components/OwnerEmailActions.tsx"
       ],
       "foodyserver": [
         "internal/onboarding/**",
@@ -15964,12 +15991,25 @@
           "en": "For a restaurant enrolled in the versioned development catalogue, this function must be included in its offer or active trial as well as permitted by the staff role. An excluded feature is rejected by the server. Check Billing for modules and licences, then ask the owner to review an addition. Account and physical POS quotas are separate; exceeding a quota requires the corresponding licences. Historical contracts are not automatically changed.",
           "he": "במסעדה הרשומה לקטלוג עם גרסה בסביבת הפיתוח, היכולת חייבת להיות כלולה בהצעה או בניסיון הפעיל וכן מותרת לפי תפקיד העובד. יכולת מוחרגת נדחית בשרת. בחיוב אפשר לבדוק מודולים ורישיונות ולבקש מהבעלים לבחון תוספת. מכסות חשבונות ועמדות קופה נפרדות; חריגה דורשת את הרישיונות המתאימים. חוזים היסטוריים אינם משתנים אוטומטית."
         }
+      },
+      {
+        "id": "send-owner-password-link",
+        "title": {
+          "en": "Send the owner a password link",
+          "fr": "Envoyer un lien de mot de passe au propriétaire",
+          "he": "שליחת קישור לבחירת סיסמה לבעל העסק"
+        },
+        "instructions": {
+          "en": "In Backoffice open **Restaurants → the restaurant → Features & access → Owner**. Check the saved address. To edit it, enter the new owner login email and select **Save**. Select **Send link** to send a single-use password link valid for 24 hours to the saved address. You can send it again from the same card. The success message confirms acceptance by the mail service. If acceptance is unconfirmed, check the saved address and retry. If the address changed in another tab, reload the card first. For support, sign into FoodyAdmin with your own superadmin account and authenticator and select the restaurant if it is linked to your account.",
+          "fr": "Dans le Backoffice, ouvre **Restaurants → le restaurant → Features & access → Owner**. Vérifie l’adresse enregistrée. Pour la modifier, saisis la nouvelle adresse de connexion et clique sur **Save**. Clique sur **Envoyer le lien** pour envoyer à l’adresse enregistrée un lien à usage unique valable 24 h. Le même bouton permet un renvoi. Le message de succès confirme la prise en charge par le service e-mail. Si l’envoi reste incertain, vérifie l’adresse et réessaie. Si l’adresse a changé dans un autre onglet, recharge d’abord la fiche. Pour assister le restaurant, connecte-toi à FoodyAdmin avec ton propre compte superadmin et ton application d’authentification, puis sélectionne le restaurant s’il est rattaché à ton compte.",
+          "he": "במשרד האחורי פותחים **Restaurants ← המסעדה ← Features & access ← Owner** ובודקים את הכתובת השמורה. לעדכון כתובת הכניסה, מזינים כתובת חדשה ובוחרים **Save**. בוחרים **שליחת קישור** כדי לשלוח לכתובת השמורה קישור חד־פעמי לבחירת סיסמה, שתוקפו 24 שעות. אפשר לשלוח שוב מאותו כרטיס. הודעת ההצלחה מאשרת ששירות הדוא״ל קיבל את ההודעה. אם לא התקבל אישור, בודקים את הכתובת ומנסים שוב. אם הכתובת עודכנה בלשונית אחרת, קודם מרעננים את הכרטיס. לצורך תמיכה נכנסים ל־FoodyAdmin בחשבון מנהל־העל האישי ובאפליקציית האימות האישית, ובוחרים את המסעדה אם היא משויכת לחשבון."
+        }
       }
     ],
     "audience": "internal",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-15",
+    "procedureUpdatedAt": "2026-11-29",
     "description": {
       "en": "Backoffice → Management → Restaurants or Users. Open Onboard New from Restaurants.",
       "fr": "Backoffice → Management → Restaurants ou Users. Lancez Onboard New depuis Restaurants.",

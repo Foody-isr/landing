@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-access
-updatedAt: '2026-11-24'
+updatedAt: '2026-11-29'
 featureId: backoffice-access
 audience: internal
 releaseStatus: available
@@ -45,3 +45,9 @@ Vérifiez le libellé de l’API sous Foody Backoffice. Ouvrez **Management** po
 ## Application et journal de connexion
 
 Après activation coordonnée, les superadministrateurs doivent confirmer l’application pour le Backoffice et pour la connexion distincte à l’environnement de développement lors d’un clonage. Account security permet un remplacement après une connexion récente et confirmation du mot de passe. Le journal exige une session superadministrateur avec MFA, une période maximale de 31 jours et au plus 1 000 entrées ; réduisez la période si demandé. La consultation est elle-même journalisée. Les données sont déchiffrées uniquement pour cet affichage autorisé ; ne les copiez pas dans le support. La conservation est d’au moins 12 mois calendaires. Les clés, sauvegardes et alertes de production doivent être configurées et testées avant de déclarer la conformité opérationnelle.
+
+<span id="assist-restaurant" />
+
+## Assister un restaurant avec son compte nominatif
+
+Connecte-toi avec ton compte superadmin Foody et ton application d’authentification. Backoffice → Restaurants ouvre la fiche gérée par Foody. Pour intervenir dans les écrans du restaurant, connecte-toi à FoodyAdmin et sélectionne son nom s’il est rattaché à ton compte. Le menu du restaurant propose Changer de restaurant si plusieurs établissements y sont rattachés. Pour voir l’écran exact d’un employé, demande-lui un partage d’écran. Le propriétaire garde son mot de passe, son application et ses codes de secours.
