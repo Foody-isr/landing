@@ -125,7 +125,7 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
       (service === 'foodypos' && file === 'lib/services/devices/payment_terminal_identifiers.dart');
     const ashraitCSTModule = (service === 'foodyserver' && (
       /^internal\/(?:orders|common)\/ashrait_adjustment\.go$/.test(file) ||
-      file === 'internal/orders/transactions_ashrait.go'
+      file === 'internal/orders/transactions_ashrait.go' || file === 'internal/orders/pos_card_refund_evidence.go'
     )) || (service === 'foodypos' && file === 'lib/services/payments/ashrait_adjustment_repository.dart');
     // Receipt archives use the order database and shared printer transport.
     // Their contracts cover the payment details and receipt copies only.
@@ -148,6 +148,7 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
       : ashraitReceiptOwnership[`${service}:${file}`] ?? currentPOSProofOwnership[`${service}:${file}`]
         ?? focusedStockOwnership[`${service}:${file}`] ?? rescheduledDelivery ?? mobileHomeOwnership ?? ids;
     if (walletStudioModule) ids = ['customers-wallet-studio'];
+    if (service === 'foodyserver' && file === 'internal/printing/transaction_receipt.go') ids = ['payments-transactions', 'printer-profiles', 'pos-payments', 'platform-api'];
     // This confirmation only removes hardware from the device inventory.
     if (service === 'foodypos' && file === 'lib/features/settings/presentation/device_forget_confirmation.dart') ids = ['device-kds'];
     if (service === 'foodyadmin' && file === 'src/lib/combo-size.ts') ids = ['combos'];
@@ -173,6 +174,10 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
     for (const surface of found) {
       let featureIds = surface.kind === 'flutter-route' && surface.componentSources.length
         ? [...new Set(surface.componentSources.flatMap(component => selectors.filter(f => f.compiled[service]?.some(pattern => pattern.test(component))).map(f => f.id)))] : ids;
+      if (service === 'foodyserver' && surface.kind === 'api-registration'
+          && ['authHandler.ResendEmailMFA', 'authHandler.EnrollEmailMFA', 'authHandler.AdminSessionActivity'].includes(surface.handler)) {
+        featureIds = ['account-access', 'account-security'];
+      }
       if (service === 'foodypos' && surface.kind === 'flutter-route' && surface.route === 'kitchen-companion') featureIds = ['kitchen-companion'];
       if (service === 'foodypos' && surface.kind === 'flutter-route' && surface.route === 'pos-settings') featureIds = ['pos-workspace'];
       surfaces.push({ id: `${service}:${file}:${surface.kind}:${surface.line}`, service, source: file, features: featureIds, ...surface });

@@ -288,6 +288,8 @@ Sur iPad, choisissez Carte sur la commande ou l’addition financière existante
 
 Si le résultat est inconnu, conservez le POS et le terminal d’origine puis reprenez l’opération existante. Ni le temps écoulé ni un redémarrage n’autorisent un nouveau débit. Un refus ou une annulation définitive permet un nouvel essai revu. Une approbation confirmée doit être enregistrée avec sa réservation d’origine avant libération. Ce changement concerne le choix de destination, sans modifier les réglages d’impression existants ; validez le matériel, le contrôle distant du Portable et l’impression intégrée avec Verifone.
 
+Lorsque la capacité terminal_refund_evidence est active, la caisse enregistrée peut joindre les références du terminal à la confirmation du paiement. L’API vérifie la vente, le montant, le terminal et l’installation, puis chiffre les références concordantes. Une nouvelle tentative conserve la première archive. Les décisions de remboursement suivent la procédure CST du restaurant.
+
 <span id="scoped-end-of-day-report-history" />
 
 ## Lire les références des rapports POS finalisés
@@ -307,6 +309,8 @@ POST /api/v1/orders accepte le booléen staff facultatif production_plan. Son ab
 ## Déployer la demande de reçu par appareil
 
 Préparation locale : appliquer la migration 289 et déployer l’API compatible avant le POS. La capacité receipt-capabilities annonce device_receipts_version=1 ; les clients mis à jour transmettent receipt_on_request=true aux règlements ordinaires simples ou groupés. Le paiement est enregistré avec ses journaux existants, sans reçu automatique supplémentaire. Le POST staff /restaurants/:id/printing/spooler/receipts exige orders.manage et un contexte restaurant identique. Il lie request_id, spooler_id, order_ids payés, printer_ids affectés et locale à une demande immuable ; une reprise exacte retourne les travaux initiaux et une intention différente renvoie 409. La preuve d’appartenance du terminal intégré reste exigée. Le GET de statut est en lecture seule et n’envoie aucun document. Les anciens clients et les partages financiers conservent leurs contrats ; la cuisine reste séparée. Les tests synthétiques ne certifient pas l’installation physique ni une livraison en production. Valider en développement avant promotion approuvée du même artefact.
+
+La capacité transaction_receipts signale la prise en charge des reçus de l’historique. L’API authentifie le restaurant et les droits sur les paiements avant de fournir l’image PNG. Pour le papier, la caisse envoie la transaction sélectionnée et un identifiant de demande stable pour toutes ses destinations. La reprise renvoie les travaux déjà créés.
 
 <span id="terminal-fleet-declarations" />
 

@@ -1,3 +1,7 @@
+## Vérification de connexion et sessions FoodyAdmin (29 novembre 2026)
+
+Publier les guides de première connexion et de sécurité avec les versions compatibles de l’API, de FoodyAdmin et de FoodyPOS. Vérifier sur un compte restaurant personnel le choix du facteur, la réception du code à l’adresse du compte et le maintien de l’application d’authentification pour les accès fiscaux. Sur FoodyAdmin, vérifier l’avertissement après 29 minutes, la déconnexion après 30 minutes d’inactivité et la limite de 24 heures depuis la connexion. Vérifier aussi ces échéances après une mise en veille. Les guides français, hébreu et anglais et le corpus embarqué reprennent les mêmes délais.
+
 ## Tableau cuisine FoodyPOS du 27 novembre 2026
 
 Publier les procédures du tableau et du routage avec les versions compatibles de FoodyPOS, de FoodyAdmin et de l’API. Les choix explicites de routage, le rappel au Passe et les préférences visuelles concernent les sessions de caisse et les tablettes dédiées Android et iPad. Appliquer la migration 355 avec la version de l’API qui conserve la couleur de chaque supplément dans la commande. Vérifier avec une commande synthétique que la couleur et l’ordre des groupes apparaissent sur les tickets de la caisse et de la tablette dédiée. La migration 356 active la prise en charge de l’aperçu drive-thru. Activer l’aperçu sur une caisse de test et sur un seul de deux postes. Vérifier la modification d’une quantité, l’abandon du panier et le remplacement de l’aperçu par un seul ticket après l’envoi en cuisine. Les captures de vérification utilisent des commandes synthétiques. La procédure publique et le corpus d’assistance reprennent le même catalogue français, anglais et hébreu.
@@ -2018,3 +2022,7 @@ Revoir explicitement les configurations historiques dont la taille ne peut pas
 être déduite de la mesure. Tester aussi une étape sans choix et un article
 manuel hors carte avec supplément. Déployer l’API et sa migration avant les
 clients. Épingler la révision Landing revue avant la validation distante.
+
+## Références du terminal associées à une vente (29 novembre 2026)
+
+Le contrat interne de collecte décrit en français, anglais et hébreu la conservation chiffrée des références d’un paiement confirmé. La recette sur restaurant de démonstration vérifie la vente simple, le paiement d’une addition séparée et la reprise sur la même caisse. Une référence absente ou incohérente laisse le champ d’archive vide. Les opérateurs gardent le parcours de remboursement CST décrit dans le guide Transactions.

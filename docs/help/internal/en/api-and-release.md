@@ -288,6 +288,8 @@ On iPad, choose Card on the existing order or financial bill, review the payment
 
 If the result is unknown, preserve the original POS and terminal and recover the existing operation. Neither elapsed time nor restarting the app authorizes another debit. A definitive refusal or cancellation permits a new reviewed attempt. A confirmed approval must be recorded with its original reservation before it is released. This changes the destination review, not the existing receipt-printing settings; validate hardware, remote Portable operation and integrated printing with Verifone.
 
+When terminal_refund_evidence is enabled, the enrolled register can include terminal references when it confirms a card payment. The API checks the sale, amount, terminal and installation, then encrypts the matching references. Retrying retains the first archive. Refunds follow the restaurant’s CST procedure.
+
 <span id="scoped-end-of-day-report-history" />
 
 ## Read finalized POS report identities
@@ -307,6 +309,8 @@ POST /api/v1/orders accepts the optional staff-only boolean production_plan. Omi
 ## Release device-scoped receipt requests
 
 Local preparation: apply migration 289 and deploy the compatible API before POS. Receipt capabilities advertise device_receipts_version=1; updated clients send receipt_on_request=true for ordinary single/batch settlements. Payment uses its existing journals without an additional automatic receipt. Staff POST /restaurants/:id/printing/spooler/receipts requires orders.manage and identical restaurant context. It binds request_id, spooler_id, paid order_ids, assigned printer_ids and locale to one immutable request; an exact replay returns the original jobs and a changed intent returns 409. Integrated-terminal ownership proof remains required. The status GET is read-only and sends no document. Older clients and financial shares retain their contracts; kitchen dispatch remains separate. Synthetic tests do not certify physical installation or production delivery. Validate development before approved promotion of the same artifact.
+
+The transaction_receipts capability advertises receipts from transaction history. The API checks restaurant access and payment permissions before returning a PNG. For paper, the register submits the selected transaction and one stable request ID for its destinations. Retrying the request returns the existing jobs.
 
 <span id="terminal-fleet-declarations" />
 
