@@ -6470,9 +6470,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "4eec80b28e449e3ed0f9285a60da24c5d0633b03",
+      "sourceCommit": "39dcd46ab69a16f99ee338a80c57d143513dd6fe",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "4560a42cb81dcceae184547ad0b45b04400c4833f6a724b49930ae3b064cdd3d",
+      "sourceSnapshot": "683d128c2774c1bd14ca278e48e478a0a4d18be90ca4424b0c8e484632251145",
       "workingTreeHasChanges": false,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -6506,7 +6506,7 @@
           ]
         },
         "cmd/server/boot_models.go": {
-          "sha256": "95d48f34948bda5b73046d929a83c02cf0168d5c2d9efe06019615a3e617b171",
+          "sha256": "353bdffbd5f6970736c6544ae76f2d0fbca337cac928a8cc894ab2337e332a57",
           "features": [
             "staff-invitations",
             "customers-profiles",
@@ -7696,7 +7696,7 @@
           ]
         },
         "internal/common/terminal_fleet_maintenance.go": {
-          "sha256": "fb030e59bda4c3f3973aa855ae9b879fe5252e4141f5670187d76e823e3dfc6b",
+          "sha256": "80771a7423039ed4a7f6292ed3a60603b6f4ee236351c1d1bfa8a1bbabaa5127",
           "features": [
             "platform-api"
           ]
@@ -9736,7 +9736,7 @@
           ]
         },
         "internal/orders/ashrait_adjustment.go": {
-          "sha256": "5011845d10f0a9b44df155f1b9eff478e30e3f1f0713a3ebdf4434be13ca718c",
+          "sha256": "d5da9d37371cc514b2452aa6ea6d9ae8743ea6ed56cc1ef509e76330adb3d611",
           "features": [
             "platform-api"
           ]
@@ -10959,7 +10959,7 @@
           ]
         },
         "internal/orders/pos_card_collection.go": {
-          "sha256": "bb8ab8482fce29f8cb8ad1ea6143fe3ebb04533e8e34723f37ae6236c3899705",
+          "sha256": "544df38e0d08c1d5d1d6a14fcd621f8960d2b0e3a8bad50eb9eaa96999a11e09",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -11122,8 +11122,18 @@
           ]
         },
         "internal/orders/terminal_fleet_maintenance.go": {
-          "sha256": "e8db55c8417eb852a074dc97c7edf1ad4cfde7d2f645fb9d6c92a8cdf10f6171",
+          "sha256": "cfbdf62956178d08cfe0cbda526daea9e23f6f329a6e4767e641d5d747a2b2e3",
           "features": [
+            "platform-api"
+          ]
+        },
+        "internal/orders/terminal_fleet_saved_mini.go": {
+          "sha256": "628e3f9937077a81540c363e688508984715298e911808e63f15cd379ef52622",
+          "features": [
+            "orders-managing-orders",
+            "order-types",
+            "pos-order-entry",
+            "fulfillment-policy",
             "platform-api"
           ]
         },
@@ -12852,7 +12862,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "bd5ee4ee8ce353b68e26af1d114621e1b81ecdabba97b1297ede553e7d0dfdfa",
+          "sha256": "749ad61a9824d18b6171112799a10699a311b0b394379eaf5933b8484dde3c53",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -32700,6 +32710,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/orders/terminal_fleet_saved_mini.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/orders/transactions_cash.go"
         },
         {
@@ -35980,6 +35994,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/orders/terminal_fleet_saved_mini.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/orders/transactions_cash.go"
         },
         {
@@ -36841,6 +36859,10 @@
         {
           "service": "foodyserver",
           "file": "internal/orders/shared_seats.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/orders/terminal_fleet_saved_mini.go"
         },
         {
           "service": "foodyserver",
@@ -45141,6 +45163,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/orders/terminal_fleet_saved_mini.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/orders/transactions_cash.go"
         },
         {
@@ -48623,9 +48649,9 @@
             "he": "צפייה בתשלומים שאושרו"
           },
           "instructions": {
-            "en": "Open Transactions to review recorded cash, POS card and online payments. Follow [transaction history](/en/help/payments/transactions) for filters, payment origins, returns and unavailable original orders. This shared history does not retrieve all payments from Ashrait.\n\nTo issue a receipt after collection, select the sale in Transactions, then New receipt. The amount comes from the selected payment. Share receipt opens the device’s share menu.",
-            "fr": "Ouvrez Transactions pour consulter les encaissements espèces, carte en caisse et en ligne enregistrés. Suivez [l’historique des transactions](/fr/help/payments/transactions) pour les filtres, origines, retours et commandes d’origine indisponibles. Cet historique partagé ne télécharge pas tous les paiements depuis Ashrait.\n\nPour remettre un reçu après l’encaissement, sélectionnez la vente dans Transactions, puis Nouveau reçu. Le montant est celui du paiement choisi. Partager le reçu ouvre le menu de partage de l’appareil.",
-            "he": "פתחו עסקאות לצפייה בתקבולי מזומן, כרטיס בקופה ואונליין שנרשמו. ראו [היסטוריית עסקאות](/he/help/payments/transactions) לסינון, מקור, החזרים והזמנות מקוריות שאינן זמינות. ההיסטוריה המשותפת אינה מורידה את כל התשלומים מ-Ashrait.\n\nכדי להפיק קבלה לאחר הגבייה, בחרו את המכירה במסך העסקאות ואז בחרו בקבלה חדשה. הסכום הוא סכום התשלום שנבחר. שיתוף הקבלה פותח את תפריט השיתוף של המכשיר."
+            "en": "Open Transactions to review recorded cash, POS card and online payments. Follow [transaction history](/en/help/payments/transactions) for filters, payment origins, returns and unavailable original orders. This shared history does not retrieve all payments from Ashrait.\n\nTo issue a receipt after collection, select the sale in Transactions, then New receipt. The amount comes from the selected payment. Share receipt opens the device’s share menu. On a Victa Mini enrolled for CST testing, its saved profile lets you refund a new sale or recover an interrupted sale on the original iPad.",
+            "fr": "Ouvrez Transactions pour consulter les encaissements espèces, carte en caisse et en ligne enregistrés. Suivez [l’historique des transactions](/fr/help/payments/transactions) pour les filtres, origines, retours et commandes d’origine indisponibles. Cet historique partagé ne télécharge pas tous les paiements depuis Ashrait.\n\nPour remettre un reçu après l’encaissement, sélectionnez la vente dans Transactions, puis Nouveau reçu. Le montant est celui du paiement choisi. Partager le reçu ouvre le menu de partage de l’appareil. Sur un Victa Mini autorisé pour les essais CST, le profil enregistré suffit pour rembourser une nouvelle vente ou reprendre une vente interrompue depuis l’iPad d’origine.",
+            "he": "פתחו עסקאות לצפייה בתקבולי מזומן, כרטיס בקופה ואונליין שנרשמו. ראו [היסטוריית עסקאות](/he/help/payments/transactions) לסינון, מקור, החזרים והזמנות מקוריות שאינן זמינות. ההיסטוריה המשותפת אינה מורידה את כל התשלומים מ-Ashrait.\n\nכדי להפיק קבלה לאחר הגבייה, בחרו את המכירה במסך העסקאות ואז בחרו בקבלה חדשה. הסכום הוא סכום התשלום שנבחר. שיתוף הקבלה פותח את תפריט השיתוף של המכשיר. ב־Victa Mini שמורשה לבדיקות CST, הפרופיל השמור מאפשר לזכות מכירה חדשה או לשחזר מכירה שנקטעה מהאייפד שבו התחילה."
           }
         },
         {
@@ -49200,9 +49226,9 @@
             "he": "צפייה במזהי המסוף"
           },
           "instructions": {
-            "fr": "Avec le droit de gérer les paiements, ouvrez **Identifiants du terminal** dans sa fiche pour consulter le numéro de série, le DID, le numéro SHVA à dix chiffres et les règles de paiement en plusieurs fois. Foody gère ces valeurs dans le Backoffice. Conservez les zéros initiaux du numéro SHVA. Si le Mini n’a pas de numéro SHVA actif, demandez à Foody de vérifier sa fiche avant toute nouvelle opération carte. Si Foody modifie le numéro SHVA pendant que l’iPad est connecté, rouvrez FoodyPOS pour lire le numéro enregistré. L’iPad l’utilise automatiquement pour se connecter.",
-            "en": "With permission to manage payments, open **Terminal identifiers** in the device details to read the serial number, DID, ten-digit SHVA terminal number and installment settings. Foody manages these values in Backoffice. Keep leading zeros in the SHVA number. If the Mini has no active SHVA assignment, ask Foody to check its fleet record before starting a new card operation. If Foody updates the SHVA number while the iPad is connected, reopen FoodyPOS to read the saved number. The iPad connects using that number automatically.",
-            "he": "בעלי הרשאה לניהול תשלומים יכולים לפתוח **מזהי המסוף** בכרטיס המכשיר ולראות את המספר הסידורי, ה־DID, מספר מסוף שב״א בן עשר ספרות והגדרות הפריסה לתשלומים. Foody מנהלת את הערכים ב־Backoffice. יש לשמור על אפסים בתחילת מספר המסוף. אם אין למיני מספר שב״א פעיל, בקשו מ־Foody לבדוק את הרישום לפני פעולת כרטיס חדשה. אם Foody עדכנה את מספר שב״א כשהאייפד היה מחובר, פתחו מחדש את FoodyPOS כדי לקרוא את המספר שנשמר. האייפד ישתמש בו אוטומטית בחיבור."
+            "fr": "Avec le droit de gérer les paiements, ouvrez **Identifiants du terminal** dans sa fiche pour consulter le numéro de série, le DID, le numéro SHVA à dix chiffres et les règles de paiement en plusieurs fois. Foody gère ces valeurs dans le Backoffice. Conservez les zéros initiaux du numéro SHVA. Si le Mini n’a pas de numéro SHVA actif, demandez à Foody de vérifier sa fiche avant toute nouvelle opération carte. Si Foody modifie le numéro SHVA pendant que l’iPad est connecté, rouvrez FoodyPOS pour lire le numéro enregistré. L’iPad l’utilise automatiquement pour se connecter. Pour les essais de remboursement et de reprise sur un Mini autorisé en CST, utilisez le profil déjà enregistré. Lancez la vente sur l’iPad qui servira ensuite à la retrouver. Aucune demande de changement ni ressaisie des identifiants n’est nécessaire.",
+            "en": "With permission to manage payments, open **Terminal identifiers** in the device details to read the serial number, DID, ten-digit SHVA terminal number and installment settings. Foody manages these values in Backoffice. Keep leading zeros in the SHVA number. If the Mini has no active SHVA assignment, ask Foody to check its fleet record before starting a new card operation. If Foody updates the SHVA number while the iPad is connected, reopen FoodyPOS to read the saved number. The iPad connects using that number automatically. For refund and recovery tests on a CST-enrolled Mini, use its saved profile. Start the sale on the same iPad you will use to find it again. You can proceed without a change request or re-entering the terminal identifiers.",
+            "he": "בעלי הרשאה לניהול תשלומים יכולים לפתוח **מזהי המסוף** בכרטיס המכשיר ולראות את המספר הסידורי, ה־DID, מספר מסוף שב״א בן עשר ספרות והגדרות הפריסה לתשלומים. Foody מנהלת את הערכים ב־Backoffice. יש לשמור על אפסים בתחילת מספר המסוף. אם אין למיני מספר שב״א פעיל, בקשו מ־Foody לבדוק את הרישום לפני פעולת כרטיס חדשה. אם Foody עדכנה את מספר שב״א כשהאייפד היה מחובר, פתחו מחדש את FoodyPOS כדי לקרוא את המספר שנשמר. האייפד ישתמש בו אוטומטית בחיבור. לבדיקות זיכוי ושחזור ב־Mini שמורשה לבדיקות CST, השתמשו בפרופיל השמור. התחילו את המכירה באייפד שבו תאתרו אותה בהמשך. אין צורך בפתיחת בקשת שינוי או בהקלדה חוזרת של מזהי המסוף."
           }
         },
         {
@@ -55566,9 +55592,9 @@
             "he": "בדיקת תחזוקת אשראית במסוף CST אחד"
           },
           "instructions": {
-            "en": "Internal CST procedure. Allowlist the verified physical terminals on the API with migrations 309–312 and use a compatible diagnostic POS build. Resolve pending payments and the previous batch. In Backoffice → Terminal fleet → Verifone maintenance, prepare a change for the same device and restaurant with values assigned by Verifone. Keep the existing login as the starting configuration. Authorize DID assignment only if it changes; FoodyPOS sends SetVhqDeviceId with the requested DID. After acknowledgement, or directly for a SHVA-only change, authorize the parameter download. The POS uses the new SHVA number for DownloadAshraitParameters when it changes. No direct VHQ API account is needed. Read the applied values on the intended terminal and record the verification in Backoffice. Only then does the new configuration become active for normal POS synchronization. If an outcome is unknown, record a saved result or verify the state on the original terminal before authorizing another command. Replacement and transfer remain separate procedures.\n\nOn the Mini and Portable, verify recovery from an interrupted CST sale on its original check. A matched debit triggers Void 400. Wait for confirmation before collecting again. From Transactions on the originating POS, verify a full or partial refund and check 53 / MTI 100 in the CST trace.\n\nOn the designated iPad, close CST sales with both devices active. Compare cases where they share a SHVA number and where the numbers differ. Verify one transmission per number and one parameter refresh per device. Check the amounts and operation counts in the Z and reprint each SHVA report from history.",
-            "fr": "Procédure CST interne. Autorisez les terminaux physiques vérifiés sur l’API avec les migrations 309 à 312 et utilisez un build POS de diagnostic compatible. Résolvez les paiements en attente et le lot précédent. Dans Backoffice → Terminal fleet → Verifone maintenance, préparez un changement sur le même appareil et le même restaurant avec les valeurs attribuées par Verifone. Gardez l’identifiant de connexion courant comme configuration de départ. Autorisez le DID uniquement s’il change ; FoodyPOS envoie SetVhqDeviceId avec le DID demandé. Après l’accusé de réception, ou directement pour un changement SHVA seul, autorisez le téléchargement des paramètres. Si le numéro SHVA change, le POS utilise le nouveau numéro pour DownloadAshraitParameters. Aucun compte API VHQ direct n’est nécessaire. Lisez les valeurs appliquées sur le bon terminal et enregistrez la vérification dans Backoffice. La nouvelle configuration devient alors disponible pour la synchronisation normale du POS. Si le résultat est inconnu, enregistrez le résultat conservé ou vérifiez l’état sur le terminal d’origine avant toute nouvelle autorisation. Le remplacement et le transfert restent des procédures distinctes.\n\nSur le Mini et le Portable, vérifiez la reprise d’une vente CST interrompue depuis l’addition d’origine. Un débit corrélé déclenche un Void 400. Attendez sa confirmation avant un nouvel encaissement. Depuis Transactions sur le POS d’origine, vérifiez aussi un remboursement total ou partiel et contrôlez le couple 53 / MTI 100 dans la trace CST.\n\nDepuis l’iPad désigné, clôturez les ventes CST avec les deux appareils actifs. Comparez les cas où ils partagent le même numéro SHVA et où les numéros diffèrent. Comptez une transmission par numéro et une actualisation des paramètres par appareil. Vérifiez les montants et le nombre d’opérations dans le Z et réimprimez chaque rapport SHVA depuis l’historique.",
-            "he": "נוהל CST פנימי. אשרו ב־API את המסופים הפיזיים המאומתים עם מיגרציות 309–312 והשתמשו בגרסת אבחון תואמת של FoodyPOS. בררו תשלומים ממתינים וסיימו את האצווה הקודמת. ב־Backoffice ← Terminal fleet ← Verifone maintenance הכינו שינוי לאותו מכשיר ולאותה מסעדה עם הערכים שקבעה Verifone. השתמשו במזהה החיבור הקיים כנקודת המוצא. אשרו הקצאת DID רק אם הוא משתנה; FoodyPOS שולחת SetVhqDeviceId עם ה־DID המבוקש. אחרי קבלת אישור, או מיד כאשר רק מספר שב״א משתנה, אשרו הורדת פרמטרים. אם מספר שב״א משתנה, הקופה משתמשת במספר החדש עבור DownloadAshraitParameters. אין צורך בחשבון API ישיר ל־VHQ. קראו את הערכים שהוחלו במסוף הנכון ותעדו את האימות ב־Backoffice. רק אז התצורה החדשה זמינה לסנכרון רגיל בקופה. אם התוצאה לא ידועה, תעדו תשובה שנשמרה או אמתו את המצב במסוף המקורי לפני אישור פעולה נוספת. להחלפה ולהעברה נדרשים נהלים נפרדים.\n\nב־Mini וב־Portable, בדקו התאוששות מעסקת CST שנקטעה מתוך החשבון המקורי. חיוב שזוהה בוודאות מוביל לבקשת Void 400. המתינו לאישור לפני חיוב נוסף. במסך העסקאות בקופה המקורית בדקו זיכוי מלא או חלקי ואמתו 53 / MTI 100 בתיעוד של סביבת CST.\n\nבאייפד שהוגדר כקופה הראשית, סגרו מכירות CST כששני המכשירים פעילים. בדקו מצב שבו מספר המסוף בשב״א משותף ומצב שבו המספרים שונים. אמתו שידור אחד לכל מספר מסוף ועדכון פרמטרים אחד לכל מכשיר. בדקו את הסכומים ואת מספר הפעולות בדוח Z והדפיסו שוב כל דוח שב״א מההיסטוריה."
+            "en": "Internal CST procedure. Allowlist the verified physical terminals on the API with migrations 309–312 and use a compatible diagnostic POS build. To demonstrate a refund or recover a sale on a CST-enrolled Victa Mini, use its saved profile and the iPad that started the sale. You can start the sale directly. If a refresh of those same settings is already underway, the Mini’s acknowledgement automatically closes the request.\n\nTo change bank identifiers, resolve pending payments and close the previous batch. In Backoffice → Terminal fleet → Verifone maintenance, prepare a change for the same device and restaurant with values assigned by Verifone. Keep the existing login as the starting configuration. Authorize DID assignment only if it changes; FoodyPOS sends SetVhqDeviceId with the requested DID. After acknowledgement, or directly for a SHVA-only change, authorize the parameter download. The POS uses the new SHVA number for DownloadAshraitParameters when it changes. No direct VHQ API account is needed. Read the applied values on the intended terminal and record the verification in Backoffice. Only then does the new configuration become active for normal POS synchronization. If an outcome is unknown, record a saved result or verify the state on the original terminal before authorizing another command. Replacement and transfer remain separate procedures.\n\nOn the Mini and Portable, verify recovery from an interrupted CST sale on its original check. A matched debit triggers Void 400. Wait for confirmation before collecting again. From Transactions on the originating POS, verify a full or partial refund and check 53 / MTI 100 in the CST trace.\n\nOn the designated iPad, close CST sales with both devices active. Compare cases where they share a SHVA number and where the numbers differ. Verify one transmission per number and one parameter refresh per device. Check the amounts and operation counts in the Z and reprint each SHVA report from history.",
+            "fr": "Procédure CST interne. Autorisez les terminaux physiques vérifiés sur l’API avec les migrations 309 à 312 et utilisez un build POS de diagnostic compatible. Pour filmer un remboursement ou la reprise d’une vente sur un Victa Mini autorisé en CST, utilisez le profil déjà enregistré et l’iPad qui a commencé la vente. Vous pouvez commencer directement. Si un téléchargement des mêmes paramètres a déjà été lancé, sa confirmation par le Mini ferme automatiquement la demande.\n\nPour modifier les identifiants bancaires, résolvez les paiements en attente et clôturez le lot précédent. Dans Backoffice → Terminal fleet → Verifone maintenance, préparez un changement sur le même appareil et le même restaurant avec les valeurs attribuées par Verifone. Gardez l’identifiant de connexion courant comme configuration de départ. Autorisez le DID uniquement s’il change ; FoodyPOS envoie SetVhqDeviceId avec le DID demandé. Après l’accusé de réception, ou directement pour un changement SHVA seul, autorisez le téléchargement des paramètres. Si le numéro SHVA change, le POS utilise le nouveau numéro pour DownloadAshraitParameters. Aucun compte API VHQ direct n’est nécessaire. Lisez les valeurs appliquées sur le bon terminal et enregistrez la vérification dans Backoffice. La nouvelle configuration devient alors disponible pour la synchronisation normale du POS. Si le résultat est inconnu, enregistrez le résultat conservé ou vérifiez l’état sur le terminal d’origine avant toute nouvelle autorisation. Le remplacement et le transfert restent des procédures distinctes.\n\nSur le Mini et le Portable, vérifiez la reprise d’une vente CST interrompue depuis l’addition d’origine. Un débit corrélé déclenche un Void 400. Attendez sa confirmation avant un nouvel encaissement. Depuis Transactions sur le POS d’origine, vérifiez aussi un remboursement total ou partiel et contrôlez le couple 53 / MTI 100 dans la trace CST.\n\nDepuis l’iPad désigné, clôturez les ventes CST avec les deux appareils actifs. Comparez les cas où ils partagent le même numéro SHVA et où les numéros diffèrent. Comptez une transmission par numéro et une actualisation des paramètres par appareil. Vérifiez les montants et le nombre d’opérations dans le Z et réimprimez chaque rapport SHVA depuis l’historique.",
+            "he": "נוהל CST פנימי. אשרו ב־API את המסופים הפיזיים המאומתים עם מיגרציות 309–312 והשתמשו בגרסת אבחון תואמת של FoodyPOS. כדי להדגים זיכוי או לשחזר עסקה ב־Victa Mini שמורשה לבדיקות CST, השתמשו בפרופיל השמור ובאייפד שבו התחילה העסקה. אפשר להתחיל את המכירה מיד. אם כבר הופעלה הורדה חוזרת של אותם פרמטרים, אישור ההורדה מהמסוף סוגר את הבקשה אוטומטית.\n\nכדי לשנות את המזהים הבנקאיים, בררו תחילה את מצב התשלומים הממתינים וסגרו את האצווה הקודמת. ב־Backoffice ← Terminal fleet ← Verifone maintenance הכינו שינוי לאותו מכשיר ולאותה מסעדה עם הערכים שקבעה Verifone. השתמשו במזהה החיבור הקיים כנקודת המוצא. אשרו הקצאת DID רק אם הוא משתנה; FoodyPOS שולחת SetVhqDeviceId עם ה־DID המבוקש. אחרי קבלת אישור, או מיד כאשר רק מספר שב״א משתנה, אשרו הורדת פרמטרים. אם מספר שב״א משתנה, הקופה משתמשת במספר החדש עבור DownloadAshraitParameters. אין צורך בחשבון API ישיר ל־VHQ. קראו את הערכים שהוחלו במסוף הנכון ותעדו את האימות ב־Backoffice. רק אז התצורה החדשה זמינה לסנכרון רגיל בקופה. אם התוצאה לא ידועה, תעדו תשובה שנשמרה או אמתו את המצב במסוף המקורי לפני אישור פעולה נוספת. להחלפה ולהעברה נדרשים נהלים נפרדים.\n\nב־Mini וב־Portable, בדקו התאוששות מעסקת CST שנקטעה מתוך החשבון המקורי. חיוב שזוהה בוודאות מוביל לבקשת Void 400. המתינו לאישור לפני חיוב נוסף. במסך העסקאות בקופה המקורית בדקו זיכוי מלא או חלקי ואמתו 53 / MTI 100 בתיעוד של סביבת CST.\n\nבאייפד שהוגדר כקופה הראשית, סגרו מכירות CST כששני המכשירים פעילים. בדקו מצב שבו מספר המסוף בשב״א משותף ומצב שבו המספרים שונים. אמתו שידור אחד לכל מספר מסוף ועדכון פרמטרים אחד לכל מכשיר. בדקו את הסכומים ואת מספר הפעולות בדוח Z והדפיסו שוב כל דוח שב״א מההיסטוריה."
           }
         },
         {
@@ -57813,6 +57839,10 @@
         {
           "service": "foodyserver",
           "file": "internal/orders/terminal_fleet_maintenance.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/orders/terminal_fleet_saved_mini.go"
         },
         {
           "service": "foodyserver",
@@ -121682,7 +121712,7 @@
     "sharedRuntimeFiles": 432,
     "features": 117,
     "operations": 1125,
-    "sourceFiles": 2824,
+    "sourceFiles": 2825,
     "surfaces": 2426,
     "unclassifiedRoutes": []
   }
