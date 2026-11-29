@@ -40,6 +40,8 @@ For online by-weight orders, open Settings → Payments & VAT with settings.edit
 
 On an enrolled POS with an active PIN shift, first open More → Reports → Cash drawer balance and enter the physical opening float. Then choose cash on the intended order or financial bill, enter the amount received and check the change before confirming. Only record money actually received. A pending cash collection must be retried with its existing identity, not recreated as another sale. Split bills keep their own receipt and paid status. A Pending payment state can simply mean payment is expected before any attempt; it does not prove an operation is in progress. Existing payment actions retain their conditions and permissions. A card authorization or an actual operation with an uncertain result must instead be resolved through its existing flow, without creating a replacement collection. Unknown kitchen progress does not authorize payment.
 
+On an empty check, selecting the first item lets you enter the opening float. Count the cash already in the drawer before confirming the amount.
+
 <span id="cash-report-unconfirmed" />
 
 ## Retry an unconfirmed cash-drawer read
@@ -116,7 +118,7 @@ On an ordinary check on the updated terminal, open Check then Pay at the bottom.
 
 ## Read transactions and reports on mobile
 
-On a compatible handheld, open More → Transactions. The list uses the full screen width. Tap a row to open details and use Back to return to the list. Filters, pagination and access permissions remain those of the journal. On compact screens, details and the cash-drawer report use terminal-sized insets. The visual change starts no collection, refund or deposit.
+To find a recorded payment on the handheld, tap More in the bottom bar, then Transactions. The list uses the full screen width. Tap a row to open details and use Back to return to the list. Filters, pagination and access permissions remain those of the journal. On compact screens, details and the cash-drawer report use terminal-sized insets. The visual change starts no collection, refund or deposit.
 
 <span id="prepared-sumit-checkout-integration" />
 
@@ -140,7 +142,7 @@ On the main iPad, check any interrupted card payment first. If Ashrait still req
 
 After a CST test register is reset, open its Mini in Hardware and tap Test connection. When Foody confirms that the exact attempt stored on this iPad was removed, the connection test can proceed. Check Ashrait gateway then shows the Mini’s response.
 
-The connection test identifies problems with the local network, the SHVA number or the Ashrait parameters. Follow the [Victa Mini connection checks](/en/help/payments/victa-mini#connection).
+Run the connection test from the Mini’s details. For a local network error, check the terminal’s power, IP address and the iPad’s Local Network permission. The [Victa Mini connection checks](/en/help/payments/victa-mini#connection) also cover SHVA and Ashrait messages.
 
 <span id="physical-card-destination" />
 

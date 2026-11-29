@@ -174,6 +174,10 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
     for (const surface of found) {
       let featureIds = surface.kind === 'flutter-route' && surface.componentSources.length
         ? [...new Set(surface.componentSources.flatMap(component => selectors.filter(f => f.compiled[service]?.some(pattern => pattern.test(component))).map(f => f.id)))] : ids;
+      if (service === 'foodyserver' && surface.kind === 'api-registration'
+          && ['authHandler.ResendEmailMFA', 'authHandler.EnrollEmailMFA', 'authHandler.AdminSessionActivity'].includes(surface.handler)) {
+        featureIds = ['account-access', 'account-security'];
+      }
       if (service === 'foodypos' && surface.kind === 'flutter-route' && surface.route === 'kitchen-companion') featureIds = ['kitchen-companion'];
       if (service === 'foodypos' && surface.kind === 'flutter-route' && surface.route === 'pos-settings') featureIds = ['pos-workspace'];
       surfaces.push({ id: `${service}:${file}:${surface.kind}:${surface.line}`, service, source: file, features: featureIds, ...surface });
