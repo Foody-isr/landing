@@ -118,6 +118,7 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
     // Dedicated fleet requests and registrations do not change onboarding or access.
     const terminalFleetModule = (service === 'foodyserver' && (
       /^internal\/admin\/terminal_fleet_(?:changes|mini|vhq)\.go$/.test(file) || file === 'internal/admin/vhq_client.go' ||
+      file === 'internal/orders/terminal_fleet_saved_mini.go' ||
       /^internal\/(?:admin|orders|common)\/terminal_fleet_maintenance\.go$/.test(file)
     )) || (service === 'foodypos' && /\/ashrait_maintenance(?:_repository|_tile|_worker)?\.dart$/.test(file));
     const terminalIdentifiersModule = (service === 'foodyserver' &&
