@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "7ab8a713e502af584ae779671d4362a41f38011c",
+  "ref": "6c7ef3dac0f910b7c06b3289fe014bcc98e37367",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -722,8 +722,22 @@
       "source": "src/app/select-restaurant/page.tsx",
       "required": [
         "user?.role === 'superadmin'",
-        "listAccessibleRestaurants()",
+        "<PlatformSupport />",
         "restaurantHomePath"
+      ],
+      "forbidden": [
+        "listAccessibleRestaurants()"
+      ]
+    },
+    {
+      "id": "platform-support-ticket-and-diagnostics",
+      "source": "src/components/PlatformSupport.tsx",
+      "required": [
+        "listSupportRestaurants()",
+        "startSupportVisit(Number(selected), ticket.trim())",
+        "renameSupportDevice(visit.session.id",
+        "endSupportVisit(active.session.id)",
+        "supportUntil"
       ],
       "forbidden": []
     },
@@ -1537,6 +1551,28 @@
         "fr": [],
         "he": [],
         "en": []
+      }
+    },
+    {
+      "article": "getting-started/first-login",
+      "required": {
+        "fr": [
+          "choisit le restaurant dans Assistance Foody",
+          "saisit la référence du ticket"
+        ],
+        "en": [
+          "choose the restaurant in Foody support",
+          "enter the support ticket reference"
+        ],
+        "he": [
+          "בוחרים מסעדה במסך תמיכת Foody",
+          "מספר פניית התמיכה"
+        ]
+      },
+      "forbidden": {
+        "fr": [],
+        "en": [],
+        "he": []
       }
     }
   ]
