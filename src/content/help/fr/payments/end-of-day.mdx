@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-end-of-day
-updatedAt: '2026-11-29'
+updatedAt: '2026-11-30'
 featureId: pos-end-of-day
 audience: public
 releaseStatus: local-release-unverified
@@ -84,6 +84,8 @@ Avant une nouvelle transmission, FoodyPOS lit le numéro SHVA enregistré dans l
 Pour une nouvelle opération sur un Mini relié par IP, FoodyPOS vérifie le numéro SHVA attribué au numéro de série dans le Backoffice. Si la fiche est absente ou sans numéro SHVA, demandez à Foody de vérifier l’affectation. Une opération déjà lancée se vérifie sur le terminal et la caisse d’origine.
 
 Après un changement de numéro SHVA dans le Backoffice, les nouvelles clôtures utilisent le numéro enregistré. Les transmissions antérieures restent rattachées à leur lot d’origine. Leurs rapports restent consultables dans l’historique de caisse lorsqu’ils sont disponibles.
+
+Pour associer un appareil à son numéro SHVA lors d’une nouvelle clôture, Foody utilise la fiche active du terminal. Une fiche oubliée reste dans l’historique du parc.
 
 <span id="end-of-day-steps-and-period" />
 

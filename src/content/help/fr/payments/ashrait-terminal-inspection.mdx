@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-ashrait-terminal-inspection
-updatedAt: '2026-11-29'
+updatedAt: '2026-11-30'
 featureId: pos-ashrait-terminal-inspection
 audience: public
 releaseStatus: available
@@ -35,6 +35,8 @@ Pour une nouvelle opération sur un Mini relié par IP, FoodyPOS vérifie le num
 ## Reprendre un paiement Ashrait interrompu
 
 Si la réponse du terminal est perdue, ouvrez l’addition sur la caisse d’origine avec le même terminal connecté. Choisissez Payer, Carte puis Vérifier le paiement carte. Cette action reprend la tentative existante sans débiter à nouveau. Si Foody confirme que la tentative s’est arrêtée avant l’encaissement, qu’elle a été refusée ou annulée, vous pouvez recommencer. Une autorisation correspondante est enregistrée sur l’addition d’origine. Si le terminal renvoie une réponse vide ou différente, communiquez la référence affichée à un responsable pour consulter le journal Verifone. Le résultat reste à confirmer avant un nouvel encaissement de cette addition. Une autre caisse équipée d’un autre terminal peut encaisser une autre addition.
+
+Si la tentative d’origine propose **Vérifier et annuler si débité**, choisissez cette action pour annuler le débit. Foody vérifie la vente d’origine et demande son annulation si une autorisation correspond. Attendez la confirmation avant de reprendre l’encaissement. **Vérifier le paiement carte** enregistre une autorisation correspondante sur l’addition d’origine.
 
 Si la passerelle bloque la demande avant l’envoi à la banque, consultez **Vérifier la passerelle Ashrait** sur la fiche du terminal actif. Après une coupure survenue pendant un paiement, utilisez **Vérifier le paiement carte** sur l’addition d’origine. Le statut de la passerelle indique si elle accepte une nouvelle demande. Le résultat de la tentative précédente se vérifie sur l’addition.
 
