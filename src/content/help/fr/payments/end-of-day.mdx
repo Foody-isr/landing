@@ -23,11 +23,13 @@ Sur l’iPad, ouvrez Plus → Rapports → Clôture de journée. Les versions co
 
 Sur la caisse principale, le Z inclut le tiroir du comptoir et les terminaux inclus dans la clôture du restaurant. Il conserve séparément le comptage des espèces, les paiements enregistrés par Foody et les confirmations SHVA. Selon les équipements utilisés, la clôture peut porter sur les espèces seules, les cartes seules ou les deux. Une caisse ouverte sur l’iPad doit être incluse. Les paiements web, GBX, le pointage et la libération des tables suivent leurs parcours habituels. Avec une ancienne version, ou avant de définir une caisse principale, la clôture porte sur la caisse et les terminaux de l’appareil utilisé.
 
+Une seule clôture Foody suit le Deposit et la copie SHVA de chaque lot indépendant. Le Z rassemble ces résultats. Un rapport SHVA commun nécessite un lot partagé configuré par le prestataire de paiement.
+
 <span id="end-of-day-run" />
 
 ## Compter, transmettre et archiver
 
-Sur l’iPad principal, ouvrez Plus → Rapports → Clôture de journée avec le droit payments.manage. Une caisse espèces ouverte exige aussi orders.manage. Vérifiez la liste des terminaux, comptez le tiroir s’il est ouvert, saisissez le montant réel puis touchez Commencer la clôture. Cette action fige le comptage et suspend les nouveaux paiements carte pendant la clôture. Sur l’iPad, utilisez Transmettre la fin de journée pour chaque Mini inclus dans l’ordre affiché. Les Portables exécutent leur transmission à leur tour quand FoodyPOS est ouvert et connecté. Attendez la confirmation de chaque terminal, puis touchez Finaliser et générer le rapport Z. Sur une installation sans caisse principale, confirmez les transmissions de l’appareil utilisé dans son propre parcours.
+Sur l’iPad principal, ouvrez Plus → Rapports → Clôture de journée avec le droit payments.manage. Une caisse espèces ouverte exige aussi orders.manage. Vérifiez la liste des terminaux, comptez le tiroir s’il est ouvert, saisissez le montant réel puis touchez Commencer la clôture. Cette action fige le comptage et suspend les nouveaux paiements carte pendant la clôture. Sur l’iPad, utilisez Transmettre la fin de journée pour chaque Mini inclus dans l’ordre affiché. Les Portables exécutent leur transmission à leur tour quand FoodyPOS est ouvert et connecté. Attendez la confirmation de chaque terminal, puis touchez Finaliser et générer le rapport Z. Sur une tablette sans caisse principale, confirmez les transmissions de l’appareil utilisé dans son propre parcours.
 
 <span id="end-of-day-recovery" />
 
@@ -132,3 +134,9 @@ Sous le terminal concerné, choisissez **Afficher le rapport SHVA** pour lire la
 ## Vérifier le jour du restaurant en caisse
 
 Vérifiez la date et les heures selon le fuseau du restaurant quand vous consultez les transactions ou la période de clôture. Après minuit, revenez au jour précédent pour rechercher une opération passée avant le changement de jour.
+
+<span id="counter-drawer-handheld-service" />
+
+## Servir sur le terminal avec la caisse du comptoir
+
+Avec la version mobile mise à jour, ouvrez Rapports sur la tablette du comptoir. Rapports est masqué sur le terminal quel que soit votre rôle. Désignez l’iPad du comptoir comme caisse principale. Ouvrez la session, saisissez les mouvements et clôturez le tiroir depuis cet iPad. Sur un terminal mobile à jour sans tiroir local ouvert, le premier article vérifie la session de la caisse principale. Si le terminal le demande, ouvrez la caisse sur l’iPad du comptoir, puis choisissez de nouveau l’article sur le terminal. Sans caisse principale configurée, le terminal peut commencer une addition pour le service par carte. Encaissez les espèces au comptoir si le terminal n’a pas de tiroir local. Laissez le Portable enregistré connecté pour sa transmission carte pendant la clôture. Sur un Portable enregistré, une session de personnel avec le droit de gérer les commandes ou les paiements suffit pour exécuter la transmission attribuée par l’iPad. L’enregistrement initial du terminal exige le droit de gérer les paiements.

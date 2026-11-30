@@ -23,11 +23,13 @@ On iPad, open More → Reports → End of day. Compatible POS and API versions s
 
 At the main register, the Z includes the counter drawer and the terminals included in the restaurant close. It records the cash count, Foody-recorded payments and SHVA confirmations separately. Depending on the equipment in use, the close can cover cash, cards or both. An open iPad drawer must be included. Web payments, GBX, attendance and table release follow their usual workflows. With older software, or before a main register is set, closing covers the drawer and terminals of the device in use.
 
+A single Foody close tracks the Deposit and SHVA copy for each independent batch. The Z brings those results together. A common SHVA report requires a shared batch configured by the payment provider.
+
 <span id="end-of-day-run" />
 
 ## Count, transmit and archive
 
-On the main iPad, open More → Reports → End of day with payments.manage. An open cash drawer also requires orders.manage. Review the terminals, count any open drawer, enter the actual amount, then choose Start closing. This freezes the count and pauses new card payments during closing. Use Transmit end of day on the iPad for each included Mini in the displayed order. Portables transmit in turn when FoodyPOS is open and connected. Wait for each terminal’s confirmation, then choose Finalize and create Z report. On a setup without a main register, confirm the current device’s transmissions in its own closing flow.
+On the main iPad, open More → Reports → End of day with payments.manage. An open cash drawer also requires orders.manage. Review the terminals, count any open drawer, enter the actual amount, then choose Start closing. This freezes the count and pauses new card payments during closing. Use Transmit end of day on the iPad for each included Mini in the displayed order. Portables transmit in turn when FoodyPOS is open and connected. Wait for each terminal’s confirmation, then choose Finalize and create Z report. On a tablet without a main register, confirm the current device’s transmissions in its own closing flow.
 
 <span id="end-of-day-recovery" />
 
@@ -132,3 +134,9 @@ Under the selected terminal, choose **View SHVA report** to read the bank’s co
 ## Check the restaurant day on POS
 
 Check the date and time in the restaurant timezone when viewing transactions or the closing period. After midnight, go back to the prior day to find activity before the date changed.
+
+<span id="counter-drawer-handheld-service" />
+
+## Run handheld service with the counter drawer
+
+On updated handhelds, open Reports on the tablet at the counter. Reports is hidden on the handheld for every role. Designate the counter iPad as the main register, then open the drawer, record cash movements and close it there. On an updated handheld without an open local drawer, the first item checks the designated counter’s session. When prompted, open the drawer on the counter iPad, then select the item again on the handheld. With no main register configured, the handheld can start a check for card service. Take cash at the counter when the handheld has no local drawer. Keep the registered handheld online for its card transmission during closing. A registered Portable can process the transmission assigned by the iPad while a staff member with order or payment management access is signed in. Use payment management access for the initial terminal registration.
