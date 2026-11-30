@@ -7810,7 +7810,8 @@
         "src/app/[restaurantId]/settings/scheduled-orders/**",
         "src/app/[restaurantId]/settings/orders/OrderingSimulation.tsx",
         "src/app/[restaurantId]/settings/orders/PreparationPreview.tsx",
-        "src/components/orders/SeriesDayEditor.tsx"
+        "src/components/orders/SeriesDayEditor.tsx",
+        "src/components/orders/NewOrderCheckoutPanel.tsx"
       ],
       "foodyserver": [
         "internal/orders/intake*",
@@ -7889,9 +7890,9 @@
           "he": "הצגה אוטומטית של הסבב השבועי הנוכחי"
         },
         "instructions": {
-          "fr": "Dans **Accueil**, **Commandes** ou les rapports qui proposent le filtre de dates, ouvrez **Séries**. Un lot hebdomadaire regroupe les jours de retrait et de livraison définis dans les réglages de commande. Sélectionnez une série entière puis, si nécessaire, un de ses jours de remise. Pour chercher une date libre ou une réservation hors série, choisissez **Date de remise**.\n\nQuand la base Série est votre défaut, Foody ouvre le lot actuel même s’il est encore vide. Il passe au suivant après le dernier service prévu, à l’heure du restaurant. Un rafraîchissement automatique ou un retour sur l’onglet applique le changement. Une série historique choisie manuellement reste sélectionnée pendant la visite.",
-          "en": "In **Home**, **Orders**, or a report with a date filter, open **Series**. A weekly batch groups the pickup and delivery dates configured in ordering settings. Select a whole series, then select one of its fulfillment dates if needed. Use **Fulfillment date** for a free date range or an order outside a series.\n\nWhen Series is your default, Foody opens the current batch even when it is empty. It advances after the last scheduled service day in the restaurant timezone. The next automatic refresh or return to the tab applies the change. A historical series chosen manually stays selected during the visit.",
-          "he": "במסך **בית**, **הזמנות** או בדוח עם מסנן תאריכים, פתחו את **סדרות**. סדרה שבועית מרכזת את ימי האיסוף והמשלוח שהוגדרו בהגדרות ההזמנות. בחרו סדרה מלאה, ובמידת הצורך בחרו אחד מימי המסירה שלה. לחיפוש בטווח חופשי או להזמנה מחוץ לסדרה, בחרו **תאריך מסירה**.\n\nכאשר סדרות היא ברירת המחדל, Foody פותחת את הסדרה הנוכחית גם כשהיא ריקה. המעבר מתבצע לאחר יום השירות האחרון לפי אזור הזמן של המסעדה. השינוי מופיע ברענון האוטומטי הבא או בחזרה ללשונית. סדרה קודמת שנבחרה ידנית נשארת מוצגת במהלך הביקור."
+          "fr": "Dans **Accueil**, **Commandes** ou les rapports qui proposent le filtre de dates, ouvrez **Séries**. Un lot hebdomadaire regroupe les jours de retrait et de livraison définis dans les réglages de commande. Sélectionnez une série entière puis, si nécessaire, un de ses jours de remise. Pour chercher une date libre ou une réservation hors série, choisissez **Date de remise**. Si une commande interne manque dans la série, sélectionnez **Date de remise** et recherchez le jour prévu du retrait ou de la livraison.\n\nQuand la base Série est votre défaut, Foody ouvre le lot actuel même s’il est encore vide. Il passe au suivant après le dernier service prévu, à l’heure du restaurant. Un rafraîchissement automatique ou un retour sur l’onglet applique le changement. Une série historique choisie manuellement reste sélectionnée pendant la visite.\n\nQuand vous créez une commande interne, vous pouvez conserver le créneau de retrait ou de livraison proposé. Après création, retrouvez la commande dans la série de ce créneau sous **Commandes → Séries**.",
+          "en": "In **Home**, **Orders**, or a report with a date filter, open **Series**. A weekly batch groups the pickup and delivery dates configured in ordering settings. Select a whole series, then select one of its fulfillment dates if needed. Use **Fulfillment date** for a free date range or an order outside a series. If an internal order is missing from the series, select **Fulfillment date** and look for its scheduled pickup or delivery day.\n\nWhen Series is your default, Foody opens the current batch even when it is empty. It advances after the last scheduled service day in the restaurant timezone. The next automatic refresh or return to the tab applies the change. A historical series chosen manually stays selected during the visit.\n\nWhen creating an internal order, you can keep the suggested pickup or delivery slot. After creation, find the order in that slot’s series under **Orders → Series**.",
+          "he": "במסך **בית**, **הזמנות** או בדוח עם מסנן תאריכים, פתחו את **סדרות**. סדרה שבועית מרכזת את ימי האיסוף והמשלוח שהוגדרו בהגדרות ההזמנות. בחרו סדרה מלאה, ובמידת הצורך בחרו אחד מימי המסירה שלה. לחיפוש בטווח חופשי או להזמנה מחוץ לסדרה, בחרו **תאריך מסירה**. אם הזמנה פנימית חסרה בסדרה, בחרו **תאריך מסירה** וחפשו לפי יום האיסוף או המשלוח שנקבע.\n\nכאשר סדרות היא ברירת המחדל, Foody פותחת את הסדרה הנוכחית גם כשהיא ריקה. המעבר מתבצע לאחר יום השירות האחרון לפי אזור הזמן של המסעדה. השינוי מופיע ברענון האוטומטי הבא או בחזרה ללשונית. סדרה קודמת שנבחרה ידנית נשארת מוצגת במהלך הביקור.\n\nכשיוצרים הזמנה פנימית אפשר להשאיר את חלון האיסוף או המשלוח שהוצע. לאחר יצירת ההזמנה, תוכלו למצוא אותה בסדרה שאליה שייך החלון תחת **הזמנות ← סדרות**."
         }
       },
       {
@@ -7950,7 +7951,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-04"
+    "procedureUpdatedAt": "2026-11-30"
   },
   {
     "id": "production",
