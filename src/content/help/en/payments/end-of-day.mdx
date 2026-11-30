@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-end-of-day
-updatedAt: '2026-11-29'
+updatedAt: '2026-11-30'
 featureId: pos-end-of-day
 audience: public
 releaseStatus: local-release-unverified
@@ -84,6 +84,8 @@ Before a new transmission, FoodyPOS reads the SHVA number stored on that termina
 For a new operation on a Mini connected by IP, FoodyPOS checks the SHVA number assigned to its physical serial in Backoffice. If there is no active assignment or SHVA number, ask Foody to check the fleet record. Use the original terminal and register to review an operation already started.
 
 After a SHVA number is changed in Backoffice, new closings use the saved number. Earlier transmissions stay with their original batch. You can still look up their reports in cash history.
+
+To match a device to its SHVA number for a new close, Foody uses the active terminal record. A forgotten record stays in the fleet history.
 
 <span id="end-of-day-steps-and-period" />
 
