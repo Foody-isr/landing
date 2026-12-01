@@ -1,3 +1,11 @@
+## Invitation d’un employé (1 décembre 2026)
+
+Publier les guides français, anglais et hébreu avec la version de Foody Admin qui
+permet de modifier un ensemble d’autorisations depuis Accès et de choisir
+Se connecter après l’activation. Vérifier sur des données de test que la
+modification revient à l’invitation avec les postes et le profil encore saisis.
+Synchroniser le corpus de l’assistance avec cette publication.
+
 ## Accès fiscal et récupération par e-mail (1 décembre 2026)
 
 Publier les guides de connexion, de sécurité et d’équipe dans les trois

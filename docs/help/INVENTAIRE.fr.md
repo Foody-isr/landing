@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-10-18.
+Révision du relevé : 2026-12-01.
 
-117 fiches de fonctionnalités, 1131 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2849 fichiers applicatifs et 2453 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+117 fiches de fonctionnalités, 1132 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2849 fichiers applicatifs et 2453 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 862 | 864 | 112e9c786ed3 ; versioned |
+| foodyadmin | 862 | 864 | ce3916a8c182 ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 923 | 1107 | d69244e6e481 ; versioned |
+| foodyserver | 923 | 1107 | 0af2ccb6d505 ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
 | foodypos | 451 | 189 | d57207181c15 ; versioned |
-| foodylanding | 158 | 31 | 23f7d6bcde3a ; versioned |
+| foodylanding | 158 | 31 | 30d72ae48b93 ; versioned |
 
 ## getting-started
 
@@ -164,6 +164,7 @@ Identifiant : `staff-roles`. Public : public. Disponibilité : available. Servic
 
 - [Créer un rôle](../../src/content/help/fr/staff/roles-and-permissions.mdx#create)
 - [Affecter et vérifier](../../src/content/help/fr/staff/roles-and-permissions.mdx#assign)
+- [Modifier un ensemble d’autorisations pendant une invitation](../../src/content/help/fr/staff/roles-and-permissions.mdx#edit-during-invitation)
 - [Modifier ou retirer un rôle](../../src/content/help/fr/staff/roles-and-permissions.mdx#change)
 - [Désigner le responsable de l’accès à Shaam](../../src/content/help/fr/staff/roles-and-permissions.mdx#shaam-access)
 - [Code caisse à l’activation du personnel](../../src/content/help/fr/staff/roles-and-permissions.mdx#staff-activation-pos-code)

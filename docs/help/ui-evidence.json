@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "6c7ef3dac0f910b7c06b3289fe014bcc98e37367",
+  "ref": "ce3916a8c1825967089506d050dbc31541ad310f",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -712,8 +712,19 @@
         "roleMfaLabel(",
         "const steps = ['teamProfile', 'teamJobs', 'teamAccess', 'teamReview']",
         "await inviteStaff(rid,",
-        "onRoleSaved(saved); setRoleId(saved.id)",
+        "onRoleSaved(saved)",
+        "if (!requestedEditor.role) setRoleId(saved.id)",
+        "openSetEditor(event.currentTarget, role)",
         "roleKeys.map("
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "staff-invite-complete-sign-in",
+      "source": "src/app/setup-account/page.tsx",
+      "required": [
+        "{isStaff && <Link href=\"/login\"",
+        "{t('signIn')}</Link>}"
       ],
       "forbidden": []
     },
