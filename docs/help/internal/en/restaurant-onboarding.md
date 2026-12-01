@@ -18,6 +18,8 @@ Backoffice → Management → Restaurants or Users. Open Onboard New from Restau
 
 Review invite versus manual setup, restaurant identity, locale, currency and owner details before submission. Use development for rehearsal. Production creation and outbound invitations are real mutations and require the applicable human authorization. In the development billing pilot, the same wizard publishes the sandbox offer and its trial settings before inviting the owner. Consult the internal sandbox billing procedure.
 
+The owner and any new branch manager receive their invitation in the restaurant’s default language. Verify the establishment and the language in the email before testing activation.
+
 <span id="users" />
 
 ## Manage operator-approved users

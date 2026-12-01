@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "9caeaefa9e943562abd9165b6ea5df8e5abfb4c0",
+  "ref": "2c8bc859573217a508b68d448fa148370b6f93ec",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -725,8 +725,9 @@
       "id": "staff-invite-complete-sign-in",
       "source": "src/app/setup-account/page.tsx",
       "required": [
-        "{isStaff && <Link href=\"/login\"",
-        "{t('signIn')}</Link>}"
+        "href={isStaff ? '/login' : dashboardUrl}",
+        "t(isStaff ? 'signIn' : 'goToDashboard')",
+        "supportedLocale(invite?.restaurant?.default_locale)"
       ],
       "forbidden": []
     },

@@ -156,6 +156,8 @@ POST /api/v1/menu/items/:id/sales-stock/restock also accepts remaining stock for
 
 validate-invite returns pos_pin_required from the current scoped membership permissions (orders.manage or payments.manage), never the global or legacy role label. setup-account independently rechecks scope, role and permission requirements. Non-POS staff ignore a stale client PIN without writing one. Password, optional PIN, one-time invite consumption and JWT generation are atomic; failures preserve the existing invitation and credentials. Used, expired, ambiguous legacy and revoked links remain blocked with allowlisted error codes; unexpected persistence errors expose no SQL or tokens. No migration or environment change is needed. Deploy API before Admin; already emailed unused links require no data repair or resend.
 
+A valid invitation returns the current restaurant language as restaurant.default_locale. New links also carry a lang hint for the page before validation. The account setup page allows a per-invitation language choice. Staff, owner and branch-manager messages use the scoped restaurant setting and include HTML and plain-text versions.
+
 <span id="modifier-position-contract" />
 
 ## Conditional modifier contract

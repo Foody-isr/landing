@@ -73,6 +73,8 @@ Follow the invitation to confirm the account and open Billing for the specified 
 
 Standard monthly software has no minimum term. Annual prepayment covers 12 months for the price of 11 on software modules and plans: ILS 590/month becomes ILS 6,490/year excluding VAT, saving ILS 590. Additional licences, hardware, options and payment services do not receive this discount. Accepted offers, saved invitations and negotiated prices retain their agreed terms.
 
+The email uses the restaurant language. A new owner uses Set up my account. An owner with an active account uses Sign in to open Billing.
+
 <span id="modular-access" />
 
 ## Review module access
