@@ -10,13 +10,14 @@
         "foodyadmin": [
           "src/app/login/**",
           "src/app/setup-account/**",
+          "src/app/forgot-password/**",
           "src/app/reset-password/**",
           "src/app/select-restaurant/**",
           "src/components/RestaurantAccountMenu.tsx",
           "src/components/RestaurantRedirect.tsx",
-          "src/components/IdleModal.tsx",
           "src/components/brand/AccessShell.tsx",
-          "src/lib/portal-session.ts"
+          "src/lib/portal-session.ts",
+          "src/lib/use-fiscal-mfa-only.ts"
         ],
         "foodyserver": [
           "internal/auth/**"
@@ -43,7 +44,7 @@
           "src/components/MFA*.tsx",
           "src/lib/mfa*.ts",
           "src/lib/use-idle-timeout.ts",
-          "src/components/IdleModal.tsx",
+          "src/components/AdminSessionTimeout.tsx",
           "src/lib/portal-session.ts",
           "src/app/layout.tsx",
           "src/components/PlatformSupport.tsx",
@@ -51,7 +52,8 @@
           "src/app/[restaurantId]/layout.tsx",
           "src/components/SupportWorkspace.tsx",
           "src/app/[restaurantId]/support/**",
-          "src/lib/ws-context.tsx"
+          "src/lib/ws-context.tsx",
+          "src/lib/use-fiscal-mfa-only.ts"
         ],
         "foodyserver": [
           "internal/auth/webauthn*",
