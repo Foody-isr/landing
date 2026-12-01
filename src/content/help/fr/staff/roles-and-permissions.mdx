@@ -5,7 +5,7 @@ apps: both
 tags:
   - staff
   - staff-roles
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-01'
 featureId: staff-roles
 audience: public
 releaseStatus: available
@@ -20,7 +20,7 @@ Nécessite la permission de gestion des rôles ; le périmètre du restaurant s�
 
 ## Créer un rôle
 
-Ouvrez Équipe → Autorisations, puis Créer un ensemble d’autorisations. Nommez-le et choisissez Standard, Avancé ou Complet. Standard regroupe les droits de caisse courants, Avancé y ajoute la supervision du service et Complet sélectionne le catalogue de droits du restaurant. Pour ajuster le modèle, cliquez sur Personnaliser, recherchez une autorisation ou ouvrez son domaine, puis cochez les opérations souhaitées. Suivant affiche les points d’accès liés à ce choix. Vérifiez la double authentification et enregistrez. Le droit Gérer les rôles permet de créer et de modifier ces ensembles.
+Ouvrez Équipe → Autorisations, puis Créer un ensemble d’autorisations. Nommez-le et choisissez Standard, Avancé ou Complet. Standard regroupe les droits de caisse courants, Avancé y ajoute la supervision du service et Complet sélectionne les droits opérationnels. Pour ajuster le modèle, cliquez sur Personnaliser, recherchez une autorisation ou ouvrez son domaine, puis cochez les opérations souhaitées. Suivant affiche les points d’accès liés à ce choix. Vérifiez la double authentification et enregistrez. Le droit Gérer les rôles permet de créer et de modifier ces ensembles. Pour habiliter un compte à Shaam, utilisez l’autorisation dans Fiscalité.
 
 <span id="assign" />
 
@@ -28,13 +28,25 @@ Ouvrez Équipe → Autorisations, puis Créer un ensemble d’autorisations. Nom
 
 Affectez le rôle depuis la fiche employé. Vérifiez les pages et actions permises avec l’employé ; un menu visible ne prouve pas l’autorisation. L’écran Dépôts du terminal Verifone et ses actions sur les lots exigent payments.manage ; payments.view ne suffit pas. Chaque employé peut gérer ses propres méthodes de connexion dans Paramètres → Sécurité. [Sécurité du compte](/fr/help/account/security#email-verification).
 
-À l’étape Accès de l’invitation, le sélecteur affiche le nombre de droits de chaque ensemble. Vous pouvez en créer un sur place avec Gérer les rôles. Après son enregistrement, il est sélectionné et vous retrouvez les coordonnées et les postes déjà saisis. Les autres restaurants du membre et sa sécurité personnelle peuvent également imposer un second facteur.
+À l’étape Accès de l’invitation, le sélecteur affiche le nombre de droits de chaque ensemble. Avec le droit Gérer les rôles, ouvrez Ensemble d’autorisations et choisissez Créer un ensemble d’autorisations dans la liste. Après son enregistrement, il est sélectionné et vous retrouvez les coordonnées et les postes déjà saisis. Les autres restaurants du membre et sa sécurité personnelle peuvent également imposer un second facteur.
+
+<span id="edit-during-invitation" />
+
+## Modifier un ensemble d’autorisations pendant une invitation
+
+Si vous avez le droit Gérer les rôles, sélectionnez l’ensemble à l’étape Accès puis cliquez sur Modifier suivi de son nom. Ajustez les droits et cliquez sur Enregistrer. Vous revenez à Accès avec le même ensemble sélectionné et les coordonnées et postes déjà saisis. Les droits enregistrés s’appliquent à tous les membres auxquels cet ensemble est attribué dans le restaurant. Si vous fermez l’éditeur et abandonnez vos changements, l’invitation utilise le dernier ensemble enregistré.
 
 <span id="change" />
 
 ## Modifier ou retirer un rôle
 
-Dans Équipe → Autorisations, ouvrez le rôle. Pour un rôle ordinaire, cochez « Exiger la double authentification pour ce rôle », puis enregistrez. Le tableau et l’invitation affichent alors « Imposée par le restaurant ». Ce choix s’applique à tous les membres de ce rôle. Les propriétaires, les gérants et les personnes qui gèrent les rôles, gèrent l’équipe ou modifient les paramètres doivent déjà fournir un second facteur. Les accès fiscaux et les superadmins Foody exigent l’application d’authentification.
+Dans Équipe → Autorisations, ouvrez le rôle et ajustez ses droits. Dans un environnement utilisant l’ancienne règle de connexion, le rôle peut afficher « Exiger la double authentification pour ce rôle ». Enregistrez et vérifiez avec le membre la règle affichée pour sa prochaine connexion. Lorsque la règle de connexion Shaam s’applique, un membre de l’équipe reçoit le code par e-mail si l’une de ses affectations inclut « Gérer l’accès à Shaam ». Foody envoie le code à l’adresse de son compte. Les superadmins de Foody utilisent l’application d’authentification.
+
+<span id="shaam-access" />
+
+## Désigner le responsable de l’accès à Shaam
+
+Dans Équipe → Autorisations, créez ou modifiez un ensemble pour la personne désignée. Dans Personnaliser → Fiscalité, cochez « Gérer l’accès à Shaam », enregistrez et affectez l’ensemble à son compte personnel. Lorsque la règle de connexion Shaam s’applique, la prochaine connexion envoie un code à son adresse e-mail. Le modèle Complet inclut les droits opérationnels. Ajoutez l’accès Shaam dans Fiscalité. Pour retirer l’autorisation, changez son rôle dans la fiche employé.
 
 <span id="staff-activation-pos-code" />
 

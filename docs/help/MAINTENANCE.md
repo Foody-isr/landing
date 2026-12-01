@@ -1,6 +1,26 @@
+## Invitation d’un employé (1 décembre 2026)
+
+Publier les guides français, anglais et hébreu avec la version de Foody Admin qui
+permet de modifier un ensemble d’autorisations depuis Accès et de choisir
+Se connecter après l’activation. Vérifier sur des données de test que la
+modification revient à l’invitation avec les postes et le profil encore saisis.
+Synchroniser le corpus de l’assistance avec cette publication.
+
+## Accès fiscal et récupération par e-mail (1 décembre 2026)
+
+Publier les guides de connexion, de sécurité et d’équipe dans les trois
+langues avec les versions compatibles de l’API et de FoodyAdmin. Dans
+l’environnement de développement, faites la vérification avec des comptes
+synthétiques et une boîte de test. Connectez un gérant déjà enrôlé avec son
+mot de passe. Affectez ensuite « Gérer l’accès à Shaam » à un compte personnel
+et vérifiez la réception du code par e-mail, son expiration et son usage unique.
+Vérifiez aussi l’envoi du lien de récupération, son usage unique et la
+révocation des anciennes sessions. Le raccordement et le test de transmission
+Shaam se vérifient dans le parcours fiscal.
+
 ## Vérification de connexion et sessions FoodyAdmin (29 novembre 2026)
 
-Publier les guides de première connexion et de sécurité avec les versions compatibles de l’API, de FoodyAdmin et de FoodyPOS. Vérifier sur un compte restaurant personnel le choix du facteur, la réception du code à l’adresse du compte et le maintien de l’application d’authentification pour les accès fiscaux. Sur FoodyAdmin, vérifier l’avertissement après 29 minutes, la déconnexion après 30 minutes d’inactivité et la limite de 24 heures depuis la connexion. Vérifier aussi ces échéances après une mise en veille. Les guides français, hébreu et anglais et le corpus embarqué reprennent les mêmes délais.
+Publier les guides de première connexion et de sécurité avec les versions compatibles de l’API, de FoodyAdmin et de FoodyPOS. Vérifier sur un compte restaurant personnel le choix du facteur, la réception du code à l’adresse du compte et le maintien de l’application d’authentification pour les accès fiscaux. Dans FoodyAdmin, vérifier qu’une interaction ordinaire pendant la dernière minute prolonge l’activité, et que l’écran de connexion s’affiche après 30 minutes d’inactivité ou 24 heures depuis la connexion. Vérifier aussi l’expiration à la sortie de veille. Publier cette procédure dans les trois langues et dans le corpus d’assistance avec la version de FoodyAdmin qui retire le popup.
 
 ## Tableau cuisine FoodyPOS du 27 novembre 2026
 

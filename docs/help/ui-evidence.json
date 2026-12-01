@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "6c7ef3dac0f910b7c06b3289fe014bcc98e37367",
+  "ref": "9caeaefa9e943562abd9165b6ea5df8e5abfb4c0",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -630,7 +630,7 @@
       "id": "courier-stop-result-gate",
       "source": "src/components/delivery/CourierItineraryView.tsx",
       "required": [
-        "await beginStopNavigation",
+        "await access.navigate",
         "const actionStop = awaitingResult ??",
         "onClick={onReportIssue}",
         "courierStartAndNavigate",
@@ -712,8 +712,21 @@
         "roleMfaLabel(",
         "const steps = ['teamProfile', 'teamJobs', 'teamAccess', 'teamReview']",
         "await inviteStaff(rid,",
-        "onRoleSaved(saved); setRoleId(saved.id)",
-        "roleKeys.map("
+        "onRoleSaved(saved)",
+        "if (!requestedEditor.role) setRoleId(saved.id)",
+        "openSetEditor(event.currentTarget, role)",
+        "roleKeys.map(",
+        "openSetEditor(setPicker.current)",
+        "t(step === 3 ? 'ok' : 'next')"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "staff-invite-complete-sign-in",
+      "source": "src/app/setup-account/page.tsx",
+      "required": [
+        "{isStaff && <Link href=\"/login\"",
+        "{t('signIn')}</Link>}"
       ],
       "forbidden": []
     },
