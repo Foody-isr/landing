@@ -73,6 +73,8 @@ Suivez l’invitation pour confirmer le compte et ouvrir Facturation pour le res
 
 Le tarif standard mensuel est sans engagement minimum. Le prépaiement annuel couvre 12 mois au prix de 11 pour les modules et formules logicielles : 590 ₪ par mois devient 6 490 ₪ HT par an, soit 590 ₪ économisés. Les licences supplémentaires, matériels, options et services de paiement ne bénéficient pas de cette remise. Les offres déjà acceptées, invitations enregistrées et prix négociés gardent leurs conditions.
 
+L’e-mail suit la langue du restaurant. Un nouveau propriétaire choisit Configurer mon compte. Un propriétaire avec un compte actif choisit Me connecter pour ouvrir Facturation.
+
 <span id="modular-access" />
 
 ## Vérifier les accès par module

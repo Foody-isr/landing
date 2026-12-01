@@ -156,6 +156,8 @@ POST /api/v1/menu/items/:id/sales-stock/restock accepte désormais les stocks re
 
 validate-invite renvoie pos_pin_required selon les permissions actuelles de l’affectation au restaurant (orders.manage ou payments.manage), sans se fonder sur le rôle global ou son ancien libellé. setup-account revérifie indépendamment le périmètre, le rôle et l’obligation du code. Un PIN envoyé par un ancien client pour un membre sans droits caisse est ignoré sans écriture. Mot de passe, PIN éventuel, consommation du lien unique et génération du JWT sont atomiques ; un échec préserve l’invitation et les identifiants existants. Les liens utilisés, expirés, anciens et ambigus ou révoqués restent bloqués par des codes d’erreur autorisés ; les erreurs de persistance inattendues n’exposent ni SQL ni jeton. Aucune migration ni variable d’environnement. Déployer l’API avant l’Admin ; un lien e-mail encore inutilisé ne nécessite aucune réparation de données ni renvoi.
 
+Une invitation valide renvoie la langue actuelle du restaurant dans restaurant.default_locale. Les nouveaux liens portent aussi le paramètre lang pour afficher la page avant validation. La langue choisie sur l’écran d’activation s’applique à l’invitation en cours. Les messages aux employés, propriétaires et responsables d’établissement reprennent la langue du restaurant concerné et incluent une version HTML et une version texte.
+
 <span id="modifier-position-contract" />
 
 ## Contrat des modificateurs conditionnels
