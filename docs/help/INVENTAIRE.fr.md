@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-12-01.
 
-117 fiches de fonctionnalités, 1132 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2849 fichiers applicatifs et 2453 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+117 fiches de fonctionnalités, 1135 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2858 fichiers applicatifs et 2466 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,9 +10,9 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 862 | 864 | 32d8cee36875 ; versioned |
+| foodyadmin | 867 | 868 | 1d874f74bdf5 ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 923 | 1107 | 9ebcfdc2b9bc ; versioned |
+| foodyserver | 927 | 1116 | 7ea059bad866 ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
 | foodypos | 451 | 189 | d57207181c15 ; versioned |
 | foodylanding | 158 | 31 | 30d72ae48b93 ; versioned |
@@ -153,6 +153,7 @@ Identifiant : `staff-invitations`. Public : public. Disponibilité : available. 
 - [Modifier les postes d’un employé](../../src/content/help/fr/staff/invite-staff.mdx#employee-jobs)
 - [Renvoyer une invitation](../../src/content/help/fr/staff/invite-staff.mdx#resend)
 - [Vérifier et retirer un accès](../../src/content/help/fr/staff/invite-staff.mdx#review)
+- [Livreurs qui utilisent un lien](../../src/content/help/fr/staff/invite-staff.mdx#delivery-link-contact)
 - [Modifier les coordonnées et la destination du livreur](../../src/content/help/fr/staff/invite-staff.mdx#edit-staff-contacts)
 - [Reprendre une livraison après un départ de test](../../src/content/help/fr/staff/invite-staff.mdx#delivery-test-departure-recovery)
 - [Consulter le personnel depuis le POS mobile](../../src/content/help/fr/staff/invite-staff.mdx#mobile-terminal-pages)
@@ -1390,6 +1391,7 @@ Identifiant : `delivery-dispatch`. Public : public. Disponibilité : available. 
 - [Vérifier le plafond de préautorisation au poids](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#weight-hold-margin)
 - [Choisir les livraisons d’une date](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#date)
 - [Lire le tableau de répartition](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#dispatch-workspace)
+- [Partager une tournée](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#share-courier-route)
 - [Parcourir une tournée en plein écran](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#fullscreen-route-map)
 - [Retrouver une tournée passée](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#route-history)
 - [Affecter coursiers et arrêts](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#assign)
@@ -1422,6 +1424,7 @@ Identifiant : `delivery-dispatch`. Public : public. Disponibilité : available. 
 Identifiant : `courier`. Public : public. Disponibilité : available. Services : foodyadmin.
 
 - [Ouvrir la tournée affectée](../../src/content/help/fr/delivery/courier-workspace.mdx#itinerary)
+- [Ouvrir un lien de tournée](../../src/content/help/fr/delivery/courier-workspace.mdx#open-shared-route)
 - [Naviguer et contacter](../../src/content/help/fr/delivery/courier-workspace.mdx#navigate)
 - [Confirmer le résultat réel](../../src/content/help/fr/delivery/courier-workspace.mdx#complete)
 - [Vérifier le plan et démarrer la tournée](../../src/content/help/fr/delivery/courier-workspace.mdx#departure-settings)

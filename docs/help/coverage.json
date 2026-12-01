@@ -1017,7 +1017,9 @@
           "src/app/[restaurantId]/layout.tsx",
           "src/lib/delivery-navigation.ts",
           "src/components/delivery/DeliveryNavigation.tsx",
-          "src/lib/restaurant-timezone-context.ts"
+          "src/lib/restaurant-timezone-context.ts",
+          "src/components/delivery/RouteShareDialog.tsx",
+          "src/components/delivery/CreateCourierProfile.tsx"
         ],
         "foodyserver": [
           "internal/delivery/**",
@@ -1036,7 +1038,9 @@
           "internal/common/delivery_entrance.go",
           "internal/orders/delivery_route_date.go",
           "migrations/340_delivery_route_recalculation.sql",
-          "migrations/341_delivery_entrance_confirmations.sql"
+          "migrations/341_delivery_entrance_confirmations.sql",
+          "internal/common/delivery_share.go",
+          "migrations/369_delivery_route_share.sql"
         ],
         "foodyweb": [
           "store/useCartStore.ts",
@@ -1057,7 +1061,10 @@
           "src/app/[restaurantId]/orders/courier-mode/**",
           "src/components/delivery/Courier*",
           "src/components/delivery/NavigationAppMenu.tsx",
-          "src/lib/useLocationReporter.ts"
+          "src/lib/useLocationReporter.ts",
+          "src/app/courier-route/**",
+          "src/components/delivery/SharedCourierPage.tsx",
+          "src/lib/courier-route-access.ts"
         ]
       }
     },
