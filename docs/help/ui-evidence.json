@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "ce3916a8c1825967089506d050dbc31541ad310f",
+  "ref": "32d8cee36875951a2a0822e10375711c697906f4",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -715,7 +715,9 @@
         "onRoleSaved(saved)",
         "if (!requestedEditor.role) setRoleId(saved.id)",
         "openSetEditor(event.currentTarget, role)",
-        "roleKeys.map("
+        "roleKeys.map(",
+        "openSetEditor(setPicker.current)",
+        "t(step === 3 ? 'ok' : 'next')"
       ],
       "forbidden": []
     },

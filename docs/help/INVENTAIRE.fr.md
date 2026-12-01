@@ -10,9 +10,9 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 862 | 864 | ce3916a8c182 ; versioned |
+| foodyadmin | 862 | 864 | 32d8cee36875 ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 923 | 1107 | 0af2ccb6d505 ; versioned |
+| foodyserver | 923 | 1107 | 9ebcfdc2b9bc ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
 | foodypos | 451 | 189 | d57207181c15 ; versioned |
 | foodylanding | 158 | 31 | 30d72ae48b93 ; versioned |
