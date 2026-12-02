@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "77f1933ace6b79a2bd7483b0995c75ed61fd5d34",
+  "ref": "5e598f6694794f5b2911b01eb0b095c5005f58e3",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -766,6 +766,17 @@
         "permissionDomainLabel(t, current.domain)"
       ],
       "forbidden": []
+    },
+    {
+      "id": "dispatch-route-overview-and-actions",
+      "source": "src/components/delivery/DispatcherView.tsx",
+      "required": [
+        "showRouteOverview",
+        "dispatchPartialEstimate",
+        "selectFilter('address'); chooseRoute(id)",
+        "setRouteSettingsId(route.id)",
+        "<ActionMenu"
+      ]
     }
   ],
   "guides": [
@@ -1587,6 +1598,26 @@
         "fr": [],
         "en": [],
         "he": []
+      }
+    },
+    {
+      "article": "delivery/compare-routes",
+      "required": {
+        "fr": [
+          "Toutes les tournées",
+          "Estimation partielle",
+          "⋯"
+        ],
+        "en": [
+          "All routes",
+          "Partial estimate",
+          "⋯"
+        ],
+        "he": [
+          "כל המסלולים",
+          "אומדן חלקי",
+          "⋯"
+        ]
       }
     }
   ]

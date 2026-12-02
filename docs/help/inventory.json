@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-02",
+  "reviewedAt": "2026-10-18",
   "services": {
     "foodyadmin": {
       "repository": "https://github.com/Foody-isr/admin",
-      "sourceCommit": "71c7b8453ce27f8991f75d7682c47a58e43ba569",
+      "sourceCommit": "5e598f6694794f5b2911b01eb0b095c5005f58e3",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "82fa353ef6f136c44af5b13d3cc4fa9a53ccb4484c4ca0281ce34b8082b462cb",
-      "workingTreeHasChanges": true,
+      "sourceSnapshot": "5540fb9ffeb3ef0cae3731967133719f863fd54b19c602e37b5ead9dbb33d763",
+      "workingTreeHasChanges": false,
       "sourceFiles": {
         "src/app/[restaurantId]/analytics/customers/CustomerDetailPanel.tsx": {
           "sha256": "13c58bc11284d66c7fb9c4d79c1b3e92c6e05539164f2147a5e966d9c17ac275",
@@ -2115,7 +2115,7 @@
           ]
         },
         "src/components/delivery/DeliveryMap.tsx": {
-          "sha256": "15cd8a32b733b01b0231342fa9c4bf171df74813820d387c61df7fca7ee7cd0a",
+          "sha256": "baee2771bb56499280deeef89ce12de21897a839a555d2484987c06f614d7393",
           "features": [
             "delivery-dispatch"
           ]
@@ -2152,15 +2152,16 @@
           ]
         },
         "src/components/delivery/DispatchWorkspace.module.css": {
-          "sha256": "0897a701a4cc29a1b07bcabc4fd780eef763f1c9915ac9b1e59acc6941d6ae2e",
+          "sha256": "920d719f569c0561e7505a2a2a9688ccf1ba1e7ae4c80f5f34a00d5aa64f97c0",
           "features": [
             "delivery-dispatch"
           ]
         },
         "src/components/delivery/DispatcherView.tsx": {
-          "sha256": "fb342f5adb3eddd3cf9a6fb7e23be014c295dbfee1a1414e155ab3137e364a7f",
+          "sha256": "d5497fe3a6436ef2d4e4c97f2a99f6eabb0e6ec5a4a204e0f97ebaad18044f65",
           "features": [
-            "delivery-dispatch"
+            "delivery-dispatch",
+            "delivery-route-overview"
           ]
         },
         "src/components/delivery/InsertDeliveryDrawer.tsx": {
@@ -4991,7 +4992,7 @@
           ]
         },
         "src/lib/i18n.tsx": {
-          "sha256": "56e24ae07f4e189f4ebf2887e553fb0fe9f3b4c010440602b75d86b751cd68c7",
+          "sha256": "c3bfbc54541a8c12352defaf74af967ea463a8dca74570d33b393f2947f8d621",
           "features": [
             "customers-profiles",
             "menu-menus-and-groups",
@@ -6587,9 +6588,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "985ece12faca6d27cdb9f4ba9dba141b95459aa6",
+      "sourceCommit": "6e6558d0fdf74cee6eb1210fc86d491642c6358c",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "e3526f6a05302c7f7081dcbfba0904f4e5b45c055e9c44d74323aebad5e0eea5",
+      "sourceSnapshot": "a6161663f6531180169fba9c085fb5c71959c0f490e5405df891b72da5cb467a",
       "workingTreeHasChanges": false,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -13111,7 +13112,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "6574d00da14a5ad8f42adff17c82860c9844e70b8924986436212bf03ca9b5d7",
+          "sha256": "5416d0aab4e34c3d686402c7a75ae16d13413cf07092aa33ddf9da06a1375879",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -19865,7 +19866,7 @@
     },
     "foodylanding": {
       "repository": "https://github.com/Foody-isr/landing",
-      "sourceCommit": "22a7df479fcd52fcb495b3256e567ba0ce62d3dc",
+      "sourceCommit": "75b09aad39cdfe641fb017dc0ed01466b6897c22",
       "releaseStatus": "versioned",
       "sourceSnapshot": "7872182414e2c2bc08e3f0e2b65e52d1f5419988d4e77ebd46afb77180470947",
       "workingTreeHasChanges": true,
@@ -39680,9 +39681,9 @@
             "he": "עבודה בלוח השיבוץ"
           },
           "instructions": {
-            "fr": "Depuis le menu latéral, ouvrez **Accueil** ou **Commandes**. Sur téléphone, utilisez le menu en haut. Les onglets **Mode livreur** et **Zones** sont accessibles selon vos droits.\n\nChoisissez le jour. **Tournée** affiche les arrêts du livreur, **À affecter** les commandes disponibles et **Adresses à préciser** les entrées à vérifier. Dans une tournée, chaque ligne indique l’arrêt, le client, l’adresse et le créneau. Le numéro de commande figure sous le nom. Recherchez par commande, client, rue ou ville.\n\nDans **À affecter**, cochez les commandes à répartir. La case d’en-tête agit sur les résultats de la recherche. Cliquez sur un nom ou un point pour voir les détails. Utilisez le crayon pour corriger l’adresse. Le compteur indique combien de commandes seront réparties. Masquer la carte conserve la recherche et les cases cochées.",
-            "en": "To return to the dashboard from Dispatch, choose **Home** in the Foody Admin sidebar. **Orders** opens the orders section for the same restaurant. On a phone, tap the menu button at the top of the screen to find these destinations. Use the delivery navigation above the board to open **Courier mode** or **Zones** when your role has access.\n\nChoose the service day. **Route** lists remaining stops, **Unassigned** shows available orders and **Addresses to review** lists entrances that need attention. These stops stay assigned to their drivers. Search an order number, customer, street or city. The columns show the stop number, customer name, address and arrival window, in that order. The order number appears below the customer name. Select its address or its map marker for access instructions and **Correct address**. Hiding the map keeps your filter and selection. Open a stop with missing coordinates from its table row.\n\nIn **Unassigned**, check the orders you want to distribute. The header checkbox selects or clears the orders shown by the current search. Click a name or a map pin to see the full address and delivery notes. Your checked orders and search stay in place. Use the pencil to correct an address. The count at the foot of the list shows how many orders **Distribute across couriers** will use.",
-            "he": "כדי לחזור משיבוץ המשלוחים למסך הבית, בחרו **בית** בתפריט הצד של Foody Admin. בחרו **הזמנות** כדי לפתוח את אזור ההזמנות של אותה מסעדה. בטלפון, לחצו על כפתור התפריט בראש המסך כדי להציג את הקישורים האלה. מעל הלוח אפשר לעבור אל **מצב שליח** או אל **אזורי חלוקה** בהתאם להרשאות שלכם.\n\nבחרו את יום המשלוח. **מסלול** מציג את התחנות שנותרו, **ממתינים לשיבוץ** את ההזמנות הזמינות ו־**כתובות לבדיקה** את הכניסות הטעונות בדיקה. התחנה נשארת משויכת לשליח. אפשר לחפש מספר הזמנה, שם לקוח, רחוב או עיר. העמודות מציגות לפי הסדר את מספר התחנה, שם הלקוח, הכתובת וחלון ההגעה. מספר ההזמנה מופיע מתחת לשם הלקוח. לחצו על הכתובת או על הסמן במפה כדי לראות את פרטי הכניסה ולתקן את הכתובת. הסתרת המפה שומרת על הסינון והבחירה. תחנה ללא מיקום זמינה דרך השורה שלה בטבלה.\n\nבלשונית **ממתינים לשיבוץ**, סמנו את ההזמנות לשיבוץ. תיבת הסימון בכותרת הטבלה בוחרת את כל ההזמנות המוצגות בחיפוש הנוכחי או מבטלת את הסימון שלהן. לחצו על שם או על סמן במפה כדי לראות את הכתובת המלאה ואת הערות המשלוח. הבחירה והחיפוש נשמרים. סמל העיפרון פותח את עריכת הכתובת. המונה בתחתית הרשימה מציג כמה הזמנות נבחרו עבור **חלוקה בין השליחים**."
+            "fr": "Depuis le menu latéral, ouvrez **Accueil** ou **Commandes**. Sur téléphone, utilisez le menu en haut. Les onglets **Mode livreur** et **Zones** sont accessibles selon vos droits.\n\nChoisissez le jour. **Tournée** affiche les arrêts ou le comparatif des tournées, **À affecter** les commandes disponibles et **Adresses à préciser** les entrées à vérifier. Dans une tournée, chaque ligne indique l’arrêt, le client, l’adresse et le créneau. Le numéro de commande figure sous le nom. Recherchez par commande, client, rue ou ville.\n\nDans **À affecter**, cochez les commandes à répartir. La case d’en-tête agit sur les résultats de la recherche. Cliquez sur un nom ou un point pour voir les détails. Utilisez le crayon pour corriger l’adresse. Le compteur indique combien de commandes seront réparties. Masquer la carte conserve la recherche et les cases cochées.\n\nAvec plusieurs tournées, ouvrez le [comparatif des tournées](/fr/help/delivery/compare-routes).",
+            "en": "To return to the dashboard from Dispatch, choose **Home** in the Foody Admin sidebar. **Orders** opens the orders section for the same restaurant. On a phone, tap the menu button at the top of the screen to find these destinations. Use the delivery navigation above the board to open **Courier mode** or **Zones** when your role has access.\n\nChoose the service day. **Route** lists remaining stops, **Unassigned** shows available orders and **Addresses to review** lists entrances that need attention. These stops stay assigned to their drivers. Search an order number, customer, street or city. The columns show the stop number, customer name, address and arrival window, in that order. The order number appears below the customer name. Select its address or its map marker for access instructions and **Correct address**. Hiding the map keeps your filter and selection. Open a stop with missing coordinates from its table row.\n\nIn **Unassigned**, check the orders you want to distribute. The header checkbox selects or clears the orders shown by the current search. Click a name or a map pin to see the full address and delivery notes. Your checked orders and search stay in place. Use the pencil to correct an address. The count at the foot of the list shows how many orders **Distribute across couriers** will use.\n\nFor several runs, open the [route overview](/en/help/delivery/compare-routes).",
+            "he": "כדי לחזור משיבוץ המשלוחים למסך הבית, בחרו **בית** בתפריט הצד של Foody Admin. בחרו **הזמנות** כדי לפתוח את אזור ההזמנות של אותה מסעדה. בטלפון, לחצו על כפתור התפריט בראש המסך כדי להציג את הקישורים האלה. מעל הלוח אפשר לעבור אל **מצב שליח** או אל **אזורי חלוקה** בהתאם להרשאות שלכם.\n\nבחרו את יום המשלוח. **מסלול** מציג את התחנות שנותרו, **ממתינים לשיבוץ** את ההזמנות הזמינות ו־**כתובות לבדיקה** את הכניסות הטעונות בדיקה. התחנה נשארת משויכת לשליח. אפשר לחפש מספר הזמנה, שם לקוח, רחוב או עיר. העמודות מציגות לפי הסדר את מספר התחנה, שם הלקוח, הכתובת וחלון ההגעה. מספר ההזמנה מופיע מתחת לשם הלקוח. לחצו על הכתובת או על הסמן במפה כדי לראות את פרטי הכניסה ולתקן את הכתובת. הסתרת המפה שומרת על הסינון והבחירה. תחנה ללא מיקום זמינה דרך השורה שלה בטבלה.\n\nבלשונית **ממתינים לשיבוץ**, סמנו את ההזמנות לשיבוץ. תיבת הסימון בכותרת הטבלה בוחרת את כל ההזמנות המוצגות בחיפוש הנוכחי או מבטלת את הסימון שלהן. לחצו על שם או על סמן במפה כדי לראות את הכתובת המלאה ואת הערות המשלוח. הבחירה והחיפוש נשמרים. סמל העיפרון פותח את עריכת הכתובת. המונה בתחתית הרשימה מציג כמה הזמנות נבחרו עבור **חלוקה בין השליחים**.\n\nכשיש כמה מסלולים, פתחו את [סקירת המסלולים](/he/help/delivery/compare-routes)."
           }
         },
         {
@@ -39693,9 +39694,9 @@
             "he": "שיתוף מסלול"
           },
           "instructions": {
-            "en": "Choose **Share route**, then **Copy link** or **Open WhatsApp**. The link opens **Courier mode** without signing in. In **Change courier**, select or add the replacement and check their final destination. Use **Handoff address** to set where the replacement takes over. Select **Optimize the remaining stops** to change their order. If the courier has a route that day, choose the **Receiving route**, compare durations with **Preview the handoff**, then transfer the remaining stops. The receiving route honors order windows enabled on either route. A route that has started can accept orders already out for delivery. The source link expires. Share a new link if the replacement takes the route on its own. If they take the stops into their own route, their link stays active.",
-            "fr": "Choisissez **Partager la tournée**, puis **Copier le lien** ou **Ouvrir WhatsApp**. Le lien ouvre le **Mode livreur** sans connexion. Dans **Changer de livreur**, sélectionnez ou ajoutez le remplaçant et vérifiez sa destination. Utilisez l’**Adresse de reprise** pour indiquer où le remplaçant prend la tournée. Cochez **Optimiser les arrêts restants** pour changer leur ordre. Si le livreur a déjà une tournée ce jour-là, choisissez sa **Tournée de reprise**, comparez les durées avec **Estimer la reprise**, puis transférez les arrêts restants. Les créneaux de commande que vous avez choisi de respecter sont conservés. Une tournée démarrée peut reprendre les commandes déjà en livraison. Le lien d’origine est désactivé. Partagez un nouveau lien si le remplaçant reprend la tournée seule. S’il ajoute les arrêts à sa tournée, son lien reste actif.",
-            "he": "בחרו **שיתוף מסלול** ואז **העתקת קישור** או **פתיחת WhatsApp**. הקישור פותח את **מצב שליח** ללא התחברות. ב־**החלפת שליח** בחרו או הוסיפו מחליף ובדקו את היעד הסופי שלו. הזינו **כתובת שממנה ממשיכים** כדי לקבוע היכן השליח החלופי מקבל את המסלול. לשינוי סדר התחנות, סמנו **מיטוב סדר התחנות שנותרו**. אם לשליח יש מסלול באותו יום, בחרו את **המסלול המקבל**, השוו את משכי הנסיעה באמצעות **תצוגה מקדימה של ההעברה** והעבירו את התחנות שנותרו. המסלול המקבל מכבד חלונות זמן שהופעלו באחד מהמסלולים. למסלול שכבר יצא אפשר לצרף הזמנות שכבר יצאו למשלוח. הקישור המקורי יושבת. אם השליח החלופי מקבל את המסלול בנפרד, שתפו קישור חדש. אם התחנות מצטרפות למסלול שלו, הקישור שלו נשאר פעיל."
+            "en": "Select the route and click **Share**. In **Share route**, choose **Copy link** or **Open WhatsApp**. The link opens **Courier mode** without signing in. Open **Change courier** from the selected route’s **⋯** menu or from its header when only one route is planned. Then select or add the replacement and check their final destination. Use **Handoff address** to set where the replacement takes over. Select **Optimize the remaining stops** to change their order. If the courier has a route that day, choose the **Receiving route**, compare durations with **Preview the handoff**, then transfer the remaining stops. The receiving route honors order windows enabled on either route. A route that has started can accept orders already out for delivery. The source link expires. Share a new link if the replacement takes the route on its own. If they take the stops into their own route, their link stays active.",
+            "fr": "Sélectionnez la tournée et cliquez sur **Partager**. Dans **Partager la tournée**, choisissez **Copier le lien** ou **Ouvrir WhatsApp**. Le lien ouvre le **Mode livreur** sans connexion. Dans **Changer de livreur** (menu **⋯** si plusieurs tournées), choisissez le remplaçant et vérifiez sa destination. Utilisez l’**Adresse de reprise** pour indiquer où le remplaçant prend la tournée. Cochez **Optimiser les arrêts restants** pour changer leur ordre. Si le livreur a déjà une tournée ce jour-là, choisissez sa **Tournée de reprise**, comparez les durées avec **Estimer la reprise**, puis transférez les arrêts restants. Les créneaux de commande que vous avez choisi de respecter sont conservés. Une tournée démarrée peut reprendre les commandes déjà en livraison. Le lien d’origine est désactivé. Partagez un nouveau lien si le remplaçant reprend la tournée seule. S’il ajoute les arrêts à sa tournée, son lien reste actif.",
+            "he": "בחרו את המסלול ולחצו על **שיתוף**. בחלון **שיתוף מסלול** בחרו **העתקת קישור** או **פתיחת WhatsApp**. הקישור פותח את **מצב שליח** ללא התחברות. פתחו **החלפת שליח** בתפריט **⋯** של המסלול הנבחר או בכותרת שלו כשמתוכנן מסלול אחד. לאחר מכן בחרו או הוסיפו מחליף ובדקו את היעד הסופי שלו. הזינו **כתובת שממנה ממשיכים** כדי לקבוע היכן השליח החלופי מקבל את המסלול. לשינוי סדר התחנות, סמנו **מיטוב סדר התחנות שנותרו**. אם לשליח יש מסלול באותו יום, בחרו את **המסלול המקבל**, השוו את משכי הנסיעה באמצעות **תצוגה מקדימה של ההעברה** והעבירו את התחנות שנותרו. המסלול המקבל מכבד חלונות זמן שהופעלו באחד מהמסלולים. למסלול שכבר יצא אפשר לצרף הזמנות שכבר יצאו למשלוח. הקישור המקורי יושבת. אם השליח החלופי מקבל את המסלול בנפרד, שתפו קישור חדש. אם התחנות מצטרפות למסלול שלו, הקישור שלו נשאר פעיל."
           }
         },
         {
@@ -39953,9 +39954,9 @@
             "he": "ביטול יציאה שהופעלה בטעות"
           },
           "instructions": {
-            "en": "Dispatch opens on the restaurant’s current day. Choose Next planned day or a calendar date to see another route. In the courier’s card choose Undo departure. For a mistakenly reported issue, review each order number and reason before selecting Correct reports and undo departure. Order-management permission is required. The route returns to draft with the same date, courier and stop order. Out for delivery orders return to In preparation. Navigation closes and the original report, correction and sent messages remain in history. A recorded arrival or delivery blocks the reset.",
-            "fr": "Répartition s’ouvre sur la date du jour du restaurant. Choisissez Prochain jour planifié ou une date au calendrier pour consulter une autre tournée. Dans la fiche du livreur, choisissez Annuler le départ. Si un incident a été signalé par erreur, vérifiez chaque numéro de commande et motif avant de choisir Corriger les signalements et annuler le départ. La permission de gérer les commandes est nécessaire. La tournée revient en brouillon avec la même date, le même livreur et le même ordre des arrêts. Les commandes En livraison reviennent En préparation. Le guidage se ferme et l’historique garde le signalement, sa correction et les messages déjà envoyés. Une arrivée ou une livraison enregistrée bloque cette action.",
-            "he": "שיבוץ משלוחים נפתח בתאריך הנוכחי של המסעדה. בחרו ביום המשלוחים הבא או בתאריך בלוח השנה לצפייה במסלול אחר. בכרטיס השליח בחרו בביטול היציאה. אם דווחה בעיה בטעות, בדקו את המספר והסיבה של כל הזמנה ובחרו בתיקון הדיווחים וביטול היציאה. נדרשת הרשאה לניהול הזמנות. המסלול חוזר לטיוטה עם אותו שליח, תאריך וסדר עצירות. הזמנות שיצאו למשלוח חוזרות להכנה. הניווט נסגר ובהיסטוריה נשמרים הדיווח, התיקון וההודעות שכבר נשלחו. הגעה או מסירה שכבר נרשמו מונעות את הביטול."
+            "en": "Dispatch opens on the restaurant’s current day. Choose Next planned day or a calendar date to see another route. Select the route and choose **Undo departure**. With several routes, use the **⋯** menu. For a mistakenly reported issue, review each order number and reason before selecting Correct reports and undo departure. Order-management permission is required. The route returns to draft with the same date, courier and stop order. Out for delivery orders return to In preparation. Navigation closes and the original report, correction and sent messages remain in history. A recorded arrival or delivery blocks the reset.",
+            "fr": "Dans Répartition, ouvrez la date de la tournée. Sélectionnez la tournée et choisissez **Annuler le départ**. Avec plusieurs tournées, l’action est dans le menu **⋯**. Si un incident a été signalé par erreur, vérifiez chaque numéro de commande et motif avant de choisir Corriger les signalements et annuler le départ. La permission de gérer les commandes est nécessaire. La tournée revient en brouillon avec la même date, le même livreur et le même ordre des arrêts. Les commandes En livraison reviennent En préparation. Le guidage se ferme et l’historique garde le signalement, sa correction et les messages déjà envoyés. Une arrivée ou une livraison enregistrée bloque cette action.",
+            "he": "שיבוץ משלוחים נפתח בתאריך הנוכחי של המסעדה. בחרו ביום המשלוחים הבא או בתאריך בלוח השנה לצפייה במסלול אחר. בחרו את המסלול ולחצו על **ביטול היציאה**. כשיש כמה מסלולים, הפעולה נמצאת בתפריט **⋯**. אם דווחה בעיה בטעות, בדקו את המספר והסיבה של כל הזמנה ובחרו בתיקון הדיווחים וביטול היציאה. נדרשת הרשאה לניהול הזמנות. המסלול חוזר לטיוטה עם אותו שליח, תאריך וסדר עצירות. הזמנות שיצאו למשלוח חוזרות להכנה. הניווט נסגר ובהיסטוריה נשמרים הדיווח, התיקון וההודעות שכבר נשלחו. הגעה או מסירה שכבר נרשמו מונעות את הביטול."
           }
         },
         {
@@ -39979,9 +39980,9 @@
             "he": "קריאת המיקום האחרון שהתקבל"
           },
           "instructions": {
-            "fr": "Pour une tournée En route, consultez l’indication de position sous le livreur : aucune position reçue, position reçue à l’heure indiquée, ou position ancienne après plus d’une minute. Le point Position du livreur se déplace avec les nouvelles positions reçues ; le triangle vert est le départ prévu. Une tournée active ne garantit pas que le téléphone transmet son GPS. Faites vérifier Foody affiché, la localisation autorisée et la connexion sur le téléphone du livreur. Ouvrir Mode livreur sur le téléphone du responsable ne partage pas la position du livreur. Voir [le suivi et la récupération côté livreur](../delivery/courier-workspace#live-location).\n\nLe livreur est représenté par un avatar rond, au-dessus des repères de livraison, avec un libellé toujours visible. Une position ancienne conserve son avatar et le libellé Position ancienne du livreur. Le cadrage initial inclut la dernière position reçue ; dans Mode livreur, Afficher toute la tournée la remet dans le cadre avec les arrêts. Les mises à jour GPS déplacent l’avatar sans recentrer automatiquement la carte.",
-            "en": "For an En route run, check the location notice under the courier: no position received, position received at the displayed time, or old position after more than one minute. The Courier position marker moves with new received positions; the green triangle is the planned departure. An active route does not guarantee that the phone is sending GPS. Check that Foody is visible, location access is allowed and the courier’s phone is connected. Opening Courier mode on the manager’s phone does not share the courier’s GPS. See [courier tracking and recovery](../delivery/courier-workspace#live-location).\n\nThe courier is represented by a round avatar above delivery pins, with an always-visible label. An old position retains its avatar and the Old courier position label. Initial framing includes the last received position; in Courier mode, Fit the whole route brings it back into view with the stops. GPS updates move the avatar without automatically recentering the map.",
-            "he": "במסלול בדרך בדקו את הודעת המיקום מתחת לשליח: לא התקבל מיקום, מיקום שהתקבל בשעה המוצגת, או מיקום ישן לאחר יותר מדקה. סמן מיקום השליח נע עם מיקומים חדשים שהתקבלו; המשולש הירוק הוא נקודת היציאה המתוכננת. מסלול פעיל אינו מבטיח שהטלפון שולח GPS. בדקו ש-Foody גלוי, שהגישה למיקום מותרת ושהטלפון של השליח מחובר. פתיחת מצב שליח בטלפון של המנהל אינה משתפת את ה-GPS של השליח. ראו [מעקב ושחזור בצד השליח](../delivery/courier-workspace#live-location).\n\nהשליח מוצג באווטאר עגול מעל סמני המשלוחים, עם תווית שמוצגת תמיד. מיקום ישן שומר על האווטאר ועל התווית מיקום ישן של השליח. המסגור הראשוני כולל את המיקום האחרון שהתקבל; במצב שליח, הצגת כל המסלול מחזירה אותו לתצוגה יחד עם העצירות. עדכוני GPS מזיזים את האווטאר בלי למרכז מחדש את המפה אוטומטית."
+            "fr": "Pour une tournée en route, consultez le dernier signal GPS. Avec plusieurs tournées, ouvrez **⋯ → Réglages de la tournée**. Le statut indique si un signal a été reçu, son heure et s’il date de plus d’une minute. Le triangle vert marque le départ prévu. Sans signal, faites vérifier la localisation et la connexion sur le téléphone du livreur, avec Foody affiché. Voir [le suivi côté livreur](../delivery/courier-workspace#live-location).\n\nL’avatar identifie le livreur sur la carte. Le cadrage initial inclut sa dernière position. Dans Mode livreur, **Afficher toute la tournée** cadre le livreur et les arrêts. Les mises à jour déplacent l’avatar sans recentrer la carte.",
+            "en": "For an En route run, check the location notice. With several routes, select the route and open **⋯ → Route settings**: no position received, position received at the displayed time, or old position after more than one minute. The Courier position marker moves with new received positions; the green triangle is the planned departure. An active route does not guarantee that the phone is sending GPS. Check that Foody is visible, location access is allowed and the courier’s phone is connected. Opening Courier mode on the manager’s phone does not share the courier’s GPS. See [courier tracking and recovery](../delivery/courier-workspace#live-location).\n\nThe courier is represented by a round avatar above delivery pins, with an always-visible label. An old position retains its avatar and the Old courier position label. Initial framing includes the last received position; in Courier mode, Fit the whole route brings it back into view with the stops. GPS updates move the avatar without automatically recentering the map.",
+            "he": "במסלול בדרך בדקו את הודעת המיקום. כשיש כמה מסלולים, בחרו את המסלול ופתחו **⋯ ← הגדרות המסלול**: לא התקבל מיקום, מיקום שהתקבל בשעה המוצגת, או מיקום ישן לאחר יותר מדקה. סמן מיקום השליח נע עם מיקומים חדשים שהתקבלו; המשולש הירוק הוא נקודת היציאה המתוכננת. מסלול פעיל אינו מבטיח שהטלפון שולח GPS. בדקו ש-Foody גלוי, שהגישה למיקום מותרת ושהטלפון של השליח מחובר. פתיחת מצב שליח בטלפון של המנהל אינה משתפת את ה-GPS של השליח. ראו [מעקב ושחזור בצד השליח](../delivery/courier-workspace#live-location).\n\nהשליח מוצג באווטאר עגול מעל סמני המשלוחים, עם תווית שמוצגת תמיד. מיקום ישן שומר על האווטאר ועל התווית מיקום ישן של השליח. המסגור הראשוני כולל את המיקום האחרון שהתקבל; במצב שליח, הצגת כל המסלול מחזירה אותו לתצוגה יחד עם העצירות. עדכוני GPS מזיזים את האווטאר בלי למרכז מחדש את המפה אוטומטית."
           }
         },
         {
@@ -40467,6 +40468,57 @@
         {
           "service": "foodypos",
           "file": "lib/features/orders/presentation/orders_page.dart"
+        }
+      ]
+    },
+    {
+      "id": "delivery-route-overview",
+      "module": "delivery",
+      "article": "delivery/compare-routes",
+      "title": {
+        "en": "Compare delivery routes",
+        "fr": "Comparer les tournées de livraison",
+        "he": "השוואת מסלולי משלוחים"
+      },
+      "entry": {
+        "en": "Foody Admin → Deliveries → Dispatch",
+        "fr": "Foody Admin → Livraisons → Répartition",
+        "he": "Foody Admin ← משלוחים ← שיבוץ משלוחים"
+      },
+      "audience": "public",
+      "status": "available",
+      "selectors": {
+        "foodyadmin": [
+          "src/components/delivery/DispatcherView.tsx"
+        ]
+      },
+      "operations": [
+        {
+          "id": "compare-routes",
+          "title": {
+            "fr": "Comparer et ouvrir les tournées du jour",
+            "en": "Compare and open the day’s routes",
+            "he": "השוואה ופתיחה של מסלולי היום"
+          },
+          "instructions": {
+            "fr": "Dans **Livraisons → Répartition**, choisissez la date et ouvrez **Tournée**. Si plusieurs tournées sont planifiées, **Toutes les tournées** compare le nombre de livraisons effectuées, le statut, la durée et la distance estimées. Une **Estimation partielle** exclut les arrêts qui restent à localiser. Cliquez sur le compteur **Adresses à préciser** d’une tournée pour afficher les arrêts concernés.\n\nCliquez sur le nom du livreur dans le tableau ou utilisez le sélecteur au-dessus de la liste. Le numéro distingue les tournées d’un même livreur. La liste affiche les arrêts de cette tournée et la carte se recentre sur son parcours. Choisissez **Toutes les tournées** pour revenir à la vue d’ensemble. Si le filtre **Adresses à préciser** est actif, sélectionnez **Tournée** pour retrouver la liste normale.\n\nDans la tournée, **Partager** ouvre le lien du livreur. Le menu **⋯** regroupe les actions disponibles, notamment **Changer de livreur**, **Recalculer**, **Rappeler le livreur**, **Informer du changement** et **Désassigner**, selon le statut de la tournée. Ouvrez **Réglages de la tournée** pour voir le détail des durées, les points de départ et d’arrivée et, pour une tournée en route, la dernière indication de position du livreur.",
+            "en": "In **Deliveries → Dispatch**, select the date and open **Route**. When several routes are planned, **All routes** compares deliveries completed, status, estimated duration and distance. A **Partial estimate** excludes stops that still need a location. Click a route’s **Addresses to review** count to see the stops concerned.\n\nClick a courier’s name in the table or use the selector above the list. The number distinguishes runs assigned to the same courier. The list shows that route’s stops and the map fits its itinerary. Choose **All routes** to return to the overview. If **Addresses to review** is active, select **Route** to return to the regular list.\n\nIn the selected route, **Share** opens the courier link. The **⋯** menu collects the available actions, including **Change courier**, **Recalculate**, **Remind courier**, **Notify of a change**, and **Unassign**, depending on the route’s status. Open **Route settings** for the duration breakdown, departure and final addresses, and the last courier location notice for a route on the road.",
+            "he": "ב־**משלוחים ← שיבוץ משלוחים** בחרו את התאריך ופתחו **מסלול**. כשמתוכננים כמה מסלולים, **כל המסלולים** מציג להשוואה את מספר המשלוחים שנמסרו, הסטטוס, משך המסלול המשוער והמרחק. **אומדן חלקי** אינו כולל עצירות שטרם אותרו. לחצו על מונה **כתובות לבדיקה** של המסלול כדי לראות את העצירות שדורשות בדיקה.\n\nלחצו על שם השליח בטבלה או השתמשו בבורר שמעל לרשימה. המספר מבחין בין מסלולים של אותו שליח. ברשימה מוצגות עצירות המסלול הנבחר והמפה מתמקדת בתוואי שלו. בחרו **כל המסלולים** כדי לחזור לסקירה. אם הסינון **כתובות לבדיקה** פעיל, בחרו **מסלול** כדי לחזור לרשימה הרגילה.\n\nבמסלול הנבחר, **שיתוף** פותח את הקישור לשליח. תפריט **⋯** מרכז את הפעולות הזמינות לפי הסטטוס, כולל החלפת שליח, חישוב מחדש, שליחת תזכורת לשליח, עדכון על שינוי וביטול שיוך. פתחו **הגדרות המסלול** כדי לראות פירוט זמנים, כתובות יציאה ויעד סופי ואת חיווי המיקום העדכני ביותר כשהמסלול בדרך."
+          }
+        }
+      ],
+      "preserveExisting": false,
+      "procedureUpdatedAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "description": {
+        "en": "Compare runs, open an itinerary and review addresses in Foody Admin.",
+        "fr": "Comparez les tournées, ouvrez un itinéraire et retrouvez les adresses à vérifier dans Foody Admin.",
+        "he": "השוו מסלולים, פתחו מסלול ובדקו כתובות ב־Foody Admin."
+      },
+      "evidence": [
+        {
+          "service": "foodyadmin",
+          "file": "src/components/delivery/DispatcherView.tsx"
         }
       ]
     },
@@ -76176,7 +76228,8 @@
       "service": "foodyadmin",
       "source": "src/components/delivery/DispatcherView.tsx",
       "features": [
-        "delivery-dispatch"
+        "delivery-dispatch",
+        "delivery-route-overview"
       ],
       "kind": "ui-controls",
       "labels": [
@@ -76246,11 +76299,14 @@
         "deliveryUpdateAction",
         "deliveryWhatsAppTitle",
         "dispatchAddDelivery",
+        "dispatchAddresses",
         "dispatchChooseRoute",
         "dispatchDisplayedCount",
+        "dispatchEstimate",
         "dispatchMapDetail",
         "dispatchMapFor",
         "dispatchOrder",
+        "dispatchPartialEstimate",
         "dispatchQueue",
         "dispatchRouteFor",
         "dispatchRouteSettings",
@@ -76280,6 +76336,7 @@
         "today"
       ],
       "actions": [
+        "cancelRoute",
         "confirmUndo",
         "createPlan",
         "load",
@@ -124644,8 +124701,8 @@
   ],
   "coverage": {
     "sharedRuntimeFiles": 430,
-    "features": 118,
-    "operations": 1140,
+    "features": 119,
+    "operations": 1141,
     "sourceFiles": 2870,
     "surfaces": 2476,
     "unclassifiedRoutes": []

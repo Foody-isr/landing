@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-12-02.
+Révision du relevé : 2026-10-18.
 
-118 fiches de fonctionnalités, 1140 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2870 fichiers applicatifs et 2476 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+119 fiches de fonctionnalités, 1141 procédures/sous-fonctionnalités, dont 106 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2870 fichiers applicatifs et 2476 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 871 | 871 | 71c7b8453ce2 ; versioned |
+| foodyadmin | 871 | 871 | 5e598f669479 ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 935 | 1120 | 985ece12faca ; versioned |
+| foodyserver | 935 | 1120 | 6e6558d0fdf7 ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
 | foodypos | 451 | 192 | b8903d6e6b55 ; versioned |
-| foodylanding | 158 | 31 | 22a7df479fcd ; versioned |
+| foodylanding | 158 | 31 | 75b09aad39cd ; versioned |
 
 ## getting-started
 
@@ -1419,6 +1419,12 @@ Identifiant : `delivery-dispatch`. Public : public. Disponibilité : available. 
 - [Tester la date de passage d’une commande](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#ordering-simulation-clock)
 - [Suivre les départs et les résultats](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#courier-results-and-reminders)
 - [Que devient un ancien lien de tournée de vente ?](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#retired-sales-links)
+
+### [Comparer les tournées de livraison](../../src/content/help/fr/delivery/compare-routes.mdx)
+
+Identifiant : `delivery-route-overview`. Public : public. Disponibilité : available. Services : foodyadmin.
+
+- [Comparer et ouvrir les tournées du jour](../../src/content/help/fr/delivery/compare-routes.mdx#compare-routes)
 
 ### [Parcours coursier et confirmation des livraisons](../../src/content/help/fr/delivery/courier-workspace.mdx)
 
