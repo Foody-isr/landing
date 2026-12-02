@@ -417,3 +417,9 @@ Déployez l’API avant le client POS compatible. Après la vérification du com
 ## Activer le push d’impression en développement
 
 Utilisez le workflow de développement avec la clé APNs Sandbox de FoodyPOS et une liste explicite de restaurants de développement. Compose monte la clé en lecture seule. Vérifiez le réveil silencieux et la bannière Double ding sur un iPad enrôlé en dev avant de demander une promotion en production.
+
+<span id="courier-preview-and-manual-sequence" />
+
+## Visibilité et ordre des tournées partagées
+
+Appliquez la migration 371 avec l’API compatible avant Admin. La planification Admin transmet courier_full_preview. Pour une tournée existante, utilisez le réglage de visibilité. Le lien valide expose la tournée affectée. Le mode arrêt par arrêt retire les destinations fermées et le tracé. L’aperçu complet expose les noms, adresses, positions et le tracé. Le contact et les consignes détaillées s’ouvrent avec l’arrêt courant. Le réordonnancement contrôle l’ordre affiché et la version courante avant l’écriture. Le point d’entrée de calcul accepte preserve_order pour mesurer la séquence enregistrée.

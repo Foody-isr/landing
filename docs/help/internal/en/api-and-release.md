@@ -417,3 +417,9 @@ Deploy the API before the compatible POS client. After account verification, POS
 ## Enable the development print push
 
 Use the development deploy workflow with the APNs Sandbox key for FoodyPOS and an explicit development restaurant list. Compose mounts the key as a read-only secret. Verify the silent wake and Double ding banner on an enrolled development iPad before requesting production promotion.
+
+<span id="courier-preview-and-manual-sequence" />
+
+## Shared courier route visibility and manual order
+
+Apply migration 371 with the compatible API before Admin. New plans from Admin explicitly send courier_full_preview. Existing routes become full preview only after the scoped preview update. A valid share returns only the assigned route. Stop by stop omits closed destinations and route geometry. Full preview returns names, addresses, coordinates and geometry, with contact and handover details limited to the opened stop. Reorder validates the previously displayed sequence and the current route inside the write transaction. The existing optimize endpoint accepts preserve_order for a measurement in place.
