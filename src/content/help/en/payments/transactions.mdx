@@ -7,7 +7,7 @@ apps: both
 tags:
   - payments
   - payments-transactions
-updatedAt: '2026-11-30'
+updatedAt: '2026-12-02'
 featureId: payments-transactions
 audience: public
 releaseStatus: available
@@ -38,7 +38,7 @@ Search Transactions by any item in a linked order, including items after the fir
 
 A successful Verifone Checkout refund or void initiated in Foody appears as its own return transaction, linked to the original payment. A confirmed cash return also appears separately, linked to its original cash tender. On the POS, an owner or manager with payments.manage can open an eligible payment in Transactions. For a journaled cash sale, choose Issue refund only when the server confirms an exact refundable portion and an open enrolled drawer. Select the order or check portion, enter an amount within the limit and a reason, then hand over cash only after Foody confirms. For one captured Verifone Checkout card payment linked to one exact order allocation, choose Refund to original card or Cancel card payment if offered. Enter a reason and, for a refund, an amount within the displayed limit. Foody sends the return to the original card, never to the cash drawer. An uncertain card result must be rechecked using the same saved request before another return; do not issue cash instead. This Checkout action requires an eligible original Checkout payment. Admin shows gross collections separately from returns recorded in Foody; neither figure is net revenue. Returns made directly in Verifone Central or on Victa are not included automatically. Also review [recorded net and balance](/en/help/orders/payment-preparation-and-handoff#recorded-money-summary).
 
-On a compatible FoodyPOS version, an owner or manager can refund a sale collected on a Verifone terminal. On the original register, open Transactions, select the sale and choose **Refund to card** when offered. Foody checks the original terminal and the remaining amount. For an older sale, the button can also appear when the archived receipt, the stored payment evidence and the terminal configuration at the time of sale agree. Confirm once and present the original card if the terminal asks. If the reply is interrupted, reopen the same sale to review the existing request.
+On a compatible FoodyPOS version, an owner or manager can open a recorded Verifone terminal sale in Transactions and choose **Refund to card**. Foody checks the original terminal and the remaining amount. A sale can still be refunded after Foody merges the tablet record if the enrolled installation and original terminal evidence match. A decline leaves the action available. After a partial refund, only the remainder can be credited. The action disappears once Foody confirms the full amount. Confirm once and present the original card when asked by the terminal. If connectivity is lost, reopen the same sale to check the existing refund.
 
 After confirmation, open the credit entry to print its customer card receipt. If the copy is pending, choose **Retrieve the refund receipt** on the original terminal. Foody matches the credit reference and offers the copy when it becomes available.
 
