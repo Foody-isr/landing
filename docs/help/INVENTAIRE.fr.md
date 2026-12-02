@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-12-02.
+Révision du relevé : 2026-10-18.
 
-119 fiches de fonctionnalités, 1141 procédures/sous-fonctionnalités, dont 106 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2870 fichiers applicatifs et 2476 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+119 fiches de fonctionnalités, 1144 procédures/sous-fonctionnalités, dont 106 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2872 fichiers applicatifs et 2478 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,9 +10,9 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 871 | 871 | 3a08e9d9d27a ; versioned |
+| foodyadmin | 872 | 872 | 332af7ae8c1b ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 935 | 1120 | 16d3dbed291e ; versioned |
+| foodyserver | 936 | 1121 | 037ff43cdf54 ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
 | foodypos | 451 | 192 | b47a2e3fbd91 ; versioned |
 | foodylanding | 158 | 31 | 75b09aad39cd ; versioned |
@@ -1425,6 +1425,8 @@ Identifiant : `delivery-dispatch`. Public : public. Disponibilité : available. 
 Identifiant : `delivery-route-overview`. Public : public. Disponibilité : available. Services : foodyadmin.
 
 - [Comparer et ouvrir les tournées du jour](../../src/content/help/fr/delivery/compare-routes.mdx#compare-routes)
+- [Choisir ce que voit le livreur](../../src/content/help/fr/delivery/compare-routes.mdx#courier-preview-access)
+- [Déplacer les arrêts avant le départ](../../src/content/help/fr/delivery/compare-routes.mdx#reorder-route-stops)
 
 ### [Parcours coursier et confirmation des livraisons](../../src/content/help/fr/delivery/courier-workspace.mdx)
 
@@ -1744,6 +1746,7 @@ Identifiant : `platform-api`. Public : internal. Disponibilité : available. Ser
 - [Limiter les documents fiscaux natifs aux essais](internal/fr/api-and-release.md#native-fiscal-test-scope)
 - [Terminer la connexion par compte à la caisse](internal/fr/api-and-release.md#confirm-account-pos-sign-in)
 - [Activer le push d’impression en développement](internal/fr/api-and-release.md#development-print-push)
+- [Visibilité et ordre des tournées partagées](internal/fr/api-and-release.md#courier-preview-and-manual-sequence)
 
 ### [Aperçus internes et alias de routes](internal/fr/design-previews.md)
 
