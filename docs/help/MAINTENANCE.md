@@ -2060,3 +2060,9 @@ Le contrat interne de collecte décrit en français, anglais et hébreu la conse
 Les guides Matériel et Clôture de journée décrivent le choix de l’iPad dans les deux applications avec le compte propriétaire. Tester une première affectation, un changement de caisse et un refus pour un appareil d’un autre restaurant. Une session ouverte sur l’ancienne caisse se termine avant le transfert. Une clôture commune en cours utilise le parcours de reprise de clôture.
 
 Le test FoodyPOS confirme qu’après le comptage, le premier envoi au Mini part une fois et le Portable reste dans sa file. La finalisation attend la réponse de chaque terminal et archive le Z en fermant le tiroir. Vérifier l’écran et l’impression avec les terminaux physiques lors de la recette.
+
+## Session de caisse commune et clôture guidée (2 décembre 2026)
+
+Déployer l’API compatible avant FoodyPOS. Le propriétaire désigne un iPad principal. La désignation demande de terminer d’abord toute ancienne session ouverte sur un autre appareil. Les droits de gestion des commandes et des paiements autorisent l’ouverture et la clôture sur la caisse principale. Un Portable enrôlé consulte la session commune pour commencer une addition.
+
+Sur des données synthétiques, ouvrir la caisse sur l’iPad, démarrer deux additions sur le Portable avec un compte serveur, puis lancer la clôture depuis Solde en caisse. Vérifier l’envoi initial au Mini, le passage au Portable après confirmation, l’archivage du Z et l’ouverture de la prochaine session. Vérifier en français, hébreu et anglais les guides correspondants et le corpus d’assistance. Épingler la révision Landing validée avant la livraison.

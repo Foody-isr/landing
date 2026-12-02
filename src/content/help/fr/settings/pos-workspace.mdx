@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - settings
   - pos-workspace
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-02'
 featureId: pos-workspace
 audience: public
 releaseStatus: available
@@ -100,7 +100,7 @@ Pour une addition ouverte, vérifiez l’envoi dans Addition et l’avancement a
 
 ## Ouvrir la clôture de journée
 
-Sur l’iPad du comptoir, ouvrez **Plus → Rapports → Clôture de journée**. Après le comptage, **Commencer la clôture** lance les transmissions des terminaux reliés à l’iPad. Laissez FoodyPOS ouvert et connecté sur les Portables. Une fois les transmissions confirmées, finalisez le rapport Z. Le rapport et les copies SHVA disponibles sont accessibles dans **Historique de caisse**. Le propriétaire peut aussi [choisir ou remplacer l’iPad principal dans Matériel](/fr/help/payments/end-of-day#designate-main-register).
+Depuis l’iPad principal, ouvrez **Plus → Rapports → Clôture de journée** ou touchez **Clôturer la session de caisse** dans **Solde en caisse**. Vérifiez le nombre de terminaux inclus et lancez la clôture. Suivez le terminal affiché jusqu’à **Finaliser et générer le rapport Z**. Retrouvez le Z et les copies SHVA disponibles dans **Historique de caisse**. Le propriétaire peut [choisir ou remplacer l’iPad principal dans Matériel](/fr/help/payments/end-of-day#designate-main-register).
 
 <span id="victa-mini-hardware" />
 
@@ -126,13 +126,11 @@ Avec les versions POS/API compatibles, vérifiez la destination physique avant l
 
 ## Utiliser le suivi de caisse commun
 
-Sur tablette, dans FoodyPOS 1.1.5, saisissez le fonds de caisse dans Plus → Rapports → Solde en caisse. À partir de FoodyPOS 1.1.6, si vous commencez le service depuis le menu et que la session de caisse est fermée, le premier article ouvre le formulaire du fonds de caisse. Saisissez le montant compté, puis touchez **Enregistrer** pour reprendre l’ajout.
+Le propriétaire désigne un iPad principal pour le restaurant. Les opérateurs ayant les droits de gestion des commandes et des paiements y ouvrent et clôturent la caisse. Dans **Solde en caisse**, saisissez le fonds initial et touchez **Ouvrir la session de caisse**. Si une clôture est en cours, **Reprendre la clôture** ramène à l’étape active. Le Z apparaît dans **Historique de caisse** après finalisation.
 
-Sur un terminal mobile à jour sans tiroir local ouvert, le premier article vérifie la session de la caisse principale. Si le terminal le demande, ouvrez la caisse sur l’iPad du comptoir, puis choisissez de nouveau l’article sur le terminal. Sans caisse principale configurée, le terminal peut commencer une addition pour le service par carte. Encaissez les espèces au comptoir si le terminal n’a pas de tiroir local.
+Une fois l’iPad principal désigné, tous les POS enrôlés du restaurant consultent sa session au démarrage d’une addition. Ouvrez la session une seule fois sur l’iPad principal. Les serveurs peuvent ensuite démarrer leurs additions sur le Portable avec leurs droits habituels. Si le Portable indique que la caisse est fermée, demandez à un opérateur autorisé de l’ouvrir sur l’iPad principal, puis choisissez de nouveau l’article. Encaissez les espèces au comptoir. Avant de désigner une caisse principale, un Portable autonome peut démarrer une addition pour un service par carte.
 
-Dans Plus → Rapports → Solde en caisse, saisissez le fonds initial puis touchez Ouvrir la session de caisse. Une fois la session ouverte, consultez ses montants, utilisez Entrées/sorties avec les droits de paiement, ou touchez Clôturer la session de caisse pour préparer le comptage. Pour les encaissements carte et le Mini, ouvrez Rapports → Clôture de journée, même si le tiroir est fermé. Historique de caisse présente les sessions closes et les rapports Z finalisés. [le parcours de caisse commun](/fr/help/payments/end-of-day#unified-cash-workspace).
-
-Si vous fermez le formulaire pour recompter les espèces, le panier reste vide. Sélectionnez ensuite le premier article pour rouvrir le formulaire.
+Sur l’iPad principal, si la caisse est fermée et que vous avez le droit de l’ouvrir, le premier article affiche le formulaire du fonds de caisse. Saisissez le montant puis touchez **Enregistrer** pour reprendre l’ajout. Fermer le formulaire laisse l’addition telle quelle. [Voir le guide de caisse et de clôture](/fr/help/payments/end-of-day#unified-cash-workspace).
 
 <span id="ashrait-last-transaction-inspection" />
 

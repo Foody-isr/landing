@@ -52,9 +52,9 @@ If Cash drawer balance or Cash movements cannot be read, do not infer that no dr
 
 ## Count and close the cash drawer
 
-On a tablet, in FoodyPOS 1.1.6 or later, if the cash drawer session is closed, select the first item on the check to enter the starting cash. On a full-size iPad screen, **Cash in drawer** has focus and the number pad opens at the bottom. To enter 12.50, tap **1**, **2**, **5**, **0** in order. Check the amount in the restaurant’s currency. Tap **Save** or the checkmark on the pad to open the session and continue adding that item. Closing the form returns you to the check without adding the item.
+On the main iPad, if the drawer is closed and you have permission to open it, select the first item on the check to enter the starting cash. On a full-size iPad screen, **Cash in drawer** has focus and the number pad opens at the bottom. To enter 12.50, tap **1**, **2**, **5**, **0** in order. Check the amount in the restaurant’s currency. Tap **Save** or the checkmark on the pad to open the session and continue adding that item. Closing the form returns you to the check without adding the item.
 
-On an updated handheld without an open local drawer, the first item checks the designated counter’s session. When prompted, open the drawer on the counter iPad, then select the item again on the handheld. With no main register configured, the handheld can start a check for card service. Take cash at the counter when the handheld has no local drawer.
+The Portable checks the main iPad’s session on the first item. [Use the shared drawer](/en/help/payments/end-of-day#counter-drawer-handheld-service).
 
 In More → Reports → Cash drawer balance, enter the starting cash and tap Open cash drawer session. With a session open, review its balances, use Paid in/out with payment permissions, or choose Close drawer session to prepare the count. Open Reports → End of day for card collections and the Mini, including on a card-only day.
 
@@ -78,7 +78,7 @@ On the compatible version, **Review the card payment** recovers the original att
 
 ## Close and deposit a Verifone terminal batch
 
-At end of day, open [Reports → End of day](/en/help/payments/end-of-day) on the main iPad. After confirming the count, use Transmit end of day for the Mini. Portables transmit in turn with FoodyPOS open. If a result needs review, verify the original transmission before sending again. After finalizing, print the available SHVA copy from Drawer history. On older software, follow the device’s deposit flow.
+On the main iPad, open [Reports → End of day](/en/help/payments/end-of-day). **Start end of day** sends the first Mini transmission after counting. Follow the terminal shown and keep FoodyPOS open and signed in when a Portable is shown. If a result needs review, verify the original transmission in **Closing details**. Once the Z is finalized, print available SHVA copies from **Drawer history**. On older software, follow the original terminal deposit flow.
 
 <span id="saved-qr-payment-scope" />
 
@@ -158,9 +158,7 @@ On iPad, Card uses the [default terminal in Checkout settings](/en/help/payments
 
 ## Use the unified cash workspace
 
-In More → Reports → Cash drawer balance, enter the starting cash and tap Open cash drawer session. With a session open, review its balances, use Paid in/out with payment permissions, or choose Close drawer session to prepare the count. Open Reports → End of day for card collections and the Mini, including on a card-only day. Drawer history lists closed sessions and finalized Z reports. [the unified cash workflow](/en/help/payments/end-of-day#unified-cash-workspace).
-
-If **Cash drawer balance** says a close is in progress, open **End of day** and wait for the terminal confirmations. **Finalize and create Z report** closes the drawer so you can open the next session. See [the closing procedure](/en/help/payments/end-of-day#end-of-day-run).
+An authorized operator manages the drawer in **Cash drawer balance** on the main iPad. When closing is underway, use **Resume closing**. [Open and close the drawer](/en/help/payments/end-of-day#unified-cash-workspace).
 
 <span id="transaction-history" />
 
