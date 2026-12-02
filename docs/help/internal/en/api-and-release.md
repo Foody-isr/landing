@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - platform-api
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-02'
 featureId: platform-api
 audience: internal
 releaseStatus: available
@@ -403,3 +403,9 @@ Native receipts, invoices, credits and exports remain limited to nonproduction t
 ## Complete POS account sign-in
 
 Deploy the API before the compatible POS client. After account verification, POST /restaurants/:id/pos-devices/current/confirm-pin checks the current staff session, the enrolled device for that restaurant and the PIN of that same user. Success returns 204 and starts or resumes the user’s shift using the existing session. Validate with a synthetic user by completing MFA once, confirming their PIN, retrying the request, and checking that a different user’s PIN is refused. The shared PIN screen continues to use /auth/pos/pin-login and the account’s second-factor policy.
+
+<span id="development-print-push" />
+
+## Enable the development print push
+
+Use the development deploy workflow with the APNs Sandbox key for FoodyPOS and an explicit development restaurant list. Compose mounts the key as a read-only secret. Verify the silent wake and Double ding banner on an enrolled development iPad before requesting production promotion.
