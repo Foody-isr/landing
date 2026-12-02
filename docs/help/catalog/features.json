@@ -17442,6 +17442,19 @@
           "fr": "Déployez l’API avant le client POS compatible. Après la vérification du compte, POST /restaurants/:id/pos-devices/current/confirm-pin contrôle la session du membre, l’autorisation de l’appareil pour le restaurant et le PIN du même compte. Le statut 204 confirme le démarrage ou la reprise du shift avec la session existante. Testez avec un compte fictif en validant le MFA une fois, en confirmant son PIN, en répétant la requête et en vérifiant le refus du PIN d’un autre compte. L’écran partagé utilise /auth/pos/pin-login et la politique de second facteur du compte.",
           "he": "פרסו את ממשק ה־API לפני גרסת הקופה התואמת. אחרי אימות החשבון, POST /restaurants/:id/pos-devices/current/confirm-pin בודק את הפעלת העובד, את אישור המכשיר למסעדה ואת קוד הקופה של אותו משתמש. סטטוס 204 מאשר התחלה או חזרה למשמרת בהפעלה הקיימת. בדקו בחשבון בדיקה את האימות הנוסף פעם אחת, את הקוד האישי, שליחה חוזרת ואת דחיית הקוד של משתמש אחר. המסך המשותף משתמש ב־/auth/pos/pin-login בהתאם למדיניות האימות הנוסף של החשבון."
         }
+      },
+      {
+        "id": "development-print-push",
+        "title": {
+          "en": "Enable the development print push",
+          "fr": "Activer le push d’impression en développement",
+          "he": "הפעלת התראות הדפסה בסביבת הפיתוח"
+        },
+        "instructions": {
+          "en": "Use the development deploy workflow with the APNs Sandbox key for FoodyPOS and an explicit development restaurant list. Compose mounts the key as a read-only secret. Verify the silent wake and Double ding banner on an enrolled development iPad before requesting production promotion.",
+          "fr": "Utilisez le workflow de développement avec la clé APNs Sandbox de FoodyPOS et une liste explicite de restaurants de développement. Compose monte la clé en lecture seule. Vérifiez le réveil silencieux et la bannière Double ding sur un iPad enrôlé en dev avant de demander une promotion en production.",
+          "he": "השתמשו בתהליך הפריסה לפיתוח עם מפתח APNs Sandbox של FoodyPOS ורשימה מפורשת של מסעדות בפיתוח. Compose מצרף את המפתח לקריאה בלבד. בדקו את ההפעלה השקטה והבאנר עם Double ding ב־iPad רשום בפיתוח לפני בקשת קידום לייצור."
+        }
       }
     ],
     "audience": "internal",
@@ -20098,5 +20111,77 @@
         }
       }
     ]
+  },
+  {
+    "id": "pos-online-background-printing",
+    "module": "internal",
+    "article": "internal/foody-online-background-printing",
+    "title": {
+      "en": "Foody Online background printing pilot",
+      "fr": "Pilote d’impression Foody Online en arrière-plan",
+      "he": "פיילוט הדפסה ברקע של Foody Online"
+    },
+    "entry": {
+      "en": "Internal Foody operators use this procedure in development. The API and signed FoodyPOS build must use APNs Sandbox. Explicitly enable the test restaurant on the API.",
+      "fr": "Cette procédure est réservée aux opérateurs Foody en développement. L’API et la version signée de FoodyPOS doivent utiliser APNs Sandbox. Activez explicitement le restaurant de test sur l’API.",
+      "he": "הנוהל מיועד למפעילי Foody בסביבת הפיתוח. ה־API והגרסה החתומה של FoodyPOS חייבים להשתמש ב־APNs Sandbox. הפעילו במפורש את מסעדת הבדיקה ב־API."
+    },
+    "selectors": {
+      "foodyserver": [
+        "cmd/server/boot_models.go",
+        "cmd/server/main.go",
+        "cmd/server/print_wake.go",
+        "internal/common/print_push.go",
+        "internal/push/print_wake*.go",
+        "internal/push/sender.go",
+        "internal/push/i18n.go",
+        "migrations/370_pos_print_push.sql"
+      ],
+      "foodypos": [
+        "ios/Runner/AppDelegate.swift",
+        "ios/Runner/EpsonPrinterBridge.m",
+        "lib/main.dart",
+        "lib/services/network/api_service.dart",
+        "lib/services/notifications/push_service.dart",
+        "lib/services/printing/epson_epos_models.dart",
+        "lib/services/printing/epson_native_printer_driver.dart",
+        "lib/services/printing/foody_print_spooler.dart",
+        "lib/services/printing/print_spooler_fleet.dart",
+        "lib/services/printing/print_spooler_models.dart",
+        "lib/services/printing/print_spooler_repository.dart"
+      ]
+    },
+    "operations": [
+      {
+        "id": "prepare-ipad-print-profile",
+        "title": {
+          "en": "Prepare the iPad and printer",
+          "fr": "Préparer l’iPad et l’imprimante",
+          "he": "הכנת ה־iPad והמדפסת"
+        },
+        "instructions": {
+          "en": "Open the signed FoodyPOS development build and sign in on an enrolled iPad with access to printing settings. Enable Background App Refresh, local network access, banners and sounds. On the same local network, assign a profile with online kitchen tickets to the Ethernet Epson TM-m30III bound to this iPad. Select the test order’s category and one copy.",
+          "fr": "Ouvrez la version de développement signée de FoodyPOS et connectez-vous sur un iPad enrôlé avec accès aux réglages d’impression. Activez l’actualisation en arrière-plan, l’accès au réseau local, les bannières et les sons. Sur le même réseau local, attribuez un profil de bons de cuisine en ligne à l’Epson TM-m30III Ethernet de cet iPad. Sélectionnez la catégorie de la commande de test et une copie.",
+          "he": "פתחו את גרסת הפיתוח החתומה של FoodyPOS והתחברו ב־iPad רשום עם גישה להגדרות ההדפסה. הפעילו עדכון ברקע, גישה לרשת המקומית, באנרים וצלילים. באותה רשת מקומית, שייכו למדפסת Epson TM-m30III המחוברת בכבל ומקושרת ל־iPad פרופיל לפתקי מטבח של הזמנות מקוונות. בחרו את קטגוריית הזמנת הבדיקה ועותק אחד."
+        }
+      },
+      {
+        "id": "verify-server-wake-and-double-ding",
+        "title": {
+          "en": "Verify the server wake and Double ding",
+          "fr": "Vérifier le réveil serveur et le Double ding",
+          "he": "בדיקת ההפעלה מהשרת וצליל Double ding"
+        },
+        "instructions": {
+          "en": "Open Settings in full screen, then place one synthetic pickup or delivery order in Foody Online development using the approved deferred-payment flow or sandbox payment. Let the API send both notifications. Observe the single physical ticket, the banner and both bell strikes without interacting with the iPad. Sound follows iPadOS and the staff member’s new-order preference. If the ticket is delayed, check print history before requesting a reprint. iPadOS schedules the background wake and FoodyPOS can process retained jobs once reopened. Restore temporary printer and checkout settings.",
+          "fr": "Ouvrez Réglages en plein écran, puis passez une commande fictive à emporter ou en livraison dans Foody Online en dev par le parcours de paiement différé autorisé ou le paiement Sandbox. Laissez l’API envoyer les deux notifications. Observez le bon physique unique, la bannière et les deux coups de cloche sans toucher à l’iPad. Le son suit iPadOS et les préférences de nouvelles commandes du membre de l’équipe. Si le bon tarde, consultez l’historique avant toute réimpression. iPadOS planifie le réveil et FoodyPOS peut traiter les bons conservés quand on le rouvre. Rétablissez les réglages temporaires d’impression et d’encaissement.",
+          "he": "פתחו את ״הגדרות״ במסך מלא והזינו הזמנת בדיקה אחת לאיסוף או למשלוח ב־Foody Online בפיתוח, עם תשלום דחוי מאושר או תשלום Sandbox. אפשרו ל־API לשלוח את שתי ההתראות. בדקו פתק מודפס אחד, באנר ושני צלצולי פעמון בלי לגעת ב־iPad. הצליל פועל בהתאם להגדרות iPadOS ולהעדפת ההתראות על הזמנות חדשות של איש הצוות. אם יש עיכוב, בדקו את היסטוריית ההדפסה לפני הדפסה נוספת. iPadOS מתזמן את ההפעלה ברקע, ו־FoodyPOS יכול לעבד את הפתקים שבתור בפתיחה מחדש. שחזרו הגדרות הדפסה ותשלום זמניות."
+        }
+      }
+    ],
+    "audience": "internal",
+    "status": "local-release-unverified",
+    "preserveExisting": false,
+    "procedureUpdatedAt": "2026-12-02"
   }
 ]
