@@ -38,15 +38,17 @@ Choisissez le jour de service avec la date, les flèches ou le raccourci de l’
 
 Depuis le menu latéral, ouvrez **Accueil** ou **Commandes**. Sur téléphone, utilisez le menu en haut. Les onglets **Mode livreur** et **Zones** sont accessibles selon vos droits.
 
-Choisissez le jour. **Tournée** affiche les arrêts du livreur, **À affecter** les commandes disponibles et **Adresses à préciser** les entrées à vérifier. Dans une tournée, chaque ligne indique l’arrêt, le client, l’adresse et le créneau. Le numéro de commande figure sous le nom. Recherchez par commande, client, rue ou ville.
+Choisissez le jour. **Tournée** affiche les arrêts ou le comparatif des tournées, **À affecter** les commandes disponibles et **Adresses à préciser** les entrées à vérifier. Dans une tournée, chaque ligne indique l’arrêt, le client, l’adresse et le créneau. Le numéro de commande figure sous le nom. Recherchez par commande, client, rue ou ville.
 
 Dans **À affecter**, cochez les commandes à répartir. La case d’en-tête agit sur les résultats de la recherche. Cliquez sur un nom ou un point pour voir les détails. Utilisez le crayon pour corriger l’adresse. Le compteur indique combien de commandes seront réparties. Masquer la carte conserve la recherche et les cases cochées.
+
+Avec plusieurs tournées, ouvrez le [comparatif des tournées](/fr/help/delivery/compare-routes).
 
 <span id="share-courier-route" />
 
 ## Partager une tournée
 
-Choisissez **Partager la tournée**, puis **Copier le lien** ou **Ouvrir WhatsApp**. Le lien ouvre le **Mode livreur** sans connexion. Dans **Changer de livreur**, sélectionnez ou ajoutez le remplaçant et vérifiez sa destination. Utilisez l’**Adresse de reprise** pour indiquer où le remplaçant prend la tournée. Cochez **Optimiser les arrêts restants** pour changer leur ordre. Si le livreur a déjà une tournée ce jour-là, choisissez sa **Tournée de reprise**, comparez les durées avec **Estimer la reprise**, puis transférez les arrêts restants. Les créneaux de commande que vous avez choisi de respecter sont conservés. Une tournée démarrée peut reprendre les commandes déjà en livraison. Le lien d’origine est désactivé. Partagez un nouveau lien si le remplaçant reprend la tournée seule. S’il ajoute les arrêts à sa tournée, son lien reste actif.
+Sélectionnez la tournée et cliquez sur **Partager**. Dans **Partager la tournée**, choisissez **Copier le lien** ou **Ouvrir WhatsApp**. Le lien ouvre le **Mode livreur** sans connexion. Dans **Changer de livreur** (menu **⋯** si plusieurs tournées), choisissez le remplaçant et vérifiez sa destination. Utilisez l’**Adresse de reprise** pour indiquer où le remplaçant prend la tournée. Cochez **Optimiser les arrêts restants** pour changer leur ordre. Si le livreur a déjà une tournée ce jour-là, choisissez sa **Tournée de reprise**, comparez les durées avec **Estimer la reprise**, puis transférez les arrêts restants. Les créneaux de commande que vous avez choisi de respecter sont conservés. Une tournée démarrée peut reprendre les commandes déjà en livraison. Le lien d’origine est désactivé. Partagez un nouveau lien si le remplaçant reprend la tournée seule. S’il ajoute les arrêts à sa tournée, son lien reste actif.
 
 <span id="fullscreen-route-map" />
 
@@ -176,7 +178,7 @@ Dans le panneau Aide et assistance de FoodyAdmin, ouvrez **Guide du compte Googl
 
 ## Annuler un départ lancé par erreur
 
-Répartition s’ouvre sur la date du jour du restaurant. Choisissez Prochain jour planifié ou une date au calendrier pour consulter une autre tournée. Dans la fiche du livreur, choisissez Annuler le départ. Si un incident a été signalé par erreur, vérifiez chaque numéro de commande et motif avant de choisir Corriger les signalements et annuler le départ. La permission de gérer les commandes est nécessaire. La tournée revient en brouillon avec la même date, le même livreur et le même ordre des arrêts. Les commandes En livraison reviennent En préparation. Le guidage se ferme et l’historique garde le signalement, sa correction et les messages déjà envoyés. Une arrivée ou une livraison enregistrée bloque cette action.
+Dans Répartition, ouvrez la date de la tournée. Sélectionnez la tournée et choisissez **Annuler le départ**. Avec plusieurs tournées, l’action est dans le menu **⋯**. Si un incident a été signalé par erreur, vérifiez chaque numéro de commande et motif avant de choisir Corriger les signalements et annuler le départ. La permission de gérer les commandes est nécessaire. La tournée revient en brouillon avec la même date, le même livreur et le même ordre des arrêts. Les commandes En livraison reviennent En préparation. Le guidage se ferme et l’historique garde le signalement, sa correction et les messages déjà envoyés. Une arrivée ou une livraison enregistrée bloque cette action.
 
 <span id="superadmin-courier-mode" />
 
@@ -188,9 +190,9 @@ Avec les versions compatibles de l’API et de l’Admin, le propriétaire du re
 
 ## Lire la dernière position reçue
 
-Pour une tournée En route, consultez l’indication de position sous le livreur : aucune position reçue, position reçue à l’heure indiquée, ou position ancienne après plus d’une minute. Le point Position du livreur se déplace avec les nouvelles positions reçues ; le triangle vert est le départ prévu. Une tournée active ne garantit pas que le téléphone transmet son GPS. Faites vérifier Foody affiché, la localisation autorisée et la connexion sur le téléphone du livreur. Ouvrir Mode livreur sur le téléphone du responsable ne partage pas la position du livreur. Voir [le suivi et la récupération côté livreur](../delivery/courier-workspace#live-location).
+Pour une tournée en route, consultez le dernier signal GPS. Avec plusieurs tournées, ouvrez **⋯ → Réglages de la tournée**. Le statut indique si un signal a été reçu, son heure et s’il date de plus d’une minute. Le triangle vert marque le départ prévu. Sans signal, faites vérifier la localisation et la connexion sur le téléphone du livreur, avec Foody affiché. Voir [le suivi côté livreur](../delivery/courier-workspace#live-location).
 
-Le livreur est représenté par un avatar rond, au-dessus des repères de livraison, avec un libellé toujours visible. Une position ancienne conserve son avatar et le libellé Position ancienne du livreur. Le cadrage initial inclut la dernière position reçue ; dans Mode livreur, Afficher toute la tournée la remet dans le cadre avec les arrêts. Les mises à jour GPS déplacent l’avatar sans recentrer automatiquement la carte.
+L’avatar identifie le livreur sur la carte. Le cadrage initial inclut sa dernière position. Dans Mode livreur, **Afficher toute la tournée** cadre le livreur et les arrêts. Les mises à jour déplacent l’avatar sans recentrer la carte.
 
 <span id="independent-lifecycle-confirmations" />
 

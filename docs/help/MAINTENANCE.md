@@ -1,3 +1,11 @@
+## Vue d’ensemble des tournées du jour (2 décembre 2026)
+
+Publier le guide Comparer les tournées de livraison dans les trois langues avec
+la vue Répartition de Foody Admin et le corpus d’assistance correspondant.
+Sur des données synthétiques, vérifier deux tournées du même livreur, le cadrage
+de la carte et la liste de la tournée sélectionnée, puis le compteur d’adresses
+à préciser et l’accès aux réglages depuis le menu de la tournée.
+
 ## Invitation d’un employé (1 décembre 2026)
 
 Publier les guides français, anglais et hébreu avec la version de Foody Admin qui
