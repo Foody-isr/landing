@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - delivery
   - delivery-dispatch
-updatedAt: '2026-12-01'
+updatedAt: '2026-12-02'
 featureId: delivery-dispatch
 audience: public
 releaseStatus: available
@@ -46,7 +46,7 @@ Dans **À affecter**, cochez les commandes à répartir. La case d’en-tête ag
 
 ## Partager une tournée
 
-Sur chaque tournée, choisissez **Partager la tournée**, puis **Copier le lien** ou **Ouvrir WhatsApp**. Le lien ouvre le **Mode livreur** sans connexion. Pour une tournée ouverte, **Changer de livreur** affecte les arrêts restants au remplaçant. Sélectionnez ou ajoutez sa fiche, vérifiez sa destination et confirmez. L’ancien lien expire. Partagez le nouveau lien et ouvrez les aperçus WhatsApp actualisés.
+Choisissez **Partager la tournée**, puis **Copier le lien** ou **Ouvrir WhatsApp**. Le lien ouvre le **Mode livreur** sans connexion. Dans **Changer de livreur**, sélectionnez ou ajoutez le remplaçant et vérifiez sa destination. Utilisez l’**Adresse de reprise** pour indiquer où le remplaçant prend la tournée. Cochez **Optimiser les arrêts restants** pour changer leur ordre. Si le livreur a déjà une tournée ce jour-là, choisissez sa **Tournée de reprise**, comparez les durées avec **Estimer la reprise**, puis transférez les arrêts restants. Les créneaux de commande que vous avez choisi de respecter sont conservés. Une tournée démarrée peut reprendre les commandes déjà en livraison. Le lien d’origine est désactivé. Partagez un nouveau lien si le remplaçant reprend la tournée seule. S’il ajoute les arrêts à sa tournée, son lien reste actif.
 
 <span id="fullscreen-route-map" />
 
@@ -150,7 +150,9 @@ L’invitation à la connexion client se règle séparément dans Site web → P
 
 ## Prévisualiser et envoyer les rappels de la date
 
-Dans Livraisons → Répartition, choisissez la date puis Rappels WhatsApp pour examiner les clients en attente regroupés par tournée et livreur. Le bouton WhatsApp au client ouvre uniquement le rappel de ce client. L’aperçu en lecture seule utilise le modèle approuvé du rappel, le destinataire enregistré, le nom et le téléphone du livreur affecté, ainsi que le créneau calculé. Il peut être consulté avant la veille ; les boutons manuels restent bloqués jusqu’à la veille, selon le fuseau du restaurant. Utilisez Envoyer ce rappel pour un client, ou Envoyer les rappels puis confirmez le nombre de messages séparés pour toute la date. Aucun groupe WhatsApp n’est créé. Les rappels déjà soumis, en cours, incertains ou indisponibles sont exclus. Vérifiez les clients bloqués ; un échec de préparation n’empêche pas les autres clients admissibles. Si une tournée ou un message a changé, les envois restants s’arrêtent : actualisez, relisez et confirmez de nouveau. Une réponse d’envoi perdue reste à vérifier et n’est jamais réessayée automatiquement. Une acceptation ne prouve pas la réception ; consultez Messages au client dans la commande. L’aperçu actuel ne reconstitue pas le texte d’un ancien envoi. Pour le mode automatique, ouvrez Parcours de commande et configurez le modèle de rappel et son horaire La veille sur l’étape souhaitée, par exemple Prête. L’aperçu manuel n’active aucune automatisation. Les modes automatique, groupé et individuel partagent la protection contre un second rappel pour la même commande, même après un changement de texte ou de fournisseur.
+Dans **Livraisons → Répartition**, choisissez la date et ouvrez **Rappels WhatsApp**. **WhatsApp au client** ouvre un seul rappel. L’aperçu affiche le modèle approuvé, le destinataire, le nom et le téléphone du livreur et le créneau calculé. Vous pouvez le lire à l’avance et envoyer les rappels la veille, à l’heure locale du restaurant. Confirmez le nombre de messages individuels. Les rappels déjà tentés ou indisponibles sont écartés. Un changement de tournée ou de message suspend le reste des envois. Actualisez et confirmez de nouveau. Un envoi incertain reste à vérifier dans **Messages au client**, avec l’état de chaque rappel. Dans **Parcours de commande**, configurez le rappel automatique **La veille** sur l’étape voulue, par exemple **Prête**. Les envois automatiques et manuels partagent la protection contre les doublons.
+
+Si le créneau ou le livreur change, choisissez **Informer du changement** depuis l’arrêt, la tournée ou la confirmation du remplacement. Vérifiez le nouveau créneau et les coordonnées du livreur, puis appuyez sur **Ouvrir WhatsApp** et envoyez le texte dans WhatsApp. L’action reste disponible le jour même pour un client déjà prévenu dès que son créneau est recalculé.
 
 <span id="courier-profile-destination" />
 
