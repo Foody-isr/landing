@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - delivery
   - delivery-dispatch
-updatedAt: '2026-12-01'
+updatedAt: '2026-12-02'
 featureId: delivery-dispatch
 audience: public
 releaseStatus: available
@@ -46,7 +46,7 @@ In **Unassigned**, check the orders you want to distribute. The header checkbox 
 
 ## Share a route
 
-For each route, choose **Share route**, then **Copy link** or **Open WhatsApp**. The link opens **Courier mode** without sign-in. On an open route, use **Change courier** to hand over the remaining stops. Select or add the replacement, review their destination and confirm. The previous link expires. Share the new link and review updated WhatsApp previews.
+Choose **Share route**, then **Copy link** or **Open WhatsApp**. The link opens **Courier mode** without signing in. In **Change courier**, select or add the replacement and check their final destination. Use **Handoff address** to set where the replacement takes over. Select **Optimize the remaining stops** to change their order. If the courier has a route that day, choose the **Receiving route**, compare durations with **Preview the handoff**, then transfer the remaining stops. The receiving route honors order windows enabled on either route. A route that has started can accept orders already out for delivery. The source link expires. Share a new link if the replacement takes the route on its own. If they take the stops into their own route, their link stays active.
 
 <span id="fullscreen-route-map" />
 
@@ -148,7 +148,9 @@ Customer sign-in invitations are configured separately in Website → Order page
 
 ## Preview and send the selected date’s reminders
 
-In Deliveries → Dispatch, select a date and open WhatsApp reminders to review pending customers across all displayed routes. WhatsApp customer opens only that customer’s reminder. The read-only preview uses the approved reminder template, saved recipient, the assigned courier’s name and phone number, and the calculated arrival window. It can be reviewed early; manual sending remains blocked until the day before delivery in the restaurant’s timezone. Use Send this reminder for one customer, or Send reminders and confirm the number of separate messages for the entire date. No WhatsApp group is created. Previously submitted, in-progress, uncertain and unavailable reminders are excluded. Check blocked customers; a preparation failure does not prevent other eligible customers. A changed route or message stops remaining sends: refresh, review and confirm again. A lost send response remains uncertain and is never retried automatically. Acceptance does not prove delivery; check Customer messages on the order. The current preview does not reconstruct an earlier message body. For automatic sending, open Order workflow and configure the reminder template and Day before timing on the intended stage, for example Ready. Opening previews enables no automation. Automatic, grouped and individual modes share protection against a second reminder for the same order, including after template or provider changes. The list groups reminders by route and courier.
+In **Deliveries → Dispatch**, select the date and open **WhatsApp reminders**. **WhatsApp customer** opens one reminder. The preview shows the approved template, recipient, courier’s name and phone and the calculated arrival window. Read it early and send on the day before delivery in the restaurant’s timezone. Confirm the number of separate messages. Attempted and unavailable reminders are excluded. A route or message change pauses the remaining sends. Refresh, review and confirm again. Check uncertain attempts and delivery statuses under **Customer messages**. In **Order workflow**, configure automatic **Day before** reminders on the intended stage, for example **Ready**. Automatic and manual reminders share duplicate protection.
+
+If the window or courier changes, choose **Notify of a change** from the stop, the route, or the replacement confirmation. Check the new window and courier contact, select **Open WhatsApp**, and send the text in WhatsApp. This is available on the delivery day for customers already reminded once their window is recalculated.
 
 <span id="courier-profile-destination" />
 

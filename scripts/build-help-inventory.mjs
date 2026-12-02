@@ -100,6 +100,8 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
           ? ['menu-product-photos'] : matched.length ? matched : ['shared-runtime'];
     // The job catalogue is implemented in the restaurants package and belongs to the employee workflow.
     if (service === 'foodyserver' && file === 'internal/restaurants/staff_jobs.go') ids = ['staff-invitations'];
+    // The handoff calculator is used only by the signed-in dispatch flow.
+    if (service === 'foodyserver' && file === 'internal/delivery/courier_handoff.go') ids = ['delivery-dispatch'];
     if (service === 'foodyserver' && file === 'internal/payment/verifone_iframe.go') {
       ids = ['guest-ordering', 'payments-how-payments-work', 'backoffice-entitlements'];
     }
