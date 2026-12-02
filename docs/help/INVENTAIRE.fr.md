@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-12-02.
 
-118 fiches de fonctionnalités, 1140 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2870 fichiers applicatifs et 2475 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+118 fiches de fonctionnalités, 1140 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2870 fichiers applicatifs et 2476 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,7 +12,7 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 871 | 871 | 71c7b8453ce2 ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 935 | 1119 | 0b4e5886d06c ; versioned |
+| foodyserver | 935 | 1120 | 985ece12faca ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
 | foodypos | 451 | 192 | b8903d6e6b55 ; versioned |
 | foodylanding | 158 | 31 | 22a7df479fcd ; versioned |
