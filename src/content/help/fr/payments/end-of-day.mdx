@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-end-of-day
-updatedAt: '2026-11-30'
+updatedAt: '2026-12-02'
 featureId: pos-end-of-day
 audience: public
 releaseStatus: local-release-unverified
@@ -29,15 +29,22 @@ Une seule clôture Foody suit le Deposit et la copie SHVA de chaque lot indépen
 
 ## Compter, transmettre et archiver
 
-Sur l’iPad principal, ouvrez Plus → Rapports → Solde en caisse et choisissez **Clôturer la session de caisse**. Vous pouvez aussi ouvrir **Clôture de journée** depuis Rapports. Ce parcours exige le droit de gérer les paiements et, si un tiroir est inclus, celui de gérer les commandes. Vérifiez les terminaux et saisissez les espèces comptées. **Commencer la clôture** enregistre le comptage, suspend les nouveaux paiements carte et lance les premières transmissions des terminaux reliés à l’iPad. Gardez FoodyPOS ouvert et une session active sur chaque Portable pour que chacun transmette à son tour. Quand les transmissions sont confirmées, touchez **Finaliser et générer le rapport Z**. Retrouvez le Z dans **Historique de caisse** et ouvrez la prochaine session dans **Solde en caisse**.
+Sur l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse** et touchez **Clôturer la session de caisse**. Utilisez un compte qui gère les commandes et les paiements. Vous pouvez aussi ouvrir **Clôture de journée** depuis Rapports.
 
-Si un terminal attend son premier envoi après une interruption, utilisez **Transmettre la fin de journée** lorsqu’il est disponible. Si la transmission est à vérifier, recherchez le rapport de l’envoi d’origine. Sur une tablette sans caisse principale définie, les transmissions restent à lancer depuis l’écran de clôture de cet appareil.
+1. Saisissez les espèces comptées. Touchez le nombre de terminaux inclus pour vérifier leurs noms.
+2. Touchez **Commencer la clôture**. Les paiements carte sont suspendus et le premier envoi au Mini démarre automatiquement. L’écran indique le terminal à traiter et combien ont terminé.
+3. Quand un Portable est affiché, laissez FoodyPOS ouvert avec une session active sur cet appareil. L’écran avance au fil des confirmations.
+4. Touchez **Finaliser et générer le rapport Z**. Consultez-le dans **Historique de caisse** ou revenez à **Solde en caisse** pour ouvrir la session suivante.
+
+Si un premier envoi reste en attente après une interruption, utilisez **Transmettre la fin de journée** lorsqu’il est proposé. Ouvrez **Détails de la clôture** pour vérifier le résultat de l’envoi d’origine.
 
 <span id="end-of-day-recovery" />
 
 ## Reprendre sans transmettre deux fois
 
 Sur l’iPad principal, ouvrez Plus → Rapports → Clôture de journée. Après une coupure, touchez **Reprendre l’enregistrement**. Foody recherche la confirmation d’origine. Sur un Mini compatible, il compare aussi les rapports SHVA conservés par le terminal. Pour un Portable, rouvrez FoodyPOS sur cet appareil avec une session personnelle autorisée. Conservez la même demande jusqu’au résultat.
+
+Pendant la clôture, ouvrez **Détails de la clôture** pour accéder au rapprochement et aux actions de reprise du responsable.
 
 Avec la version compatible et les droits de gestion des paiements et de modification des paramètres, le responsable peut choisir **Annuler la clôture non transmise** tant qu’aucun terminal n’a commencé sa transmission. Le tiroir réservé est alors libéré. Après un premier envoi, choisissez **Reprendre sur les terminaux disponibles**. Vérifiez la connexion du terminal. Foody conserve le dépôt à vérifier et autorise les nouvelles ventes sur les terminaux admissibles quand la passerelle donne son accord. Les encaissements suivants appartiennent à la période suivante. Finalisez le Z après réception des confirmations.
 
@@ -67,7 +74,7 @@ Dans FoodyPOS 1.1.6, si Vérifier la passerelle Ashrait indique que le numéro S
 
 ## Relancer End of Day sur un Mini CST activé
 
-Sur l’iPad de caisse, ouvrez **Plus → Rapports → Clôture de journée**. Pour un Mini de test activé, le bouton **Relancer End of Day sur le Mini CST** reste affiché après une transmission confirmée ou à vérifier. Touchez-le puis confirmez pour transmettre le lot courant avec le numéro SHVA enregistré dans le Backoffice. Vous pouvez recommencer après chaque résultat, sans limite de six essais. Pendant un envoi, le bouton reste visible et attend la réponse du Mini. **Voir les essais** permet de consulter les dates, les résultats et les réponses Verifone disponibles. Chaque envoi conserve son numéro SHVA et son résultat. Si aucune clôture de caisse n’est ouverte, le bouton ouvre sa préparation. Ces actions nécessitent les permissions de gestion des paiements et des paramètres.
+Sur l’iPad principal, ouvrez **Plus → Rapports → Clôture de journée**. Pour un Mini de test activé avec une clôture en cours, ouvrez **Détails de la clôture** pour trouver **Relancer End of Day sur le Mini CST** après un résultat confirmé ou à vérifier. Si l’envoi est autorisé, confirmez pour transmettre le lot courant. **Voir les essais** affiche les résultats et les réponses Verifone disponibles. En l’absence de clôture, le bouton ouvre la préparation. Ces actions nécessitent les droits de gestion des paiements et des réglages.
 
 Si le Mini se reconnecte, attendez la fin de la reconnexion. Ouvrez sa fiche dans Matériel et testez sa connexion avant de reprendre la clôture. Retrouvez la marche à suivre pour chaque message dans les [vérifications du Victa Mini](/fr/help/payments/victa-mini#connection).
 
@@ -101,13 +108,13 @@ La période s’arrête au début de la clôture. Après un premier Z consolidé
 
 ## Consulter les cartes enregistrées et les rapports précédents
 
-Dans Clôture de journée sur l’iPad, la section Encaissements carte du restaurant affiche la période, le nombre d’opérations et les montants enregistrés, au total et par terminal. Les montants sont présentés par devise d’origine. Ces encaissements Foody excluent les remboursements. Les totaux SHVA et les paiements financiers sont présentés séparément, car certaines lignes recouvrent les mêmes paiements. Dans Historique de caisse sur l’iPad principal, ouvrez le Z finalisé pour consulter le comptage, les confirmations et les copies SHVA disponibles. Une archive ancienne peut contenir seulement la confirmation de transmission.
+Dans **Clôture de journée** sur l’iPad principal, ouvrez **Encaissements carte du restaurant** pendant la préparation. Pendant la clôture, **Détails de la clôture** donne accès à la période, au nombre d’opérations et aux montants enregistrés par terminal et devise d’origine. Les encaissements Foody excluent les remboursements. Les totaux SHVA et les paiements financiers sont présentés séparément, car certaines lignes recouvrent les mêmes paiements. Dans **Historique de caisse**, ouvrez le Z finalisé pour consulter le comptage, les confirmations et les copies SHVA disponibles. Une archive ancienne peut contenir seulement la confirmation de transmission.
 
 <span id="unified-cash-workspace" />
 
 ## Suivre et clôturer depuis Solde en caisse
 
-Dans Plus → Rapports → Solde en caisse, saisissez le fonds initial puis touchez Ouvrir la session de caisse. Une fois la session ouverte, consultez ses montants, utilisez Entrées/sorties avec les droits de paiement, ou touchez Clôturer la session de caisse pour préparer le comptage. Pour les encaissements carte et le Mini, ouvrez Rapports → Clôture de journée, même si le tiroir est fermé. Historique de caisse présente les sessions closes et les rapports Z finalisés.
+Le propriétaire désigne un iPad principal pour le restaurant. Les opérateurs ayant les droits de gestion des commandes et des paiements y ouvrent et clôturent la caisse. Dans **Solde en caisse**, saisissez le fonds initial et touchez **Ouvrir la session de caisse**. Si une clôture est en cours, **Reprendre la clôture** ramène à l’étape active. Le Z apparaît dans **Historique de caisse** après finalisation. Avec le droit de gérer les paiements, vous pouvez enregistrer des **Entrées/sorties**. Ouvrez **Clôture de journée** pour les transmissions carte même si le tiroir est fermé. **Historique de caisse** présente les rapports Z finalisés et les anciennes sessions closes.
 
 <span id="current-register-scope" />
 
@@ -124,6 +131,8 @@ Avec un compte propriétaire, ouvrez **Paramètres → Gestion des appareils →
 Si une session est ouverte sur l’ancienne caisse, terminez-la avant le transfert. Pour une clôture commune déjà engagée, terminez-la sur l’iPad d’origine ou utilisez **Reprendre la clôture sur cet iPad** dans Rapports depuis l’iPad de remplacement avec les droits nécessaires. Foody conserve le tiroir et les transmissions existantes.
 
 Pour une première désignation, vous pouvez aussi ouvrir **Plus → Rapports → Clôture de journée** sur l’iPad du comptoir, avec une session personnelle et les droits de gestion des paiements et des paramètres. Avant la première clôture commune, ouvrez FoodyPOS sur chaque Portable avec le droit de gérer les paiements pour enregistrer son identité.
+
+Avant de désigner l’iPad principal, un opérateur autorisé clôture les anciennes sessions encore ouvertes sur les autres appareils. Pour terminer une ancienne session du Portable avant la configuration, il utilise la reprise de fin de service sur cet appareil.
 
 <span id="reprint-consolidated-shva" />
 
@@ -143,4 +152,6 @@ Vérifiez la date et les heures selon le fuseau du restaurant quand vous consult
 
 ## Servir sur le terminal avec la caisse du comptoir
 
-Avec la version mobile mise à jour, ouvrez Rapports sur la tablette du comptoir. Rapports est masqué sur le terminal quel que soit votre rôle. Désignez l’iPad du comptoir comme caisse principale. Ouvrez la session, saisissez les mouvements et clôturez le tiroir depuis cet iPad. Sur un terminal mobile à jour sans tiroir local ouvert, le premier article vérifie la session de la caisse principale. Si le terminal le demande, ouvrez la caisse sur l’iPad du comptoir, puis choisissez de nouveau l’article sur le terminal. Sans caisse principale configurée, le terminal peut commencer une addition pour le service par carte. Encaissez les espèces au comptoir si le terminal n’a pas de tiroir local. Laissez le Portable enregistré connecté pour sa transmission carte pendant la clôture. Sur un Portable enregistré, une session de personnel avec le droit de gérer les commandes ou les paiements suffit pour exécuter la transmission attribuée par l’iPad. L’enregistrement initial du terminal exige le droit de gérer les paiements.
+Une fois l’iPad principal désigné, tous les POS enrôlés du restaurant consultent sa session au démarrage d’une addition. Ouvrez la session une seule fois sur l’iPad principal. Les serveurs peuvent ensuite démarrer leurs additions sur le Portable avec leurs droits habituels. Si le Portable indique que la caisse est fermée, demandez à un opérateur autorisé de l’ouvrir sur l’iPad principal, puis choisissez de nouveau l’article. Encaissez les espèces au comptoir. Avant de désigner une caisse principale, un Portable autonome peut démarrer une addition pour un service par carte.
+
+Pendant la clôture, laissez le Portable enrôlé connecté et FoodyPOS ouvert pour exécuter l’étape attribuée par l’iPad principal. Une session de personnel avec les droits de gestion des commandes ou des paiements suffit pour la transmission attribuée. L’enregistrement initial du terminal exige le droit de gérer les paiements. Pour un lot SHVA partagé, l’actualisation des paramètres d’un Portable exige aussi un compte qui gère les paiements.

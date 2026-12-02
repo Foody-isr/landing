@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - settings
   - pos-workspace
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-02'
 featureId: pos-workspace
 audience: public
 releaseStatus: available
@@ -100,7 +100,7 @@ For an open check, verify dispatch in Check and preparation at the expo KDS. See
 
 ## Open end-of-day closing
 
-On the counter iPad, open **More → Reports → End of day**. After counting the drawer, **Start end of day** starts transmissions for terminals paired with the iPad. Keep FoodyPOS open and signed in on the Portables. Once all transmissions are confirmed, finalize the Z report. **Drawer history** lists the report and available SHVA copies. The owner can also [set or replace the main iPad from device settings](/en/help/payments/end-of-day#designate-main-register).
+Open **More → Reports → End of day** from the main iPad or choose **Close cash drawer session** in **Cash drawer balance**. Review how many terminals are included and start the close. The screen guides the next terminal until **Finalize and create Z report** is available. Open **Drawer history** to view the Z and the available SHVA copies. The owner can [set or replace the main iPad in device settings](/en/help/payments/end-of-day#designate-main-register).
 
 <span id="victa-mini-hardware" />
 
@@ -126,13 +126,11 @@ With the compatible POS/API, review the physical card destination before collect
 
 ## Use the unified cash workspace
 
-On a tablet, in FoodyPOS 1.1.5, enter the opening float under More → Reports → Cash drawer balance. In FoodyPOS 1.1.6 or later, if you start service from the menu while the cash drawer session is closed, selecting the first item opens the starting cash form. Enter the amount counted and tap **Save** to continue adding the item.
+The owner sets one main iPad for the restaurant. Staff with order and payment management permissions open and close the cash session on that iPad. In **Cash drawer balance**, enter the opening float and tap **Open cash drawer session**. If closing has already started, choose **Resume closing** to return to the current step. The Z appears in **Drawer history** after finalization.
 
-On an updated handheld without an open local drawer, the first item checks the designated counter’s session. When prompted, open the drawer on the counter iPad, then select the item again on the handheld. With no main register configured, the handheld can start a check for card service. Take cash at the counter when the handheld has no local drawer.
+Once the main iPad is set, all enrolled POS devices in the restaurant use its cash session when starting a check. Open the session once on the main iPad. Staff can then start checks on the Portable with their usual order permissions. If it asks for the drawer, have an authorized operator open it on the main iPad and then select the item again. Take cash at the counter. A standalone Portable can take orders for card service before a main register is set.
 
-In More → Reports → Cash drawer balance, enter the starting cash and tap Open cash drawer session. With a session open, review its balances, use Paid in/out with payment permissions, or choose Close drawer session to prepare the count. Open Reports → End of day for card collections and the Mini, including on a card-only day. Drawer history lists closed sessions and finalized Z reports. [the unified cash workflow](/en/help/payments/end-of-day#unified-cash-workspace).
-
-If you close the form to recount the cash, the check stays empty. Select the first item again to reopen the form.
+On the main iPad, if the drawer is closed and you have permission to open it, selecting the first item opens the starting cash form. Enter the amount and tap **Save** to continue adding the item. Closing the form leaves the check as it was. [Read the cash and closing guide](/en/help/payments/end-of-day#unified-cash-workspace).
 
 <span id="ashrait-last-transaction-inspection" />
 
