@@ -46,7 +46,7 @@ In **Unassigned**, check the orders you want to distribute. The header checkbox 
 
 ## Share a route
 
-For a new courier, open **Distribute across couriers** and choose **Add courier**. Once the route is saved, choose **Share route**, then **Copy link** or **Open WhatsApp**. Replace or revoke the link from the same panel.
+For each route, choose **Share route**, then **Copy link** or **Open WhatsApp**. The link opens **Courier mode** without sign-in. On an open route, use **Change courier** to hand over the remaining stops. Select or add the replacement, review their destination and confirm. The previous link expires. Share the new link and review updated WhatsApp previews.
 
 <span id="fullscreen-route-map" />
 
@@ -64,7 +64,7 @@ Open Deliveries and choose **History**. Routes appear newest first across all se
 
 ## Assign couriers and stops
 
-Select the intended courier, depot and orders, then review stop addresses, service times and promised windows. Correct an address before optimization.
+In **Unassigned**, select deliveries and open **Distribute across couriers**. Create a contact with **Add courier** or choose **Reuse a courier**. The contact keeps their full name, phone, address and default destination. WhatsApp reminders require a phone number. Review departure and destinations. Use **Smart** for automatic allocation, or assign deliveries using **By zone** or **Manual**.
 
 <span id="insert-planned-delivery" />
 
@@ -104,7 +104,9 @@ In Deliveries → Dispatch, open the stop and choose **Correct address**. Select
 
 ## Set each courier’s departure and final address
 
-Before departure, edit the route in Deliveries → Dispatch, or define each courier’s endpoints during allocation. Type at least three characters in Departure address or Final destination and select a suggestion. A city alone, such as Raanana, uses its center; choose a complete address for a precise point. The selected label is retained without adding the city again. Street-only suggestions still require a house number for a precise address. If suggestions are unavailable, type a city or full address manually. Save, then review the recalculated final leg and arrival times. Changing an endpoint resets manual stop order; saved order windows apply only when Respect order time windows is enabled. A city endpoint does not replace precise customer addresses. An unresolved street is never substituted with the city center. If an address cannot be found, select a city suggestion or correct the street, number and city. Failed lookups preserve the saved route. The final destination is never silently omitted. Google-only points appear on the Google map and are hidden when the map switches provider. Select a located alternative or retry when Google is available. Expand Route settings below its stops to edit the journey.
+Enter at least three characters in **Departure address** or **Final destination** and select a suggestion. A city uses its center. For a precise point, choose or enter a street, number and city. Leave the destination blank to finish at the last stop. **Smart** considers every chosen courier, even for one delivery.
+
+Before departure, change these points in **Route settings**. Review the final leg and times after saving. Changing a point resets manual stop order. A failed address lookup preserves the saved route. Correct the full address or choose a city if its center works. Points located only by Google appear on its map.
 
 <span id="customer-window" />
 
@@ -146,7 +148,7 @@ Customer sign-in invitations are configured separately in Website → Order page
 
 ## Preview and send the selected date’s reminders
 
-In Deliveries → Dispatch, select a date and open WhatsApp reminders to review pending customers across all displayed routes. WhatsApp customer opens only that customer’s reminder. The read-only preview uses the approved reminder template, saved recipient, assigned courier and calculated route arrival window. It can be reviewed early; manual sending remains blocked until the day before delivery in the restaurant’s timezone. Use Send this reminder for one customer, or Send reminders and confirm the number of separate messages for the entire date. No WhatsApp group is created. Previously submitted, in-progress, uncertain and unavailable reminders are excluded. Check blocked customers; a preparation failure does not prevent other eligible customers. A changed route or message stops remaining sends: refresh, review and confirm again. A lost send response remains uncertain and is never retried automatically. Acceptance does not prove delivery; check Customer messages on the order. The current preview does not reconstruct an earlier message body. For automatic sending, open Order workflow and configure the reminder template and Day before timing on the intended stage, for example Ready. Opening previews enables no automation. Automatic, grouped and individual modes share protection against a second reminder for the same order, including after template or provider changes. The list groups reminders by route and courier.
+In Deliveries → Dispatch, select a date and open WhatsApp reminders to review pending customers across all displayed routes. WhatsApp customer opens only that customer’s reminder. The read-only preview uses the approved reminder template, saved recipient, the assigned courier’s name and phone number, and the calculated arrival window. It can be reviewed early; manual sending remains blocked until the day before delivery in the restaurant’s timezone. Use Send this reminder for one customer, or Send reminders and confirm the number of separate messages for the entire date. No WhatsApp group is created. Previously submitted, in-progress, uncertain and unavailable reminders are excluded. Check blocked customers; a preparation failure does not prevent other eligible customers. A changed route or message stops remaining sends: refresh, review and confirm again. A lost send response remains uncertain and is never retried automatically. Acceptance does not prove delivery; check Customer messages on the order. The current preview does not reconstruct an earlier message body. For automatic sending, open Order workflow and configure the reminder template and Day before timing on the intended stage, for example Ready. Opening previews enables no automation. Automatic, grouped and individual modes share protection against a second reminder for the same order, including after template or provider changes. The list groups reminders by route and courier.
 
 <span id="courier-profile-destination" />
 
