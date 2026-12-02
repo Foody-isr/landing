@@ -264,6 +264,12 @@ The lifecycle v1 field is retained. Capability order_lifecycle_v2 advertises lif
 
 The end-of-day v1 contract and additive migration 285 add begin, current, ID read, terminal-result and finalize under /orders/end-of-day. Writes retain UUIDs and check restaurant, actor, physical authorization and installation. The end_of_day capability declares support without granting payment permission. The server transaction reserves the count and terminal identities; it contacts no provider. Dispatched precedes the native call, and an unknown outcome never becomes permission to transmit again. A durable confirmation may be recorded again with the same identity. Finalize atomically creates the immutable operational report and closes its reserved drawer without attendance or commercial closure. Release the API before the POS, validate development and promote the same artifacts. Current Ashrait callbacks justify no invented totals, batch number or fiscal certificate. Preserve old journals and permission/provenance checks. See docs/contracts/end-of-day-v1.json and public payments/end-of-day guidance.
 
+<span id="cash-counter-inventory-assignment" />
+
+## Main register assignment from Hardware
+
+The device inventory returns cash_counter_role for the main iPad and eligible enrolled FoodyPOS iPads. The scoped restaurant owner can use PUT /api/v1/restaurants/:id/devices/:deviceId/cash-counter. Repeating an assignment to the same iPad returns 204. The switch takes the shared lifecycle lock and rejects an active close or an open drawer on the previous register. An existing closing handoff preserves the original drawer and its evidence. Verify restaurant and role boundaries.
+
 <span id="end-of-day-shva-counts" />
 
 ## Verify SHVA counts in the Z report

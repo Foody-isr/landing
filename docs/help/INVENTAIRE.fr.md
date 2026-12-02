@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-10-18.
+Révision du relevé : 2026-12-02.
 
-117 fiches de fonctionnalités, 1135 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2861 fichiers applicatifs et 2467 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+118 fiches de fonctionnalités, 1140 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2870 fichiers applicatifs et 2476 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,11 +10,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 869 | 869 | 77f1933ace6b ; versioned |
+| foodyadmin | 871 | 871 | 71c7b8453ce2 ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 928 | 1116 | 318f6794175c ; versioned |
+| foodyserver | 935 | 1120 | 985ece12faca ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
-| foodypos | 451 | 189 | d57207181c15 ; versioned |
+| foodypos | 451 | 192 | b8903d6e6b55 ; versioned |
 | foodylanding | 158 | 31 | 22a7df479fcd ; versioned |
 
 ## getting-started
@@ -1279,6 +1279,7 @@ Identifiant : `device-kds`. Public : public. Disponibilité : available. Service
 
 - [Conserver le lien du Victa enregistré et de son imprimante intégrée](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#victa-identity-preservation)
 - [Configurer les appareils](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#devices)
+- [Définir ou remplacer la caisse principale](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#assign-cash-counter)
 - [Régler les postes cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#stations)
 - [Traiter les tickets cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#service)
 - [Vérifier l’impression sur iPad après une mise à jour](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#ipad-printing-after-update)
@@ -1716,6 +1717,7 @@ Identifiant : `platform-api`. Public : internal. Disponibilité : available. Ser
 - [Contrat des choix de variante facultatifs](internal/fr/api-and-release.md#option-choice-requirement)
 - [Contrat additif des confirmations de commande](internal/fr/api-and-release.md#order-lifecycle-v2-contract)
 - [Publier le contrat EOD avant le POS](internal/fr/api-and-release.md#end-of-day-protocol)
+- [Affectation de caisse principale depuis Matériel](internal/fr/api-and-release.md#cash-counter-inventory-assignment)
 - [Vérifier les compteurs SHVA dans le Z](internal/fr/api-and-release.md#end-of-day-shva-counts)
 - [Évaluer un panier avec une heure simulée privée](internal/fr/api-and-release.md#ordering-simulation-clock)
 - [Compatibilité de l’acceptation programmée](internal/fr/api-and-release.md#scheduled-acceptance-capability)
@@ -1735,6 +1737,7 @@ Identifiant : `platform-api`. Public : internal. Disponibilité : available. Ser
 - [Déployer la protection des accès en développement](internal/fr/api-and-release.md#authentication-security-rollout)
 - [Limiter les documents fiscaux natifs aux essais](internal/fr/api-and-release.md#native-fiscal-test-scope)
 - [Terminer la connexion par compte à la caisse](internal/fr/api-and-release.md#confirm-account-pos-sign-in)
+- [Activer le push d’impression en développement](internal/fr/api-and-release.md#development-print-push)
 
 ### [Aperçus internes et alias de routes](internal/fr/design-previews.md)
 
@@ -1776,6 +1779,13 @@ Identifiant : `backoffice-commercial-documents`. Public : internal. Disponibilit
 - [Distinguer paiement unique, mensualités et prépaiement](internal/fr/commercial-documents.md#schedule)
 - [Vérifier et sauvegarder](internal/fr/commercial-documents.md#review)
 - [Finaliser le PDF et préparer la commande](internal/fr/commercial-documents.md#finalize)
+
+### [Pilote d’impression Foody Online en arrière-plan](internal/fr/foody-online-background-printing.md)
+
+Identifiant : `pos-online-background-printing`. Public : internal. Disponibilité : local-release-unverified. Services : foodyserver, foodypos.
+
+- [Préparer l’iPad et l’imprimante](internal/fr/foody-online-background-printing.md#prepare-ipad-print-profile)
+- [Vérifier le réveil serveur et le Double ding](internal/fr/foody-online-background-printing.md#verify-server-wake-and-double-ding)
 
 ## Traçabilité détaillée
 

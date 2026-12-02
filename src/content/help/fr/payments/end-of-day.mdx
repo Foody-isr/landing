@@ -29,7 +29,9 @@ Une seule clôture Foody suit le Deposit et la copie SHVA de chaque lot indépen
 
 ## Compter, transmettre et archiver
 
-Sur l’iPad principal, ouvrez Plus → Rapports → Clôture de journée avec le droit payments.manage. Une caisse espèces ouverte exige aussi orders.manage. Vérifiez la liste des terminaux, comptez le tiroir s’il est ouvert, saisissez le montant réel puis touchez Commencer la clôture. Cette action fige le comptage et suspend les nouveaux paiements carte pendant la clôture. Sur l’iPad, utilisez Transmettre la fin de journée pour chaque Mini inclus dans l’ordre affiché. Les Portables exécutent leur transmission à leur tour quand FoodyPOS est ouvert et connecté. Attendez la confirmation de chaque terminal, puis touchez Finaliser et générer le rapport Z. Sur une tablette sans caisse principale, confirmez les transmissions de l’appareil utilisé dans son propre parcours.
+Sur l’iPad principal, ouvrez Plus → Rapports → Solde en caisse et choisissez **Clôturer la session de caisse**. Vous pouvez aussi ouvrir **Clôture de journée** depuis Rapports. Ce parcours exige le droit de gérer les paiements et, si un tiroir est inclus, celui de gérer les commandes. Vérifiez les terminaux et saisissez les espèces comptées. **Commencer la clôture** enregistre le comptage, suspend les nouveaux paiements carte et lance les premières transmissions des terminaux reliés à l’iPad. Gardez FoodyPOS ouvert et une session active sur chaque Portable pour que chacun transmette à son tour. Quand les transmissions sont confirmées, touchez **Finaliser et générer le rapport Z**. Retrouvez le Z dans **Historique de caisse** et ouvrez la prochaine session dans **Solde en caisse**.
+
+Si un terminal attend son premier envoi après une interruption, utilisez **Transmettre la fin de journée** lorsqu’il est disponible. Si la transmission est à vérifier, recherchez le rapport de l’envoi d’origine. Sur une tablette sans caisse principale définie, les transmissions restent à lancer depuis l’écran de clôture de cet appareil.
 
 <span id="end-of-day-recovery" />
 
@@ -117,9 +119,11 @@ Avant la désignation d’une caisse principale, une clôture appartient à l’
 
 ## Définir la caisse principale
 
-Sur l’iPad du comptoir enrôlé dans le restaurant, ouvrez Plus → Rapports → Clôture de journée avec une session personnelle active et les droits payments.manage et settings.edit. Choisissez Définir cet iPad comme caisse principale et confirmez. Mettez l’iPad et les Portables à jour avant la première clôture commune. Chaque Portable doit ouvrir FoodyPOS avec les droits de paiement pour enregistrer son identité.
+Avec un compte propriétaire, ouvrez **Paramètres → Gestion des appareils → Appareils** dans FoodyAdmin, ou **Plus → Paramètres → Matériel → Tablettes** dans FoodyPOS. Ouvrez la fiche de l’iPad enregistré dans le restaurant et touchez **Définir comme caisse principale**. La fiche affiche **Caisse principale** après l’enregistrement. Le propriétaire utilise la même commande pour changer d’iPad, notamment après une réinstallation.
 
-Si l’ancienne fiche de l’iPad principal a été oubliée pendant une clôture, un responsable habilité peut choisir **Reprendre la clôture sur cet iPad** sur l’iPad inscrit du restaurant. Foody conserve le tiroir et les transmissions de la clôture en cours.
+Si une session est ouverte sur l’ancienne caisse, terminez-la avant le transfert. Pour une clôture commune déjà engagée, terminez-la sur l’iPad d’origine ou utilisez **Reprendre la clôture sur cet iPad** dans Rapports depuis l’iPad de remplacement avec les droits nécessaires. Foody conserve le tiroir et les transmissions existantes.
+
+Pour une première désignation, vous pouvez aussi ouvrir **Plus → Rapports → Clôture de journée** sur l’iPad du comptoir, avec une session personnelle et les droits de gestion des paiements et des paramètres. Avant la première clôture commune, ouvrez FoodyPOS sur chaque Portable avec le droit de gérer les paiements pour enregistrer son identité.
 
 <span id="reprint-consolidated-shva" />
 

@@ -2046,3 +2046,9 @@ clients. Épingler la révision Landing revue avant la validation distante.
 ## Références du terminal associées à une vente (29 novembre 2026)
 
 Le contrat interne de collecte décrit en français, anglais et hébreu la conservation chiffrée des références d’un paiement confirmé. La recette sur restaurant de démonstration vérifie la vente simple, le paiement d’une addition séparée et la reprise sur la même caisse. Une référence absente ou incohérente laisse le champ d’archive vide. Les opérateurs gardent le parcours de remboursement CST décrit dans le guide Transactions.
+
+## Caisse principale et départ de la clôture (2 décembre 2026)
+
+Les guides Matériel et Clôture de journée décrivent le choix de l’iPad dans les deux applications avec le compte propriétaire. Tester une première affectation, un changement de caisse et un refus pour un appareil d’un autre restaurant. Une session ouverte sur l’ancienne caisse se termine avant le transfert. Une clôture commune en cours utilise le parcours de reprise de clôture.
+
+Le test FoodyPOS confirme qu’après le comptage, le premier envoi au Mini part une fois et le Portable reste dans sa file. La finalisation attend la réponse de chaque terminal et archive le Z en fermant le tiroir. Vérifier l’écran et l’impression avec les terminaux physiques lors de la recette.
