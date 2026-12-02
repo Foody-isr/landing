@@ -264,6 +264,12 @@ Le champ lifecycle v1 est conservé. La capacité order_lifecycle_v2 annonce lif
 
 Le contrat end-of-day v1 et la migration additive 285 introduisent begin, current, lecture par ID, terminal-result et finalize sous /orders/end-of-day. Les écritures conservent leurs UUID et vérifient restaurant, acteur, autorisation physique et installation. La capacité end_of_day est une déclaration de support, sans permission de paiement. La transaction serveur réserve le comptage et les identités de terminal ; elle ne contacte aucun prestataire. Dispatched précède l’appel natif et un résultat inconnu ne redevient pas une autorisation de transmettre. Une confirmation durable peut être réenregistrée avec la même identité. Finalize crée le rapport opérationnel immuable et ferme la caisse réservée atomiquement, sans pointage ni clôture commerciale. Publier l’API avant le POS, valider en développement puis promouvoir les mêmes artefacts. Les callbacks Ashrait actuels ne justifient aucun total, numéro de lot ni certificat fiscal inventé. Conserver les anciens journaux et les vérifications de droits et de provenance. Voir docs/contracts/end-of-day-v1.json et le guide public payments/end-of-day.
 
+<span id="cash-counter-inventory-assignment" />
+
+## Affectation de caisse principale depuis Matériel
+
+La liste des appareils retourne cash_counter_role pour l’iPad principal et les iPad éligibles inscrits à FoodyPOS. Le propriétaire du restaurant peut utiliser PUT /api/v1/restaurants/:id/devices/:deviceId/cash-counter. Répéter l’affectation au même iPad retourne 204. Le transfert est verrouillé avec les clôtures et refuse une clôture ouverte ou une session d’espèces ouverte sur l’ancienne caisse. La reprise de clôture conserve la responsabilité du tiroir d’origine et ses preuves. Vérifier les restrictions par restaurant et par rôle.
+
 <span id="end-of-day-shva-counts" />
 
 ## Vérifier les compteurs SHVA dans le Z

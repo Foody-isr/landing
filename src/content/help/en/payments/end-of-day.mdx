@@ -29,7 +29,9 @@ A single Foody close tracks the Deposit and SHVA copy for each independent batch
 
 ## Count, transmit and archive
 
-On the main iPad, open More → Reports → End of day with payments.manage. An open cash drawer also requires orders.manage. Review the terminals, count any open drawer, enter the actual amount, then choose Start closing. This freezes the count and pauses new card payments during closing. Use Transmit end of day on the iPad for each included Mini in the displayed order. Portables transmit in turn when FoodyPOS is open and connected. Wait for each terminal’s confirmation, then choose Finalize and create Z report. On a tablet without a main register, confirm the current device’s transmissions in its own closing flow.
+On the main iPad, open More → Reports → Cash drawer balance and choose **Close cash drawer session**. You can also open **End of day** from Reports. You need payment management access and order management access if the close includes a drawer. Check the terminals and enter the cash counted. **Start end of day** saves the count, pauses new card payments and starts the first transmissions for terminals paired with the iPad. Keep FoodyPOS open with an active session on each Portable so it can transmit when it is its turn. Once all transmissions are confirmed, tap **Finalize and create Z report**. Find the Z report in **Drawer history** and open the next session from **Cash drawer balance**.
+
+If a terminal is still waiting for its first transmission after an interruption, choose **Transmit end of day** once it is available. If a transmission needs verification, look up the report for the original transmission. On an enrolled tablet before a main register is configured, start each transmission from that tablet’s own closing screen.
 
 <span id="end-of-day-recovery" />
 
@@ -117,9 +119,11 @@ Before a main register is set, a close belongs to the enrolled device that start
 
 ## Set the main register
 
-On the enrolled counter iPad, open More → Reports → End of day with an active personal session and payments.manage and settings.edit. Choose Set this iPad as the main register and confirm. Update the iPad and Portables before the first shared close. Open FoodyPOS with payment access on each Portable to register its identity.
+Sign in as the restaurant owner and open **Settings → Device management → Devices** in FoodyAdmin or **More → Settings → Hardware → Tablets** in FoodyPOS. Open the enrolled iPad and choose **Set as primary cash counter**. The device details show **Primary cash counter** after saving. Use the same action to switch iPads, including after an app reinstall.
 
-If the old main iPad entry was forgotten during a closing, an authorized manager can choose **Take over this closing** on the restaurant’s enrolled iPad. Foody keeps the drawer and the transmission records for the closing in progress.
+If the previous register has an open cash drawer, finish that session before switching. For a shared close already underway, finish it on the original iPad or choose **Take over this closing** from Reports on the replacement iPad with the required access. Foody preserves the existing drawer and transmissions.
+
+For an initial designation, you can also open **More → Reports → End of day** on the counter iPad with a personal session and payment and settings access. Before the first shared close, open FoodyPOS with payment management access on each Portable to register its identity.
 
 <span id="reprint-consolidated-shva" />
 
