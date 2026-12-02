@@ -8,7 +8,7 @@ apps: both
 tags:
   - payments
   - payments-transactions
-updatedAt: '2026-11-30'
+updatedAt: '2026-12-02'
 featureId: payments-transactions
 audience: public
 releaseStatus: available
@@ -39,7 +39,7 @@ Recherchez une transaction par n’importe quel article d’une commande liée, 
 
 Un remboursement ou une annulation Verifone Checkout réussi depuis Foody apparaît comme une transaction de retour distincte, liée au paiement d’origine. Un remboursement en espèces confirmé apparaît lui aussi séparément, lié à l’encaissement d’origine. Sur la caisse, un propriétaire ou responsable avec payments.manage peut ouvrir un paiement éligible dans Transactions. Pour une vente espèces enregistrée, choisissez Émettre un remboursement seulement si le serveur confirme la part exacte remboursable et une caisse autorisée ouverte. Sélectionnez la part de commande ou d’addition, indiquez un montant dans la limite et un motif, puis remettez l’argent seulement après confirmation de Foody. Pour un seul paiement carte Verifone Checkout capturé et lié exactement à une commande, choisissez Rembourser sur la carte d’origine ou Annuler le paiement carte si proposé. Indiquez un motif et, pour un remboursement, un montant dans la limite affichée. Foody renvoie l’argent sur la carte d’origine, jamais dans la caisse espèces. Un résultat carte incertain doit être vérifié avec la même requête enregistrée avant un autre retour ; ne remboursez pas en espèces à la place. Cette action Checkout exige un paiement Checkout d’origine éligible. Admin distingue encaissements bruts et retours enregistrés dans Foody ; aucun ne représente le chiffre d’affaires net. Les retours réalisés directement dans Verifone Central ou sur Victa ne sont pas inclus automatiquement. [Récapitulatif](/fr/help/orders/payment-preparation-and-handoff#recorded-money-summary).
 
-Sur une version compatible de FoodyPOS, un propriétaire ou un responsable peut rembourser une vente encaissée sur un terminal Verifone. Sur la caisse d’origine, ouvrez Transactions, sélectionnez la vente puis choisissez **Rembourser sur la carte** si le bouton est proposé. Foody vérifie le terminal d’origine et le montant encore remboursable. Pour une vente plus ancienne, le bouton peut aussi s’afficher si le reçu archivé, la preuve d’encaissement et la configuration du terminal au moment de la vente concordent. Confirmez une fois et présentez la carte utilisée lors de la vente si le terminal la demande. En cas de coupure, rouvrez la même vente pour vérifier le remboursement déjà lancé.
+Sur une version compatible de FoodyPOS, un propriétaire ou responsable peut ouvrir une vente enregistrée sur terminal Verifone dans Transactions et choisir **Rembourser sur la carte**. Foody vérifie le terminal d’origine et le montant restant. Après une fusion de fiches de tablette, la vente peut être remboursée si l’installation autorisée et les preuves du terminal d’origine correspondent. Un refus laisse le bouton disponible. Après un remboursement partiel, seul le solde peut être crédité. Le bouton disparaît quand Foody confirme le remboursement intégral. Confirmez une fois et présentez la carte d’origine si le terminal le demande. Après une coupure, rouvrez la même vente pour vérifier le remboursement en cours.
 
 Après confirmation, ouvrez la ligne de crédit pour imprimer son ticket carte client. Si la copie est en attente, choisissez **Récupérer le ticket de remboursement** sur le terminal d’origine. Foody vérifie la référence du crédit puis propose la copie disponible.
 

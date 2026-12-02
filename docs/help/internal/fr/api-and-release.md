@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - platform-api
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-02'
 featureId: platform-api
 audience: internal
 releaseStatus: available
@@ -292,6 +292,8 @@ Si le résultat est inconnu, conservez le POS et le terminal d’origine puis re
 
 Lorsque la capacité terminal_refund_evidence est active, la caisse enregistrée peut joindre les références du terminal à la confirmation du paiement. L’API vérifie la vente, le montant, le terminal et l’installation, puis chiffre les références concordantes. Une nouvelle tentative conserve la première archive. Les décisions de remboursement suivent la procédure CST du restaurant.
 
+Après une fusion interne des fiches iPad, l’installation scellée doit correspondre à l’unique iPad actif enrôlé et l’ancienne fiche doit porter la preuve de fusion. La déclaration du terminal d’origine et le reçu archivé doivent toujours correspondre. Le montant restant dans Transactions provient des crédits confirmés sur l’encaissement d’origine, indépendamment de la connexion ou des tentatives en cours.
+
 <span id="scoped-end-of-day-report-history" />
 
 ## Lire les références des rapports POS finalisés
@@ -403,3 +405,9 @@ Les reçus, factures, avoirs et exports natifs du module fiscal restent réserv�
 ## Terminer la connexion par compte à la caisse
 
 Déployez l’API avant le client POS compatible. Après la vérification du compte, POST /restaurants/:id/pos-devices/current/confirm-pin contrôle la session du membre, l’autorisation de l’appareil pour le restaurant et le PIN du même compte. Le statut 204 confirme le démarrage ou la reprise du shift avec la session existante. Testez avec un compte fictif en validant le MFA une fois, en confirmant son PIN, en répétant la requête et en vérifiant le refus du PIN d’un autre compte. L’écran partagé utilise /auth/pos/pin-login et la politique de second facteur du compte.
+
+<span id="development-print-push" />
+
+## Activer le push d’impression en développement
+
+Utilisez le workflow de développement avec la clé APNs Sandbox de FoodyPOS et une liste explicite de restaurants de développement. Compose monte la clé en lecture seule. Vérifiez le réveil silencieux et la bannière Double ding sur un iPad enrôlé en dev avant de demander une promotion en production.

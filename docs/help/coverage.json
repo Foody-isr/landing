@@ -3062,6 +3062,36 @@
           "migrations/321_foody_commercial_documents.sql"
         ]
       }
+    },
+    {
+      "id": "pos-online-background-printing",
+      "article": "internal/foody-online-background-printing",
+      "audience": "internal",
+      "selectors": {
+        "foodyserver": [
+          "cmd/server/boot_models.go",
+          "cmd/server/main.go",
+          "cmd/server/print_wake.go",
+          "internal/common/print_push.go",
+          "internal/push/print_wake*.go",
+          "internal/push/sender.go",
+          "internal/push/i18n.go",
+          "migrations/370_pos_print_push.sql"
+        ],
+        "foodypos": [
+          "ios/Runner/AppDelegate.swift",
+          "ios/Runner/EpsonPrinterBridge.m",
+          "lib/main.dart",
+          "lib/services/network/api_service.dart",
+          "lib/services/notifications/push_service.dart",
+          "lib/services/printing/epson_epos_models.dart",
+          "lib/services/printing/epson_native_printer_driver.dart",
+          "lib/services/printing/foody_print_spooler.dart",
+          "lib/services/printing/print_spooler_fleet.dart",
+          "lib/services/printing/print_spooler_models.dart",
+          "lib/services/printing/print_spooler_repository.dart"
+        ]
+      }
     }
   ]
 }
