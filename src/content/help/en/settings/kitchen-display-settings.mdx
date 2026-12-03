@@ -1,0 +1,909 @@
+---
+title: FoodyPOS kitchen display settings in pictures
+description: Compare Prep and Expo and see the effect of each setting on kitchen tickets.
+apps: foodypos
+tags:
+  - settings
+  - kitchen-display-settings
+updatedAt: '2026-12-03'
+featureId: kitchen-display-settings
+audience: public
+releaseStatus: available
+---
+In FoodyPOS, open **More → Kitchen display → ☰ → Settings**. Choose a setting, tap **Save**, then check what changed in **Open** or **Completed**. All screenshots use demo orders. Tap a screenshot to enlarge it.
+
+- [Preparation and Expeditor](#role)
+- [Order and item routing](#routing)
+- [Scheduled online orders](#scheduled)
+- [Layout and legibility](#layout)
+- [Ticket appearance](#appearance)
+- [Completion, draft preview and item order](#tickets)
+- [Fired and held courses](#courses)
+- [Timers and alerts](#alerts)
+- [Printers](#printers)
+
+<span id="role" />
+
+## Preparation and Expeditor
+
+- **Preparation** for the person making food or drinks. On this screen, they check off each item when it is ready.
+- **Expeditor** for the person putting the order together before handing it to a server or customer. They check that everything is ready and complete the ticket.
+
+**One screen for tracking prep?** **Preparation** covers checking off items and completing tickets.
+
+**A burger and lemonade order**
+
+1. At **Grill**, ticket 12 has one item, the burger. When the cook checks it off, the ticket moves to **Completed** on that screen.
+2. At the **pass**, the same ticket stays **Open**. The green check beside the burger shows Grill has finished. The lemonade still needs to be made.
+3. Once both items are ready, the person at the pass taps the ticket header to complete it before handoff.
+
+<details className="help-kitchen-captures" open>
+  <summary>Compare ticket 12 at Grill and at the pass</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-prep-completed-result-en.webp"><img src="/assets/help-guides/kitchen-settings/handoff-prep-ticket-12-en.webp" alt="Grill · The burger is ready and ticket 12 is completed" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>Grill · The burger is ready and ticket 12 is completed</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-pending-result-en.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-ticket-12-en.webp" alt="Pass · The burger is ready and the lemonade still needs to be made" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>Pass · The burger is ready and the lemonade still needs to be made</figcaption>
+    </figure>
+  </div>
+</details>
+
+**Routing** decides which items reach each screen. With the same filters, two screens can show the same items.
+
+<span id="prep" />
+
+### Preparation
+
+In **General**, choose **Preparation**. In **Routing**, select the categories this station prepares. On Grill, tap **House burger**. It is the last item routed to Grill on ticket 12, so the ticket moves to **Completed** on that station.
+
+<details className="help-kitchen-captures">
+  <summary>See the settings and the ticket received at Grill</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-prep-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/handoff-prep-settings-en.webp" alt="Grill is set to Preparation" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Grill is set to Preparation</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-prep-open-result-en.webp"><img src="/assets/help-guides/kitchen-settings/handoff-prep-open-result-en.webp" alt="Before completion at Grill, ticket 12 contains just the burger" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Before completion at Grill, ticket 12 contains just the burger</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="expo" />
+
+### Expeditor
+
+In **General**, choose **Expeditor**. The burger gets a green check as soon as a prep station completes it. The lemonade still needs attention and the ticket stays **Open** at the pass. To move the ticket ahead of others, tap its arrow. When the order is ready to go, tap the header to complete it at the pass.
+
+<details className="help-kitchen-captures">
+  <summary>See the Expeditor setting, prioritization and completion</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-settings-en.webp" alt="Main pass is set to Expeditor" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Main pass is set to Expeditor</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-prioritized-result-en.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-prioritized-result-en.webp" alt="The arrow moves ticket 12 ahead of 08" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The arrow moves ticket 12 ahead of 08</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-completed-result-en.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-completed-result-en.webp" alt="After completion at the pass, ticket 12 is in Completed" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>After completion at the pass, ticket 12 is in Completed</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="routing" />
+
+## Order and item routing
+
+Foody first checks the source and dining option of each order. It then keeps the items from selected categories. The same ticket can therefore show different items at Grill and Bar. The station shows the ticket when at least one item is routed to it.
+
+<span id="sources" />
+
+### POS and online orders
+
+Open **Routing → Sources & fulfillment**. With **POS orders** alone, tickets 12 and 18 appear. With **Online orders** alone, the station shows ticket 26. Turn both on to receive all three.
+
+<details className="help-kitchen-captures">
+  <summary>See POS orders</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/source-pos-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/source-pos-settings-en.webp" alt="POS orders enabled" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>POS orders enabled</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/source-pos-result-en.webp"><img src="/assets/help-guides/kitchen-settings/source-pos-result-en.webp" alt="Only POS tickets 12 and 18 are visible" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Only POS tickets 12 and 18 are visible</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See online orders</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/source-online-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/source-online-settings-en.webp" alt="Online orders enabled" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Online orders enabled</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/source-online-result-en.webp"><img src="/assets/help-guides/kitchen-settings/source-online-result-en.webp" alt="Only online ticket 26 is visible" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Only online ticket 26 is visible</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="registers" />
+
+### Allowed registers
+
+Under **Sources & fulfillment → Points of sale**, keep only **Counter register** selected. Save the selection, then save the station settings. Counter ticket 12 stays on the board. Terrace ticket 18 drops off. Online ticket 26 stays while its source is enabled.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/register-one-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/register-one-settings-en.webp" alt="Only the counter register is selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Only the counter register is selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/register-one-result-en.webp"><img src="/assets/help-guides/kitchen-settings/register-one-result-en.webp" alt="Counter ticket 12 and online ticket 26 stay on screen" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Counter ticket 12 and online ticket 26 stay on screen</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="dining" />
+
+### Dining options
+
+Under **Dining options**, keep **Dine-In** selected. Ticket 12 stays on screen. The filter removes pickup and delivery tickets from both sources.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/service-one-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/service-one-settings-en.webp" alt="Only Dine-In is selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Only Dine-In is selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/service-one-result-en.webp"><img src="/assets/help-guides/kitchen-settings/service-one-result-en.webp" alt="The station shows dine-in ticket 12" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The station shows dine-in ticket 12</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="categories" />
+
+### Categories and uncategorized items
+
+In **Routing → Items & categories**, select **Grill** alone. Ticket 12 shows the burger. Also select **Uncategorized items** to bring in today’s special. Lemonade remains outside this station’s routing.
+
+<details className="help-kitchen-captures" open>
+  <summary>See the ticket filtered to Grill</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/category-one-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/category-one-settings-en.webp" alt="Only the Grill category is checked" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Only the Grill category is checked</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/category-one-result-en.webp"><img src="/assets/help-guides/kitchen-settings/category-one-result-en.webp" alt="The burger is the only line on ticket 12" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The burger is the only line on ticket 12</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See the effect of allowing uncategorized items</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/category-none-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/category-none-settings-en.webp" alt="Uncategorized items are now allowed too" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Uncategorized items are now allowed too</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/category-none-result-en.webp"><img src="/assets/help-guides/kitchen-settings/category-none-result-en.webp" alt="Today’s special is added to ticket 12" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Today’s special is added to ticket 12</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="future" />
+
+### New registers, categories and dining options
+
+The three **Include future…** switches set the default for new entries. Existing checkboxes keep their current state. **Select all** and **Deselect all** affect the current list. In the example, 32 comes from a new register, 42 from a new category, and 48 from a new dining option.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-off-result-en.webp"><img src="/assets/help-guides/kitchen-settings/future-off-result-en.webp" alt="With the three switches off, the station shows 12, 18 and 26" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>With the three switches off, the station shows 12, 18 and 26</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-register-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/future-register-settings-en.webp" alt="Future registers are included" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Future registers are included</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-register-result-en.webp"><img src="/assets/help-guides/kitchen-settings/future-register-result-en.webp" alt="Ticket 32 from the new register appears" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Ticket 32 from the new register appears</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-service-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/future-service-settings-en.webp" alt="Future dining options are included" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Future dining options are included</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-service-result-en.webp"><img src="/assets/help-guides/kitchen-settings/future-service-result-en.webp" alt="Ticket 48 for the new dining option appears" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Ticket 48 for the new dining option appears</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-category-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/future-category-settings-en.webp" alt="Future categories are included" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Future categories are included</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-on-result-en.webp"><img src="/assets/help-guides/kitchen-settings/future-on-result-en.webp" alt="Ticket 42 for the new category also appears" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Ticket 42 for the new category also appears</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="scheduled" />
+
+## Scheduled online orders
+
+Under **Routing → Sources & fulfillment**, enable **Online orders**. The example simulates watching a paid pickup twenty minutes before its **12:00** slot. Until it is actually sent to the kitchen, the held preview is read-only.
+
+<span id="schedule-modes" />
+
+### When the ticket appears
+
+- **When sent to the kitchen**. The ticket appears when sent and staff can work on the lines.
+- **When the paid order is placed**. A paid scheduled pickup appears as a held ticket right away.
+- **Before the scheduled pickup**. Set the lead time in minutes. At 11:40, a 10-minute lead keeps the ticket off the board. A 30-minute lead makes it visible. This option uses the time of the pickup slot.
+
+<details className="help-kitchen-captures">
+  <summary>See what happens when sent to the kitchen</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-fired-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-fired-settings-en.webp" alt="When sent to the kitchen selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>When sent to the kitchen selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-fired-before-result-en.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-fired-before-result-en.webp" alt="Before the order is sent, no ticket appears" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Before the order is sent, no ticket appears</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-fired-result-en.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-fired-result-en.webp" alt="After the order is sent, the ticket is actionable" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>After the order is sent, the ticket is actionable</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See the preview as soon as paid</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-placed-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-placed-settings-en.webp" alt="When the paid order is placed selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>When the paid order is placed selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-placed-result-en.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-placed-result-en.webp" alt="The noon pickup ticket is visible on hold" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The noon pickup ticket is visible on hold</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>Compare a 10- and 30-minute lead</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-pickup-short-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-pickup-short-settings-en.webp" alt="Scheduled pickup with a 10-minute lead" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Scheduled pickup with a 10-minute lead</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-pickup-short-result-en.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-pickup-short-result-en.webp" alt="With a 10-minute lead, no ticket at 11:40" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>With a 10-minute lead, no ticket at 11:40</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-pickup-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-pickup-settings-en.webp" alt="Scheduled pickup with a 30-minute lead" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Scheduled pickup with a 30-minute lead</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-pickup-result-en.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-pickup-result-en.webp" alt="At 11:40, the noon pickup is visible on hold" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>At 11:40, the noon pickup is visible on hold</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="layout" />
+
+## Layout and legibility
+
+Open **Ticket layout**. Every example uses the same set of orders.
+
+<span id="layout-modes" />
+
+### Rows, tile fill and automatic mode
+
+- **Flexible rows**. Each new ticket starts in a fresh column. A very long ticket may continue into the next column.
+- **Tile fill**. Short tickets can stack in one column.
+- **1, 2 or 3 rows**. Cards use fixed-height slots.
+- **Automatic**. Foody picks one to three rows based on the available height.
+
+<details className="help-kitchen-captures">
+  <summary>See Flexible rows</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-flex-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-flex-settings-en.webp" alt="Flexible rows selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Flexible rows selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-flex-result-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-flex-result-en.webp" alt="Four tickets start at the top of their columns" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Four tickets start at the top of their columns</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See Tile fill</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-tiles-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-tiles-settings-en.webp" alt="Tile fill selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Tile fill selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-tiles-result-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-tiles-result-en.webp" alt="Short tickets take up less space and stack" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Short tickets take up less space and stack</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See 1 row</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-one-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-one-settings-en.webp" alt="1 row selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>1 row selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-one-result-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-one-result-en.webp" alt="Tickets occupy a single row" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Tickets occupy a single row</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See 2 rows</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-two-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-two-settings-en.webp" alt="2 rows selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>2 rows selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-two-result-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-two-result-en.webp" alt="Two rows of equal-height tickets" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Two rows of equal-height tickets</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See 3 rows</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-three-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-three-settings-en.webp" alt="3 rows selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>3 rows selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-three-result-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-three-result-en.webp" alt="Three rows with shorter slots" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Three rows with shorter slots</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See Automatic</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-auto-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-auto-settings-en.webp" alt="Automatic selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Automatic selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-auto-result-en.webp"><img src="/assets/help-guides/kitchen-settings/layout-auto-result-en.webp" alt="Foody uses two rows at this height" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Foody uses two rows at this height</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="columns" />
+
+### Column count
+
+Set a maximum of **4 to 10 columns**. On the same tablet, 4 gives wider cards. With 6, more cards fit when the available width allows it.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/columns-4-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/columns-4-settings-en.webp" alt="Maximum of 4 columns" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Maximum of 4 columns</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/columns-4-result-en.webp"><img src="/assets/help-guides/kitchen-settings/columns-4-result-en.webp" alt="Four wider columns" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Four wider columns</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/columns-6-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/columns-6-settings-en.webp" alt="Maximum of 6 columns" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Maximum of 6 columns</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/columns-6-result-en.webp"><img src="/assets/help-guides/kitchen-settings/columns-6-result-en.webp" alt="Six columns on the same tablet" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Six columns on the same tablet</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="text-size" />
+
+### Text size
+
+**Small**, **Medium** and **Large** change the size of ticket text. Compare the same burger at all three sizes.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-small-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/text-small-settings-en.webp" alt="Small text size" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Small text size</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-small-result-en.webp"><img src="/assets/help-guides/kitchen-settings/text-small-result-en.webp" alt="Tickets using small text" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Tickets using small text</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-medium-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/text-medium-settings-en.webp" alt="Medium text size" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Medium text size</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-medium-result-en.webp"><img src="/assets/help-guides/kitchen-settings/text-medium-result-en.webp" alt="Tickets using medium text" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Tickets using medium text</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-large-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/text-large-settings-en.webp" alt="Large text size" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Large text size</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-large-result-en.webp"><img src="/assets/help-guides/kitchen-settings/text-large-result-en.webp" alt="Tickets using large text" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Tickets using large text</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="appearance" />
+
+## Ticket appearance
+
+Open **Ticket appearance**. A preview is at the top. Save to apply the same styling to the board.
+
+<span id="headers" />
+
+### Compact header or prominent dining option
+
+**Compact** puts the dining option beside the timer. **Emphasize dining option** gives it a separate band below the ticket number.
+
+<details className="help-kitchen-captures">
+  <summary>See Compact mode</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/header-compact-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/header-compact-settings-en.webp" alt="Compact header selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Compact header selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/header-compact-result-en.webp"><img src="/assets/help-guides/kitchen-settings/header-compact-result-en.webp" alt="Dining option and timer share a line" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Dining option and timer share a line</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See the prominent dining option</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/header-service-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/header-service-settings-en.webp" alt="Emphasize dining option selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Emphasize dining option selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/header-service-result-en.webp"><img src="/assets/help-guides/kitchen-settings/header-service-result-en.webp" alt="Dine-In and Pickup have a separate band" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Dine-In and Pickup have a separate band</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="service-colors" />
+
+### Header colors by dining option
+
+Turn on **Color headers by dining option**, then pick a color for each option. Here, **Dine-In** turns rose. Turn the switch off for gray headers. Yellow and red timer alerts still appear.
+
+<details className="help-kitchen-captures">
+  <summary>See colors by dining option</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-service-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/colors-service-settings-en.webp" alt="Rose is selected for Dine-In" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Rose is selected for Dine-In</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-service-result-en.webp"><img src="/assets/help-guides/kitchen-settings/colors-service-result-en.webp" alt="Dine-in tickets have rose headers" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Dine-in tickets have rose headers</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See gray headers</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-mono-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/colors-mono-settings-en.webp" alt="Colors by dining option are turned off" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Colors by dining option are turned off</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-mono-result-en.webp"><img src="/assets/help-guides/kitchen-settings/colors-mono-result-en.webp" alt="Normal ticket headers are gray" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Normal ticket headers are gray</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="modifier-color" />
+
+### Modifier text color
+
+In **Modifier text color**, choose **Green**. “Pickles” turns green. “Medium” retains its own color set in the catalog.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-modifier-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/colors-modifier-settings-en.webp" alt="Green is selected as the modifier text color" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Green is selected as the modifier text color</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-modifier-result-en.webp"><img src="/assets/help-guides/kitchen-settings/colors-modifier-result-en.webp" alt="Pickles is green and Medium stays blue" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Pickles is green and Medium stays blue</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="tickets" />
+
+## Completion, draft preview and item order
+
+Find these settings under **Tickets**.
+
+<span id="completion" />
+
+### Completion and recall
+
+- **Only this device** applies the action to the current station. When Kitchen completes ticket 12, it stays **Open** on Grill.
+- **All stations of this type** applies the action to the matching items on other stations of the same type. At **Expo**, that includes prep stations. When Expo completes 12, it leaves **Open** on Grill.
+- At Expo with that scope, **Recall ticket** can target Prep, Expo or both, according to the choices shown.
+
+<details className="help-kitchen-captures">
+  <summary>See completion on one station</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-device-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/completion-device-settings-en.webp" alt="Only this device is selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Only this device is selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-device-result-en.webp"><img src="/assets/help-guides/kitchen-settings/completion-device-result-en.webp" alt="Ticket 12 is in Completed on Kitchen" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Ticket 12 is in Completed on Kitchen</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-device-other-result-en.webp"><img src="/assets/help-guides/kitchen-settings/completion-device-other-result-en.webp" alt="Ticket 12 is still open on Grill" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Ticket 12 is still open on Grill</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See completion and recall from Expo</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-all-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/completion-all-settings-en.webp" alt="Expo is set to all matching stations" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Expo is set to all matching stations</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-all-result-en.webp"><img src="/assets/help-guides/kitchen-settings/completion-all-result-en.webp" alt="Expo shows ticket 12 in Completed" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Expo shows ticket 12 in Completed</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-all-other-result-en.webp"><img src="/assets/help-guides/kitchen-settings/completion-all-other-result-en.webp" alt="Grill no longer shows the ticket in Open" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Grill no longer shows the ticket in Open</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-recall-result-en.webp"><img src="/assets/help-guides/kitchen-settings/completion-recall-result-en.webp" alt="Recall menu for ticket 12 at Expo" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Recall menu for ticket 12 at Expo</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-recalled-prep-result-en.webp"><img src="/assets/help-guides/kitchen-settings/completion-recalled-prep-result-en.webp" alt="Recall to Prep only returns ticket 12 to Open on Grill" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Recall to Prep only returns ticket 12 to Open on Grill</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="draft-preview" />
+
+### Draft orders
+
+Enable **Show tickets for draft orders** on the station and enable sharing on the register. While typing, an **In entry** card appears at the bottom of the board in read-only form. The regular ticket takes over after sending.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/drafts-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/drafts-settings-en.webp" alt="Draft preview is enabled" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Draft preview is enabled</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/drafts-result-en.webp"><img src="/assets/help-guides/kitchen-settings/drafts-result-en.webp" alt="The counter register’s cart appears in the In entry strip" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The counter register’s cart appears in the In entry strip</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="item-order" />
+
+### Item order inside a ticket
+
+**By entry order** keeps the sequence from the register. **By seat** follows the seat numbers. **Alphabetical** sorts by item name. **Category** sorts by category name. For **Custom category order**, move a category with the arrows and check where its items appear in the ticket.
+
+<details className="help-kitchen-captures">
+  <summary>See entry order</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-entry-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/sort-entry-settings-en.webp" alt="Entry order selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Entry order selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-entry-result-en.webp"><img src="/assets/help-guides/kitchen-settings/sort-entry-result-en.webp" alt="The burger entered first stays at the top" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The burger entered first stays at the top</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See by seat</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-seat-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/sort-seat-settings-en.webp" alt="By seat selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>By seat selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-seat-result-en.webp"><img src="/assets/help-guides/kitchen-settings/sort-seat-result-en.webp" alt="The cake for seat 1 moves to the top" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The cake for seat 1 moves to the top</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See alphabetical</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-alpha-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/sort-alpha-settings-en.webp" alt="Alphabetical selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Alphabetical selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-alpha-result-en.webp"><img src="/assets/help-guides/kitchen-settings/sort-alpha-result-en.webp" alt="Burger, cake and lemonade appear in alphabetical order" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Burger, cake and lemonade appear in alphabetical order</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See category</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-category-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/sort-category-settings-en.webp" alt="Category selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Category selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-category-result-en.webp"><img src="/assets/help-guides/kitchen-settings/sort-category-result-en.webp" alt="Bar comes before Desserts and Grill" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Bar comes before Desserts and Grill</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See custom category order</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-custom-category-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/sort-custom-category-settings-en.webp" alt="Custom category order selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Custom category order selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-custom-category-result-en.webp"><img src="/assets/help-guides/kitchen-settings/sort-custom-category-result-en.webp" alt="Desserts was moved to the top using the arrows" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Desserts was moved to the top using the arrows</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="modifier-order" />
+
+### Order of modifier groups
+
+With at least two groups, open **Modifier set order**. Move **Doneness** above **Sauces**. On the burger, “Medium” appears before “Mustard”.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/modifiers-order-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/modifiers-order-settings-en.webp" alt="Doneness is placed before Sauces" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Doneness is placed before Sauces</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/modifiers-order-result-en.webp"><img src="/assets/help-guides/kitchen-settings/modifiers-order-result-en.webp" alt="Medium appears above Mustard" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Medium appears above Mustard</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="stagger" />
+
+### Stagger by preparation time
+
+With staggering off, both items are visible when sent. Turn on **Stagger items by preparation time**. For a 12-minute burger and a 3-minute lemonade, the burger appears first. Lemonade is added 9 minutes after the order was sent. Items without a preparation time appear immediately.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/pace-off-result-en.webp"><img src="/assets/help-guides/kitchen-settings/pace-off-result-en.webp" alt="With staggering off, burger and lemonade appear together" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>With staggering off, burger and lemonade appear together</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/pace-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/pace-settings-en.webp" alt="Stagger by preparation time enabled" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Stagger by preparation time enabled</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/pace-early-result-en.webp"><img src="/assets/help-guides/kitchen-settings/pace-early-result-en.webp" alt="In the first few minutes only the burger is visible" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>In the first few minutes only the burger is visible</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/pace-later-result-en.webp"><img src="/assets/help-guides/kitchen-settings/pace-later-result-en.webp" alt="Lemonade appears after its delay" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Lemonade appears after its delay</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="courses" />
+
+## Fired and held courses
+
+Open **Course management**. In the demo order, mains have been fired. Desserts are on hold.
+
+<span id="held-visibility" />
+
+### Show held courses
+
+With **Only show fired courses**, only the mains appear. With **Show fired and held courses**, desserts are visible and marked held. The kitchen can see them and still waits for them to be fired before marking them ready.
+
+<details className="help-kitchen-captures">
+  <summary>See fired courses</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-fired-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/courses-fired-settings-en.webp" alt="Only fired courses selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Only fired courses selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-fired-result-en.webp"><img src="/assets/help-guides/kitchen-settings/courses-fired-result-en.webp" alt="The board shows only the fired mains" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The board shows only the fired mains</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>See held courses</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-held-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/courses-held-settings-en.webp" alt="Fired and held courses selected" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Fired and held courses selected</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-held-result-en.webp"><img src="/assets/help-guides/kitchen-settings/courses-held-result-en.webp" alt="The desserts course appears on hold" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The desserts course appears on hold</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="held-counts" />
+
+### Separate quantities
+
+Enable **Separate fired and held counts**. Under **All day**, two burgers in total become **1 + 1 ⏸**. The pause icon marks the held quantity.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-counts-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/courses-counts-settings-en.webp" alt="Separate fired and held counts is enabled" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Separate fired and held counts is enabled</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-counts-result-en.webp"><img src="/assets/help-guides/kitchen-settings/courses-counts-result-en.webp" alt="The count splits one fired burger from one held" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The count splits one fired burger from one held</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="alerts" />
+
+## Timers and alerts
+
+Open **Timers & alerts**.
+
+<span id="timers" />
+
+### Yellow and red thresholds
+
+Enter **5 minutes** for yellow and **8 minutes** for red. The ticket at 6 minutes turns yellow. The one at 9 minutes turns red. Red must be above yellow. Values range from 1 to 240 minutes.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/timers-before-result-en.webp"><img src="/assets/help-guides/kitchen-settings/timers-before-result-en.webp" alt="The 6- and 9-minute tickets are below the old thresholds" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The 6- and 9-minute tickets are below the old thresholds</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/timers-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/timers-settings-en.webp" alt="Yellow at 5 minutes and red at 8 minutes" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Yellow at 5 minutes and red at 8 minutes</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/timers-after-result-en.webp"><img src="/assets/help-guides/kitchen-settings/timers-after-result-en.webp" alt="The 6-minute ticket is yellow and the 9-minute ticket is red" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The 6-minute ticket is yellow and the 9-minute ticket is red</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="sound" />
+
+### Arrival sound and volume
+
+Turn on **Sound on new tickets** and set **Alert volume**. Send a new ticket to hear the sound on the tablet. The screenshot shows ticket 32 as it appears. At 0, the alert is silent.
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sound-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/sound-settings-en.webp" alt="Sound enabled and volume set to 30" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Sound enabled and volume set to 30</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sound-result-en.webp"><img src="/assets/help-guides/kitchen-settings/sound-result-en.webp" alt="New ticket 32 has arrived" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>New ticket 32 has arrived</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="printers" />
+
+## Printers
+
+In the station settings, open **Printers → Printers** to reach printer management. Paper ticket routing is configured in printer profiles. [See the printer profiles guide](/en/help/printers/profiles-and-routing).
+
+<details className="help-kitchen-captures">
+  <summary>See the setting and the result</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/printers-settings-en.webp"><img src="/assets/help-guides/kitchen-settings/printers-settings-en.webp" alt="Printers shortcut in kitchen settings" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>Printers shortcut in kitchen settings</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/printers-result-en.webp"><img src="/assets/help-guides/kitchen-settings/printers-result-en.webp" alt="The shortcut opens printer management" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>The shortcut opens printer management</figcaption>
+    </figure>
+  </div>
+</details>

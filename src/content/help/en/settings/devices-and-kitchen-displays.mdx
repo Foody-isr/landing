@@ -10,28 +10,49 @@ featureId: device-kds
 audience: public
 releaseStatus: available
 ---
-A kitchen display shows each team the items it needs to prepare or check. Start with one station and a test order.
+Choose the **station type** under **General**, then set which orders the screen should receive.
+
+<span id="station-type" />
+
+## Which station type should I choose?
+
+- **Preparation** for the person making food or drinks. On this screen, they check off each item when it is ready.
+- **Expeditor** for the person putting the order together before handing it to a server or customer. They check that everything is ready and complete the ticket.
+
+**One screen for tracking prep?** **Preparation** covers checking off items and completing tickets.
+
+**A burger and lemonade order**
+
+1. At **Grill**, ticket 12 has one item, the burger. When the cook checks it off, the ticket moves to **Completed** on that screen.
+2. At the **pass**, the same ticket stays **Open**. The green check beside the burger shows Grill has finished. The lemonade still needs to be made.
+3. Once both items are ready, the person at the pass taps the ticket header to complete it before handoff.
+
+<details className="help-kitchen-captures" open>
+  <summary>Compare ticket 12 at Grill and at the pass</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-prep-completed-result-en.webp"><img src="/assets/help-guides/kitchen-settings/handoff-prep-ticket-12-en.webp" alt="Grill · The burger is ready and ticket 12 is completed" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>Grill · The burger is ready and ticket 12 is completed</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-pending-result-en.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-ticket-12-en.webp" alt="Pass · The burger is ready and the lemonade still needs to be made" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>Pass · The burger is ready and the lemonade still needs to be made</figcaption>
+    </figure>
+  </div>
+</details>
+
+**Routing** decides which items reach each screen. With the same filters, two screens can show the same items.
+
+[See the Expeditor setting and priority arrow](/en/help/settings/kitchen-display-settings#expo).
 
 <span id="stations" />
 
 ## Set up your first station
 
 1. With permission to edit settings, open **More → Kitchen display**. For a first station, tap **Configure a kitchen device**. On an existing station, open **☰ → Settings**.
-2. Under **General**, select the tablet if you’re creating a station, then choose **Preparation**.
+2. Under **General**, select the tablet if you’re creating a station, then choose **Preparation** or **Expeditor** for the team’s work.
 3. In **Routing → Sources & fulfillment**, check that **POS orders** is on. Include your register and the dining option you will test, such as **Dine-In**.
 4. For a single station, keep all categories on in **Routing → Items & categories**. Tap **Save**. From the selected register, send a test item to the kitchen. Check that the item appears under **Open** on the chosen station.
-
-<span id="station-type" />
-
-## Choose Preparation or Expeditor
-
-- **Preparation** is for making the items at a station such as the grill or bar. The team marks each item ready as it goes.
-- **Expeditor** is for checking and assembling items before handing them to service. The pass displays preparation marks on the items it receives and can prioritize a ticket.
-
-For an overview on the **Expeditor** station, include the sources, dining options and categories from the stations it needs to follow.
-
-![FoodyPOS General settings with Preparation selected for the Grill station](/assets/help-guides/kitchen-displays/station-type-en.webp)
-[Open the full-size screenshot](/assets/help-guides/kitchen-displays/station-type-en.webp)
 
 <span id="routing" />
 
