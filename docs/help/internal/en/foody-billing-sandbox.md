@@ -47,6 +47,8 @@ The hosted checkout uses the Foody CST merchant for subscription tests. In produ
 
 For a renewable subscription, find the ILS 0.01 `SIGNUP` and its recurring mandate in Verifone Central. In **Billing → Subscription**, check the amount including VAT and the date under **Test mandate confirmed**. Foody sends the first monthly `CHARGE` one calendar month after confirmation. With annual renewal, Foody submits the prepaid annual charge after confirmation and renews every 12 months. The first sale for the full price uses the mandate reference followed by `-P1`. Verify the captured amount before checking the paid period or invoice. The owner can cancel the test mandate while the first charge is scheduled. An older verification link can still show **Test card verified** with a separate owner confirmation.
 
+The monthly due date follows the original day in Israel local time. If the next month is shorter, the date falls on its last day. If the sale is still pending verification, look up its `-P1` reference in Verifone Central first.
+
 <span id="renewal" />
 
 ## Test the first monthly renewal
