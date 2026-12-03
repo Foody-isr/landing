@@ -1,0 +1,30 @@
+{
+  "reviewedAt": "2026-12-03",
+  "guides": [
+    "settings/devices-and-kitchen-displays",
+    "settings/kitchen-display-tickets",
+    "settings/pos-hardware"
+  ],
+  "sourceRevisions": {
+    "foodypos": "073f761ebc7c8d7ad7e90901de926fe9ea3e14dc",
+    "foodyadmin": "4fbc91b54efcbda173b9b8e63083a5d9fb80f3ca",
+    "foodyserver": "39e857e07a80dbc1cb597e5d9a4912827397ac26"
+  },
+  "evidence": [
+    "Les profils de préparation et de passe, les trois filtres de routage et la portée de finalisation sont vérifiés dans le tableau et les réglages de FoodyPOS ainsi que dans kitchen_stations.go.",
+    "L’association dédiée suit les contrôles du formulaire KitchenTablets de FoodyAdmin et les droits de la version pilote.",
+    "Les références de l’ancien article pointent vers les nouveaux guides. Les procédures matérielles conservent leurs liens vers les guides de réinscription, de caisse principale et de connexion du terminal."
+  ],
+  "screenshots": {
+    "directory": "public/assets/help-guides/kitchen-displays",
+    "locales": ["fr", "he", "en"],
+    "views": {
+      "station-type": "Dans Général, la tablette Grill est sélectionnée avec le type Préparation.",
+      "routing": "Dans Articles et catégories, la catégorie Grill est active et l’inclusion des futures catégories est désactivée.",
+      "tickets": "Le tableau du passe affiche les tickets de démonstration et la marque de préparation du burger de la commande 12."
+    },
+    "captureMethod": "Test des widgets Flutter ServiceKitchenPage et KitchenStationSettingsSheet en format tablette. Le scénario local crée le poste Grill, enregistre son filtre, marque le burger prêt et sélectionne le passe.",
+    "data": "Toutes les commandes, catégories et affectations sont fictives. Les images sont exportées en WebP sans perte.",
+    "scope": "Vérification avec le moteur de test Flutter et un dépôt de données simulé."
+  }
+}
