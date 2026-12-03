@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-11-22'
+updatedAt: '2026-12-03'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -45,7 +45,7 @@ Le paiement hébergé utilise le marchand CST de Foody pour les tests d’abonne
 
 ## Vérifier le premier paiement récurrent
 
-Pour un nouvel abonnement avec renouvellement, comparez le total du checkout au prix TTC mensuel ou annuel accepté. Le premier paiement enregistre la carte pour cette série de prélèvements. Vérifiez son montant et sa référence dans Verifone Central. Foody déclenche les échéances chaque mois ou tous les douze mois selon l’accord du propriétaire. Si le propriétaire arrête le renouvellement, la période payée court jusqu’à son terme. Pour un ancien lien déjà émis à 0,01 ₪, **Carte de test vérifiée** permet de confirmer séparément la vente au montant total. Seule cette vente utilise la référence terminée par `-P1`. Si le montant diffère sur un nouveau lien, vérifiez la tentative existante avant de lancer un autre paiement.
+Pour un abonnement renouvelable, retrouvez dans Verifone Central le `SIGNUP` à 0,01 ₪ et son mandat récurrent. Dans **Facturation → Abonnement**, vérifiez le montant TTC et la date sous **Mandat de test validé**. Foody envoie la première `CHARGE` mensuelle un mois calendaire après la validation. Pour l’annuel renouvelable, Foody soumet le paiement de l’année d’avance après la validation, puis renouvelle tous les douze mois. La première vente au montant TTC utilise la référence du mandat suivie de `-P1`. Vérifiez le montant encaissé avant de contrôler la période payée ou la facture. Avant ce débit, le propriétaire peut annuler le mandat. Pour un ancien lien de vérification, **Carte de test vérifiée** peut encore proposer le règlement séparé à confirmer.
 
 <span id="renewal" />
 
@@ -95,7 +95,7 @@ Le catalogue affiche aussi un aperçu annuel calculé sur 11 mois pour chaque mo
 
 Pour le pilote CST, configurez dans le service API le dossier QA Invoice4U de Foody, un client fictif de ce dossier et une boîte de test contrôlée. Dans l’Admin du restaurant test, le propriétaire active la remise par e-mail. Vérifiez une échéance mensuelle ou annuelle encaissée, son montant et son PDF dans **Factures d’abonnement**, puis le message dans la boîte de test. Une vérification de carte ou un refus ne crée aucune pièce. Si la réponse d’émission se perd, le serveur recherche la référence d’origine dans Invoice4U. Un état **À vérifier par Foody** demande une vérification comptable du document. En cas d’incertitude sur l’e-mail, vérifiez la boîte avant de demander un renvoi.
 
-Pour tester l’émission via Verifone, sélectionnez le restaurant de développement et configurez sa boîte de test autorisée. Vérifiez que l’organisation du marchand Foody possède un contrat de reçus Invoice4U. La première vente Checkout demande une facture-reçu au prix TTC du mois ou de l’année. Chaque renouvellement demande sa propre facture-reçu. L’Admin affiche la demande jusqu’au rapprochement avec l’original. Vérifiez le type fiscal, la référence de vente, le restaurant, le numéro, la TVA, le TTC et la réception dans la boîte autorisée. Si l’original manque, recherchez la vente existante avant toute intervention comptable.
+Pour tester l’émission via Verifone, sélectionnez le restaurant de développement et configurez sa boîte de test autorisée. Vérifiez que l’organisation du marchand Foody possède un contrat de reçus Invoice4U. Foody demande une facture-reçu sur le premier prélèvement au prix TTC du mois ou de l’année. Le `SIGNUP` à 0,01 ₪ valide le mandat et apparaît séparément dans Central. Chaque renouvellement demande sa propre facture-reçu. L’Admin affiche la demande jusqu’au rapprochement avec l’original. Vérifiez le type fiscal, la référence de vente, le restaurant, le numéro, la TVA, le TTC et la réception dans la boîte autorisée. Si l’original manque, recherchez la vente existante avant toute intervention comptable.
 
 <span id="manage-trial" />
 
