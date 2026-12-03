@@ -1644,6 +1644,42 @@
       }
     },
     {
+      "id": "kitchen-display-tickets",
+      "article": "settings/kitchen-display-tickets",
+      "audience": "public",
+      "selectors": {
+        "foodypos": [
+          "lib/features/kitchen/presentation/service_kitchen_page.dart",
+          "lib/features/kitchen/presentation/kitchen_ticket_card.dart",
+          "lib/features/kitchen/presentation/kitchen_station_settings.dart"
+        ],
+        "foodyserver": [
+          "internal/orders/kitchen_stations.go",
+          "internal/orders/order_lifecycle_v2_kitchen.go"
+        ]
+      }
+    },
+    {
+      "id": "pos-hardware",
+      "article": "settings/pos-hardware",
+      "audience": "public",
+      "selectors": {
+        "foodyadmin": [
+          "src/app/[restaurantId]/settings/devices/**"
+        ],
+        "foodypos": [
+          "lib/features/settings/presentation/hardware_settings_page.dart"
+        ],
+        "foodyserver": [
+          "internal/devices/handler.go",
+          "internal/devices/service.go",
+          "internal/devices/registry.go",
+          "internal/devices/cash_counter.go",
+          "internal/devices/payment_terminals.go"
+        ]
+      }
+    },
+    {
       "id": "stock-units-policy",
       "article": "kitchen/units-and-stock-settings",
       "audience": "public",

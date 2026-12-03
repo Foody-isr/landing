@@ -4,10 +4,10 @@
   "services": {
     "foodyadmin": {
       "repository": "https://github.com/Foody-isr/admin",
-      "sourceCommit": "3c6c8ed885bd09f2419fffc26237cc32754be37d",
+      "sourceCommit": "1e6cf2edf23d22cc318778473fde5c91baec9e1a",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "884373a6ffd617476ec58564212faca48628ed28c49d8444cf47b9c7019bd1eb",
-      "workingTreeHasChanges": true,
+      "sourceSnapshot": "488f0307c880426d88bf9aac57d89a38e60877d528a8ddac8c05570562771256",
+      "workingTreeHasChanges": false,
       "sourceFiles": {
         "src/app/[restaurantId]/analytics/customers/CustomerDetailPanel.tsx": {
           "sha256": "13c58bc11284d66c7fb9c4d79c1b3e92c6e05539164f2147a5e966d9c17ac275",
@@ -1177,7 +1177,8 @@
         "src/app/[restaurantId]/settings/devices/page.tsx": {
           "sha256": "e2e971cd701be17269b9d2a405516e3f56debfe1356d0174b6c48d28c94f2b70",
           "features": [
-            "device-kds"
+            "device-kds",
+            "pos-hardware"
           ]
         },
         "src/app/[restaurantId]/settings/fulfillment/page.tsx": {
@@ -6595,9 +6596,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "0b3616471721dd18a942baedc7b4f0f200f5c2f5",
+      "sourceCommit": "3938b10c695ac5668561e4297b7b138c94da091f",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "c3a32e3bb9eef307a2c41370280ccbfa01a9042fbb2873ccaeae6f04966903bb",
+      "sourceSnapshot": "49b077998c906d96ec6e6e186fbcb525884a689f313d759e09d380c2a9e3ca44",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -8312,6 +8313,7 @@
           "sha256": "7f3b9e22ad01ec67b5c174402c0a6f9ef371a4dbbb77858670588ba2108cc25a",
           "features": [
             "device-kds",
+            "pos-hardware",
             "platform-api"
           ]
         },
@@ -8319,6 +8321,7 @@
           "sha256": "e2e5a0274283d021a71e774462f312dc694ba93587e7cbb5994c3b8a050e2381",
           "features": [
             "device-kds",
+            "pos-hardware",
             "platform-api"
           ]
         },
@@ -8346,6 +8349,7 @@
           "sha256": "d861c237b8bcbec613e788e88ba5e4d82dd03bb3d386f8910a1cdd4e80e6836a",
           "features": [
             "device-kds",
+            "pos-hardware",
             "platform-api"
           ]
         },
@@ -8353,6 +8357,7 @@
           "sha256": "4d34171ab4c7ac09d76d22868b158c8188bf8b653674407bf5e4be3d1504f385",
           "features": [
             "device-kds",
+            "pos-hardware",
             "platform-api"
           ]
         },
@@ -10698,6 +10703,7 @@
             "pos-order-entry",
             "fulfillment-policy",
             "device-kds",
+            "kitchen-display-tickets",
             "pos-courses",
             "platform-api"
           ]
@@ -11080,6 +11086,7 @@
             "pos-order-entry",
             "fulfillment-policy",
             "device-kds",
+            "kitchen-display-tickets",
             "platform-api",
             "order-lifecycle"
           ]
@@ -13119,7 +13126,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "74a2ea0186fcfc87b82328e16e1f6b468dcfec1d27ffa3a709998e2fa3d8add9",
+          "sha256": "85aa8e950d8a94bc6e7e9107f9a09b3bdcd6c242ec9b7fef0160c210e0e90206",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -16625,7 +16632,7 @@
       "repository": "https://github.com/Foody-isr/pos",
       "sourceCommit": "b47a2e3fbd91ab3c32245afc4ed5a1f23e1e1292",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "34b6d8ff4102ec63b4ae8e91c2c5fe84dd9eed1de2c5714b4ba35437841ac4de",
+      "sourceSnapshot": "4a89a6130fe663971781f8577b9a64623d9126d8b676a0caa54b5da6866c5366",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "android/app/src/main/kotlin/com/foodypos/app/AshraitProtocol.kt": {
@@ -17413,7 +17420,8 @@
             "kitchen-daily-operations",
             "kitchen-preparations",
             "kitchen-stock-management",
-            "device-kds"
+            "device-kds",
+            "kitchen-display-tickets"
           ]
         },
         "lib/features/kitchen/presentation/kitchen_tablet_page.dart": {
@@ -17430,7 +17438,8 @@
             "kitchen-preparations",
             "kitchen-stock-management",
             "device-kds",
-            "orders-events"
+            "orders-events",
+            "kitchen-display-tickets"
           ]
         },
         "lib/features/kitchen/presentation/kitchen_ticket_layout.dart": {
@@ -17471,7 +17480,8 @@
             "kitchen-preparations",
             "kitchen-stock-management",
             "menu-variants-and-sizes",
-            "device-kds"
+            "device-kds",
+            "kitchen-display-tickets"
           ]
         },
         "lib/features/kitchen/presentation/stock_alerts_panel.dart": {
@@ -19109,7 +19119,8 @@
             "pos-behavior",
             "device-kds",
             "pos-payments",
-            "pos-workspace"
+            "pos-workspace",
+            "pos-hardware"
           ]
         },
         "lib/features/settings/presentation/notification_preferences_page.dart": {
@@ -19886,7 +19897,7 @@
     },
     "foodylanding": {
       "repository": "https://github.com/Foody-isr/landing",
-      "sourceCommit": "fc9e91de1d922aed1a0a958a2936b036ed1a7e80",
+      "sourceCommit": "d4619dfea839b1348e2e2aef143280f8da66ca7c",
       "releaseStatus": "versioned",
       "sourceSnapshot": "7872182414e2c2bc08e3f0e2b65e52d1f5419988d4e77ebd46afb77180470947",
       "workingTreeHasChanges": true,
@@ -46402,9 +46413,9 @@
             "he": "הפעלת תצוגה מקדימה במטבח עבור קופה"
           },
           "instructions": {
-            "fr": "Avec le droit de modifier les réglages, ouvrez Paramètres → Caisse → Saisie de commande rapide sur la caisse associée et activez « Afficher les paniers de cette caisse en cuisine ». Activez aussi la réception dans Tickets sur chaque poste cuisine concerné. La caisse partage ses paniers pour tous les modes de service autorisés par le poste. [Configurer le routage et vérifier l’aperçu](/fr/help/settings/devices-and-kitchen-displays).",
-            "en": "With permission to edit settings, open Settings → Checkout → Fast order entry on the paired register and turn on “Preview this register’s carts in the kitchen”. Also enable reception under Tickets on each receiving kitchen station. The register shares carts for every dining option allowed on that station. [Set up routing and verify a preview](/en/help/settings/devices-and-kitchen-displays).",
-            "he": "עם הרשאה לעריכת הגדרות, פתחו בקופה המשויכת הגדרות ← קופה ← הזנת הזמנה מהירה והפעילו «הצגת הסלים של קופה זו במטבח». הפעילו גם את הקבלה בהגדרות הכרטיסים של כל עמדת מטבח רצויה. הקופה משתפת סלים עבור כל אפשרות סעודה המותרת בעמדה. [הגדרת הניתוב ובדיקת התצוגה המקדימה](/he/help/settings/devices-and-kitchen-displays)."
+            "fr": "Avec le droit de modifier les réglages, ouvrez Paramètres → Caisse → Saisie de commande rapide sur la caisse associée et activez « Afficher les paniers de cette caisse en cuisine ». Activez aussi la réception dans Tickets sur chaque poste cuisine concerné. La caisse partage ses paniers pour tous les modes de service autorisés par le poste. [Configurer le routage et vérifier l’aperçu](/fr/help/settings/kitchen-display-tickets#drive-thru-preview).",
+            "en": "With permission to edit settings, open Settings → Checkout → Fast order entry on the paired register and turn on “Preview this register’s carts in the kitchen”. Also enable reception under Tickets on each receiving kitchen station. The register shares carts for every dining option allowed on that station. [Set up routing and verify a preview](/en/help/settings/kitchen-display-tickets#drive-thru-preview).",
+            "he": "עם הרשאה לעריכת הגדרות, פתחו בקופה המשויכת הגדרות ← קופה ← הזנת הזמנה מהירה והפעילו «הצגת הסלים של קופה זו במטבח». הפעילו גם את הקבלה בהגדרות הכרטיסים של כל עמדת מטבח רצויה. הקופה משתפת סלים עבור כל אפשרות סעודה המותרת בעמדה. [הגדרת הניתוב ובדיקת התצוגה המקדימה](/he/help/settings/kitchen-display-tickets#drive-thru-preview)."
           }
         }
       ],
@@ -46841,14 +46852,14 @@
       "module": "settings",
       "article": "settings/devices-and-kitchen-displays",
       "title": {
-        "en": "Devices and kitchen displays",
-        "fr": "Appareils et écrans cuisine",
-        "he": "מכשירים ומסכי מטבח"
+        "en": "Set up kitchen displays in FoodyPOS",
+        "fr": "Configurer les écrans cuisine dans FoodyPOS",
+        "he": "הגדרת מסכי מטבח ב־FoodyPOS"
       },
       "entry": {
-        "en": "Open Settings → Devices or Kitchen displays. Configure routing and permissions before using a device in service.",
-        "fr": "Ouvrez Paramètres → Appareils ou Écrans cuisine. Configurez routage et permissions avant le service.",
-        "he": "פתחו הגדרות → מכשירים או מסכי מטבח. הגדירו ניתוב והרשאות לפני השירות."
+        "en": "A kitchen display shows each team the items it needs to prepare or check. Start with one station and a test order.",
+        "fr": "Sur un écran cuisine, chaque équipe voit les articles qu’elle doit préparer ou vérifier. Commencez avec un seul poste et une commande de test.",
+        "he": "מסך המטבח מציג לכל צוות את הפריטים שעליו להכין או לבדוק. התחילו בעמדה אחת ובהזמנת ניסיון."
       },
       "selectors": {
         "foodyadmin": [
@@ -46913,180 +46924,107 @@
       },
       "operations": [
         {
-          "id": "victa-identity-preservation",
-          "title": {
-            "en": "Keep an enrolled Victa and its integrated printer linked",
-            "fr": "Conserver le lien du Victa enregistré et de son imprimante intégrée",
-            "he": "שמירת הקישור בין Victa רשום למדפסת המובנית"
-          },
-          "instructions": {
-            "en": "A Victa running Foody can report itself through the POS print agent as well as through its payment-terminal capability. With the corrected API, an older generic Android hardware report does not downgrade a terminal capability already registered for that active device. Its integrated printer keeps the same owned parent, identity, profiles and job history. This is not automatic discovery or payment certification, and it does not turn an ordinary tablet into a payment terminal. If the device or integrated printer becomes unavailable after an update, retain the error and have the device inventory and API version checked. Do not forget, recreate or move devices between restaurants as a workaround, and do not resend queued documents or payments merely to test connectivity. Forgotten devices remain forgotten; printer routing and uncertain-job recovery still require their own checks.",
-            "fr": "Un Victa qui exécute Foody peut se signaler par l’agent d’impression POS et par sa capacité de terminal de paiement. Avec l’API corrigée, un ancien signalement matériel Android générique ne dégrade pas une capacité de terminal déjà enregistrée pour cet appareil actif. Son imprimante intégrée conserve le même parent du restaurant, son identité, ses profils et l’historique des travaux. Ce n’est ni une découverte automatique ni une certification de paiement, et cela ne transforme pas une tablette ordinaire en terminal. Si l’appareil ou son imprimante intégrée devient indisponible après une mise à jour, conservez l’erreur et faites vérifier l’inventaire des appareils et la version API. N’oubliez pas, ne recréez pas et ne déplacez pas les appareils entre restaurants pour contourner le problème ; ne renvoyez pas des documents en attente ou des paiements pour tester la connexion. Un appareil oublié reste oublié ; le routage et la reprise des impressions incertaines gardent leurs propres vérifications.",
-            "he": "Victa שמריץ את Foody יכול לדווח דרך סוכן ההדפסה של הקופה וגם דרך יכולת מסוף התשלום שלו. בשרת המתוקן דיווח חומרה ישן וכללי של Android אינו מבטל יכולת מסוף שכבר נרשמה למכשיר הפעיל. המדפסת המובנית שומרת על אותו מכשיר אב במסעדה, על הזהות, הפרופילים והיסטוריית המשימות. אין בכך גילוי אוטומטי או אישור תקינות תשלום, ואין בכך הפיכת טאבלט רגיל למסוף תשלום. אם המכשיר או המדפסת המובנית אינם זמינים לאחר עדכון, שמרו את השגיאה ובקשו לבדוק את מלאי המכשירים ואת גרסת השרת. אל תשכחו, תיצרו מחדש או תעבירו מכשירים בין מסעדות כפתרון עוקף, ואל תשלחו שוב מסמכים ממתינים או תשלומים רק כדי לבדוק חיבור. מכשירים שנשכחו נשארים במצב זה; ניתוב מדפסות וטיפול במשימות לא ודאיות עדיין מחייבים בדיקות נפרדות."
-          }
-        },
-        {
-          "id": "devices",
-          "title": {
-            "en": "Configure devices",
-            "fr": "Configurer les appareils",
-            "he": "הגדרת מכשירים"
-          },
-          "instructions": {
-            "en": "The Mini paired to this iPad appears in both **Restaurant devices** and **Payment terminals**. Both entries open the same device details and show the same name and connection status. **Connected** means FoodyPOS verified the terminal’s identity on that connection.\n\nFind the correct device, review its identity, active state and selected POS profile. Do not reuse an activation code across restaurants. A staff role and a device profile have different responsibilities; check both if a screen or action is unavailable. After forgetting or replacing a device, check the current device's mode assignment explicitly. Cleanup of a forgotten assignment does not transfer the profile to a replacement; see [saving settings after a forgotten device](/en/help/settings/pos-behavior#forgotten-device-assignment) for compatible-version requirements and recovery.\n\nThe connection test identifies problems with the local network, the SHVA number or the Ashrait parameters. Follow the [Victa Mini connection checks](/en/help/payments/victa-mini#connection).\n\nWhen pairing a Mini, the iPad shows the restaurant for the connection. Match it to the terminal’s Backoffice record before saving. See [Victa Mini setup and registration](/en/help/payments/victa-mini#connection).",
-            "fr": "Le Mini associé à cet iPad apparaît dans **Appareils du restaurant** et dans **Terminaux de paiement**. Ses deux lignes ouvrent la même fiche et affichent le même nom et le même état de connexion. **Connecté** indique que FoodyPOS a vérifié l’identité du terminal sur cette connexion.\n\nRetrouvez l’appareil, vérifiez identité, état actif et profil POS. Ne réutilisez pas un code d’activation entre restaurants. Rôle employé et profil d’appareil sont distincts ; vérifiez les deux si un écran ou une action manque. Après l’oubli ou le remplacement d’un appareil, contrôlez explicitement le mode affecté à l’appareil actuel. Le nettoyage d’une affectation oubliée ne transfère pas le profil au remplaçant ; voir [l’enregistrement après oubli d’un appareil](/fr/help/settings/pos-behavior#forgotten-device-assignment) pour les versions compatibles et la reprise.\n\nLe test de connexion précise si le problème concerne le réseau local, le numéro SHVA ou les paramètres Ashrait. Suivez les [vérifications de connexion du Victa Mini](/fr/help/payments/victa-mini#connection).\n\nLors de l’ajout du Mini, l’iPad affiche le restaurant de la caisse. Vérifiez qu’il correspond à celui de sa fiche Backoffice avant de sauvegarder. Consultez [la connexion et l’inscription du Mini](/fr/help/payments/victa-mini#connection).",
-            "he": "ה־Mini המשויך ל־iPad מופיע גם ברשימת מכשירי המסעדה וגם ברשימת מסופי התשלום. משתי הרשימות נפתח אותו דף מכשיר, ובשתיהן מוצגים אותו שם ואותו מצב חיבור. מצב מחובר מציין ש־FoodyPOS אימת את זהות המסוף בחיבור הנוכחי.\n\nמצאו את המכשיר ובדקו זהות, פעילות ופרופיל קופה. אין להשתמש באותו קוד הפעלה לעסקים שונים. תפקיד עובד ופרופיל מכשיר נפרדים; בדקו שניהם אם פעולה חסרה. לאחר שכחת מכשיר או החלפתו, בדקו במפורש את המצב המשויך למכשיר הנוכחי. ניקוי שיוך שנשכח אינו מעביר את הפרופיל למחליף; ראו [שמירת הגדרות לאחר שכחת מכשיר](/he/help/settings/pos-behavior#forgotten-device-assignment) לדרישות גרסה תואמת ולטיפול בכשל.\n\nבדיקת החיבור מציגה אם הבעיה קשורה לרשת המקומית, למספר השב״א או לפרמטרים של Ashrait. עקבו אחר [בדיקות החיבור של Victa Mini](/he/help/payments/victa-mini#connection).\n\nבעת חיבור Mini, ה־iPad מציג את המסעדה של הקופה. לפני השמירה בדקו שהיא תואמת למסעדה ברשומת המסוף ב־Backoffice. ראו [חיבור ורישום Mini](/he/help/payments/victa-mini#connection)."
-          }
-        },
-        {
-          "id": "assign-cash-counter",
-          "title": {
-            "fr": "Définir ou remplacer la caisse principale",
-            "en": "Set or replace the main register",
-            "he": "הגדרה או החלפה של קופה ראשית"
-          },
-          "instructions": {
-            "fr": "Avec le compte propriétaire, ouvrez la fiche de l’iPad inscrit dans **Matériel**, puis choisissez **Définir comme caisse principale**. La fiche confirme le choix avec le badge **Caisse principale**. Suivez le [parcours de caisse principale](/fr/help/payments/end-of-day#designate-main-register) pour reprendre une clôture ou terminer la session de l’ancienne caisse. Clôturez les sessions encore ouvertes sur les autres caisses avant de désigner l’iPad principal.",
-            "en": "With the restaurant owner account, open the enrolled iPad in **Hardware** and choose **Set as primary cash counter**. The device details confirm the change with a **Primary cash counter** badge. Follow the [main register procedure](/en/help/payments/end-of-day#designate-main-register) to take over a close or finish the old drawer session. Close any cash sessions still open on other registers before assigning the main iPad.",
-            "he": "עם חשבון הבעלים, פתחו את פרטי האייפד הרשום ב**חומרה** ובחרו **הגדרה כקופה ראשית**. בפרטי המכשיר מופיע תג **קופה ראשית** לאחר השמירה. ראו [הגדרת קופה ראשית](/he/help/payments/end-of-day#designate-main-register) כדי להעביר סגירה קיימת או לסיים משמרת במגירה הקודמת. סגרו משמרות קופה פתוחות בקופות אחרות לפני הגדרת האייפד הראשי."
-          }
-        },
-        {
           "id": "stations",
           "title": {
-            "en": "Set kitchen stations",
-            "fr": "Régler les postes cuisine",
-            "he": "הגדרת תחנות מטבח"
+            "en": "Set up your first station",
+            "fr": "Configurer un premier poste",
+            "he": "הגדרת עמדה ראשונה"
           },
           "instructions": {
-            "fr": "Dans FoodyPOS, ouvrez Plus → Écran cuisine, puis les réglages du poste dans le menu. Pour un premier poste, choisissez l’appareil, son rôle Préparation ou Passe et enregistrez. Si le pilote est actif, un gestionnaire peut ajouter une tablette depuis Général. Sous Routage, choisissez les caisses sources, les commandes en ligne, les modes de service et les catégories de cuisine. Dans chaque liste, la sélection des éléments actuels et l’inclusion des futurs éléments se règlent séparément. Pour ne recevoir aucun élément d’une liste, désactivez l’inclusion future et touchez Tout désélectionner. Une catégorie interne peut alimenter un poste sans changer le menu public.\n\nSur cette tablette, le thème choisi dans Plus → Paramètres → Apparence s’applique aux réglages cuisine et à l’écran d’association. Choisissez Clair ou Sombre, ou sélectionnez Système pour suivre l’apparence de la tablette.",
-            "en": "In FoodyPOS, open More → Kitchen display and open the station settings from the menu. For a new station, select the device, choose Prep or Expo, and save. When the pilot is enabled, a manager can add a tablet from General. Under Routing, select source registers, online orders, dining options and kitchen categories. Each list controls its current choices and future additions separately. To receive nothing from a list, turn off future additions and choose Deselect all. Routing an internal category to a station keeps the public menu layout intact.\n\nOn this tablet, More → Settings → Appearance sets the theme for kitchen display settings and pairing. Choose Light or Dark, or select System to follow the tablet’s appearance.",
-            "he": "ב־FoodyPOS פתחו עוד ← מסך מטבח ובחרו בהגדרות העמדה בתפריט. לעמדה חדשה בחרו מכשיר ותפקיד הכנה או מסירה ושמרו. כאשר הפיילוט פעיל, מנהל יכול להוסיף טאבלט במסך כללי. תחת ניתוב בחרו קופות מקור, הזמנות מקוונות, אפשרויות הגשה וקטגוריות מטבח. לכל רשימה בחירה נפרדת לפריטים הקיימים ולתוספות עתידיות. כדי שהעמדה לא תקבל דבר מרשימה מסוימת, כבו הכללה עתידית ובטלו את כל הבחירות. ניתוב קטגוריה פנימית לעמדה שומר על מבנה התפריט הציבורי.\n\nהבחירה בעוד ← הגדרות ← מראה קובעת את המראה של הגדרות מסך המטבח ושל מסך השיוך בטאבלט הזה. בחרו בהיר או כהה, או בחרו מערכת כדי להתאים את התצוגה להגדרות הטאבלט."
+            "en": "1. With permission to edit settings, open **More → Kitchen display**. For a first station, tap **Configure a kitchen device**. On an existing station, open **☰ → Settings**.\n2. Under **General**, select the tablet if you’re creating a station, then choose **Preparation**.\n3. In **Routing → Sources & fulfillment**, check that **POS orders** is on. Include your register and the dining option you will test, such as **Dine-In**.\n4. For a single station, keep all categories on in **Routing → Items & categories**. Tap **Save**. From the selected register, send a test item to the kitchen. Check that the item appears under **Open** on the chosen station.",
+            "fr": "1. Avec un compte autorisé à modifier les réglages, ouvrez **Plus → Écran cuisine**. Pour un premier poste, touchez **Configurer un appareil cuisine**. Sur un poste existant, ouvrez le menu **☰ → Paramètres**.\n2. Dans **Général**, sélectionnez la tablette si vous créez le poste, puis choisissez **Préparation**.\n3. Dans **Routage → Sources et service**, vérifiez que **Commandes de la caisse** est activé. Incluez votre caisse et le mode de service que vous allez tester, par exemple **Sur place**.\n4. Pour un seul poste, laissez toutes les catégories actives dans **Routage → Articles et catégories**. Touchez **Enregistrer**. Depuis la caisse sélectionnée, envoyez un article de test en cuisine. Vérifiez qu’il apparaît dans **En cours** sur le poste choisi.",
+            "he": "1. בחשבון עם הרשאה לעריכת הגדרות, פתחו **עוד ← מסך מטבח**. לעמדה הראשונה, לחצו על **הגדרת מכשיר מטבח**. בעמדה קיימת, פתחו את התפריט **☰ ← הגדרות**.\n2. תחת **כללי**, בחרו טאבלט אם אתם יוצרים עמדה, ואז בחרו בסוג העמדה **הכנה**.\n3. פתחו **ניתוב ← מקורות ואופן הגשה** ובדקו שהאפשרות **הזמנות מהקופה** מופעלת. בחרו את הקופה ואת אפשרות השירות שתבדקו, למשל **באכילה**.\n4. אם יש עמדה אחת, השאירו את כל הקטגוריות פעילות תחת **ניתוב ← פריטים וקטגוריות**. לחצו על **שמור**. שלחו מהקופה שנבחרה פריט ניסיון למטבח ובדקו שהוא מופיע תחת **פתוחים** בעמדה שבחרתם."
           }
         },
         {
-          "id": "service",
+          "id": "station-type",
           "title": {
-            "en": "Work with kitchen tickets",
-            "fr": "Traiter les tickets cuisine",
-            "he": "עבודה עם כרטיסי מטבח"
+            "en": "Choose Preparation or Expeditor",
+            "fr": "Choisir Préparation ou Passe",
+            "he": "בחירה בין הכנה להוצאה"
           },
           "instructions": {
-            "en": "Open the assigned KDS, inspect released tickets and advance or complete them using permitted controls. Held food is not a released ticket. Recall/priority actions must target the displayed ticket; do not re-send an order merely because its station is offline.",
-            "fr": "Ouvrez le KDS affecté, vérifiez les tickets lancés et avancez ou terminez-les avec les actions autorisées. Un plat en attente n’est pas un ticket lancé. Rappel/priorité ciblent le ticket affiché ; ne renvoyez pas une commande uniquement parce que le poste est hors ligne.",
-            "he": "פתחו מסך מטבח משויך, בדקו כרטיסים ששוגרו וקדמו או סיימו בהרשאה. מזון מושהה אינו כרטיס משוגר. אחזור ועדיפות מיועדים לכרטיס המוצג; אין לשגר שוב הזמנה רק משום שהתחנה לא מחוברת."
+            "en": "- **Preparation** is for making the items at a station such as the grill or bar. The team marks each item ready as it goes.\n- **Expeditor** is for checking and assembling items before handing them to service. The pass displays preparation marks on the items it receives and can prioritize a ticket.\n\nFor an overview on the **Expeditor** station, include the sources, dining options and categories from the stations it needs to follow.\n\n![FoodyPOS General settings with Preparation selected for the Grill station](/assets/help-guides/kitchen-displays/station-type-en.webp)\n[Open the full-size screenshot](/assets/help-guides/kitchen-displays/station-type-en.webp)",
+            "fr": "- **Préparation** sert à produire les articles d’un poste, par exemple au grill ou au bar. L’équipe marque ses articles prêts au fur et à mesure.\n- **Passe** sert à vérifier et regrouper les articles avant de les remettre au service. Le poste affiche les marques de préparation des articles qu’il reçoit. Il peut aussi donner la priorité à un ticket.\n\nPour donner une vue d’ensemble au **Passe**, incluez dans son routage les mêmes sources, modes et catégories que sur les postes à suivre.\n\n![Onglet Général de FoodyPOS avec Préparation sélectionné pour le poste Grill](/assets/help-guides/kitchen-displays/station-type-fr.webp)\n[Ouvrir la capture en grand](/assets/help-guides/kitchen-displays/station-type-fr.webp)",
+            "he": "- **הכנה** מיועדת להכנת הפריטים בעמדה, למשל בגריל או בבר. הצוות מסמן את הפריטים כשהם מוכנים.\n- **הוצאה** מיועדת לבדיקת הפריטים ולאיסוף המנות לפני המסירה לשירות. העמדה מציגה סימוני הכנה עבור הפריטים שמגיעים אליה ויכולה לתת עדיפות לכרטיס.\n\nכדי לקבל תמונה מלאה בעמדת **הוצאה**, כללו בניתוב שלה את המקורות, אפשרויות השירות והקטגוריות של העמדות שתרצו לעקוב אחריהן.\n\n![הגדרות כללי ב־FoodyPOS עם סוג עמדה הכנה עבור הגריל](/assets/help-guides/kitchen-displays/station-type-he.webp)\n[פתיחת צילום המסך בגודל מלא](/assets/help-guides/kitchen-displays/station-type-he.webp)"
           }
         },
         {
-          "id": "ipad-printing-after-update",
+          "id": "routing",
           "title": {
-            "en": "Check iPad printing after an update",
-            "fr": "Vérifier l’impression sur iPad après une mise à jour",
-            "he": "בדיקת הדפסה ב־iPad לאחר עדכון"
+            "en": "Choose what each station receives",
+            "fr": "Choisir ce que reçoit chaque poste",
+            "he": "בחירת ההזמנות והפריטים לכל עמדה"
           },
           "instructions": {
-            "en": "With the updated API, an active FoodyPOS installation keeps its printer assignments if an iPad update reports the identity of an older, merged device record. Open **More → Settings → Hardware**, refresh the list and check the assigned printers. If **Authorize this iPad** appears on an iPad that should still be active, ask a manager to check its device record and the API version. A manager must authorize the iPad again after intentionally forgetting it.",
-            "fr": "Avec l’API mise à jour, une installation FoodyPOS active conserve ses affectations d’impression si une mise à jour sur l’iPad renvoie l’identité d’une ancienne fiche déjà fusionnée. Ouvrez **Plus → Paramètres → Matériel**, actualisez la liste et vérifiez les imprimantes affectées. Si **Autoriser cet iPad** s’affiche sur un iPad qui devrait encore être actif, demandez à un responsable de vérifier sa fiche et la version de l’API. Après un retrait volontaire, un responsable doit réautoriser l’iPad.",
-            "he": "בגרסת השרת המעודכנת, התקנת FoodyPOS פעילה שומרת על שיוכי המדפסות אם עדכון ב־iPad מדווח על מזהה של רשומת מכשיר ישנה שכבר מוזגה. פתחו **עוד ← הגדרות ← חומרה**, רעננו את הרשימה ובדקו את המדפסות המשויכות. אם הכפתור **אישור האייפד הזה** מופיע ב־iPad שאמור להישאר פעיל, בקשו ממנהל לבדוק את רשומת המכשיר ואת גרסת השרת. לאחר הסרה מכוונת של ה־iPad, מנהל צריך לאשר אותו מחדש."
+            "en": "Routing uses three choices. An item appears when it matches all three filters.\n\n1. **Source.** In **Routing → Sources & fulfillment**, turn on **POS orders** and choose the **Points of sale** to include. Turn on **Online orders** if this station also handles them.\n2. **Dining option.** On the same screen, select the options the station accepts, such as **Dine-In** and **Pickup**.\n3. **Category.** In **Routing → Items & categories**, select the catalog categories to display. To include items without a category, turn on **Uncategorized items**.\n\n**Example.** For an order with a burger and a lemonade, the Grill station receives **Grill**, the Bar station receives **Bar**, and the pass receives both. Check that all three accept the same register and dining option for this order.\n\nThe switches select existing entries. **Include future categories**, and the equivalent settings for registers and dining options, control new entries. To limit Grill to its own category, turn off future inclusion, tap **Deselect all**, then turn on **Grill**.\n\n![Routing settings with the Grill category turned on and future categories turned off](/assets/help-guides/kitchen-displays/routing-en.webp)\n[Open the full-size screenshot](/assets/help-guides/kitchen-displays/routing-en.webp)",
+            "fr": "Un article apparaît sur un poste si la source de sa commande, le mode de service et sa catégorie sont autorisés.\n\n1. **Source.** Dans **Routage → Sources et service**, activez **Commandes de la caisse** et sélectionnez les **Caisses** voulues. Activez **Commandes en ligne** si ce poste doit aussi les recevoir.\n2. **Mode de service.** Dans le même écran, sélectionnez les modes acceptés. Par exemple, autorisez **Sur place** et **À emporter** pour recevoir ces commandes.\n3. **Catégorie.** Dans **Routage → Articles et catégories**, activez les catégories du catalogue à afficher. Utilisez **Articles sans catégorie** pour inclure ces articles.\n\n**Exemple.** Pour une commande avec un burger et une citronnade, le poste Grill reçoit la catégorie **Grill**, le poste Bar reçoit **Bar**, et le Passe reçoit les deux. Vérifiez que les trois postes acceptent la même caisse et le même mode de service pour cette commande.\n\nLes interrupteurs choisissent les éléments actuels. **Inclure les futures catégories** décide si les nouvelles catégories s’ajoutent automatiquement. Les listes de caisses et de modes de service ont leur propre réglage. Pour limiter le poste Grill, désactivez les futures catégories, touchez **Tout désélectionner**, puis activez seulement **Grill**.\n\n![Réglages de routage avec la catégorie Grill activée et les futures catégories désactivées](/assets/help-guides/kitchen-displays/routing-fr.webp)\n[Ouvrir la capture en grand](/assets/help-guides/kitchen-displays/routing-fr.webp)",
+            "he": "הניתוב מבוסס על שלוש בחירות. פריט מוצג רק אם הוא עומד בשלושת המסננים.\n\n1. **מקור.** תחת **ניתוב ← מקורות ואופן הגשה**, הפעילו **הזמנות מהקופה** ובחרו את ה־**קופות** הרצויות. הפעילו **הזמנות מקוונות** אם העמדה צריכה לקבל גם אותן.\n2. **אפשרות שירות.** באותו מסך, בחרו אילו אפשרויות העמדה תקבל, למשל **באכילה** ו־**איסוף**.\n3. **קטגוריה.** תחת **ניתוב ← פריטים וקטגוריות**, הפעילו את קטגוריות הקטלוג שיוצגו. לכלול פריטים ללא קטגוריה, הפעילו **פריטים ללא קטגוריה**.\n\n**דוגמה.** בהזמנה עם המבורגר ולימונדה, עמדת הגריל מקבלת את קטגוריית **גריל**, עמדת הבר מקבלת את **בר**, ועמדת ההוצאה מקבלת את שתיהן. בדקו שכל שלוש העמדות מקבלות את אותה קופה ואת אפשרות השירות של ההזמנה.\n\nהמתגים קובעים מה יוצג מתוך הרשימה הקיימת. המתג **לכלול קטגוריות חדשות**, והמתגים המקבילים לקופות ולאפשרויות שירות, קובעים מה יקרה לפריטים חדשים ברשימה. כדי להגביל את הגריל לקטגוריה שלו, כבו את המתג, לחצו **בטל בחירת הכל** והפעילו **גריל**.\n\n![הגדרות ניתוב עם קטגוריית גריל מסומנת והכללת קטגוריות חדשות כבויה](/assets/help-guides/kitchen-displays/routing-he.webp)\n[פתיחת צילום המסך בגודל מלא](/assets/help-guides/kitchen-displays/routing-he.webp)"
+          }
+        },
+        {
+          "id": "routing-online-timing",
+          "title": {
+            "en": "Show scheduled online pickups",
+            "fr": "Afficher les retraits en ligne programmés",
+            "he": "הצגת הזמנות איסוף מקוונות מתוזמנות"
+          },
+          "instructions": {
+            "en": "In **Sources & fulfillment → Show scheduled online orders**, choose **When sent to the kitchen**, **When the paid order is placed** or **Before the scheduled pickup**. For the last option, set how many minutes in advance it should appear.\n\nYou can read the preview before the order is sent. Ticket actions become available when the order is sent to the kitchen.",
+            "fr": "Dans **Sources et service → Afficher les commandes en ligne programmées**, choisissez **À l’envoi en cuisine**, **Dès la commande payée** ou **Avant le retrait prévu**. Pour la dernière option, indiquez le nombre de minutes d’avance.\n\nUn aperçu peut se consulter avant l’envoi. Les actions s’activent quand la commande est envoyée en cuisine.",
+            "he": "תחת **מקורות ואופן הגשה ← הצגת הזמנות מקוונות מתוזמנות**, בחרו **בעת שליחה למטבח**, **לאחר ביצוע הזמנה ששולמה** או **לפני האיסוף המתוכנן**. באפשרות האחרונה בחרו כמה דקות מראש ההזמנה תופיע.\n\nאפשר לצפות בהזמנה מראש. פעולות הכרטיס יהיו זמינות לאחר השליחה למטבח."
           }
         },
         {
           "id": "pair-android",
           "title": {
-            "en": "Pair an iPad or Android kitchen display",
-            "fr": "Associer un iPad ou une tablette Android à la cuisine",
-            "he": "שיוך iPad או טאבלט Android למסך מטבח ייעודי"
+            "en": "Pair a dedicated tablet",
+            "fr": "Associer une tablette dédiée",
+            "he": "שיוך טאבלט ייעודי"
           },
           "instructions": {
-            "en": "On the compatible pilot release, an owner or manager with permission to edit settings opens **Settings → Kitchen displays** in FoodyAdmin and enables dedicated kitchen tablets for the restaurant. Select the tablet in inventory, or register it with a recognisable name. Save a kitchen profile if the restaurant has none. Choose a default station and grant access to one, several or all stations in the restaurant, select whether the tablet can update tickets, then save its assignment. Generate an eight-character code. On the iPad or Android tablet, open **Dedicated kitchen display** on the FoodyPOS sign-in screen, enter the code within ten minutes and check the station name. A code activates one tablet. Issuing a replacement ends the previous identity.",
-            "fr": "Sur la version pilote compatible, le propriétaire ou un gestionnaire autorisé à modifier les réglages ouvre **Paramètres → Écrans cuisine** dans FoodyAdmin et active les tablettes cuisine dédiées du restaurant. Sélectionnez la tablette dans l’inventaire ou enregistrez-la avec un nom reconnaissable. Si le restaurant débute, enregistrez un profil cuisine. Choisissez le poste par défaut. Autorisez un poste, plusieurs postes ou tous les postes du restaurant. Choisissez le droit de modifier les tickets, puis enregistrez l’affectation. Générez le code à huit caractères. Sur l’iPad ou la tablette Android, ouvrez **Écran cuisine dédié** depuis l’écran de connexion de FoodyPOS, saisissez le code dans les dix minutes et vérifiez le nom du poste. Le code associe une seule tablette. Un code de remplacement met fin à l’identité précédente.",
-            "he": "בגרסת הפיילוט התואמת, בעלים או מנהל עם הרשאה לעריכת הגדרות פותח ב־FoodyAdmin את **הגדרות ← מסכי מטבח** ומפעיל את הטאבלטים הייעודיים למטבח במסעדה. בוחרים את הטאבלט מהמלאי או רושמים אותו בשם מזוהה. במסעדה חדשה שומרים תחילה פרופיל מטבח. בוחרים עמדת ברירת מחדל ומאפשרים גישה לעמדה אחת, לכמה עמדות או לכל עמדות המסעדה. בוחרים אם לאפשר עדכון כרטיסים ושומרים את השיוך. מפיקים קוד בן שמונה תווים. במסך הכניסה ל־FoodyPOS ב־iPad או בטאבלט Android בוחרים **מסך מטבח ייעודי**, מזינים את הקוד בתוך עשר דקות ובודקים את שם העמדה. הקוד חד־פעמי. הפקת קוד חלופי מבטלת את הזהות הקודמת."
+            "en": "With a compatible release and access to the pilot, a manager with permission to edit settings can pair an iPad or Android tablet.\n\n1. In FoodyAdmin, open **Settings → Kitchen displays**. Enable **Dedicated kitchen tablets** for the location. Create a kitchen station profile if needed, then select or add the tablet.\n2. Authorize the tablet and choose its **Default station**. Allow one or more stations, or choose **All current and future stations in this location**. Allow ticket actions if the team needs to make changes. Save the assignment.\n3. Generate a pairing code. On the tablet, open **Dedicated kitchen display** from the FoodyPOS sign-in screen and enter the eight-character code within ten minutes.\n4. Check the station name on the tablet. To change a dedicated tablet’s station type, routing or completion scope, open its station profile in FoodyAdmin.\n\nTo replace a lost tablet, check its last contact in FoodyAdmin, revoke its access, and pair the replacement.",
+            "fr": "Avec une version compatible et l’accès au pilote, un responsable disposant du droit de modifier les réglages peut associer un iPad ou une tablette Android.\n\n1. Dans FoodyAdmin, ouvrez **Paramètres → Systèmes d’affichage en cuisine**. Sous **Tablettes cuisine dédiées**, cochez **Activer les tablettes cuisine pour ce restaurant**. Créez un profil cuisine si nécessaire, puis sélectionnez ou ajoutez la tablette.\n2. Autorisez cette tablette et choisissez son **Poste par défaut**. Autorisez un ou plusieurs postes, ou choisissez **Tous les postes actuels et futurs du restaurant**. Activez les actions sur les tickets si l’équipe doit les modifier. Enregistrez.\n3. Générez le code d’association. Depuis l’écran de connexion de FoodyPOS sur la tablette, touchez **Écran cuisine dédié** et saisissez le code à huit caractères dans les dix minutes.\n4. Vérifiez le nom du poste sur la tablette. Pour changer le type de poste, le routage ou la portée des actions d’une tablette dédiée, ouvrez le profil du poste dans FoodyAdmin.\n\nPour remplacer une tablette perdue, vérifiez son dernier contact dans FoodyAdmin, révoquez son accès et associez la remplaçante.",
+            "he": "בגרסה תואמת ועם גישה לפיילוט, מנהל בעל הרשאה לעריכת הגדרות יכול לשייך iPad או טאבלט Android.\n\n1. ב־FoodyAdmin פתחו **הגדרות ← מסכי מטבח**. הפעילו את **טאבלטים ייעודיים למטבח** למסעדה. צרו פרופיל עמדת מטבח במידת הצורך ובחרו או הוסיפו את הטאבלט.\n2. אשרו את הטאבלט ובחרו **עמדת ברירת מחדל**. אפשרו עמדה אחת או כמה עמדות, או בחרו **כל העמדות הנוכחיות והעתידיות במסעדה**. אם הצוות צריך לעדכן כרטיסים, אפשרו פעולות בכרטיסים. שמרו את השיוך.\n3. צרו קוד שיוך. במסך הכניסה של FoodyPOS בטאבלט בחרו **מסך מטבח ייעודי** והזינו את הקוד בן שמונת התווים בתוך עשר דקות.\n4. בדקו את שם העמדה בטאבלט. לשינוי סוג העמדה, הניתוב או היקף הפעולות של טאבלט ייעודי, פתחו את פרופיל העמדה ב־FoodyAdmin.\n\nלהחלפת טאבלט שאבד, בדקו ב־FoodyAdmin מתי התחבר לאחרונה, בטלו את הגישה שלו ושייכו את הטאבלט החלופי."
           }
         },
         {
-          "id": "station-selection",
+          "id": "related-guides",
           "title": {
-            "en": "Switch stations or set up a pass overview",
-            "fr": "Changer de poste ou configurer une vue d’ensemble au passe",
-            "he": "מעבר בין עמדות ותצוגה כוללת בעמדת המסירה"
+            "en": "Related guides",
+            "fr": "Guides associés",
+            "he": "מדריכים קשורים"
           },
           "instructions": {
-            "fr": "Le tableau affiche le nom et le rôle du poste. Le sélecteur permet de changer de poste parmi ceux autorisés. Un profil Passe peut regrouper les caisses et catégories de plusieurs postes. Sur une tablette dédiée, le gestionnaire choisit les postes autorisés, l’accès en lecture seule ou les actions en cuisine depuis FoodyAdmin. L’option Tous les postes comprend aussi les nouveaux postes du restaurant.",
-            "en": "The board shows the active station name and role. Use the station selector to switch among allowed stations. An Expo profile can cover multiple registers and categories. For a dedicated tablet, a manager selects the allowed stations and read-only or kitchen-action access in FoodyAdmin. All stations includes future stations at this restaurant.",
-            "he": "בלוח מופיעים שם העמדה הפעילה ותפקידה. בורר העמדות מאפשר לעבור בין העמדות המורשות. עמדת מסירה יכולה לרכז כמה קופות וקטגוריות. לטאבלט ייעודי, המנהל בוחר ב־FoodyAdmin את העמדות המורשות ואת ההרשאה לצפייה בלבד או לביצוע פעולות. האפשרות כל העמדות כוללת גם עמדות שיתווספו למסעדה."
-          }
-        },
-        {
-          "id": "board-display",
-          "title": {
-            "en": "Read and configure the kitchen board",
-            "fr": "Lire et régler le tableau cuisine",
-            "he": "קריאה והגדרה של לוח המטבח"
+            "en": "- [Use the kitchen display during service](/en/help/settings/kitchen-display-tickets#service)\n- [Adjust how tickets appear](/en/help/settings/kitchen-display-tickets#board-display)\n- [Preview drive-thru carts during entry](/en/help/settings/kitchen-display-tickets#drive-thru-preview)\n- [Manage FoodyPOS devices](/en/help/settings/pos-hardware)",
+            "fr": "- [Utiliser l’écran cuisine pendant le service](/fr/help/settings/kitchen-display-tickets#service)\n- [Régler l’affichage des tickets](/fr/help/settings/kitchen-display-tickets#board-display)\n- [Voir les paniers du drive en cours de saisie](/fr/help/settings/kitchen-display-tickets#drive-thru-preview)\n- [Gérer les appareils FoodyPOS](/fr/help/settings/pos-hardware)",
+            "he": "- [שימוש במסך המטבח במהלך השירות](/he/help/settings/kitchen-display-tickets#service)\n- [התאמת תצוגת הכרטיסים](/he/help/settings/kitchen-display-tickets#board-display)\n- [תצוגה מקדימה של סל דרייב־ת׳רו](/he/help/settings/kitchen-display-tickets#drive-thru-preview)\n- [ניהול מכשירי FoodyPOS](/he/help/settings/pos-hardware)"
           },
-          "instructions": {
-            "fr": "Passez des tickets ouverts aux tickets terminés avec les deux onglets. Les flèches changent de page. Ouvrez le volet latéral pour consulter les quantités par article et la disponibilité des articles acheminés à ce poste. Dans les réglages, Disposition ajuste les rails, la mosaïque et le nombre de colonnes. Apparence propose un en-tête compact ou un bandeau de mode de service et ses couleurs. Minuteries et alertes règle les deux seuils et le son d’arrivée. En service par plats, affichez les plats en attente avec les plats lancés de la même addition, ou affichez chaque plat à son envoi. Sur une tablette dédiée, les réglages d’affichage sont mémorisés pour cette tablette et ce poste. Dans Tickets, classez les articles par saisie, siège, nom ou catégorie. Pour un ordre de catégories personnalisé ou pour classer les groupes de modificateurs, utilisez les flèches. L’échelonnement utilise les durées de préparation du catalogue pour afficher les articles courts plus tard sur ce poste. Un article sans durée apparaît dès l’envoi. Un toucher d’en-tête termine les lignes déjà affichées.",
-            "en": "Switch between open and completed tickets using the two tabs. Use the arrows to change pages. Open the sidebar for item counts and availability for items routed to this station. In settings, Layout changes the rails, tiled layout and column count. Ticket appearance offers a compact header or a dining-option banner with configurable colors. Timers and alerts controls the two thresholds and the arrival sound. With coursing, show held courses with a fired course from the same check, or display courses as they fire. On a dedicated tablet, display preferences are saved for that tablet and station. In Tickets, sort items by entry, seat, name or category. Use the arrows to customize category or modifier set order. Staggered preparation uses catalog prep times to display shorter items later at this station. Items without a duration appear at dispatch. Completing the header finishes the lines already on display.",
-            "he": "עברו בין כרטיסים פתוחים לכרטיסים שהושלמו בעזרת שתי הלשוניות. החצים מעבירים עמוד. פתחו את חלונית הצד לספירת כמויות ולבדיקת זמינות הפריטים המנותבים לעמדה. בהגדרות הפריסה בחרו מסילות, אריחים ומספר עמודות. במראה הכרטיס בחרו כותרת קומפקטית או הדגשה צבעונית של אפשרות ההגשה. בהגדרות הזמנים וההתראות קבעו שני ספי זמן וצליל לכרטיס חדש. בשירות לפי מנות אפשר להציג מנות בהמתנה עם מנה שכבר נשלחה מאותו חשבון או להציג כל מנה במועד שליחתה. בטאבלט ייעודי העדפות התצוגה נשמרות לאותו טאבלט ולאותה עמדה. בכרטיסים בחרו מיון לפי סדר הזנה, מושב, שם או קטגוריה. החצים משנים את סדר הקטגוריות וקבוצות התוספות. בהצגה מדורגת זמן ההכנה בקטלוג קובע מתי יופיע פריט קצר יותר בעמדה. פריט ללא זמן הכנה מופיע מיד בשליחה. לחיצה על הכותרת משלימה את השורות שכבר הוצגו."
-          }
-        },
-        {
-          "id": "touch-and-recovery",
-          "title": {
-            "en": "Complete by touch and recover after disconnection",
-            "fr": "Terminer au toucher et reprendre après une coupure",
-            "he": "השלמה בנגיעה וחזרה לעבודה אחרי ניתוק"
-          },
-          "instructions": {
-            "en": "Tap a dish to gray out its line immediately. Tap it again to mark it as still in preparation. Tapping the last unfinished dish or the ticket header turns the header blue and shows “Completing” with a three-second progress ring. Tap that header during the countdown to cancel and keep previously marked dishes. When the countdown ends, the ticket moves to Completed once the station confirms completion of all its dishes. The completed tab offers recall. At the pass, prep marks help coordinate the rest of the ticket. A held course or an advance preview of a scheduled pickup becomes actionable after kitchen release. Setting an alert time, priority or ticket completion affects kitchen work. Cash settlement and table occupancy use their respective FoodyPOS workflows. During a network outage the display shows the age of its last update and suspends actions. Reconnect, refresh and read the confirmed state before touching again. A normal app restart restores the association. For a lost or replaced device, check last contact in Admin, revoke its identity and pair the replacement. At Expo, recall can target prep stations, expo stations or all stations, according to the available options and the configured completion scope.\n\nIf a dish changes while you are checking off items, read the refreshed line. Check it off again when the dish matches the updated request.",
-            "fr": "Touchez un plat pour griser immédiatement sa ligne. Touchez-la de nouveau pour remettre le plat en préparation. Quand vous touchez le dernier plat à préparer ou directement l’en-tête du ticket, celui-ci devient bleu et affiche « Finalisation » avec un cercle de progression de trois secondes. Touchez cet en-tête pendant le décompte pour annuler. Les plats déjà marqués restent gris. À la fin du décompte, le ticket passe dans Terminés dès que le poste confirme que tous ses plats sont prêts. Retrouvez un ticket dans les terminés pour le rappeler. Au passe, les marques de préparation montrent les articles déjà prêts. Un plat en attente ou un retrait programmé affiché à l’avance devient actionnable après son envoi en cuisine. Les alertes, la priorité et la complétion concernent la cuisine. L’encaissement et la libération de table ont leurs propres parcours dans FoodyPOS. Hors connexion, l’écran indique l’ancienneté du tableau et suspend les actions. Reconnectez la tablette, actualisez et lisez l’état confirmé avant un nouveau geste. Une relance ordinaire restaure l’association. Pour une tablette perdue ou remplacée, vérifiez le dernier contact dans Admin, révoquez son identité et associez la remplaçante. Au Passe, le rappel peut cibler les postes de préparation, les postes de passe ou tous les postes selon les options proposées et la portée configurée.\n\nSi la recette d’un plat change pendant que vous pointez les lignes du ticket, relisez la ligne actualisée. Pointez-la à nouveau quand le plat correspond à la nouvelle demande.",
-            "he": "נוגעים במנה מוכנה והשורה שלה הופכת מיד לאפורה. נגיעה נוספת מחזירה את המנה להכנה. כשנוגעים במנה האחרונה שנותרה להכנה או בכותרת הכרטיס, הכותרת הופכת לכחולה ומציגה ״בתהליך סיום״ לצד עיגול התקדמות למשך שלוש שניות. נגיעה בכותרת בזמן הספירה מבטלת את הסיום. מנות שסומנו קודם נשארות אפורות. בתום הספירה הכרטיס עובר ללשונית הכרטיסים שהושלמו לאחר שהעמדה מאשרת שכל המנות מוכנות. בלשונית הכרטיסים שהושלמו אפשר להחזיר כרטיס לעבודה. בעמדת המסירה רואים אילו פריטים כבר הוכנו. מנה בהמתנה או הזמנת איסוף עתידית ניתנות לעדכון אחרי שליחתן למטבח. ההתראות, העדיפות וההשלמה מתייחסות לעבודת המטבח. גבייה ופינוי שולחן נעשים במסכים שלהם ב־FoodyPOS. בניתוק מוצג הזמן שחלף מאז העדכון והפעולות מושהות. מחברים מחדש, מרעננים ובודקים מה אושר לפני נגיעה נוספת. בפתיחה מחדש השיוך משוחזר. אם הטאבלט אבד או הוחלף, בודקים מתי התחבר לאחרונה בממשק הניהול, מבטלים את זהותו ומצמדים את המכשיר החלופי. בעמדת המסירה ניתן להחזיר כרטיס לעמדות ההכנה, לעמדות המסירה או לכל העמדות, לפי האפשרויות הזמינות והיקף ההשלמה שהוגדר.\n\nאם פרטי מנה השתנו בזמן שסימנתם מנות בכרטיס, קראו את השורה המעודכנת. סמנו אותה שוב כשהמנה תואמת לבקשה החדשה."
-          }
-        },
-        {
-          "id": "forget-hardware",
-          "title": {
-            "en": "Forget a device in FoodyPOS",
-            "fr": "Oublier un appareil dans FoodyPOS",
-            "he": "הסרת מכשיר מ־FoodyPOS"
-          },
-          "instructions": {
-            "en": "On a compatible version of FoodyPOS, open **More → Settings → Hardware**. Select the device, choose **Forget device**, then confirm its name. For a standalone printer, open **Printers**, select it, and use the **…** menu. For a Verifone terminal, open **Payment terminals** and select the terminal. You need permission to manage all of the selected device’s functions.\n\nThe device’s Foody connections and assignments are removed. A POS that you remove must be authorized again to use its device access. Payments, closed cash reports and completed print jobs stay in history. Close any open cash drawer session before removing its POS. If you remove the main register, designate a replacement in Reports.",
-            "fr": "Sur une version compatible de FoodyPOS, ouvrez **Plus → Paramètres → Matériel**. Ouvrez la fiche voulue, choisissez **Oublier l’appareil**, puis confirmez son nom. Pour une imprimante autonome, ouvrez **Imprimantes**, sélectionnez-la et utilisez le menu **…**. Pour un terminal Verifone, ouvrez **Terminaux de paiement** et sélectionnez le terminal. Vous devez avoir le droit de gérer toutes les fonctions de l’appareil sélectionné.\n\nLes connexions et affectations Foody liées à l’appareil sont retirées. Pour réutiliser une caisse retirée, autorisez à nouveau l’appareil. Les paiements, rapports de caisse clôturés et impressions terminées restent dans l’historique. Clôturez la session de caisse ouverte avant de retirer sa caisse. Si vous retirez la caisse principale, désignez sa remplaçante dans Rapports.",
-            "he": "בגרסה תואמת של FoodyPOS, פתחו **עוד ← הגדרות ← חומרה**. בחרו את המכשיר, לחצו על **הסרת מכשיר** ואשרו את שמו. למדפסת עצמאית, פתחו **מדפסות**, בחרו בה והשתמשו בתפריט **…**. למסוף Verifone, פתחו **מסופי תשלום** ובחרו את המסוף. נדרשת הרשאה לניהול כל היכולות של המכשיר שנבחר.\n\nהחיבורים והשיוכים של המכשיר ב־Foody מוסרים. כדי להשתמש בגישת קופה שהוסרה יש לאשר מחדש את המכשיר. תשלומים, דוחות קופה סגורים והדפסות שהושלמו נשארים בהיסטוריה. סגרו משמרת מגירת מזומן פתוחה לפני הסרת הקופה שלה. אם הסרתם את הקופה הראשית, הגדירו קופה מחליפה במסך הדוחות."
-          }
-        },
-        {
-          "id": "commercial-device-capacity",
-          "title": {
-            "fr": "Distinguer comptes et postes autorisés",
-            "en": "Distinguish accounts and authorized devices",
-            "he": "הפרדה בין חשבונות למכשירים מאושרים"
-          },
-          "instructions": {
-            "fr": "Pour les offres versionnées de développement, Personnel → Appareils affiche la capacité de postes POS séparément des comptes employés. Réautoriser le même appareil identifié ne consomme pas une nouvelle place ; un second appareil au-delà du quota est refusé et le propriétaire doit ajouter une licence depuis Facturation. Une autorisation révoquée ou expirée ne compte plus dans les postes actifs. Les écrans cuisine ont leur propre quantité contractuelle ; la création d’une nouvelle station est refusée lorsque celle-ci est atteinte. Les contrats historiques gardent leurs droits.",
-            "en": "For versioned development offers, Staff → Devices shows physical POS capacity separately from employee accounts. Reauthorizing the same identified device does not consume another slot; a second device above the limit is rejected and the owner must add a licence in Billing. Revoked or expired credentials no longer count as active POS devices. Kitchen displays have their own contracted quantity; adding a new station is rejected at that limit. Historical contracts keep their rights.",
-            "he": "בהצעות עם גרסה בסביבת הפיתוח, צוות ← מכשירים מציג מכסת עמדות קופה בנפרד מחשבונות עובדים. אישור חוזר של אותו מכשיר מזוהה אינו צורך מקום נוסף; מכשיר שני מעבר למכסה נדחה והבעלים צריכים להוסיף רישיון בחיוב. הרשאה שבוטלה או פגה אינה נספרת כעמדה פעילה. למסכי מטבח יש כמות חוזית נפרדת; יצירת תחנה נוספת נדחית כשהכמות נוצלה. חוזים היסטוריים שומרים על זכויותיהם."
-          }
-        },
-        {
-          "id": "drive-thru-preview",
-          "title": {
-            "fr": "Voir le panier en cuisine pendant la saisie au drive",
-            "en": "Preview a drive-thru cart as the cashier takes the order",
-            "he": "תצוגה מקדימה במטבח בזמן קבלת הזמנה בדרייב־ת׳רו"
-          },
-          "instructions": {
-            "fr": "Sur la caisse associée, ouvrez Paramètres → Caisse → Saisie de commande rapide et activez « Afficher les paniers de cette caisse en cuisine ». Dans les réglages du poste cuisine, ouvrez Tickets et activez « Afficher les paniers en cours de saisie ». Sous Routage, autorisez les commandes de cette caisse, les modes de service et les catégories voulus. Saisissez deux articles puis changez une quantité. Le volet « En saisie » affiche la mise à jour et le nom de la caisse, quel que soit le mode de service admissible. L’aperçu est en lecture seule et le compteur de tickets ouverts reste stable. Vider le panier retire l’aperçu. Si la caisse perd la connexion, l’aperçu expire après une minute sans mise à jour. Quand la commande est envoyée en cuisine, traitez le ticket habituel.",
-            "en": "On the paired register, open Settings → Checkout → Fast order entry and enable “Preview this register’s carts in the kitchen”. In the kitchen station’s Tickets settings, enable “Show tickets for draft orders”. Under Routing, allow this register, the dining options and the categories for the station. Enter two items and change a quantity. The “In entry” panel shows the update and the register name for any eligible dining option. The preview is read-only and the open ticket count stays the same. Clearing the cart removes the preview. If the register loses its connection, the preview expires after one minute without an update. When the order is sent to the kitchen, work from the regular ticket.",
-            "he": "בקופה המשויכת פתחו הגדרות ← קופה ← הזנת הזמנה מהירה והפעילו «הצגת הסלים של קופה זו במטבח». בהגדרות הכרטיסים של עמדת המטבח הפעילו «הצגת הזמנות שעדיין בהקלדה». בהגדרות הניתוב בחרו בקופה, באפשרויות הסעודה ובקטגוריות המתאימות. הזינו שני פריטים ושנו כמות. באזור «בהקלדה» יופיעו העדכון ושם הקופה לכל אפשרות סעודה שנבחרה. התצוגה מיועדת לקריאה בלבד ומספר הכרטיסים הפתוחים נשאר קבוע. ריקון הסל מסיר את התצוגה. אם הקופה מתנתקת, התצוגה פגה אחרי דקה ללא עדכון. אחרי שליחת ההזמנה למטבח מטפלים בכרטיס הרגיל."
-          }
+          "anchors": [
+            "service",
+            "station-selection",
+            "board-display",
+            "touch-and-recovery",
+            "drive-thru-preview",
+            "victa-identity-preservation",
+            "devices",
+            "assign-cash-counter",
+            "ipad-printing-after-update",
+            "forget-hardware",
+            "commercial-device-capacity"
+          ]
         }
       ],
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-12-02",
+      "procedureUpdatedAt": "2026-12-03",
       "updatedAt": "2026-11-29",
+      "description": {
+        "en": "Choose a Preparation or Expeditor station, set up order routing, and test your FoodyPOS kitchen display.",
+        "fr": "Choisissez un poste Préparation ou Passe, réglez le routage des commandes et testez votre écran cuisine dans FoodyPOS.",
+        "he": "בחרו עמדת הכנה או הוצאה, הגדירו ניתוב הזמנות ובדקו את מסך המטבח ב־FoodyPOS."
+      },
       "evidence": [
         {
           "service": "foodyadmin",
@@ -47395,6 +47333,269 @@
         {
           "service": "foodypos",
           "file": "lib/services/network/api_service.dart"
+        }
+      ]
+    },
+    {
+      "id": "kitchen-display-tickets",
+      "article": "settings/kitchen-display-tickets",
+      "title": {
+        "en": "Use the kitchen display during service",
+        "fr": "Utiliser l’écran cuisine pendant le service",
+        "he": "שימוש במסך המטבח במהלך השירות"
+      },
+      "description": {
+        "en": "Mark items ready, recall tickets and adjust the kitchen display for service.",
+        "fr": "Marquez les articles prêts, rappelez un ticket et adaptez l’écran cuisine à votre service.",
+        "he": "סמנו פריטים מוכנים, החזירו כרטיסים והתאימו את מסך המטבח לשירות."
+      },
+      "entry": {
+        "en": "Follow kitchen work from a new ticket through completion. To create your first station, use the [setup guide](/en/help/settings/devices-and-kitchen-displays).",
+        "fr": "Suivez les articles à préparer depuis l’arrivée d’un ticket jusqu’à sa finalisation. Pour créer votre premier poste, suivez le [guide de configuration](/fr/help/settings/devices-and-kitchen-displays).",
+        "he": "עקבו אחרי ההכנה מהגעת הכרטיס ועד לסיום. ליצירת העמדה הראשונה, היעזרו ב[מדריך ההגדרה](/he/help/settings/devices-and-kitchen-displays)."
+      },
+      "selectors": {
+        "foodypos": [
+          "lib/features/kitchen/presentation/service_kitchen_page.dart",
+          "lib/features/kitchen/presentation/kitchen_ticket_card.dart",
+          "lib/features/kitchen/presentation/kitchen_station_settings.dart"
+        ],
+        "foodyserver": [
+          "internal/orders/kitchen_stations.go",
+          "internal/orders/order_lifecycle_v2_kitchen.go"
+        ]
+      },
+      "operations": [
+        {
+          "id": "service",
+          "title": {
+            "en": "Open and complete tickets",
+            "fr": "Ouvrir et traiter les tickets",
+            "he": "פתיחה וסיום של כרטיסים"
+          },
+          "instructions": {
+            "en": "1. In FoodyPOS, open **More → Kitchen display** or use the dedicated tablet. Check the station name. Tap it to switch when more than one station is allowed.\n2. Under **Open**, tap a line when the item is ready. It turns gray. Tap it again while the ticket is open to return the item to preparation.\n3. Tap the header to complete the lines already visible, or mark the last item ready. **Completing** shows a three-second countdown. Tap the header again during the countdown to cancel completion.\n4. When the station confirms all lines are ready, find the ticket under **Completed**. To reopen it, choose **Recall ticket**.\n\nAt the pass, preparation marks show which items are ready at a Preparation station. Use the arrow below the ticket to give it priority.\n\n![Expeditor board with open tickets and a burger marked ready at the grill](/assets/help-guides/kitchen-displays/tickets-en.webp)\n[Open the full-size screenshot](/assets/help-guides/kitchen-displays/tickets-en.webp)",
+            "fr": "1. Dans FoodyPOS, ouvrez **Plus → Écran cuisine** ou utilisez la tablette dédiée. Vérifiez le poste affiché. Touchez son nom pour changer de poste si plusieurs sont autorisés.\n2. Dans **En cours**, touchez une ligne quand l’article est prêt. La ligne se grise. Tant que le ticket est ouvert, un nouveau toucher remet l’article à préparer.\n3. Touchez l’en-tête pour terminer les lignes déjà visibles, ou marquez le dernier article. **Finalisation** affiche un compte à rebours de trois secondes. Touchez de nouveau l’en-tête pendant le décompte pour annuler la finalisation.\n4. Quand le poste confirme que toutes les lignes sont prêtes, retrouvez le ticket dans **Terminés**. Pour le rouvrir, choisissez **Rappeler le ticket**.\n\nAu Passe, les marques de préparation signalent les articles prêts sur un poste Préparation. Utilisez la flèche sous le ticket pour le rendre prioritaire.\n\n![Tableau du Passe avec des tickets en cours et un burger signalé comme prêt](/assets/help-guides/kitchen-displays/tickets-fr.webp)\n[Ouvrir la capture en grand](/assets/help-guides/kitchen-displays/tickets-fr.webp)",
+            "he": "1. ב־FoodyPOS פתחו **עוד ← מסך מטבח**, או השתמשו בטאבלט הייעודי. בדקו את שם העמדה. אם מורשות כמה עמדות, לחצו על השם כדי לעבור ביניהן.\n2. תחת **פתוחים**, לחצו על השורה כשהפריט מוכן. השורה תופיע באפור. כל עוד הכרטיס פתוח, לחיצה חוזרת תחזיר את הפריט להכנה.\n3. לחצו על כותרת הכרטיס כדי לסיים את השורות שכבר מוצגות, או סמנו את הפריט האחרון כמוכן. במצב **בתהליך סיום** מופיעה ספירה לאחור של שלוש שניות. לחצו שוב על הכותרת במהלך הספירה כדי לבטל את הסיום.\n4. כשהעמדה מאשרת שכל השורות מוכנות, הכרטיס יופיע תחת **הושלמו**. לפתיחה מחדש, בחרו **החזרת כרטיס**.\n\nבעמדת ההוצאה, סימוני הכנה מראים אילו פריטים מוכנים בעמדת הכנה. לחצו על החץ שמתחת לכרטיס כדי לתת לו עדיפות.\n\n![לוח עמדת ההוצאה עם כרטיסים פתוחים והמבורגר המסומן כמוכן בגריל](/assets/help-guides/kitchen-displays/tickets-he.webp)\n[פתיחת צילום המסך בגודל מלא](/assets/help-guides/kitchen-displays/tickets-he.webp)"
+          },
+          "anchors": [
+            "station-selection",
+            "touch-and-recovery"
+          ]
+        },
+        {
+          "id": "completion-scope",
+          "title": {
+            "en": "Choose where completing and recalling apply",
+            "fr": "Choisir où une action s’applique",
+            "he": "בחירת העמדות שבהן יחולו פעולות סיום והחזרה"
+          },
+          "instructions": {
+            "en": "In **Settings → Tickets → Completion and recall**, choose the scope.\n\n- **Only this device** applies the action to the station on screen.\n- **All stations of this type** applies the action to eligible stations that receive the same items. From **Preparation**, it can reach other preparation stations. From **Expeditor**, it can reach both preparation and expeditor stations.\n\nWhen recalling at the pass, choose the target from the options shown. For a dedicated tablet, change the shared setting in the station profile in FoodyAdmin.",
+            "fr": "Dans **Paramètres → Tickets → Terminer et rappeler**, choisissez la portée.\n\n- **Cet appareil uniquement** applique l’action sur le poste affiché.\n- **Tous les postes de ce type** applique l’action aux postes concernés qui reçoivent les mêmes articles. Depuis un poste **Préparation**, seules les autres vues de préparation sont concernées. Depuis le **Passe**, les postes de préparation et de passe peuvent être concernés.\n\nLors d’un rappel au Passe, choisissez la cible parmi les options affichées. Pour un réglage partagé sur une tablette dédiée, modifiez le profil du poste dans FoodyAdmin.",
+            "he": "תחת **הגדרות ← פתקים ← סיום והחזרה**, בחרו את היקף הפעולה.\n\n- **מכשיר זה בלבד** מחיל את הפעולה על העמדה המוצגת.\n- **כל העמדות מסוג זה** מחיל את הפעולה על העמדות הרלוונטיות שמקבלות את אותם פריטים. פעולה מעמדת **הכנה** יכולה להשפיע על עמדות הכנה נוספות. פעולה מעמדת **הוצאה** יכולה להשפיע על עמדות הכנה והוצאה.\n\nבהחזרה מעמדת ההוצאה, בחרו יעד מתוך האפשרויות שמוצגות. בטאבלט ייעודי אפשר לשנות את ההגדרה המשותפת בפרופיל העמדה ב־FoodyAdmin."
+          }
+        },
+        {
+          "id": "board-display",
+          "title": {
+            "en": "Adjust how tickets appear",
+            "fr": "Régler l’affichage",
+            "he": "התאמת התצוגה"
+          },
+          "instructions": {
+            "en": "Open **☰ → Settings** on the board.\n\n- **Ticket layout** controls rails, tiles, columns and text size.\n- **Ticket appearance** controls the compact header or highlighted dining option, plus header and modifier colors.\n- **Timers & alerts** controls the yellow and red thresholds, the arrival sound and its volume.\n- **Tickets** can sort items by entry order, seat, name or category. Use the arrows to order categories or modifier groups. Staggering uses catalog prep times to show quicker items later.\n- **Course management** can show held courses with fired courses. In the side panel, open **All day** for quantities or **Item availability** to check the items routed to the station.\n\nIn dedicated mode, the display saves preferences for the tablet and station. Change the item order in the station profile in FoodyAdmin. In a signed-in FoodyPOS session, choose **Light**, **Dark** or **System** under **More → Settings → Appearance**.",
+            "fr": "Ouvrez le menu **☰ → Paramètres** du tableau.\n\n- **Disposition des tickets** règle les rangées, la mosaïque, les colonnes et la taille du texte.\n- **Apparence des tickets** règle l’en-tête compact ou la mise en évidence du service, ainsi que les couleurs du bandeau et des suppléments.\n- **Minuteries et alertes** règle les seuils jaune et rouge, le son d’arrivée et son volume.\n- **Tickets** règle l’ordre des articles par saisie, place, nom ou catégorie. Les flèches servent à ordonner les catégories ou les groupes de modificateurs. L’échelonnement fait apparaître les articles rapides plus tard, selon les durées du catalogue.\n- **Gestion des services** permet d’afficher les plats en attente avec les plats déjà lancés. Dans le volet latéral, ouvrez **À préparer** pour les quantités ou **Disponibilité des articles** pour vérifier les articles du poste.\n\nEn mode dédié, l’écran mémorise les préférences d’affichage pour la tablette et le poste. Modifiez l’ordre des articles dans le profil du poste sur FoodyAdmin. Depuis une session FoodyPOS, le thème **Clair**, **Sombre** ou **Système** se choisit dans **Plus → Paramètres → Apparence**.",
+            "he": "פתחו **☰ ← הגדרות** בלוח.\n\n- **פריסת כרטיסים** קובעת את השורות, האריחים, מספר העמודות וגודל הכתב.\n- **מראה הפתקים** קובע כותרת קומפקטית או הדגשה של אפשרות השירות, ואת צבעי הכותרות והתוספות.\n- **טיימרים והתראות** קובע את ספי ההתראה הצהוב והאדום, צליל הגעת הכרטיס ועוצמתו.\n- **פתקים** מאפשר למיין פריטים לפי סדר הזנה, מקום, שם או קטגוריה. החצים משנים את סדר הקטגוריות או קבוצות התוספות. הצגה הדרגתית משתמשת בזמני ההכנה בקטלוג כדי להציג פריטים מהירים מאוחר יותר.\n- **ניהול שלבי הגשה** מאפשר להציג מנות בהמתנה לצד מנות שכבר נשלחו. בחלונית הצד, פתחו **להכנה** כדי לבדוק כמויות או **זמינות פריטים** כדי לבדוק את הפריטים שנותבו לעמדה.\n\nבמצב ייעודי המסך שומר את העדפות התצוגה עבור הטאבלט והעמדה. את סדר הפריטים משנים בפרופיל העמדה ב־FoodyAdmin. להגדרת ערכת נושא בהירה, כהה או לפי המערכת, היכנסו ל־FoodyPOS ופתחו **עוד ← הגדרות ← מראה**."
+          }
+        },
+        {
+          "id": "ticket-missing",
+          "title": {
+            "en": "Find a ticket or resume after losing connection",
+            "fr": "Retrouver un ticket ou reprendre après une coupure",
+            "he": "איתור כרטיס או חזרה לאחר ניתוק"
+          },
+          "instructions": {
+            "en": "- **The ticket is missing.** Check the station on screen and whether the order was sent to the kitchen. Then check the source, dining option and category in [the station’s routing](/en/help/settings/devices-and-kitchen-displays#routing). A held course becomes actionable when sent.\n- **The board is offline.** Ticket actions are paused. Reconnect the tablet, refresh and check the ticket state before continuing. A normal restart restores the dedicated tablet’s pairing.\n- **An item’s recipe changed.** Read the updated line, then mark the item ready when it matches the new request.",
+            "fr": "- **Le ticket manque.** Vérifiez le poste affiché, l’envoi en cuisine, puis la source, le mode de service et la catégorie dans le [routage du poste](/fr/help/settings/devices-and-kitchen-displays#routing). Un plat en attente devient actionnable à son envoi.\n- **Le tableau est hors ligne.** Les actions sont suspendues. Reconnectez la tablette, actualisez et relisez l’état du ticket avant de reprendre. Un redémarrage ordinaire retrouve l’association de la tablette dédiée.\n- **La recette a changé.** Relisez la ligne actualisée, puis marquez l’article prêt quand il correspond à la nouvelle demande.",
+            "he": "- **הכרטיס חסר.** בדקו איזו עמדה מוצגת ואם ההזמנה נשלחה למטבח. לאחר מכן בדקו את המקור, אפשרות השירות והקטגוריה ב[ניתוב העמדה](/he/help/settings/devices-and-kitchen-displays#routing). מנה בהמתנה ניתנת לטיפול לאחר שליחתה למטבח.\n- **הלוח לא מחובר.** פעולות הכרטיס מושהות. חברו מחדש את הטאבלט, רעננו ובדקו את מצב הכרטיס לפני שתמשיכו. הפעלה מחדש רגילה משחזרת את השיוך של הטאבלט הייעודי.\n- **המתכון של פריט השתנה.** קראו את השורה המעודכנת וסמנו את הפריט כמוכן כשהוא תואם לבקשה החדשה."
+          }
+        },
+        {
+          "id": "drive-thru-preview",
+          "title": {
+            "en": "Preview drive-thru carts during entry",
+            "fr": "Voir les paniers du drive en cours de saisie",
+            "he": "תצוגה מקדימה של סל דרייב־ת׳רו בזמן ההקלדה"
+          },
+          "instructions": {
+            "en": "1. On the paired register, open **Settings → Checkout → Fast order entry** and turn on **Preview this register’s carts in the kitchen**.\n2. In the station’s settings, open **Tickets** and turn on **Show tickets for draft orders**. Allow the register, dining options and categories in **Routing**. For a dedicated tablet, edit its station profile in FoodyAdmin.\n3. Add an item and change its quantity. The **In entry** panel updates. The draft is read-only and the ticket appears under **Open** after it is sent to the kitchen.\n\nClearing the cart removes the preview. If the register loses connection, the preview disappears after one minute without an update.",
+            "fr": "1. Sur la caisse associée, dans **Paramètres → Caisse → Saisie de commande rapide**, activez **Afficher les paniers de cette caisse en cuisine**.\n2. Dans les réglages du poste, ouvrez **Tickets** et activez **Afficher les paniers en cours de saisie**. Autorisez cette caisse, les modes et les catégories concernés dans **Routage**. Sur une tablette dédiée, modifiez le profil du poste dans FoodyAdmin.\n3. Saisissez un article et modifiez sa quantité. Le volet **En saisie** se met à jour. Le panier reste en lecture seule et le ticket apparaît dans **En cours** après l’envoi en cuisine.\n\nVider le panier retire l’aperçu. Si la caisse perd la connexion, l’aperçu disparaît après une minute sans mise à jour.",
+            "he": "1. בקופה המשויכת, פתחו **הגדרות ← קופה ← הזנת הזמנה מהירה** והפעילו **הצגת הסלים של קופה זו במטבח**.\n2. בהגדרות העמדה פתחו **פתקים** והפעילו **הצגת הזמנות שעדיין בהקלדה**. תחת **ניתוב** בחרו את הקופה, אפשרויות השירות והקטגוריות. בטאבלט ייעודי ערכו את פרופיל העמדה ב־FoodyAdmin.\n3. הוסיפו פריט ושנו את הכמות. חלונית **בהקלדה** תתעדכן. הסל זמין לצפייה בלבד, והכרטיס יופיע תחת **פתוחים** לאחר השליחה למטבח.\n\nריקון הסל מסיר את התצוגה המקדימה. אם הקופה מתנתקת, התצוגה נעלמת אחרי דקה ללא עדכון."
+          }
+        }
+      ],
+      "module": "settings",
+      "audience": "public",
+      "status": "available",
+      "preserveExisting": false,
+      "procedureUpdatedAt": "2026-12-03",
+      "evidence": [
+        {
+          "service": "foodyserver",
+          "file": "internal/orders/kitchen_stations.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/orders/order_lifecycle_v2_kitchen.go"
+        },
+        {
+          "service": "foodypos",
+          "file": "lib/features/kitchen/presentation/kitchen_station_settings.dart"
+        },
+        {
+          "service": "foodypos",
+          "file": "lib/features/kitchen/presentation/kitchen_ticket_card.dart"
+        },
+        {
+          "service": "foodypos",
+          "file": "lib/features/kitchen/presentation/service_kitchen_page.dart"
+        }
+      ]
+    },
+    {
+      "id": "pos-hardware",
+      "article": "settings/pos-hardware",
+      "title": {
+        "en": "Manage FoodyPOS devices",
+        "fr": "Gérer les appareils FoodyPOS",
+        "he": "ניהול מכשירי FoodyPOS"
+      },
+      "description": {
+        "en": "Check iPads, printers and terminals, set the primary register or replace a device.",
+        "fr": "Vérifiez vos iPad, imprimantes et terminaux, désignez la caisse principale ou remplacez un appareil.",
+        "he": "בדקו iPad, מדפסות ומסופי תשלום, הגדירו קופה ראשית או החליפו מכשיר."
+      },
+      "entry": {
+        "en": "Open **More → Settings → Hardware** to find your restaurant’s devices.",
+        "fr": "Ouvrez **Plus → Paramètres → Matériel** pour retrouver les appareils de votre restaurant.",
+        "he": "פתחו **עוד ← הגדרות ← חומרה** כדי למצוא את המכשירים של המסעדה."
+      },
+      "selectors": {
+        "foodyadmin": [
+          "src/app/[restaurantId]/settings/devices/**"
+        ],
+        "foodypos": [
+          "lib/features/settings/presentation/hardware_settings_page.dart"
+        ],
+        "foodyserver": [
+          "internal/devices/handler.go",
+          "internal/devices/service.go",
+          "internal/devices/registry.go",
+          "internal/devices/cash_counter.go",
+          "internal/devices/payment_terminals.go"
+        ]
+      },
+      "operations": [
+        {
+          "id": "devices",
+          "title": {
+            "en": "Find a device",
+            "fr": "Retrouver un appareil",
+            "he": "איתור מכשיר"
+          },
+          "instructions": {
+            "en": "In FoodyPOS, open **More → Settings → Hardware**. Check the device name, status and assigned profile. If an action is missing, also check the employee’s permissions.\n\nA paired Victa Mini appears under **Restaurant devices** and **Payment terminals**. Both rows open the same device details. **Connected** confirms that FoodyPOS recognized the terminal on that connection.\n\nBefore saving a Mini, check that the location shown in FoodyPOS matches its Backoffice record. [Pair a Victa Mini or test its connection](/en/help/payments/victa-mini#connection).",
+            "fr": "Dans FoodyPOS, ouvrez **Plus → Paramètres → Matériel**. Vérifiez le nom, l’état et le profil de l’appareil. Si une action manque, vérifiez aussi les droits de l’employé.\n\nUn Victa Mini associé est visible dans **Appareils du restaurant** et **Terminaux de paiement**. Les deux lignes ouvrent la même fiche. **Connecté** confirme que FoodyPOS a reconnu le terminal sur cette connexion.\n\nAvant d’enregistrer un Mini, vérifiez que le restaurant affiché dans FoodyPOS correspond à celui de sa fiche Backoffice. [Associer un Victa Mini ou tester sa connexion](/fr/help/payments/victa-mini#connection).",
+            "he": "ב־FoodyPOS פתחו **עוד ← הגדרות ← חומרה**. בדקו את שם המכשיר, את מצבו ואת הפרופיל שלו. אם חסרה פעולה, בדקו גם את הרשאות העובד.\n\nVicta Mini משויך מופיע ב־**מכשירי המסעדה** וב־**מסופי תשלום**. שתי השורות פותחות את אותם פרטי מכשיר. **מחובר** מאשר ש־FoodyPOS זיהה את המסוף בחיבור הנוכחי.\n\nלפני שמירת Mini, בדקו שהמסעדה המוצגת ב־FoodyPOS תואמת את הרשומה שלו ב־Backoffice. [שיוך Victa Mini או בדיקת החיבור](/he/help/payments/victa-mini#connection)."
+          }
+        },
+        {
+          "id": "assign-cash-counter",
+          "title": {
+            "en": "Set the primary register",
+            "fr": "Définir la caisse principale",
+            "he": "הגדרת הקופה הראשית"
+          },
+          "instructions": {
+            "en": "1. Close any open sessions on the other registers.\n2. With the owner account, open the registered iPad in **Hardware**. Choose **Set as primary cash counter**.\n3. Check for the **Primary cash counter** badge. To resume a close already in progress, follow the [primary-register guide](/en/help/payments/end-of-day#designate-main-register).",
+            "fr": "1. Clôturez les sessions encore ouvertes sur les autres caisses.\n2. Avec le compte propriétaire, ouvrez la fiche de l’iPad enregistré dans **Matériel**. Choisissez **Définir comme caisse principale**.\n3. Vérifiez que la fiche affiche le badge **Caisse principale**. Pour reprendre une clôture déjà engagée, consultez le [guide de la caisse principale](/fr/help/payments/end-of-day#designate-main-register).",
+            "he": "1. סגרו משמרות קופה פתוחות בקופות האחרות.\n2. מחשבון הבעלים, פתחו את פרטי ה־iPad הרשום ב־**חומרה** ובחרו **הגדרה כקופה ראשית**.\n3. בדקו שהתג **קופה ראשית** מופיע. כדי להמשיך סגירה שהחלה, עיינו ב[מדריך הקופה הראשית](/he/help/payments/end-of-day#designate-main-register)."
+          }
+        },
+        {
+          "id": "ipad-printing-after-update",
+          "title": {
+            "en": "Check hardware after an update",
+            "fr": "Vérifier le matériel après une mise à jour",
+            "he": "בדיקת החומרה לאחר עדכון"
+          },
+          "instructions": {
+            "en": "- **Printers on iPad.** Open **More → Settings → Hardware**, refresh and check the assigned printers. If **Authorize this iPad** appears on an already active register, ask a manager to review its device details.\n- **Built-in Victa printer.** If a registered Victa or its printer becomes unavailable after an update, keep the message on screen. Ask a manager to check the device and printer in the inventory before changing assignments.",
+            "fr": "- **Imprimantes sur iPad.** Ouvrez **Plus → Paramètres → Matériel**, actualisez et vérifiez les imprimantes affectées. Si **Autoriser cet iPad** s’affiche sur une caisse déjà active, demandez à un responsable de vérifier sa fiche.\n- **Imprimante intégrée au Victa.** Si le Victa enregistré ou son imprimante devient indisponible après la mise à jour, notez le message affiché. Demandez à un responsable de vérifier l’appareil et son imprimante dans l’inventaire avant de changer les affectations.",
+            "he": "- **מדפסות ב־iPad.** פתחו **עוד ← הגדרות ← חומרה**, רעננו ובדקו אילו מדפסות משויכות. אם **אישור iPad זה** מופיע בקופה שכבר פעילה, בקשו ממנהל לבדוק את פרטי המכשיר.\n- **מדפסת מובנית ב־Victa.** אם Victa רשום או המדפסת שלו הופכים ללא זמינים אחרי עדכון, רשמו את ההודעה שמופיעה. בקשו ממנהל לבדוק את המכשיר ואת המדפסת ברשימת המכשירים לפני שינוי השיוכים."
+          },
+          "anchors": [
+            "victa-identity-preservation"
+          ]
+        },
+        {
+          "id": "forget-hardware",
+          "title": {
+            "en": "Remove or replace a device",
+            "fr": "Retirer ou remplacer un appareil",
+            "he": "הסרה או החלפה של מכשיר"
+          },
+          "instructions": {
+            "en": "1. Close any open register session on the device.\n2. In **Hardware**, open its details and choose **Forget device**. For a standalone printer, use **Printers → …**. For a Verifone terminal, use **Payment terminals**.\n3. Confirm the device name. This removes the device’s connections and assignments. Completed operations remain in history.\n4. Authorize the register before reusing or replacing it, and check its assigned profile. If it was the primary register, designate a replacement.\n\n[Register a device again after removal](/en/help/settings/pos-behavior#forgotten-device-assignment).",
+            "fr": "1. Clôturez la session de caisse ouverte si l’appareil en a une.\n2. Dans **Matériel**, ouvrez sa fiche et choisissez **Oublier l’appareil**. Pour une imprimante autonome, passez par **Imprimantes → …**. Pour un Verifone, passez par **Terminaux de paiement**.\n3. Vérifiez et confirmez le nom. Cette action retire les connexions et affectations de l’appareil. Les opérations déjà terminées restent dans l’historique.\n4. Pour réutiliser la caisse ou en installer une autre, autorisez-la et vérifiez le profil qui lui est affecté. Si vous remplacez la caisse principale, désignez sa remplaçante.\n\n[Réinscrire une caisse après un retrait](/fr/help/settings/pos-behavior#forgotten-device-assignment).",
+            "he": "1. אם במכשיר פתוחה משמרת קופה, סגרו אותה.\n2. תחת **חומרה**, פתחו את פרטי המכשיר ובחרו **הסרת מכשיר**. למדפסת עצמאית פתחו **מדפסות ← …**. למסוף Verifone פתחו **מסופי תשלום**.\n3. אשרו את שם המכשיר. הפעולה מסירה את החיבורים והשיוכים שלו. פעולות שהושלמו נשמרות בהיסטוריה.\n4. לפני שימוש חוזר בקופה או החלפתה, אשרו אותה ובדקו את הפרופיל שהוקצה לה. אם זו הקופה הראשית, הגדירו לה מחליפה.\n\n[רישום מחדש של מכשיר לאחר הסרה](/he/help/settings/pos-behavior#forgotten-device-assignment)."
+          }
+        },
+        {
+          "id": "commercial-device-capacity",
+          "title": {
+            "en": "Check device allowances",
+            "fr": "Vérifier le nombre d’appareils autorisés",
+            "he": "בדיקת מכסת המכשירים"
+          },
+          "instructions": {
+            "en": "For compatible offers, **Staff → Devices** shows register slots separately from employee accounts. Reauthorizing the same recognized device reuses its slot. If the limit is reached, the owner can check licences in **Billing**.\n\nKitchen stations have their own allowance under the contract. [Set up kitchen displays](/en/help/settings/devices-and-kitchen-displays).",
+            "fr": "Dans les offres compatibles, **Personnel → Appareils** affiche les places de caisse séparément des comptes employés. Réautoriser le même appareil reconnu réutilise sa place. Si le quota est atteint, le propriétaire peut vérifier les licences dans **Facturation**.\n\nLes postes cuisine ont leur propre nombre de places selon le contrat. [Configurer les écrans cuisine](/fr/help/settings/devices-and-kitchen-displays).",
+            "he": "במסלולים תואמים, **צוות ← מכשירים** מציג מכסת קופות בנפרד מחשבונות עובדים. אישור מחדש של אותו מכשיר מזוהה משתמש באותו מקום במכסה. אם המכסה מלאה, הבעלים יכול לבדוק את הרישיונות תחת **חיוב**.\n\nלעמדות המטבח יש מכסה משלהן לפי החוזה. [הגדרת מסכי מטבח](/he/help/settings/devices-and-kitchen-displays)."
+          }
+        }
+      ],
+      "module": "settings",
+      "audience": "public",
+      "status": "available",
+      "preserveExisting": false,
+      "procedureUpdatedAt": "2026-12-03",
+      "evidence": [
+        {
+          "service": "foodyadmin",
+          "file": "src/app/[restaurantId]/settings/devices/page.tsx"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/devices/cash_counter.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/devices/handler.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/devices/registry.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/devices/service.go"
+        },
+        {
+          "service": "foodypos",
+          "file": "lib/features/settings/presentation/hardware_settings_page.dart"
         }
       ]
     },
@@ -72580,7 +72781,8 @@
       "service": "foodyadmin",
       "source": "src/app/[restaurantId]/settings/devices/page.tsx",
       "features": [
-        "device-kds"
+        "device-kds",
+        "pos-hardware"
       ],
       "kind": "next-page",
       "route": "/[restaurantId]/settings/devices",
@@ -72591,7 +72793,8 @@
       "service": "foodyadmin",
       "source": "src/app/[restaurantId]/settings/devices/page.tsx",
       "features": [
-        "device-kds"
+        "device-kds",
+        "pos-hardware"
       ],
       "kind": "ui-controls",
       "labels": [
@@ -120192,7 +120395,8 @@
         "device-kds",
         "account-access",
         "pos-payments",
-        "shared-runtime"
+        "shared-runtime",
+        "kitchen-display-tickets"
       ],
       "kind": "flutter-route",
       "route": "/more/kitchen/service",
@@ -120657,7 +120861,8 @@
         "pos-behavior",
         "device-kds",
         "pos-payments",
-        "pos-workspace"
+        "pos-workspace",
+        "pos-hardware"
       ],
       "kind": "flutter-route",
       "route": "hardware",
@@ -123293,7 +123498,8 @@
         "pos-behavior",
         "device-kds",
         "pos-payments",
-        "pos-workspace"
+        "pos-workspace",
+        "pos-hardware"
       ],
       "kind": "ui-controls",
       "labels": [
@@ -124844,8 +125050,8 @@
   ],
   "coverage": {
     "sharedRuntimeFiles": 430,
-    "features": 119,
-    "operations": 1144,
+    "features": 121,
+    "operations": 1147,
     "sourceFiles": 2873,
     "surfaces": 2478,
     "unclassifiedRoutes": []

@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-119 fiches de fonctionnalités, 1144 procédures/sous-fonctionnalités, dont 106 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2873 fichiers applicatifs et 2478 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+121 fiches de fonctionnalités, 1147 procédures/sous-fonctionnalités, dont 108 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2873 fichiers applicatifs et 2478 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 872 | 872 | 3c6c8ed885bd ; versioned |
+| foodyadmin | 872 | 872 | 1e6cf2edf23d ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 937 | 1121 | 0b3616471721 ; versioned |
+| foodyserver | 937 | 1121 | 3938b10c695a ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
 | foodypos | 451 | 192 | b47a2e3fbd91 ; versioned |
-| foodylanding | 158 | 31 | fc9e91de1d92 ; versioned |
+| foodylanding | 158 | 31 | d4619dfea839 ; versioned |
 
 ## getting-started
 
@@ -1273,23 +1273,36 @@ Identifiant : `pos-behavior`. Public : public. Disponibilité : available. Servi
 - [Consulter la dernière transaction du terminal](../../src/content/help/fr/settings/pos-behavior.mdx#ashrait-last-transaction-inspection)
 - [Activer l’aperçu cuisine pour une caisse](../../src/content/help/fr/settings/pos-behavior.mdx#register-kitchen-previews)
 
-### [Appareils et écrans cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx)
+### [Configurer les écrans cuisine dans FoodyPOS](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx)
 
 Identifiant : `device-kds`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
-- [Conserver le lien du Victa enregistré et de son imprimante intégrée](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#victa-identity-preservation)
-- [Configurer les appareils](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#devices)
-- [Définir ou remplacer la caisse principale](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#assign-cash-counter)
-- [Régler les postes cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#stations)
-- [Traiter les tickets cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#service)
-- [Vérifier l’impression sur iPad après une mise à jour](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#ipad-printing-after-update)
-- [Associer un iPad ou une tablette Android à la cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#pair-android)
-- [Changer de poste ou configurer une vue d’ensemble au passe](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#station-selection)
-- [Lire et régler le tableau cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#board-display)
-- [Terminer au toucher et reprendre après une coupure](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#touch-and-recovery)
-- [Oublier un appareil dans FoodyPOS](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#forget-hardware)
-- [Distinguer comptes et postes autorisés](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#commercial-device-capacity)
-- [Voir le panier en cuisine pendant la saisie au drive](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#drive-thru-preview)
+- [Configurer un premier poste](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#stations)
+- [Choisir Préparation ou Passe](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#station-type)
+- [Choisir ce que reçoit chaque poste](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#routing)
+- [Afficher les retraits en ligne programmés](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#routing-online-timing)
+- [Associer une tablette dédiée](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#pair-android)
+- [Guides associés](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#related-guides)
+
+### [Utiliser l’écran cuisine pendant le service](../../src/content/help/fr/settings/kitchen-display-tickets.mdx)
+
+Identifiant : `kitchen-display-tickets`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
+
+- [Ouvrir et traiter les tickets](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#service)
+- [Choisir où une action s’applique](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#completion-scope)
+- [Régler l’affichage](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#board-display)
+- [Retrouver un ticket ou reprendre après une coupure](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#ticket-missing)
+- [Voir les paniers du drive en cours de saisie](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#drive-thru-preview)
+
+### [Gérer les appareils FoodyPOS](../../src/content/help/fr/settings/pos-hardware.mdx)
+
+Identifiant : `pos-hardware`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
+
+- [Retrouver un appareil](../../src/content/help/fr/settings/pos-hardware.mdx#devices)
+- [Définir la caisse principale](../../src/content/help/fr/settings/pos-hardware.mdx#assign-cash-counter)
+- [Vérifier le matériel après une mise à jour](../../src/content/help/fr/settings/pos-hardware.mdx#ipad-printing-after-update)
+- [Retirer ou remplacer un appareil](../../src/content/help/fr/settings/pos-hardware.mdx#forget-hardware)
+- [Vérifier le nombre d’appareils autorisés](../../src/content/help/fr/settings/pos-hardware.mdx#commercial-device-capacity)
 
 ### [Configurer l’assistant de commande client](../../src/content/help/fr/settings/guest-order-assistant.mdx)
 

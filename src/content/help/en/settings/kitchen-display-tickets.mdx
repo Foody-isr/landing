@@ -1,0 +1,74 @@
+---
+title: Use the kitchen display during service
+description: 'Mark items ready, recall tickets and adjust the kitchen display for service.'
+apps: foodypos
+tags:
+  - settings
+  - kitchen-display-tickets
+updatedAt: '2026-12-03'
+featureId: kitchen-display-tickets
+audience: public
+releaseStatus: available
+---
+Follow kitchen work from a new ticket through completion. To create your first station, use the [setup guide](/en/help/settings/devices-and-kitchen-displays).
+
+<span id="service" />
+
+<span id="station-selection" />
+
+<span id="touch-and-recovery" />
+
+## Open and complete tickets
+
+1. In FoodyPOS, open **More → Kitchen display** or use the dedicated tablet. Check the station name. Tap it to switch when more than one station is allowed.
+2. Under **Open**, tap a line when the item is ready. It turns gray. Tap it again while the ticket is open to return the item to preparation.
+3. Tap the header to complete the lines already visible, or mark the last item ready. **Completing** shows a three-second countdown. Tap the header again during the countdown to cancel completion.
+4. When the station confirms all lines are ready, find the ticket under **Completed**. To reopen it, choose **Recall ticket**.
+
+At the pass, preparation marks show which items are ready at a Preparation station. Use the arrow below the ticket to give it priority.
+
+![Expeditor board with open tickets and a burger marked ready at the grill](/assets/help-guides/kitchen-displays/tickets-en.webp)
+[Open the full-size screenshot](/assets/help-guides/kitchen-displays/tickets-en.webp)
+
+<span id="completion-scope" />
+
+## Choose where completing and recalling apply
+
+In **Settings → Tickets → Completion and recall**, choose the scope.
+
+- **Only this device** applies the action to the station on screen.
+- **All stations of this type** applies the action to eligible stations that receive the same items. From **Preparation**, it can reach other preparation stations. From **Expeditor**, it can reach both preparation and expeditor stations.
+
+When recalling at the pass, choose the target from the options shown. For a dedicated tablet, change the shared setting in the station profile in FoodyAdmin.
+
+<span id="board-display" />
+
+## Adjust how tickets appear
+
+Open **☰ → Settings** on the board.
+
+- **Ticket layout** controls rails, tiles, columns and text size.
+- **Ticket appearance** controls the compact header or highlighted dining option, plus header and modifier colors.
+- **Timers & alerts** controls the yellow and red thresholds, the arrival sound and its volume.
+- **Tickets** can sort items by entry order, seat, name or category. Use the arrows to order categories or modifier groups. Staggering uses catalog prep times to show quicker items later.
+- **Course management** can show held courses with fired courses. In the side panel, open **All day** for quantities or **Item availability** to check the items routed to the station.
+
+In dedicated mode, the display saves preferences for the tablet and station. Change the item order in the station profile in FoodyAdmin. In a signed-in FoodyPOS session, choose **Light**, **Dark** or **System** under **More → Settings → Appearance**.
+
+<span id="ticket-missing" />
+
+## Find a ticket or resume after losing connection
+
+- **The ticket is missing.** Check the station on screen and whether the order was sent to the kitchen. Then check the source, dining option and category in [the station’s routing](/en/help/settings/devices-and-kitchen-displays#routing). A held course becomes actionable when sent.
+- **The board is offline.** Ticket actions are paused. Reconnect the tablet, refresh and check the ticket state before continuing. A normal restart restores the dedicated tablet’s pairing.
+- **An item’s recipe changed.** Read the updated line, then mark the item ready when it matches the new request.
+
+<span id="drive-thru-preview" />
+
+## Preview drive-thru carts during entry
+
+1. On the paired register, open **Settings → Checkout → Fast order entry** and turn on **Preview this register’s carts in the kitchen**.
+2. In the station’s settings, open **Tickets** and turn on **Show tickets for draft orders**. Allow the register, dining options and categories in **Routing**. For a dedicated tablet, edit its station profile in FoodyAdmin.
+3. Add an item and change its quantity. The **In entry** panel updates. The draft is read-only and the ticket appears under **Open** after it is sent to the kitchen.
+
+Clearing the cart removes the preview. If the register loses connection, the preview disappears after one minute without an update.
