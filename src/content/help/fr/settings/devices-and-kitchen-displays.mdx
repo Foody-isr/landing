@@ -10,28 +10,49 @@ featureId: device-kds
 audience: public
 releaseStatus: available
 ---
-Sur un écran cuisine, chaque équipe voit les articles qu’elle doit préparer ou vérifier. Commencez avec un seul poste et une commande de test.
+Choisissez le **type de poste** dans **Général**, puis réglez les commandes que cet écran doit recevoir.
+
+<span id="station-type" />
+
+## Quel type de poste choisir ?
+
+- **Préparation** pour la personne qui prépare les plats ou les boissons. Sur cet écran, elle coche chaque article quand il est prêt.
+- **Passe** pour la personne qui rassemble la commande avant de la remettre au serveur ou au client. Elle vérifie que tout est prêt, puis termine le ticket.
+
+**Vous avez un seul écran pour suivre la préparation ?** Le mode **Préparation** suffit pour cocher les articles et terminer les tickets.
+
+**Une commande de burger et de limonade**
+
+1. Au **Grill**, le ticket 12 affiche un seul article, le burger. Quand le cuisinier le coche, le ticket passe dans **Terminés** sur son écran.
+2. Au **Passe**, le même ticket reste **En cours**. La coche verte sur le burger indique que le Grill a fini. La limonade est encore à faire.
+3. Quand les deux articles sont prêts, la personne au Passe touche l’en-tête du ticket pour le terminer avant la remise.
+
+<details className="help-kitchen-captures" open>
+  <summary>Comparer le ticket 12 au Grill et au Passe</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-prep-completed-result-fr.webp"><img src="/assets/help-guides/kitchen-settings/handoff-prep-ticket-12-fr.webp" alt="Grill · Le burger est prêt, le ticket 12 est terminé" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>Grill · Le burger est prêt, le ticket 12 est terminé</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-pending-result-fr.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-ticket-12-fr.webp" alt="Passe · Le burger est prêt et la limonade reste à faire" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>Passe · Le burger est prêt et la limonade reste à faire</figcaption>
+    </figure>
+  </div>
+</details>
+
+Le réglage **Routage** détermine quels articles arrivent sur chaque écran. Avec les mêmes filtres, deux écrans peuvent afficher les mêmes articles.
+
+[Voir le réglage du Passe et la flèche de priorité](/fr/help/settings/kitchen-display-settings#expo).
 
 <span id="stations" />
 
 ## Configurer un premier poste
 
 1. Avec un compte autorisé à modifier les réglages, ouvrez **Plus → Écran cuisine**. Pour un premier poste, touchez **Configurer un appareil cuisine**. Sur un poste existant, ouvrez le menu **☰ → Paramètres**.
-2. Dans **Général**, sélectionnez la tablette si vous créez le poste, puis choisissez **Préparation**.
+2. Dans **Général**, sélectionnez la tablette si vous créez le poste, puis choisissez **Préparation** ou **Passe** selon le travail de l’équipe.
 3. Dans **Routage → Sources et service**, vérifiez que **Commandes de la caisse** est activé. Incluez votre caisse et le mode de service que vous allez tester, par exemple **Sur place**.
 4. Pour un seul poste, laissez toutes les catégories actives dans **Routage → Articles et catégories**. Touchez **Enregistrer**. Depuis la caisse sélectionnée, envoyez un article de test en cuisine. Vérifiez qu’il apparaît dans **En cours** sur le poste choisi.
-
-<span id="station-type" />
-
-## Choisir Préparation ou Passe
-
-- **Préparation** sert à produire les articles d’un poste, par exemple au grill ou au bar. L’équipe marque ses articles prêts au fur et à mesure.
-- **Passe** sert à vérifier et regrouper les articles avant de les remettre au service. Le poste affiche les marques de préparation des articles qu’il reçoit. Il peut aussi donner la priorité à un ticket.
-
-Pour donner une vue d’ensemble au **Passe**, incluez dans son routage les mêmes sources, modes et catégories que sur les postes à suivre.
-
-![Onglet Général de FoodyPOS avec Préparation sélectionné pour le poste Grill](/assets/help-guides/kitchen-displays/station-type-fr.webp)
-[Ouvrir la capture en grand](/assets/help-guides/kitchen-displays/station-type-fr.webp)
 
 <span id="routing" />
 

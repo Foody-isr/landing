@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-10-18.
+Révision du relevé : 2026-12-03.
 
-121 fiches de fonctionnalités, 1147 procédures/sous-fonctionnalités, dont 108 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2873 fichiers applicatifs et 2478 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+122 fiches de fonctionnalités, 1179 procédures/sous-fonctionnalités, dont 109 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2873 fichiers applicatifs et 2478 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,10 +12,10 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 872 | 872 | 1e6cf2edf23d ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 937 | 1121 | 3938b10c695a ; versioned |
+| foodyserver | 937 | 1121 | a56dd44c40f7 ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
-| foodypos | 451 | 192 | b47a2e3fbd91 ; versioned |
-| foodylanding | 158 | 31 | d4619dfea839 ; versioned |
+| foodypos | 451 | 192 | 466500114e22 ; versioned |
+| foodylanding | 158 | 31 | 7163880a7f3a ; versioned |
 
 ## getting-started
 
@@ -1277,8 +1277,8 @@ Identifiant : `pos-behavior`. Public : public. Disponibilité : available. Servi
 
 Identifiant : `device-kds`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
+- [Quel type de poste choisir ?](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#station-type)
 - [Configurer un premier poste](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#stations)
-- [Choisir Préparation ou Passe](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#station-type)
 - [Choisir ce que reçoit chaque poste](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#routing)
 - [Afficher les retraits en ligne programmés](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#routing-online-timing)
 - [Associer une tablette dédiée](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#pair-android)
@@ -1293,6 +1293,43 @@ Identifiant : `kitchen-display-tickets`. Public : public. Disponibilité : avail
 - [Régler l’affichage](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#board-display)
 - [Retrouver un ticket ou reprendre après une coupure](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#ticket-missing)
 - [Voir les paniers du drive en cours de saisie](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#drive-thru-preview)
+
+### [Écran cuisine FoodyPOS · Chaque réglage en images](../../src/content/help/fr/settings/kitchen-display-settings.mdx)
+
+Identifiant : `kitchen-display-settings`. Public : public. Disponibilité : available. Services : foodyserver, foodypos, foodylanding.
+
+- [Préparation et Passe](../../src/content/help/fr/settings/kitchen-display-settings.mdx#role)
+- [Préparation](../../src/content/help/fr/settings/kitchen-display-settings.mdx#prep)
+- [Passe](../../src/content/help/fr/settings/kitchen-display-settings.mdx#expo)
+- [Routage des commandes et des articles](../../src/content/help/fr/settings/kitchen-display-settings.mdx#routing)
+- [Commandes de la caisse ou en ligne](../../src/content/help/fr/settings/kitchen-display-settings.mdx#sources)
+- [Caisses autorisées](../../src/content/help/fr/settings/kitchen-display-settings.mdx#registers)
+- [Modes de service](../../src/content/help/fr/settings/kitchen-display-settings.mdx#dining)
+- [Catégories et articles sans catégorie](../../src/content/help/fr/settings/kitchen-display-settings.mdx#categories)
+- [Nouvelles caisses, catégories et modes de service](../../src/content/help/fr/settings/kitchen-display-settings.mdx#future)
+- [Commandes en ligne programmées](../../src/content/help/fr/settings/kitchen-display-settings.mdx#scheduled)
+- [Quand le ticket apparaît](../../src/content/help/fr/settings/kitchen-display-settings.mdx#schedule-modes)
+- [Disposition et lisibilité](../../src/content/help/fr/settings/kitchen-display-settings.mdx#layout)
+- [Rangées, mosaïque et mode automatique](../../src/content/help/fr/settings/kitchen-display-settings.mdx#layout-modes)
+- [Nombre de colonnes](../../src/content/help/fr/settings/kitchen-display-settings.mdx#columns)
+- [Taille du texte](../../src/content/help/fr/settings/kitchen-display-settings.mdx#text-size)
+- [Apparence des tickets](../../src/content/help/fr/settings/kitchen-display-settings.mdx#appearance)
+- [En-tête compact ou service en évidence](../../src/content/help/fr/settings/kitchen-display-settings.mdx#headers)
+- [Couleur des en-têtes par service](../../src/content/help/fr/settings/kitchen-display-settings.mdx#service-colors)
+- [Couleur du texte des suppléments](../../src/content/help/fr/settings/kitchen-display-settings.mdx#modifier-color)
+- [Traitement, aperçu et ordre des tickets](../../src/content/help/fr/settings/kitchen-display-settings.mdx#tickets)
+- [Terminer et rappeler](../../src/content/help/fr/settings/kitchen-display-settings.mdx#completion)
+- [Paniers en cours de saisie](../../src/content/help/fr/settings/kitchen-display-settings.mdx#draft-preview)
+- [Ordre des articles dans un ticket](../../src/content/help/fr/settings/kitchen-display-settings.mdx#item-order)
+- [Ordre des groupes de modificateurs](../../src/content/help/fr/settings/kitchen-display-settings.mdx#modifier-order)
+- [Échelonner selon le temps de préparation](../../src/content/help/fr/settings/kitchen-display-settings.mdx#stagger)
+- [Services lancés et en attente](../../src/content/help/fr/settings/kitchen-display-settings.mdx#courses)
+- [Afficher les services en attente](../../src/content/help/fr/settings/kitchen-display-settings.mdx#held-visibility)
+- [Séparer les quantités](../../src/content/help/fr/settings/kitchen-display-settings.mdx#held-counts)
+- [Minuteries et alertes](../../src/content/help/fr/settings/kitchen-display-settings.mdx#alerts)
+- [Seuils jaune et rouge](../../src/content/help/fr/settings/kitchen-display-settings.mdx#timers)
+- [Son à l’arrivée et volume](../../src/content/help/fr/settings/kitchen-display-settings.mdx#sound)
+- [Imprimantes](../../src/content/help/fr/settings/kitchen-display-settings.mdx#printers)
 
 ### [Gérer les appareils FoodyPOS](../../src/content/help/fr/settings/pos-hardware.mdx)
 

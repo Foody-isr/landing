@@ -97,6 +97,8 @@ test('long multibyte histories remain within the request budget and retain compl
 
 test('missing local guide illustrations fail publication validation', () => {
  assert.ok(validateCorpus([{...entry,markdown:'![Missing](/assets/does-not-exist.png)'}]).some(e=>e.includes('missing image asset')));
+ assert.ok(validateCorpus([{ ...entry, markdown: '<img src="/assets/does-not-exist.webp" alt="Missing" />' }])
+   .some(error => error.includes('missing image asset /assets/does-not-exist.webp')));
 });
 
 test('inventory tracks only explicitly selected SQL migrations', () => {

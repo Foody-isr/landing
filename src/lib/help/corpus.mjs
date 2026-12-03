@@ -56,7 +56,11 @@ export function validateCorpus(entries, assetRoot = path.join(process.cwd(), 'pu
     if (!['both', 'foodyadmin', 'foodypos', 'foodyweb', 'foodylanding'].includes(entry.apps)) errors.push(`${label}: invalid apps`);
     if (!Array.isArray(entry.tags) || !entry.tags.length || entry.tags.some(t => typeof t !== 'string')) errors.push(`${label}: tags are required`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.updatedAt) || (!Number.isFinite(Date.parse(entry.updatedAt)) || new Date(entry.updatedAt).toISOString().slice(0, 10) !== entry.updatedAt)) errors.push(`${label}: invalid updatedAt`);
-    for (const match of entry.markdown.matchAll(/!\[[^\]]*\]\(([^\s)]+)[^)]*\)/g)) {
+    const images = [
+      ...entry.markdown.matchAll(/!\[[^\]]*\]\(([^\s)]+)[^)]*\)/g),
+      ...entry.markdown.matchAll(/<img\b[^>]*?\ssrc\s*=\s*["']([^"']+)["']/g),
+    ];
+    for (const match of images) {
       const href = match[1];
       if (/^(https?:|data:)/.test(href)) continue;
       const pathname = new URL(href, `https://foody.test${entry.url}`).pathname;
