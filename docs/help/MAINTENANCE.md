@@ -48,6 +48,12 @@ Publier ensemble les guides en français, hébreu et anglais avec l’API, les c
 
 Pour les nouveaux checkouts de développement, contrôler le montant TTC du mois ou de l’année dans Verifone CST et la même référence dans la demande de facture. Vérifier le renouvellement à l’échéance convenue, puis son arrêt après résiliation. Les liens de vérification de carte émis avant la migration 344 conservent leur parcours de règlement. La récupération du PDF Invoice4U et la réception en boîte de test font chacune l’objet d’une vérification distincte.
 
+## Mandats récurrents ABS Web (3 décembre 2026)
+
+Appliquer la migration 372 et vérifier le nouveau parcours en développement avec la version correspondante de Foody Admin. Contrôler le `SIGNUP` de 0,01 ₪, la date affichée, le prélèvement `CHARGE` au montant TTC à l’échéance prévue et l’annulation d’un mandat avant son premier prélèvement. L’année renouvelable reste prépayée après validation du mandat. Contrôler séparément l’original Invoice4U associé à la référence `-P1`, son PDF et sa réception en boîte de test. Le parcours est disponible dans le périmètre du pilote CST.
+
+Publier les procédures FR, HE et EN avec les versions compatibles de l’API et d’Admin. Épingler le commit Landing immuable dans leurs contrats et intégrer le même corpus public dans l’API.
+
 ## Factures d’abonnement via Verifone CST (20 novembre 2026)
 
 Les guides Facturation et Foody billing (sandbox) accompagnent la migration 339 et le suivi des originaux dans Foody Admin. En développement, sélectionner le restaurant pilote et sa boîte de test. Vérifier séparément l’enregistrement de la carte, le premier débit, le renouvellement et le paiement annuel sans renouvellement. Un seul émetteur traite chaque vente. Contrôler le numéro de la facture-reçu, la TVA, le montant, le PDF et sa réception avant de déclarer l’émission validée chez le prestataire.
