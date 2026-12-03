@@ -47,6 +47,8 @@ Le paiement hébergé utilise le marchand CST de Foody pour les tests d’abonne
 
 Pour un abonnement renouvelable, retrouvez dans Verifone Central le `SIGNUP` à 0,01 ₪ et son mandat récurrent. Dans **Facturation → Abonnement**, vérifiez le montant TTC et la date sous **Mandat de test validé**. Foody envoie la première `CHARGE` mensuelle un mois calendaire après la validation. Pour l’annuel renouvelable, Foody soumet le paiement de l’année d’avance après la validation, puis renouvelle tous les douze mois. La première vente au montant TTC utilise la référence du mandat suivie de `-P1`. Vérifiez le montant encaissé avant de contrôler la période payée ou la facture. Avant ce débit, le propriétaire peut annuler le mandat. Pour un ancien lien de vérification, **Carte de test vérifiée** peut encore proposer le règlement séparé à confirmer.
 
+L’échéance mensuelle suit le jour d’origine en heure d’Israël. Si le mois suivant est plus court, elle tombe le dernier jour de ce mois. Si la vente est toujours en cours de vérification, recherchez d’abord sa référence `-P1` dans Verifone Central.
+
 <span id="renewal" />
 
 ## Tester le premier renouvellement mensuel
