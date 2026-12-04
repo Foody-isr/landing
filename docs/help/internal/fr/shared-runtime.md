@@ -7,7 +7,7 @@ apps: both
 tags:
   - internal
   - shared-runtime
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-03'
 featureId: shared-runtime
 audience: internal
 releaseStatus: available
@@ -24,7 +24,7 @@ Déployez d’abord l’API compatible. Le site lit à l’exécution les fourni
 
 ## Distinguer rapports, espèces et dépôt carte
 
-Sur tablette, Plus → Rapports ouvre le Solde en caisse si votre rôle l’autorise, sinon les Ventes ou les Dépôts du terminal autorisés. Ouvrez Clôture de journée pour consulter les encaissements carte et les transmissions. La colonne de gauche présente uniquement les rubriques accessibles. Choisir Mouvements de caisse remplace le contenu dans ce même espace, sans superposer une seconde page Rapports. Mouvements de caisse montre la session chargée sur cet appareil avec date, type, montant et motif ; ce n’est pas un historique des autres sessions. Avec la version mobile mise à jour, ouvrez Rapports sur la tablette du comptoir. Rapports est masqué sur le terminal quel que soit votre rôle. Ouvrir ou actualiser un rapport ne clôture rien. La clôture d’espèces et Clôturer et déposer du terminal restent deux actions distinctes, même si elles font partie de la même fin de journée.
+Sur tablette, Plus → Rapports ouvre le Solde en caisse si votre rôle l’autorise, sinon les Ventes ou les Dépôts du terminal autorisés. Le comptage des espèces et le suivi des terminaux s’affichent dans **Solde en caisse**. La colonne de gauche présente uniquement les rubriques accessibles. Choisir Mouvements de caisse remplace le contenu dans ce même espace, sans superposer une seconde page Rapports. Mouvements de caisse montre la session chargée sur cet appareil avec date, type, montant et motif ; ce n’est pas un historique des autres sessions. Avec la version mobile mise à jour, ouvrez Rapports sur la tablette du comptoir. Rapports est masqué sur le terminal quel que soit votre rôle. Ouvrir ou actualiser un rapport ne clôture rien. La clôture d’espèces et Clôturer et déposer du terminal restent deux actions distinctes, même si elles font partie de la même fin de journée.
 
 <span id="verifone-admin-money-operations" />
 

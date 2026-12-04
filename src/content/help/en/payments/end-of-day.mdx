@@ -1,18 +1,18 @@
 ---
 title: 'Current drawer, closing and Z report'
 description: >-
-  More → Reports → End of day, on the relevant POS. Requires matching POS and API versions; this guide does not confirm
-  installation.
+  On the main iPad, open More → Reports → Cash drawer balance to count cash, follow terminal transmissions and finalize
+  the Z report on compatible versions.
 apps: foodypos
 tags:
   - payments
   - pos-end-of-day
-updatedAt: '2026-12-02'
+updatedAt: '2026-12-03'
 featureId: pos-end-of-day
 audience: public
 releaseStatus: local-release-unverified
 ---
-On iPad, open More → Reports → End of day. Compatible POS and API versions show the restaurant’s card payments and support closing from the main register.
+On the main iPad, open **More → Reports → Cash drawer balance**. Choose **Close cash drawer session** or **Resume closing** to follow the terminal transmissions.
 
 > **Release availability must be confirmed**
 > This application exists in the source workspace. This guide does not confirm public distribution or availability in your installed release.
@@ -29,20 +29,19 @@ A single Foody close tracks the Deposit and SHVA copy for each independent batch
 
 ## Count, transmit and archive
 
-On the main iPad, open **More → Reports → Cash drawer balance** and choose **Close cash drawer session**. Use an account with order and payment management permissions. You can also open **End of day** from Reports.
+On the main iPad, open **More → Reports → Cash drawer balance** and choose **Close cash drawer session**. Use an account that manages orders and payments.
 
-1. Enter the counted cash. Tap the number of included terminals to review their names.
-2. Tap **Start end of day**. Card payments pause and the first Mini transmission starts automatically. Follow the device shown and the number of terminals complete.
-3. When a Portable is shown, keep FoodyPOS open with an active staff session on that device. The screen advances as confirmations arrive.
-4. Tap **Finalize and create Z report**. Open **Drawer history** to view the Z or return to **Cash drawer balance** to open the next session.
+1. Enter the cash you counted. Tap the terminal count to check which devices are included.
+2. Tap **Start end of day**. Card payments pause and the first transmission starts on the paired Mini when included. Follow the terminal shown on the cash screen. Keep FoodyPOS open and signed in on each Portable.
+3. When the terminal steps are complete, tap **Finalize and create Z report**. Open **Drawer history** to see the report, or tap **Back to cash balance** to open the next drawer.
 
-If the first transmission is still pending after an interruption, use **Transmit end of day** when offered. Open **Closing details** to review an uncertain result and find its original transmission.
+Before starting, **Cancel** returns to the balance. For a close you've already started, choose **Resume closing**. If the first transmission still needs to be sent, use **Transmit end of day** when offered. Open **Closing details** to check the original result.
 
 <span id="end-of-day-recovery" />
 
 ## Recover without transmitting twice
 
-On the main iPad, open More → Reports → End of day. After a connection loss, choose **Resume recording**. Foody looks for the original confirmation. On a compatible Mini it also compares the SHVA reports retained by the terminal. For a Portable, open FoodyPOS on that device with an authorized personal session. Keep the original request while its result is uncertain.
+On the main iPad, open **More → Reports → Cash drawer balance** and choose **Resume closing**. After a connection loss, choose **Resume recording**. Foody looks for the original confirmation. On a compatible Mini it also compares the SHVA reports retained by the terminal. For a Portable, open FoodyPOS on that device with an authorized personal session. Keep the original request while its result is uncertain.
 
 During closing, open **Closing details** to find the reconciliation and manager recovery actions for a terminal.
 
@@ -74,7 +73,7 @@ In FoodyPOS 1.1.6, if Check Ashrait gateway reports that the SHVA number is unav
 
 ## Retry End of Day on an enrolled CST Mini
 
-On the main iPad, open **More → Reports → End of day**. For an enrolled test Mini with an active close, open **Closing details** to find **Run End of Day again on the CST Mini** after a confirmed result or a result that needs review. When authorized, confirm it to send the current batch. **View attempts** shows available results and Verifone responses. When there is no open close, the button opens preparation. These actions require payment and settings permissions.
+On the main iPad, open **More → Reports → Cash drawer balance**. Choose **Close cash drawer session** or **Resume closing** to follow the terminal transmissions. On an enrolled test Mini with an active close, open **Closing details**. For an authorized retry, confirm **Run End of Day again on the CST Mini** once. **View attempts** displays the available results. Before the close starts, expand the card payments panel and choose **Prepare CST Mini closing** to return to the count. These actions require payment and settings permissions.
 
 If the Mini is reconnecting, wait for it to reconnect. Open its details in Hardware and test the connection before resuming closing. Follow the steps for the displayed message in the [Victa Mini connection checks](/en/help/payments/victa-mini#connection).
 
@@ -89,6 +88,8 @@ Before starting, recover any pending cash operation: follow the link to Cash bal
 ## Review several physical terminals
 
 On iPad, verify the Mini profiles in Hardware. Open FoodyPOS on the restaurant’s enrolled Portables with an authorized session to verify their identities. The closing review lists them with the iPad’s verified terminals. A Portable also saved in the iPad profiles receives a single request, executed on that Portable. On the compatible release, terminals in different identified SHVA batches can transmit independently. Foody coordinates operations sharing one batch.
+
+With compatible versions, closing on the iPad automatically triggers transmission on available Portables. Keep FoodyPOS in the foreground on each Portable with a user signed in. If a terminal is still waiting for its first transmission, choose **Run End of Day again** on its step or in **Closing details**. If the transmission has started and confirmation is pending, choose **Check transmission** to check the existing request.
 
 Before a new transmission, FoodyPOS reads the SHVA number stored on that terminal’s inventory entry.
 
@@ -108,13 +109,13 @@ The period ends when closing starts. After the first consolidated Z, the next pe
 
 ## View recorded card collections and previous reports
 
-In **End of day** on the main iPad, expand **Card payments for the restaurant** during preparation. During closing, use **Closing details** for the period, counts and recorded card amounts by terminal and original currency. Foody card collections exclude refunds. SHVA totals and financial payments appear separately because some entries cover the same payments. From **Drawer history**, open a finalized Z to review the cash count, confirmations and available SHVA copies. Older archives may contain only transmission confirmation.
+In **Cash drawer balance** on the main iPad, open **Restaurant card payments** while preparing to close. During closing, use **Closing details** for the period, counts and recorded card amounts by terminal and original currency. Foody card collections exclude refunds. SHVA totals and financial payments appear separately because some entries cover the same payments. From **Drawer history**, open a finalized Z to review the cash count, confirmations and available SHVA copies. Older archives may contain only transmission confirmation.
 
 <span id="unified-cash-workspace" />
 
 ## Track and close from Current drawer
 
-The owner sets one main iPad for the restaurant. Staff with order and payment management permissions open and close the cash session on that iPad. In **Cash drawer balance**, enter the opening float and tap **Open cash drawer session**. If closing has already started, choose **Resume closing** to return to the current step. The Z appears in **Drawer history** after finalization. With payment management access you can record cash in or out. Open **End of day** for card transmissions even when the drawer is closed. **Drawer history** shows finalized Z reports and prior closed drawers.
+The owner sets one main iPad for the restaurant. Staff with order and payment management permissions open and close the cash session on that iPad. In **Cash drawer balance**, enter the opening float and tap **Open cash drawer session**. If closing has already started, choose **Resume closing** to return to the current step. The Z appears in **Drawer history** after finalization. With payment management access you can record cash in or out. Cash counting and terminal progress appear within **Cash drawer balance**. For a card-only day, choose **End of day** within **Cash drawer balance** once the drawer is closed. **Drawer history** shows finalized Z reports and prior closed drawers.
 
 <span id="current-register-scope" />
 
@@ -130,7 +131,7 @@ Sign in as the restaurant owner and open **Settings → Device management → De
 
 If the previous register has an open cash drawer, finish that session before switching. For a shared close already underway, finish it on the original iPad or choose **Take over this closing** from Reports on the replacement iPad with the required access. Foody preserves the existing drawer and transmissions.
 
-For an initial designation, you can also open **More → Reports → End of day** on the counter iPad with a personal session and payment and settings access. Before the first shared close, open FoodyPOS with payment management access on each Portable to register its identity.
+For an initial designation, you can also open **More → Reports → Cash drawer balance** on the counter iPad with a personal session and payment and settings access. Before the first shared close, open FoodyPOS with payment management access on each Portable to register its identity.
 
 Before designating a main iPad, an authorized operator must close any old drawer session still open on another device. To clear a Portable’s existing session before setup, use its end-of-service recovery with that authorized account.
 
