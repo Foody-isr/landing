@@ -7,7 +7,7 @@ apps: both
 tags:
   - payments
   - pos-payments
-updatedAt: '2026-12-02'
+updatedAt: '2026-12-03'
 featureId: pos-payments
 audience: public
 releaseStatus: available
@@ -56,7 +56,7 @@ On the main iPad, if the drawer is closed and you have permission to open it, se
 
 The Portable checks the main iPad’s session on the first item. [Use the shared drawer](/en/help/payments/end-of-day#counter-drawer-handheld-service).
 
-In More → Reports → Cash drawer balance, enter the starting cash and tap Open cash drawer session. With a session open, review its balances, use Paid in/out with payment permissions, or choose Close drawer session to prepare the count. Open Reports → End of day for card collections and the Mini, including on a card-only day.
+In More → Reports → Cash drawer balance, enter the starting cash and tap Open cash drawer session. With a session open, review its balances, use Paid in/out with payment permissions, or choose Close drawer session to prepare the count. For a card-only day, choose **End of day** within **Cash drawer balance** once the drawer is closed.
 
 On the same enrolled POS with an active PIN shift, open More → Reports → Cash drawer balance. Review the opening float, cash sales and refunds, paid in/out and expected cash. The optional description is copied to the closing note, without automatic saving. With payments.manage, open Paid in/out, enter a positive amount and mandatory reason, then choose Pay in cash or Pay out cash. A payout cannot exceed the expected balance. With orders.manage, choose Close cash session, count physical cash, enter that amount and confirm; any discrepancy is preserved. Dismissing the modal without confirming records nothing. Cash movements lists only the session loaded on this device, not past sessions. Resume any uncertain operation using its existing identity before another action. Cards are excluded: closing cash does not start a Verifone deposit, and a Verifone deposit does not close cash. Never use a cash adjustment to disguise a card refund.
 
@@ -78,7 +78,7 @@ On the compatible version, **Review the card payment** recovers the original att
 
 ## Close and deposit a Verifone terminal batch
 
-On the main iPad, open [Reports → End of day](/en/help/payments/end-of-day). **Start end of day** sends the first Mini transmission after counting. Follow the terminal shown and keep FoodyPOS open and signed in when a Portable is shown. If a result needs review, verify the original transmission in **Closing details**. Once the Z is finalized, print available SHVA copies from **Drawer history**. On older software, follow the original terminal deposit flow.
+On the main iPad, open **More → Reports → Cash drawer balance**. Choose **Close cash drawer session** or **Resume closing** to follow the terminal transmissions. **Start end of day** sends the first Mini transmission after counting. Follow the terminal shown and keep FoodyPOS open and signed in when a Portable is shown. If a result needs review, verify the original transmission in **Closing details**. Once the Z is finalized, print available SHVA copies from **Drawer history**. On older software, follow the original terminal deposit flow.
 
 <span id="saved-qr-payment-scope" />
 
@@ -158,7 +158,7 @@ On iPad, Card uses the [default terminal in Checkout settings](/en/help/payments
 
 ## Use the unified cash workspace
 
-An authorized operator manages the drawer in **Cash drawer balance** on the main iPad. When closing is underway, use **Resume closing**. [Open and close the drawer](/en/help/payments/end-of-day#unified-cash-workspace).
+An authorized operator manages the drawer in **Cash drawer balance** on the main iPad. When closing is underway, use **Resume closing**. [Open and close the drawer](/en/help/payments/end-of-day#unified-cash-workspace). Cash counting and terminal progress appear within **Cash drawer balance**.
 
 <span id="transaction-history" />
 

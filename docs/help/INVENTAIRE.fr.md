@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-12-03.
+Révision du relevé : 2026-12-04.
 
-122 fiches de fonctionnalités, 1179 procédures/sous-fonctionnalités, dont 109 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2873 fichiers applicatifs et 2478 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+122 fiches de fonctionnalités, 1179 procédures/sous-fonctionnalités, dont 109 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2874 fichiers applicatifs et 2479 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 872 | 872 | 1e6cf2edf23d ; versioned |
+| foodyadmin | 872 | 872 | ca6a8265351b ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 937 | 1121 | 3d9ba62e005f ; versioned |
+| foodyserver | 938 | 1122 | a470a58fe94a ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
 | foodypos | 451 | 192 | 466500114e22 ; versioned |
-| foodylanding | 158 | 31 | 7163880a7f3a ; versioned |
+| foodylanding | 158 | 31 | d2696f7056d5 ; versioned |
 
 ## getting-started
 
@@ -111,7 +111,7 @@ Identifiant : `account-security`. Public : public. Disponibilité : available. S
 - [Utiliser une application d’authentification](../../src/content/help/fr/account/security.mdx#authenticator)
 - [Remplacer une application perdue](../../src/content/help/fr/account/security.mdx#replace-authenticator)
 - [Confirmer sa connexion avec un code par e-mail](../../src/content/help/fr/account/security.mdx#email-verification)
-- [Rester connecté pendant un service](../../src/content/help/fr/account/security.mdx#admin-session)
+- [Revenir dans FoodyAdmin depuis le même navigateur](../../src/content/help/fr/account/security.mdx#admin-session)
 - [Reconnaître une intervention de l’assistance Foody](../../src/content/help/fr/account/security.mdx#restaurant-support-session)
 
 ### [Abonnement et facturation](../../src/content/help/fr/account/subscription.mdx)

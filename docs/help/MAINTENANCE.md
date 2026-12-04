@@ -1,3 +1,15 @@
+## Reprise automatique de FoodyAdmin (4 décembre 2026)
+
+Appliquer la migration 373 avant la version FoodyAdmin correspondante.
+Après une nouvelle connexion par mot de passe ou clé d’accès, un compte
+restaurant sans MFA retrouve son espace sur le même profil de navigateur
+pendant 30 jours à compter de la connexion. Pour la recette, rouvrir FoodyAdmin
+après plusieurs jours simulés avec un jeton d’accès expiré. Vérifier la reprise,
+la déconnexion volontaire et la révocation des anciennes sessions.
+Contrôler les délais des comptes qui utilisent un second facteur avec des
+comptes synthétiques. Publier les guides de connexion et de sécurité FR, EN et
+HE avec cette version et leur corpus d’assistance.
+
 ## Vue d’ensemble des tournées du jour (2 décembre 2026)
 
 Publier le guide Comparer les tournées de livraison dans les trois langues avec

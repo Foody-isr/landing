@@ -7,7 +7,7 @@ apps: both
 tags:
   - payments
   - pos-payments
-updatedAt: '2026-12-02'
+updatedAt: '2026-12-03'
 featureId: pos-payments
 audience: public
 releaseStatus: available
@@ -56,7 +56,7 @@ Sur l’iPad principal, si la caisse est fermée et que vous avez le droit de l�
 
 Le Portable vérifie la session de l’iPad principal au premier article. [Utiliser la caisse commune](/fr/help/payments/end-of-day#counter-drawer-handheld-service).
 
-Dans Plus → Rapports → Solde en caisse, saisissez le fonds initial puis touchez Ouvrir la session de caisse. Une fois la session ouverte, consultez ses montants, utilisez Entrées/sorties avec les droits de paiement, ou touchez Clôturer la session de caisse pour préparer le comptage. Pour les encaissements carte et le Mini, ouvrez Rapports → Clôture de journée, même si le tiroir est fermé.
+Dans Plus → Rapports → Solde en caisse, saisissez le fonds initial puis touchez Ouvrir la session de caisse. Une fois la session ouverte, consultez ses montants, utilisez Entrées/sorties avec les droits de paiement, ou touchez Clôturer la session de caisse pour préparer le comptage. Pour une journée avec uniquement des cartes, touchez **Clôture de journée** dans **Solde en caisse** lorsque le tiroir est fermé.
 
 Sur le même POS autorisé avec un shift PIN actif, ouvrez Plus → Rapports → Solde en caisse. Vérifiez fonds initial, ventes et remboursements en espèces, entrées/sorties et montant attendu. La description facultative est reprise dans la note de clôture, sans enregistrement automatique. Avec payments.manage, ouvrez Entrées/sorties, saisissez un montant positif et un motif obligatoire, puis choisissez Encaisser des espèces ou Décaisser des espèces. Une sortie ne peut dépasser le solde attendu. Avec orders.manage, choisissez Clôturer la session de caisse, comptez physiquement les espèces, saisissez ce montant et confirmez ; l’écart est conservé. Fermer la modale sans confirmer n’enregistre rien. Mouvements de caisse liste uniquement la session chargée sur cet appareil, pas les anciennes sessions. Reprenez toute opération incertaine avec son identité existante avant une autre action. Ce rapport n’inclut pas les cartes : la clôture espèces ne lance pas le dépôt Verifone, et le dépôt Verifone ne clôture pas les espèces. N’utilisez pas un ajustement espèces pour masquer un remboursement carte.
 
@@ -78,7 +78,7 @@ Sur la version compatible, **Vérifier le paiement carte** reprend l’encaissem
 
 ## Clôturer et déposer un lot du terminal Verifone
 
-Sur l’iPad principal, ouvrez [Rapports → Clôture de journée](/fr/help/payments/end-of-day). Après le comptage, **Commencer la clôture** lance le premier envoi du Mini. Suivez le terminal affiché. Pour un Portable, gardez FoodyPOS ouvert avec une session active. Vérifiez tout envoi incertain dans **Détails de la clôture**. Après finalisation, imprimez les copies SHVA disponibles dans **Historique de caisse**. Sur une version antérieure, suivez le parcours de dépôt proposé par l’appareil.
+Sur l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse**. Touchez **Clôturer la session de caisse** ou **Reprendre la clôture** pour suivre les transmissions. Après le comptage, **Commencer la clôture** lance le premier envoi du Mini. Suivez le terminal affiché. Pour un Portable, gardez FoodyPOS ouvert avec une session active. Vérifiez tout envoi incertain dans **Détails de la clôture**. Après finalisation, imprimez les copies SHVA disponibles dans **Historique de caisse**. Sur une version antérieure, suivez le parcours de dépôt proposé par l’appareil.
 
 <span id="saved-qr-payment-scope" />
 
@@ -158,7 +158,7 @@ Sur iPad, Carte utilise le [terminal par défaut choisi dans les paramètres de 
 
 ## Utiliser le suivi de caisse commun
 
-Un opérateur autorisé gère la caisse dans **Solde en caisse** sur l’iPad principal. Si la clôture est en cours, touchez **Reprendre la clôture**. [Ouvrir et clôturer la caisse](/fr/help/payments/end-of-day#unified-cash-workspace).
+Un opérateur autorisé gère la caisse dans **Solde en caisse** sur l’iPad principal. Si la clôture est en cours, touchez **Reprendre la clôture**. [Ouvrir et clôturer la caisse](/fr/help/payments/end-of-day#unified-cash-workspace). Le comptage des espèces et le suivi des terminaux s’affichent dans **Solde en caisse**.
 
 <span id="transaction-history" />
 
