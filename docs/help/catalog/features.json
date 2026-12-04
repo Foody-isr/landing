@@ -153,9 +153,9 @@
           "he": "השלמת התחברות מוגנת"
         },
         "instructions": {
-          "en": "If the sign-in screen asks for a second factor, complete it before opening FoodyAdmin. Use the [code sent to your email](/en/help/account/security#email-verification) for your Shaam-enabled restaurant account, or follow the [authenticator instructions](/en/help/account/security#authenticator) when the app is requested. If you leave after saving a password from an invitation, sign in again with that password to finish. Allow cookies for the Foody portal and API. On a shared device, leave Keep me signed in unchecked and use Sign out when finished. FoodyAdmin signs you out after 30 minutes of inactivity or 24 hours from sign-in.",
-          "fr": "Si la connexion demande un second facteur, confirmez-le pour ouvrir FoodyAdmin. Utilisez [le code envoyé par e-mail](/fr/help/account/security#email-verification) pour votre compte restaurant habilité à Shaam. Suivez [la procédure de l’application d’authentification](/fr/help/account/security#authenticator) lorsque l’écran vous la demande. Si vous quittez après avoir enregistré le mot de passe d’une invitation, reconnectez-vous avec ce mot de passe pour terminer. Autorisez les cookies du portail et de l’API Foody. Sur un appareil partagé, décochez « Rester connecté » et utilisez « Se déconnecter » en fin de session. FoodyAdmin vous déconnecte après 30 minutes d’inactivité ou 24 heures depuis la connexion.",
-          "he": "אם מסך הכניסה מבקש גורם אימות נוסף, השלימו אותו כדי לפתוח את FoodyAdmin. לחשבון המסעדה עם גישה לשע״ם השתמשו [בקוד שנשלח בדוא״ל](/he/help/account/security#email-verification). אם המסך מבקש אפליקציית אימות, עקבו אחר [ההוראות לאפליקציה](/he/help/account/security#authenticator). אם יצאתם לאחר שמירת סיסמה מהזמנה, התחברו עם אותה סיסמה כדי להשלים את התהליך. אפשרו עוגיות של הפורטל ושל ממשק ה־API של Foody. במכשיר משותף השאירו את האפשרות להישאר מחוברים כבויה ובחרו בהתנתקות בסיום. FoodyAdmin מנתק את החשבון לאחר 30 דקות ללא פעולה או 24 שעות מהכניסה."
+          "en": "If the sign-in screen asks for a second factor, complete it before opening FoodyAdmin. Use the [code sent to your email](/en/help/account/security#email-verification) for your Shaam-enabled restaurant account, or follow the [authenticator instructions](/en/help/account/security#authenticator) when the app is requested. If you leave after saving a password from an invitation, sign in again with that password to finish. Allow cookies for the Foody portal and API. When you return using the same browser profile, FoodyAdmin automatically [resumes an eligible session](/en/help/account/security#admin-session). On a shared device, choose **Sign Out** when you finish.",
+          "fr": "Si la connexion demande un second facteur, confirmez-le pour ouvrir FoodyAdmin. Utilisez [le code envoyé par e-mail](/fr/help/account/security#email-verification) pour votre compte restaurant habilité à Shaam. Suivez [la procédure de l’application d’authentification](/fr/help/account/security#authenticator) lorsque l’écran vous la demande. Si vous quittez après avoir enregistré le mot de passe d’une invitation, reconnectez-vous avec ce mot de passe pour terminer. Autorisez les cookies du portail et de l’API Foody. Lorsque vous revenez avec le même profil de navigateur, FoodyAdmin [reprend automatiquement la session](/fr/help/account/security#admin-session) si le compte y est éligible. Sur un appareil partagé, choisissez **Déconnexion** quand vous avez terminé.",
+          "he": "אם מסך הכניסה מבקש גורם אימות נוסף, השלימו אותו כדי לפתוח את FoodyAdmin. לחשבון המסעדה עם גישה לשע״ם השתמשו [בקוד שנשלח בדוא״ל](/he/help/account/security#email-verification). אם המסך מבקש אפליקציית אימות, עקבו אחר [ההוראות לאפליקציה](/he/help/account/security#authenticator). אם יצאתם לאחר שמירת סיסמה מהזמנה, התחברו עם אותה סיסמה כדי להשלים את התהליך. אפשרו עוגיות של הפורטל ושל ממשק ה־API של Foody. כשתחזרו דרך אותו פרופיל דפדפן, FoodyAdmin [תחדש את החיבור באופן אוטומטי](/he/help/account/security#admin-session) אם החשבון מתאים לכך. במכשיר משותף בחרו **התנתקות** בסיום."
         }
       },
       {
@@ -188,7 +188,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": true,
-    "procedureUpdatedAt": "2026-12-01"
+    "procedureUpdatedAt": "2026-12-04"
   },
   {
     "id": "account-security",
@@ -211,6 +211,7 @@
         "src/components/MFA*.tsx",
         "src/lib/mfa*.ts",
         "src/lib/use-idle-timeout.ts",
+        "src/lib/auth-context.tsx",
         "src/components/AdminSessionTimeout.tsx",
         "src/lib/portal-session.ts",
         "src/app/layout.tsx",
@@ -240,7 +241,8 @@
         "internal/common/support_session.go",
         "migrations/366_platform_support_sessions.sql",
         "internal/auth/support_portal.go",
-        "internal/websocket/hub.go"
+        "internal/websocket/hub.go",
+        "migrations/373_persistent_admin_sessions.sql"
       ],
       "foodypos": [
         "lib/features/auth/presentation/mfa_dialog.dart",
@@ -331,14 +333,14 @@
       {
         "id": "admin-session",
         "title": {
-          "en": "Stay signed in during a shift",
-          "fr": "Rester connecté pendant un service",
-          "he": "שמירה על החיבור במהלך משמרת"
+          "en": "Return to FoodyAdmin on the same browser",
+          "fr": "Revenir dans FoodyAdmin depuis le même navigateur",
+          "he": "חזרה ל־FoodyAdmin באותו דפדפן"
         },
         "instructions": {
-          "en": "A FoodyAdmin session lasts up to 24 hours from sign-in. Using the mouse, keyboard or touchscreen keeps the current session active within that limit. After 30 minutes without interaction or when the 24-hour limit is reached, FoodyAdmin returns you to the sign-in page, including after the device wakes from sleep. Sign in again and verify your second factor if your account uses it. Protected FoodyPOS and Foody Backoffice sessions last up to 12 hours.",
-          "fr": "Une session FoodyAdmin dure au maximum 24 heures à partir de la connexion. Les interactions à la souris, au clavier ou sur l’écran tactile maintiennent la session active dans cette limite. Après 30 minutes sans interaction ou à l’échéance des 24 heures, FoodyAdmin revient à l’écran de connexion, y compris à la sortie de veille. Reconnectez-vous et confirmez le second facteur si votre compte en utilise un. Les sessions protégées de FoodyPOS et de Foody Backoffice durent au maximum 12 heures.",
-          "he": "משך החיבור ב־FoodyAdmin הוא עד 24 שעות מרגע הכניסה. שימוש בעכבר, במקלדת או במסך המגע משאיר את החיבור פעיל במסגרת מגבלת זמן זו. לאחר 30 דקות ללא פעולה או בתום 24 שעות, FoodyAdmin מחזירה אתכם למסך הכניסה, גם לאחר חזרה ממצב שינה. התחברו מחדש והשלימו את האימות הנוסף אם הוא מוגדר בחשבון. משך החיבור המאומת ב־FoodyPOS וב־Foody Backoffice הוא עד 12 שעות."
+          "en": "After signing in to a compatible version of FoodyAdmin with a restaurant account that uses a password or passkey alone, reopen the portal with the same browser profile. Your workspace opens automatically for up to 30 days from sign-in, even if you closed the browser or were away for several days. Sign out on shared devices. Signing out ends that browser session. Resetting your password ends earlier sessions. If the sign-in form appears, sign in again.\n\nFoodyAdmin sessions verified with a second factor, including Shaam and Foody platform accounts, expire after 30 minutes of inactivity or 24 hours from sign-in. Sign in again and verify your second factor. Protected FoodyPOS and Foody Backoffice sessions last up to 12 hours.",
+          "fr": "Après une connexion par mot de passe ou clé d’accès seule sur une version compatible de FoodyAdmin, rouvrez le portail avec le même profil de navigateur. L’espace de votre compte restaurant s’ouvre automatiquement pendant 30 jours à partir de la connexion, même après avoir fermé le navigateur ou après plusieurs jours d’absence. Sur un appareil partagé, choisissez Déconnexion pour fermer la session de ce navigateur. Réinitialiser votre mot de passe met fin aux sessions précédentes. Si le formulaire de connexion s’affiche, reconnectez-vous.\n\nLes sessions FoodyAdmin vérifiées par un second facteur, notamment celles des comptes habilités à Shaam et des comptes de l’équipe Foody, expirent après 30 minutes d’inactivité ou 24 heures depuis la connexion. Reconnectez-vous et confirmez le second facteur. Les sessions protégées de FoodyPOS et de Foody Backoffice durent au maximum 12 heures.",
+          "he": "לאחר כניסה לגרסה תואמת של FoodyAdmin בחשבון מסעדה באמצעות סיסמה או מפתח גישה בלבד, פתחו שוב את הפורטל מאותו פרופיל דפדפן. סביבת העבודה תיפתח אוטומטית עד 30 יום ממועד הכניסה, גם אם סגרתם את הדפדפן או נעדרתם כמה ימים. במכשיר משותף בחרו התנתקות כדי לסיים את החיבור בדפדפן זה. איפוס הסיסמה מסיים חיבורים קודמים. אם מוצג טופס הכניסה, התחברו שוב.\n\nחיבורים ל־FoodyAdmin שאומתו בגורם שני, כולל חשבונות עם גישה לשע״ם וחשבונות של צוות Foody, מסתיימים לאחר 30 דקות ללא פעילות או 24 שעות ממועד הכניסה. התחברו שוב והשלימו את האימות הנוסף. משך החיבור המאומת ב־FoodyPOS וב־Foody Backoffice הוא עד 12 שעות."
         }
       },
       {
@@ -363,7 +365,7 @@
       "fr": "Si la vérification de l’appareil échoue, conservez la clé existante et utilisez une autre méthode configurée.",
       "he": "אם אימות המכשיר נכשל, שמרו את המפתח הקיים והשתמשו בדרך התחברות אחרת שהוגדרה."
     },
-    "procedureUpdatedAt": "2026-12-01"
+    "procedureUpdatedAt": "2026-12-04"
   },
   {
     "id": "staff-invitations",
