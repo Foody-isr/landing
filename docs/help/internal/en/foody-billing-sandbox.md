@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-05'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -45,7 +45,7 @@ The hosted checkout uses the Foody CST merchant for subscription tests. In produ
 
 ## Verify the first recurring sale
 
-For a renewable subscription, find the ILS 0.01 `SIGNUP` and its recurring mandate in Verifone Central. In **Billing → Subscription**, check the amount including VAT and the date under **Test mandate confirmed**. Foody sends the first monthly `CHARGE` one calendar month after confirmation. With annual renewal, Foody submits the prepaid annual charge after confirmation and renews every 12 months. The first sale for the full price uses the mandate reference followed by `-P1`. Verify the captured amount before checking the paid period or invoice. The owner can cancel the test mandate while the first charge is scheduled. An older verification link can still show **Test card verified** with a separate owner confirmation.
+For a renewable subscription, find the ILS 0.01 `SIGNUP` and its recurring mandate in Verifone Central. In **Billing → Subscription**, check the amount including VAT and the date under **Test mandate confirmed**. For a new monthly subscription whose summary specifies a first charge on confirmation, Foody submits the first `CHARGE` on that day. Subsequent charges are monthly. For an existing mandate, follow the date shown under **Subscription**. With annual renewal, Foody submits the prepaid annual charge after confirmation and renews every 12 months. The first sale for the full price uses the mandate reference followed by `-P1`. Verify the captured amount before checking the paid period or invoice. The owner can cancel the test mandate while the first charge is scheduled. An older verification link can still show **Test card verified** with a separate owner confirmation.
 
 The monthly due date follows the original day in Israel local time. If the next month is shorter, the date falls on its last day. If the sale is still pending verification, look up its `-P1` reference in Verifone Central first.
 

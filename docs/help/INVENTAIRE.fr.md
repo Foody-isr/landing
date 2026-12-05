@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-12-04.
+Révision du relevé : 2026-12-05.
 
-122 fiches de fonctionnalités, 1179 procédures/sous-fonctionnalités, dont 109 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2874 fichiers applicatifs et 2479 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+122 fiches de fonctionnalités, 1180 procédures/sous-fonctionnalités, dont 109 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2881 fichiers applicatifs et 2480 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 872 | 872 | ca6a8265351b ; versioned |
+| foodyadmin | 872 | 872 | c2ea96ecb394 ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 938 | 1122 | a470a58fe94a ; versioned |
+| foodyserver | 942 | 1123 | 352640e50fbc ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
-| foodypos | 451 | 192 | 466500114e22 ; versioned |
-| foodylanding | 158 | 31 | d2696f7056d5 ; versioned |
+| foodypos | 454 | 192 | 466500114e22 ; versioned |
+| foodylanding | 158 | 31 | 07f2cb77acf0 ; versioned |
 
 ## getting-started
 
@@ -993,6 +993,7 @@ Identifiant : `pos-end-of-day`. Public : public. Disponibilité : local-release-
 - [Réimprimer un rapport de transmission SHVA](../../src/content/help/fr/payments/end-of-day.mdx#reprint-consolidated-shva)
 - [Vérifier le jour du restaurant en caisse](../../src/content/help/fr/payments/end-of-day.mdx#restaurant-local-pos-operations)
 - [Servir sur le terminal avec la caisse du comptoir](../../src/content/help/fr/payments/end-of-day.mdx#counter-drawer-handheld-service)
+- [Clôturer le Mini puis le Portable à un autre moment](../../src/content/help/fr/payments/end-of-day.mdx#independent-terminal-and-cash-closing)
 
 ### [Consulter les transactions](../../src/content/help/fr/payments/transactions.mdx)
 
