@@ -66,6 +66,10 @@ Appliquer la migration 372 et vérifier le nouveau parcours en développement av
 
 Publier les procédures FR, HE et EN avec les versions compatibles de l’API et d’Admin. Épingler le commit Landing immuable dans leurs contrats et intégrer le même corpus public dans l’API.
 
+### Première échéance le jour de la souscription (5 décembre 2026)
+
+Appliquer la migration 376 et vérifier que le récapitulatif de Foody Admin affiche la première échéance le jour de la validation du mandat mensuel. Accepter la date dans le formulaire et vérifier en CST le `SIGNUP` de 0,01 ₪ puis un seul `CHARGE` au montant TTC ce jour-là. Contrôler la date du renouvellement suivant, y compris pour un mandat validé le dernier jour du mois. Pour un mandat déjà accepté, contrôler la date affichée dans Abonnement. Vérifier séparément la réception de la facture Invoice4U et le téléchargement de son PDF après confirmation de l’encaissement.
+
 ## Factures d’abonnement via Verifone CST (20 novembre 2026)
 
 Les guides Facturation et Foody billing (sandbox) accompagnent la migration 339 et le suivi des originaux dans Foody Admin. En développement, sélectionner le restaurant pilote et sa boîte de test. Vérifier séparément l’enregistrement de la carte, le premier débit, le renouvellement et le paiement annuel sans renouvellement. Un seul émetteur traite chaque vente. Contrôler le numéro de la facture-reçu, la TVA, le montant, le PDF et sa réception avant de déclarer l’émission validée chez le prestataire.

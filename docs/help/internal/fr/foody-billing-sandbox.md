@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-05'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -45,7 +45,7 @@ Le paiement hébergé utilise le marchand CST de Foody pour les tests d’abonne
 
 ## Vérifier le premier paiement récurrent
 
-Pour un abonnement renouvelable, retrouvez dans Verifone Central le `SIGNUP` à 0,01 ₪ et son mandat récurrent. Dans **Facturation → Abonnement**, vérifiez le montant TTC et la date sous **Mandat de test validé**. Foody envoie la première `CHARGE` mensuelle un mois calendaire après la validation. Pour l’annuel renouvelable, Foody soumet le paiement de l’année d’avance après la validation, puis renouvelle tous les douze mois. La première vente au montant TTC utilise la référence du mandat suivie de `-P1`. Vérifiez le montant encaissé avant de contrôler la période payée ou la facture. Avant ce débit, le propriétaire peut annuler le mandat. Pour un ancien lien de vérification, **Carte de test vérifiée** peut encore proposer le règlement séparé à confirmer.
+Pour un abonnement renouvelable, retrouvez dans Verifone Central le `SIGNUP` à 0,01 ₪ et son mandat récurrent. Dans **Facturation → Abonnement**, vérifiez le montant TTC et la date sous **Mandat de test validé**. Une nouvelle souscription mensuelle dont le récapitulatif indique la première échéance à la validation déclenche la première `CHARGE` ce jour-là. Les échéances suivantes sont mensuelles. Pour un mandat en cours, vérifiez la date prévue dans **Abonnement**. Pour l’annuel renouvelable, Foody soumet le paiement de l’année d’avance après la validation, puis renouvelle tous les douze mois. La première vente au montant TTC utilise la référence du mandat suivie de `-P1`. Vérifiez le montant encaissé avant de contrôler la période payée ou la facture. Avant ce débit, le propriétaire peut annuler le mandat. Pour un ancien lien de vérification, **Carte de test vérifiée** peut encore proposer le règlement séparé à confirmer.
 
 L’échéance mensuelle suit le jour d’origine en heure d’Israël. Si le mois suivant est plus court, elle tombe le dernier jour de ce mois. Si la vente est toujours en cours de vérification, recherchez d’abord sa référence `-P1` dans Verifone Central.
 
