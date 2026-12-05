@@ -7,7 +7,7 @@ apps: both
 tags:
   - payments
   - pos-payments
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-04'
 featureId: pos-payments
 audience: public
 releaseStatus: available
@@ -40,7 +40,7 @@ For online by-weight orders, open Settings → Payments & VAT with settings.edit
 
 On an enrolled POS with an active PIN shift, first open More → Reports → Cash drawer balance and enter the physical opening float. Then choose cash on the intended order or financial bill, enter the amount received and check the change before confirming. Only record money actually received. A pending cash collection must be retried with its existing identity, not recreated as another sale. Split bills keep their own receipt and paid status. A Pending payment state can simply mean payment is expected before any attempt; it does not prove an operation is in progress. Existing payment actions retain their conditions and permissions. A card authorization or an actual operation with an uncertain result must instead be resolved through its existing flow, without creating a replacement collection. Unknown kitchen progress does not authorize payment.
 
-In FoodyPOS 1.1.6 or later, on an empty check, selecting the first item lets you enter the opening float. Count the cash already in the drawer before confirming the amount.
+In FoodyPOS 1.1.6 or later, on an empty check, selecting the first item lets you enter the opening float. Count the cash already in the drawer before confirming the amount. To enter 12.00 on the FoodyPOS keypad, tap 1, 2 and 00. The check mark finishes entry. Review the change and confirm the cash payment.
 
 <span id="cash-report-unconfirmed" />
 
@@ -56,11 +56,11 @@ On the main iPad, if the drawer is closed and you have permission to open it, se
 
 The Portable checks the main iPad’s session on the first item. [Use the shared drawer](/en/help/payments/end-of-day#counter-drawer-handheld-service).
 
-In More → Reports → Cash drawer balance, enter the starting cash and tap Open cash drawer session. With a session open, review its balances, use Paid in/out with payment permissions, or choose Close drawer session to prepare the count. For a card-only day, choose **End of day** within **Cash drawer balance** once the drawer is closed.
+In More → Reports → Cash drawer balance, enter the starting cash and tap Open cash drawer session. With a session open, review its balances, use Paid in/out with payment permissions, or choose Close drawer session to prepare the count. For a card-only day, choose **Close payment terminals** within **Cash drawer balance** once the drawer is closed.
 
 On the same enrolled POS with an active PIN shift, open More → Reports → Cash drawer balance. Review the opening float, cash sales and refunds, paid in/out and expected cash. The optional description is copied to the closing note, without automatic saving. With payments.manage, open Paid in/out, enter a positive amount and mandatory reason, then choose Pay in cash or Pay out cash. A payout cannot exceed the expected balance. With orders.manage, choose Close cash session, count physical cash, enter that amount and confirm; any discrepancy is preserved. Dismissing the modal without confirming records nothing. Cash movements lists only the session loaded on this device, not past sessions. Resume any uncertain operation using its existing identity before another action. Cards are excluded: closing cash does not start a Verifone deposit, and a Verifone deposit does not close cash. Never use a cash adjustment to disguise a card refund.
 
-To bring together the end-of-day steps, use [the combined closing flow](/en/help/payments/end-of-day).
+To bring together the end-of-day steps, use [the combined closing flow](/en/help/payments/end-of-day). In Cash drawer balance, tap the opening float, counted cash or cash movement amount field to show the keypad. Backspace removes the last digit. The check mark finishes entry. Use the form’s action button to record the operation.
 
 <span id="card" />
 
@@ -78,7 +78,7 @@ On the compatible version, **Review the card payment** recovers the original att
 
 ## Close and deposit a Verifone terminal batch
 
-On the main iPad, open **More → Reports → Cash drawer balance**. Choose **Close cash drawer session** or **Resume closing** to follow the terminal transmissions. **Start end of day** sends the first Mini transmission after counting. Follow the terminal shown and keep FoodyPOS open and signed in when a Portable is shown. If a result needs review, verify the original transmission in **Closing details**. Once the Z is finalized, print available SHVA copies from **Drawer history**. On older software, follow the original terminal deposit flow.
+From the main iPad, open **More → Reports → Cash balance** and tap **Close** or **Resume closing**. Choose the drawer or the payment terminals. Keep FoodyPOS open on the Portables included in a terminal close. Find the archived result in **Cash history**. [Follow the closing steps](/en/help/payments/end-of-day#end-of-day-run). On an earlier version, follow the deposit flow available on the device.
 
 <span id="saved-qr-payment-scope" />
 
@@ -192,7 +192,7 @@ After a recorded Verifone card sale, the automatic sales receipt includes the cu
 
 ## Offer installment payments
 
-Foody sets the minimum and maximum sale amounts in ILS for each terminal in Backoffice, according to the acquirer’s terms. Ask Foody to enable or update the offer there. Previously saved iPad limits require configuration in Backoffice. In **Terminal identifiers**, you can read the current limits. At checkout, a sale within the range can be paid in one payment or installments. If Foody has set a maximum count, the cashier can enter a plan and an optional first payment. Otherwise the customer chooses the installments on the terminal. Foody records the full approved sale amount.
+Foody sets the minimum and maximum sale amounts in ILS for each terminal in Backoffice, according to the acquirer’s terms. Ask Foody to enable or update the offer there. Previously saved iPad limits require configuration in Backoffice. In **Terminal identifiers**, you can read the current limits. At checkout, a sale within the range can be paid in one payment or installments. If Foody has set a maximum count, the cashier can enter a plan and an optional first payment. Otherwise the customer chooses the installments on the terminal. Foody records the full approved sale amount. To edit the first payment amount in FoodyPOS, tap its field and finish with the keypad check mark.
 
 <span id="restaurant-local-pos-operations" />
 

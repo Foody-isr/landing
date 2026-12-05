@@ -7,7 +7,7 @@ apps: both
 tags:
   - payments
   - pos-payments
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-04'
 featureId: pos-payments
 audience: public
 releaseStatus: available
@@ -40,7 +40,7 @@ Pour les commandes en ligne au poids, ouvrez Réglages → Paiements & TVA avec 
 
 Sur un POS autorisé avec un shift PIN actif, ouvrez d’abord Plus → Rapports → Solde en caisse et saisissez le fonds initial réellement présent. Choisissez ensuite Espèces sur la bonne commande ou addition financière, saisissez le montant reçu et vérifiez la monnaie avant de confirmer. N’enregistrez que l’argent réellement reçu. Une collecte en attente doit être reprise avec son identité existante, pas recréée comme une nouvelle vente. Les additions partagées conservent chacune reçu et statut de paiement. Le statut de paiement En attente peut simplement indiquer un paiement attendu avant tout essai ; il ne prouve pas qu’une opération est déjà en cours. Les actions de paiement existantes restent soumises à leurs conditions et permissions. En revanche, une autorisation bancaire ou le résultat incertain d’une véritable opération doit être résolu par son parcours existant, sans recréer de collecte. Une progression cuisine inconnue n’est pas une autorisation d’encaisser.
 
-À partir de FoodyPOS 1.1.6, pour une addition vide, la sélection du premier article permet déjà de saisir le fonds. Comptez les espèces présentes dans le tiroir avant de valider ce montant.
+À partir de FoodyPOS 1.1.6, pour une addition vide, la sélection du premier article permet déjà de saisir le fonds. Comptez les espèces présentes dans le tiroir avant de valider ce montant. Sur le pavé FoodyPOS, saisissez 12,00 en touchant 1, 2 puis 00. La coche termine la saisie. Vérifiez la monnaie et touchez la confirmation de l’encaissement.
 
 <span id="cash-report-unconfirmed" />
 
@@ -56,11 +56,11 @@ Sur l’iPad principal, si la caisse est fermée et que vous avez le droit de l�
 
 Le Portable vérifie la session de l’iPad principal au premier article. [Utiliser la caisse commune](/fr/help/payments/end-of-day#counter-drawer-handheld-service).
 
-Dans Plus → Rapports → Solde en caisse, saisissez le fonds initial puis touchez Ouvrir la session de caisse. Une fois la session ouverte, consultez ses montants, utilisez Entrées/sorties avec les droits de paiement, ou touchez Clôturer la session de caisse pour préparer le comptage. Pour une journée avec uniquement des cartes, touchez **Clôture de journée** dans **Solde en caisse** lorsque le tiroir est fermé.
+Dans Plus → Rapports → Solde en caisse, saisissez le fonds initial puis touchez Ouvrir la session de caisse. Une fois la session ouverte, consultez ses montants, utilisez Entrées/sorties avec les droits de paiement, ou touchez Clôturer la session de caisse pour préparer le comptage. Pour une journée avec uniquement des cartes, touchez **Clôturer les terminaux** dans **Solde en caisse** lorsque le tiroir est fermé.
 
 Sur le même POS autorisé avec un shift PIN actif, ouvrez Plus → Rapports → Solde en caisse. Vérifiez fonds initial, ventes et remboursements en espèces, entrées/sorties et montant attendu. La description facultative est reprise dans la note de clôture, sans enregistrement automatique. Avec payments.manage, ouvrez Entrées/sorties, saisissez un montant positif et un motif obligatoire, puis choisissez Encaisser des espèces ou Décaisser des espèces. Une sortie ne peut dépasser le solde attendu. Avec orders.manage, choisissez Clôturer la session de caisse, comptez physiquement les espèces, saisissez ce montant et confirmez ; l’écart est conservé. Fermer la modale sans confirmer n’enregistre rien. Mouvements de caisse liste uniquement la session chargée sur cet appareil, pas les anciennes sessions. Reprenez toute opération incertaine avec son identité existante avant une autre action. Ce rapport n’inclut pas les cartes : la clôture espèces ne lance pas le dépôt Verifone, et le dépôt Verifone ne clôture pas les espèces. N’utilisez pas un ajustement espèces pour masquer un remboursement carte.
 
-Pour réunir les étapes de fin de journée, utilisez [la clôture commune](/fr/help/payments/end-of-day).
+Pour réunir les étapes de fin de journée, utilisez [la clôture commune](/fr/help/payments/end-of-day). Dans Solde en caisse, touchez le champ du fonds initial, des espèces comptées ou du montant d’une entrée ou sortie pour afficher le pavé. La touche d’effacement retire le dernier chiffre. La coche termine la saisie. Utilisez le bouton du formulaire pour enregistrer l’opération.
 
 <span id="card" />
 
@@ -78,7 +78,7 @@ Sur la version compatible, **Vérifier le paiement carte** reprend l’encaissem
 
 ## Clôturer et déposer un lot du terminal Verifone
 
-Sur l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse**. Touchez **Clôturer la session de caisse** ou **Reprendre la clôture** pour suivre les transmissions. Après le comptage, **Commencer la clôture** lance le premier envoi du Mini. Suivez le terminal affiché. Pour un Portable, gardez FoodyPOS ouvert avec une session active. Vérifiez tout envoi incertain dans **Détails de la clôture**. Après finalisation, imprimez les copies SHVA disponibles dans **Historique de caisse**. Sur une version antérieure, suivez le parcours de dépôt proposé par l’appareil.
+Depuis l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse** et touchez **Clôturer** ou **Reprendre la clôture**. Choisissez la caisse espèces ou les terminaux. Gardez FoodyPOS ouvert sur les Portables concernés. Consultez le rapport archivé dans **Historique de caisse**. [Suivre les étapes de la clôture](/fr/help/payments/end-of-day#end-of-day-run). Sur une version antérieure, suivez le parcours de dépôt disponible sur l’appareil.
 
 <span id="saved-qr-payment-scope" />
 
@@ -192,7 +192,7 @@ Après une vente par carte Verifone, le ticket automatique contient la copie cli
 
 ## Proposer le paiement en plusieurs fois
 
-Foody règle dans le Backoffice les montants minimal et maximal en ILS de chaque terminal selon les conditions de l’acquéreur. Demandez à Foody d’y activer ou d’ajuster l’offre. Les anciens seuils saisis sur iPad doivent y être renseignés. Vous pouvez consulter les limites dans **Identifiants du terminal**. Pour une vente dans cette plage, la caisse propose de payer comptant ou en plusieurs fois. Si Foody a fixé un nombre maximal d’échéances, le caissier peut saisir le plan et un premier montant facultatif. Sinon, le client choisit les échéances sur le terminal. Foody enregistre le montant total approuvé.
+Foody règle dans le Backoffice les montants minimal et maximal en ILS de chaque terminal selon les conditions de l’acquéreur. Demandez à Foody d’y activer ou d’ajuster l’offre. Les anciens seuils saisis sur iPad doivent y être renseignés. Vous pouvez consulter les limites dans **Identifiants du terminal**. Pour une vente dans cette plage, la caisse propose de payer comptant ou en plusieurs fois. Si Foody a fixé un nombre maximal d’échéances, le caissier peut saisir le plan et un premier montant facultatif. Sinon, le client choisit les échéances sur le terminal. Foody enregistre le montant total approuvé. Pour modifier le premier montant dans FoodyPOS, touchez son champ et terminez la saisie avec la coche du pavé.
 
 <span id="restaurant-local-pos-operations" />
 

@@ -17,11 +17,13 @@
           "src/components/RestaurantRedirect.tsx",
           "src/components/brand/AccessShell.tsx",
           "src/lib/portal-session.ts",
-          "src/lib/use-fiscal-mfa-only.ts"
+          "src/lib/use-fiscal-mfa-only.ts",
+          "src/lib/i18n.tsx"
         ],
         "foodyserver": [
           "internal/auth/**",
-          "internal/email/invitation.go"
+          "internal/email/invitation.go",
+          "migrations/374_pos_four_digit_pin_proof.sql"
         ],
         "foodypos": [
           "lib/features/auth/**",
@@ -30,7 +32,8 @@
           "ios/Runner/Assets.xcassets/LaunchBackground.colorset/Contents.json",
           "ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json",
           "lib/core/routing/app_router.dart",
-          "lib/shared/widgets/foody_spinner.dart"
+          "lib/shared/widgets/foody_spinner.dart",
+          "lib/core/l10n/app_*.arb"
         ]
       }
     },
@@ -143,7 +146,8 @@
         ],
         "foodyserver": [
           "internal/common/shift_models.go",
-          "internal/shifts/**"
+          "internal/shifts/**",
+          "migrations/374_pos_four_digit_pin_proof.sql"
         ],
         "foodypos": [
           "lib/features/auth/presentation/*service*",
@@ -154,7 +158,8 @@
           "lib/services/network/api_service.dart",
           "lib/features/more/presentation/cash_drawer_page.dart",
           "lib/features/auth/data/auth_repository.dart",
-          "lib/features/auth/providers/auth_state_notifier.dart"
+          "lib/features/auth/providers/auth_state_notifier.dart",
+          "lib/features/auth/domain/pos_pin.dart"
         ]
       }
     },
@@ -1552,7 +1557,8 @@
           "internal/common/full_service.go",
           "internal/common/pos_fulfillment.go",
           "internal/restaurants/full_service_merge.go",
-          "internal/restaurants/pos_settings.go"
+          "internal/restaurants/pos_settings.go",
+          "internal/restaurants/handler.go"
         ]
       }
     },
@@ -2844,7 +2850,8 @@
           "cmd/server/end_of_day_schema.go",
           "cmd/server/boot_models.go",
           "internal/common/terminal_fleet_maintenance.go",
-          "migrations/353_end_of_day_terminal_resets.sql"
+          "migrations/353_end_of_day_terminal_resets.sql",
+          "migrations/375_independent_end_of_day_scopes.sql"
         ]
       }
     },

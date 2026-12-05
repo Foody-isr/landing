@@ -5,7 +5,7 @@ apps: both
 tags:
   - settings
   - pos-behavior
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-04'
 featureId: pos-behavior
 audience: public
 releaseStatus: available
@@ -28,7 +28,7 @@ With compatible API and POS versions, compare the restaurant and assigned mode s
 
 ## Retry a failed settings refresh safely
 
-If the POS shows the settings refresh warning, check the connection and use Retry in the banner, or Refresh in Checkout. The last confirmed settings remain in use; the warning does not mean that courses or open checks were intentionally disabled. Retry is unavailable while a sale action is in progress. Let the current action finish, then verify the assigned mode and recheck its values before continuing. Reading settings does not resend food, collect payment or change terminal deposits. If saving a setting was rejected because another editor changed it, refresh before reapplying only your intended edit; repeating the old complete snapshot can never be a recovery procedure.
+FoodyPOS automatically loads service and checkout settings for authorized staff on iPad and Victa. If the warning appears, let the current sale action finish and tap **Retry** in the banner. The POS keeps using its last confirmed settings when available. If the message returns, check the connection and ask a manager to verify the restaurant and the assigned mode under **More → Settings → Checkout**. A manager with access to that screen can also tap **Refresh**. If another manager saved a change while you were editing, refresh and reapply only the change you intended.
 
 <span id="courses" />
 
@@ -104,7 +104,7 @@ Starting with FoodyPOS 1.1.6, the bottom bar defaults to Floor plan, Menu, Overv
 
 ## Find terminal deposit in the end-of-day flow
 
-On the main iPad, open **More → Reports → Cash drawer balance**. Choose **Close cash drawer session** or **Resume closing** to follow the terminal transmissions. After counting the drawer, **Start end of day** starts transmissions for terminals paired with the iPad. Keep FoodyPOS open and signed in on the Portables. Once all transmissions are confirmed, finalize the Z report. **Drawer history** lists the report and available SHVA copies. The owner can also [set or replace the main iPad from device settings](/en/help/payments/end-of-day#designate-main-register).
+From the main iPad, open **More → Reports → Cash balance** and tap **Close** or **Resume closing**. Choose the drawer or the payment terminals. Keep FoodyPOS open on the Portables included in a terminal close. Find the archived result in **Cash history**. [Follow the closing steps](/en/help/payments/end-of-day#end-of-day-run). The owner can [select or replace the main iPad in Hardware](/en/help/payments/end-of-day#designate-main-register).
 
 <span id="victa-mini-hardware" />
 
