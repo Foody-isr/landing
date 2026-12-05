@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-end-of-day
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-04'
 featureId: pos-end-of-day
 audience: public
 releaseStatus: local-release-unverified
@@ -21,21 +21,19 @@ Sur l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse**. Touche
 
 ## Vérifier ce que couvre la clôture
 
-Sur la caisse principale, le Z inclut le tiroir du comptoir et les terminaux inclus dans la clôture du restaurant. Il conserve séparément le comptage des espèces, les paiements enregistrés par Foody et les confirmations SHVA. Selon les équipements utilisés, la clôture peut porter sur les espèces seules, les cartes seules ou les deux. Une caisse ouverte sur l’iPad doit être incluse. Les paiements web, GBX, le pointage et la libération des tables suivent leurs parcours habituels. Avec une ancienne version, ou avant de définir une caisse principale, la clôture porte sur la caisse et les terminaux de l’appareil utilisé.
-
-Une seule clôture Foody suit le Deposit et la copie SHVA de chaque lot indépendant. Le Z rassemble ces résultats. Un rapport SHVA commun nécessite un lot partagé configuré par le prestataire de paiement.
+Sur l’iPad principal, la clôture des espèces couvre le tiroir compté. Une clôture de terminal couvre les terminaux sélectionnés. Chaque clôture de terminal confirmée a son rapport Z dans l’historique. Les lots bancaires indépendants peuvent être clôturés à des moments différents. Les terminaux qui partagent un lot bancaire se clôturent ensemble. Sur les versions antérieures, le tiroir et les terminaux du restaurant peuvent être réunis dans une seule clôture.
 
 <span id="end-of-day-run" />
 
 ## Compter, transmettre et archiver
 
-Sur l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse** et touchez **Clôturer la session de caisse**. Utilisez un compte qui gère les commandes et les paiements.
+Sur l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse** et touchez **Clôturer**. Avec les droits nécessaires, choisissez **Caisse espèces**, un terminal ou **Tous les terminaux**. Si la caisse est fermée, touchez **Clôturer les terminaux** pour accéder au choix des terminaux.
 
-1. Saisissez les espèces comptées. Touchez le nombre de terminaux pour vérifier les appareils inclus.
-2. Touchez **Commencer la clôture**. Les paiements carte sont suspendus et le premier envoi démarre sur le Mini associé s’il est inclus. Suivez le terminal affiché dans Solde en caisse. Laissez FoodyPOS ouvert avec une session active sur chaque Portable.
-3. Une fois les étapes terminées, touchez **Finaliser et générer le rapport Z**. Consultez le rapport dans **Historique de caisse** ou touchez **Revenir au solde** pour ouvrir la session suivante.
+Pour clôturer les espèces, saisissez le montant compté et touchez **Clôturer la session de caisse**. Pour un terminal, confirmez le terminal sélectionné. Gardez FoodyPOS ouvert sur les Portables concernés et suivez le terminal affiché sur l’iPad. Le rapport Z apparaît dans **Historique de caisse** après confirmation des transmissions sélectionnées. Pour le comptage, touchez le champ des espèces pour ouvrir le pavé. La coche termine la saisie avant la confirmation de la clôture.
 
-Avant de commencer, **Annuler** ramène au solde. Pour poursuivre une clôture déjà engagée, choisissez **Reprendre la clôture**. Si le premier envoi est toujours en attente, utilisez **Transmettre la fin de journée** lorsqu’il est proposé. Ouvrez **Détails de la clôture** pour vérifier le résultat d’origine.
+**Reprendre la clôture** ouvre une clôture en cours. Si le Portable attend encore son envoi, touchez **Relancer End of Day**. Si l’envoi a déjà commencé, **Vérifier la transmission** relit la demande d’origine.
+
+Lorsque la caisse espèces est clôturée, touchez **Revenir au solde** pour préparer la session suivante.
 
 <span id="end-of-day-recovery" />
 
@@ -73,7 +71,7 @@ Dans FoodyPOS 1.1.6, si Vérifier la passerelle Ashrait indique que le numéro S
 
 ## Relancer End of Day sur un Mini CST activé
 
-Sur l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse**. Touchez **Clôturer la session de caisse** ou **Reprendre la clôture** pour suivre les transmissions. Pour un Mini de test activé avec une clôture en cours, ouvrez **Détails de la clôture**. Si un nouvel envoi est autorisé, confirmez une fois **Relancer End of Day sur le Mini CST**. **Voir les essais** affiche les résultats disponibles. Avant de lancer la clôture, dépliez les encaissements carte et touchez **Préparer la clôture du Mini CST** pour revenir au comptage. Ces actions nécessitent les droits de gestion des paiements et des réglages.
+Sur l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse**. Touchez **Clôturer**, puis choisissez le Mini, ou **Reprendre la clôture** pour suivre les transmissions. Pour un Mini de test activé avec une clôture en cours, ouvrez **Détails de la clôture**. Si un nouvel envoi est autorisé, confirmez une fois **Relancer End of Day sur le Mini CST**. **Voir les essais** affiche les résultats disponibles. Ces actions nécessitent les droits de gestion des paiements et des réglages.
 
 Si le Mini se reconnecte, attendez la fin de la reconnexion. Ouvrez sa fiche dans Matériel et testez sa connexion avant de reprendre la clôture. Retrouvez la marche à suivre pour chaque message dans les [vérifications du Victa Mini](/fr/help/payments/victa-mini#connection).
 
@@ -103,25 +101,25 @@ Pour associer un appareil à son numéro SHVA lors d’une nouvelle clôture, Fo
 
 ## Comprendre le blocage des cartes et la période
 
-La période s’arrête au début de la clôture. Après un premier Z consolidé, la période suivante reprend à cette limite. Lors du passage à la caisse principale, les encaissements déjà archivés dans des Z locaux sont écartés du relevé en cours. La finalisation rétablit les paiements carte. Le responsable peut aussi reprendre les encaissements sur les terminaux disponibles pendant la vérification d’un lot. Transmission en attente désigne une opération à effectuer. Transmission à vérifier désigne une opération dont l’issue doit être confirmée avant toute répétition.
+Pour un terminal, la période s’arrête au lancement de la clôture. Chaque terminal sélectionné reprend sa propre période archivée. Foody inclut chaque encaissement enregistré une fois dans les rapports de clôture. Le rapport espèces couvre la session du tiroir. Pendant la clôture d’un terminal, les lots distincts en dehors du choix peuvent continuer les encaissements carte. Une transmission en attente peut être lancée. Une transmission à vérifier a un résultat à confirmer.
 
 <span id="end-of-day-recorded-cards-and-history" />
 
 ## Consulter les cartes enregistrées et les rapports précédents
 
-Dans **Solde en caisse** sur l’iPad principal, ouvrez **Encaissements carte du restaurant** pendant la préparation de la clôture. Pendant la clôture, **Détails de la clôture** donne accès à la période, au nombre d’opérations et aux montants enregistrés par terminal et devise d’origine. Les encaissements Foody excluent les remboursements. Les totaux SHVA et les paiements financiers sont présentés séparément, car certaines lignes recouvrent les mêmes paiements. Dans **Historique de caisse**, ouvrez le Z finalisé pour consulter le comptage, les confirmations et les copies SHVA disponibles. Une archive ancienne peut contenir seulement la confirmation de transmission.
+Dans **Solde en caisse** sur l’iPad principal, ouvrez **Encaissements carte du restaurant** pendant la préparation de la clôture. Pendant la clôture, **Détails de la clôture** donne accès à la période, au nombre d’opérations et aux montants enregistrés par terminal et devise d’origine. Les encaissements Foody excluent les remboursements. Les totaux SHVA et les paiements financiers sont présentés séparément, car certaines lignes recouvrent les mêmes paiements. Dans **Historique de caisse**, ouvrez le Z finalisé pour consulter le comptage ou les confirmations des terminaux et les copies SHVA disponibles selon la clôture choisie. Une archive ancienne peut contenir seulement la confirmation de transmission.
 
 <span id="unified-cash-workspace" />
 
 ## Suivre et clôturer depuis Solde en caisse
 
-Le propriétaire désigne un iPad principal pour le restaurant. Les opérateurs ayant les droits de gestion des commandes et des paiements y ouvrent et clôturent la caisse. Dans **Solde en caisse**, saisissez le fonds initial et touchez **Ouvrir la session de caisse**. Si une clôture est en cours, **Reprendre la clôture** ramène à l’étape active. Le Z apparaît dans **Historique de caisse** après finalisation. Avec le droit de gérer les paiements, vous pouvez enregistrer des **Entrées/sorties**. Le comptage des espèces et le suivi des terminaux s’affichent dans **Solde en caisse**. Pour une journée avec uniquement des cartes, touchez **Clôture de journée** dans **Solde en caisse** lorsque le tiroir est fermé. **Historique de caisse** présente les rapports Z finalisés et les anciennes sessions closes.
+Le propriétaire désigne l’iPad principal. Avec les droits nécessaires, utilisez **Solde en caisse** sur cet iPad pour ouvrir la caisse, enregistrer des **Entrées/sorties**, compter les espèces ou clôturer les terminaux. **Historique de caisse** identifie les rapports finalisés par tiroir ou terminal. **Reprendre la clôture** ramène à l’étape active.
 
 <span id="current-register-scope" />
 
 ## Clôturer l’appareil courant
 
-Avant la désignation d’une caisse principale, une clôture appartient à l’appareil enrôlé qui l’a commencée. Terminez les anciennes clôtures en cours avant de définir l’iPad du comptoir. Après la désignation, la clôture et son Z consolidé se font sur cet iPad. Les preuves du terminal restent rattachées à l’opération d’origine.
+Avant la désignation de la caisse principale, une clôture appartient au POS enrôlé qui l’a commencée. Terminez une clôture en cours avant de désigner l’iPad principal. Une fois l’iPad désigné, les opérateurs autorisés l’utilisent pour clôturer la caisse espèces et les terminaux. Les preuves archivées restent rattachées à la clôture d’origine.
 
 <span id="designate-main-register" />
 
@@ -156,3 +154,9 @@ Vérifiez la date et les heures selon le fuseau du restaurant quand vous consult
 Une fois l’iPad principal désigné, tous les POS enrôlés du restaurant consultent sa session au démarrage d’une addition. Ouvrez la session une seule fois sur l’iPad principal. Les serveurs peuvent ensuite démarrer leurs additions sur le Portable avec leurs droits habituels. Si le Portable indique que la caisse est fermée, demandez à un opérateur autorisé de l’ouvrir sur l’iPad principal, puis choisissez de nouveau l’article. Encaissez les espèces au comptoir. Avant de désigner une caisse principale, un Portable autonome peut démarrer une addition pour un service par carte.
 
 Pendant la clôture, laissez le Portable enrôlé connecté et FoodyPOS ouvert pour exécuter l’étape attribuée par l’iPad principal. Une session de personnel avec les droits de gestion des commandes ou des paiements suffit pour la transmission attribuée. L’enregistrement initial du terminal exige le droit de gérer les paiements. Pour un lot SHVA partagé, l’actualisation des paramètres d’un Portable exige aussi un compte qui gère les paiements.
+
+<span id="independent-terminal-and-cash-closing" />
+
+## Clôturer le Mini puis le Portable à un autre moment
+
+Choisissez le Mini pour transmettre son lot et archiver son Z. Le Portable peut continuer les encaissements carte lorsque son lot bancaire est distinct. À la fin de son service, choisissez le Portable pour générer son propre Z. Utilisez **Caisse espèces** au moment de compter et de clôturer le tiroir.

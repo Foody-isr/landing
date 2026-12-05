@@ -21,6 +21,8 @@ Dans une invitation d’équipe, choisissez **Activer mon compte**. Vérifiez le
 
 Le code personnel doit être distinct de ceux des autres comptes configurés dans ce restaurant. Le même code peut être utilisé dans un autre restaurant.
 
+Si l’activation demande un code caisse, l’employé choisit un code personnel à 4 chiffres.
+
 Une fois la configuration terminée, choisissez Se connecter pour ouvrir la page de connexion Foody Admin, puis saisissez votre e-mail et le mot de passe que vous venez de choisir.
 
 <span id="restaurant" />
@@ -39,7 +41,7 @@ Dans Foody Admin, démarrer l’intervention ouvre le tableau de bord du restaur
 
 ## Récupérer l’accès
 
-Après un refus de code caisse ou un échec d’enregistrement, rouvrez le même lien e-mail encore valide et réessayez ; une activation échouée ne le consomme pas. Un code déjà utilisé impose à l’utilisateur de la caisse de choisir un autre code de 4 à 6 chiffres. Un livreur sans droits caisse n’a pas à essayer d’autres combinaisons. Si le lien a expiré, ne permet pas d’identifier le restaurant ou indique avoir déjà été utilisé alors que l’activation n’a pas abouti, demandez à un responsable autorisé d’ouvrir Personnel → Employés → le membre → Renvoyer l’invitation de configuration. Utilisez le dernier e-mail reçu ; le renvoi invalide les anciens liens inutilisés sans recréer le membre. Si l’activation a déjà réussi, connectez-vous avec le mot de passe choisi ou suivez la procédure de réinitialisation par e-mail ci-dessous. Un accès retiré doit être vérifié par le responsable. Ne partagez jamais de lien d’activation ni d’identifiants avec l’assistant.
+Après un refus de code caisse ou un échec d’enregistrement, rouvrez le même lien e-mail encore valide et réessayez ; une activation échouée ne le consomme pas. Un code déjà utilisé impose à l’utilisateur de la caisse de choisir un autre code à 4 chiffres. Un livreur sans droits caisse n’a pas à essayer d’autres combinaisons. Si le lien a expiré, ne permet pas d’identifier le restaurant ou indique avoir déjà été utilisé alors que l’activation n’a pas abouti, demandez à un responsable autorisé d’ouvrir Personnel → Employés → le membre → Renvoyer l’invitation de configuration. Utilisez le dernier e-mail reçu ; le renvoi invalide les anciens liens inutilisés sans recréer le membre. Si l’activation a déjà réussi, connectez-vous avec le mot de passe choisi ou suivez la procédure de réinitialisation par e-mail ci-dessous. Un accès retiré doit être vérifié par le responsable. Ne partagez jamais de lien d’activation ni d’identifiants avec l’assistant.
 
 Si votre session a été révoquée, reconnectez-vous avec votre propre compte lorsque Foody le demande. Sur un terminal déjà enrôlé, utilisez votre code personnel. Cette nouvelle connexion ne remplace pas une autorisation d’appareil refusée. Conservez les opérations en attente et vérifiez leur état avant de les renvoyer.
 
@@ -59,7 +61,9 @@ Touchez l’icône Foody POS sur votre écran d’accueil. Sur les versions qui 
 
 ## Entrer en service sur le terminal
 
-Sur un POS déjà enrôlé, l’écran Se connecter affiche Saisissez votre code confidentiel. Saisissez votre code personnel complet de 4 à 6 chiffres, puis touchez Démarrer le shift. Les quatre emplacements affichés au départ s’étendent quand vous entrez un cinquième chiffre ; ils ne limitent pas un code existant à quatre chiffres. La touche de correction efface le dernier chiffre. L’entrée n’est pas validée automatiquement : attendez le résultat de la connexion avant d’utiliser le POS. Un refus affiche une erreur et vide la saisie pour réessayer ; ne partagez jamais votre code. Configurer ce terminal avec email et mot de passe permet de revenir au formulaire de connexion. Une session PIN réussie ouvre aussi votre service ; le rôle et les droits restent ceux de votre compte. Afficher les heures ouvre un parcours distinct : consulter son statut n’ouvre ni service ni session de vente. Voir [l’enregistrement des heures](/fr/help/staff/devices-and-shifts#personal-time-tracking).
+Sur une caisse déjà enrôlée équipée de la version compatible, entrez votre code personnel à 4 chiffres sur l’écran Se connecter. Foody envoie le code dès le quatrième chiffre et ouvre ou reprend votre shift après authentification. La touche de correction permet d’effacer un chiffre avant l’envoi. En cas de refus, la saisie est effacée pour un nouvel essai. Terminez la vérification supplémentaire si votre compte la demande. Afficher les heures ouvre séparément [l’enregistrement des heures](/fr/help/staff/devices-and-shifts#personal-time-tracking).
+
+Avant d’utiliser la connexion automatique, vérifiez le code à 4 chiffres de chaque compte actif en vous connectant avec son propre e-mail et mot de passe sur un terminal autorisé. Une connexion réussie avec un code à 4 chiffres sur l’ancienne version de FoodyPOS valide aussi le code une fois l’API compatible déployée. Remplacez tout code de 5 ou 6 chiffres avec [Redéfinir mon code caisse](#replace-personal-pos-code). Si la mise à jour des codes est encore en cours, connectez-vous avec votre propre compte ou demandez à votre responsable de terminer la mise à jour.
 
 Sur une version compatible de FoodyPOS, après la connexion par e-mail et mot de passe et la vérification MFA éventuelle, utilisez le code caisse du même compte pour ouvrir ou reprendre votre shift. La vérification du compte couvre ce parcours. Depuis l’écran partagé, une nouvelle connexion par code caisse suit les exigences de sécurité du compte saisi.
 
@@ -93,7 +97,7 @@ Si la connexion demande un second facteur, confirmez-le pour ouvrir FoodyAdmin. 
 
 ## Redéfinir un code caisse oublié
 
-Sur la version compatible de FoodyPOS, choisissez Configurer ce terminal avec email et mot de passe depuis l’écran du code. Connectez-vous avec votre propre compte et terminez le second facteur s’il est demandé. Dans Configurer cet iPad, cochez Redéfinir mon code caisse, puis autorisez l’appareil. Confirmez votre mot de passe et saisissez deux fois un nouveau code personnel de 4 à 6 chiffres. Après l’enregistrement, entrez ce nouveau code sur l’écran de connexion pour démarrer votre shift. Seul votre code dans le restaurant sélectionné est remplacé. Sans cocher cette option, Foody attend le code déjà enregistré ; essayer un nouveau nombre ne crée pas de code. Développement et production ont des données et des codes distincts. Ne partagez aucun code ni mot de passe avec le support.
+Sur la version compatible de FoodyPOS, choisissez Configurer ce terminal avec email et mot de passe depuis l’écran du code. Connectez-vous avec votre propre compte et terminez le second facteur s’il est demandé. Dans Configurer cet iPad, cochez Redéfinir mon code caisse, puis autorisez l’appareil. Confirmez votre mot de passe et saisissez deux fois un nouveau code personnel à 4 chiffres. Après l’enregistrement, entrez ce nouveau code sur l’écran de connexion pour démarrer votre shift. Seul votre code dans le restaurant sélectionné est remplacé. Sans cocher cette option, Foody attend le code déjà enregistré ; essayer un nouveau nombre ne crée pas de code. Développement et production ont des données et des codes distincts. Ne partagez aucun code ni mot de passe avec le support.
 
 Sur un terminal déjà autorisé, un employé peut aussi cocher Redéfinir mon code caisse et choisir Continuer avec mon code caisse. Foody vérifie l’autorisation existante pour le restaurant avant de demander le mot de passe et le nouveau code. Si elle manque, un responsable doit d’abord autoriser le terminal.
 
