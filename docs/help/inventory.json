@@ -6598,9 +6598,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "635749fa25ffd771511c78400a15c6bbd716999f",
+      "sourceCommit": "306f2d25a0419a3ab956f77201a9cc3168b7f054",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "e1c48a3f9281536d2e02f0af5819ed40ad046b1f13050fa4061997abf623d597",
+      "sourceSnapshot": "d6f04d752201d15a66ae654787ea54d7e5510c37f1dc141cf7675df818886dd3",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -10282,13 +10282,19 @@
           ]
         },
         "internal/orders/end_of_day.go": {
-          "sha256": "e5a1ca23f977515b88d20eb367acdc1c030b279a2ac0544cb4f7a029e76aab69",
+          "sha256": "cce1df9bd4b717b04cd2686c5e15c1d7c818b858f616c2cb9b3c67ec37344d37",
+          "features": [
+            "pos-end-of-day"
+          ]
+        },
+        "internal/orders/end_of_day_bank_batch.go": {
+          "sha256": "3c28b6a2c436a7220c8a2606f18afb9df402f61e8b7b46b4ec0cda285e034477",
           "features": [
             "pos-end-of-day"
           ]
         },
         "internal/orders/end_of_day_counter.go": {
-          "sha256": "8c7ac5e0f9560203c9021ad40bbc0dd706be34b4a52620a2bbfa8d0a56de49ff",
+          "sha256": "3ba3d8c1014393a3dbf5e5d8fd548770f35506070f6290bdb534ea38a77aa791",
           "features": [
             "pos-end-of-day"
           ]
@@ -10300,7 +10306,7 @@
           ]
         },
         "internal/orders/end_of_day_current_batch.go": {
-          "sha256": "212d5fbcb1c404b3c049e2fb052ffeff23cc067ec854b6e8a3e212b99f8bedab",
+          "sha256": "9d47fbd02ed2e497056688f09b75ab2f00610fc7d2421fd2e3aa42332a62beea",
           "features": [
             "pos-end-of-day"
           ]
@@ -10324,13 +10330,13 @@
           ]
         },
         "internal/orders/end_of_day_shva.go": {
-          "sha256": "95e00e2f48f8b301c55ccb10264fb66e39f4f556653fa233de41dc16c0c113f1",
+          "sha256": "2b6d84321aea9147ba1b78fd1113365ce2f58da6e100a98e3d50e8e4968cbe38",
           "features": [
             "pos-end-of-day"
           ]
         },
         "internal/orders/end_of_day_types.go": {
-          "sha256": "78a57054ab8be8ba7291538ad39cfd3d601603c4c051435b550f77e50656c077",
+          "sha256": "f027eb3bab6e5ec8f32852721cda79ff14a85dab54b24a52a52170a60ee85996",
           "features": [
             "pos-end-of-day"
           ]
@@ -13141,7 +13147,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "1dcc32d6aa008e0c9f40f18ef1a5bc60d7502fb32d197c23cd13bcdd07352ef4",
+          "sha256": "9cc8717c9ebbc323edb54dac4043d8b106e6b89c5eb31293328449488c54a7ed",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -16671,9 +16677,9 @@
     },
     "foodypos": {
       "repository": "https://github.com/Foody-isr/pos",
-      "sourceCommit": "466500114e224304da7f927785e8d6872562dbc9",
+      "sourceCommit": "83d6f4bf9fdd5f1bad1a62f81ddd23e40f599899",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "c442888e666fb834bab1a3123d2d8ddb5b8d8d9399e5dcdd3fe10468937d625e",
+      "sourceSnapshot": "4b7d9e23cf52796ba4568bf871b5148932269342e8933bd9624175181dd8072f",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "android/app/src/main/kotlin/com/foodypos/app/AshraitProtocol.kt": {
@@ -16849,7 +16855,7 @@
           ]
         },
         "lib/core/l10n/app_en.arb": {
-          "sha256": "d2ca7bd776de230c5150ce71bbcb5d11c0063a889f04e21dacaed23654a4d672",
+          "sha256": "875deaa993feb47a7127155edaecce5096f3a2c6f0ca19241caffecd076fda2c",
           "features": [
             "account-access",
             "pos-behavior",
@@ -16863,7 +16869,7 @@
           ]
         },
         "lib/core/l10n/app_fr.arb": {
-          "sha256": "03ac0524882f127818366c9c9f32388e3c72e4181fc87d1cb47659833653661f",
+          "sha256": "fdaa117e332042f3ce2efb71232bb756c71565dc1c5822628e5fe0b0cd9f122f",
           "features": [
             "account-access",
             "pos-behavior",
@@ -16877,7 +16883,7 @@
           ]
         },
         "lib/core/l10n/app_he.arb": {
-          "sha256": "81051c3565a1496601bc8c1c36e6d7320c3ca606952ea6df08393e5b9745c4ee",
+          "sha256": "10ff04338ce94ae75d6a3c6b1806bac9b4ce7e360e7f800981424809965b777a",
           "features": [
             "account-access",
             "pos-behavior",
@@ -17015,13 +17021,19 @@
           ]
         },
         "lib/core/ui/pos_amount_form_field.dart": {
-          "sha256": "ce8ab55afe5aa983becd96fb650b82e757a7dca4825036cab4c8e25ba6993546",
+          "sha256": "68da8d66c4e07182d118fa6997e934b6bb4492b9892da80aafb37cb9bf8c637b",
+          "features": [
+            "shared-runtime"
+          ]
+        },
+        "lib/core/ui/pos_amount_keyboard.dart": {
+          "sha256": "2916c3a6b274668157fa9c33c8f27f8df29cd303331bcbf19f51964870ce4144",
           "features": [
             "shared-runtime"
           ]
         },
         "lib/core/ui/pos_app_frame.dart": {
-          "sha256": "5457be10b47b9e71cef2fa8cb0f166a5620f093ca9049a43f102b8e3030350de",
+          "sha256": "a85dc27bdca8d96874b96ec27d13ab79e78a5d7d9b8e5c612129a424fddcd586",
           "features": [
             "shared-runtime"
           ]
@@ -18097,14 +18109,14 @@
           ]
         },
         "lib/features/more/data/end_of_day_repository.dart": {
-          "sha256": "d4f0f090967f1d9e42386cfd121aee417499a31d5b759c0b18ea38aad90e5299",
+          "sha256": "86cf3e5f91c6bbaa2a3f37ae04643f60fc21623e56ea2c6ae3ace3911f8fba28",
           "features": [
             "pos-workspace",
             "pos-end-of-day"
           ]
         },
         "lib/features/more/domain/end_of_day.dart": {
-          "sha256": "658990a91415d5125b1363e171477ca535e12d21ed4b512424cb7cb7c557ced1",
+          "sha256": "e1b699f72a8366619ecd3e32a3b5d4ecbf155db63f487b25d8bb8e559d187d81",
           "features": [
             "pos-workspace",
             "pos-end-of-day"
@@ -18117,7 +18129,7 @@
           ]
         },
         "lib/features/more/presentation/cash_drawer_opening_form.dart": {
-          "sha256": "6cc97182c930d244d6efc6c6bc8e50e287cd9b82f053188d339fa89ee54c24b8",
+          "sha256": "a6440df12bc304cd2bd3b280943fcc9181d54e1b38d072228d0dd0bfe8e80975",
           "features": [
             "pos-order-entry",
             "pos-payments",
@@ -18125,7 +18137,7 @@
           ]
         },
         "lib/features/more/presentation/cash_drawer_page.dart": {
-          "sha256": "f137241e5d9a973ff41baf64650b92e6a91e2d46cbca1fa6b5dc77aee3439281",
+          "sha256": "2931091e63ea089776e76034842b464b5d5d9b23000a582d0ab548a5ca6e9831",
           "features": [
             "staff-devices-shifts",
             "pos-payments",
@@ -18135,7 +18147,7 @@
           ]
         },
         "lib/features/more/presentation/end_of_day_page.dart": {
-          "sha256": "b6da9f2fa3bb8a24d0c2a04d30dc7d23d35a052e080124164e348a4acce8f052",
+          "sha256": "72c01b7d494628a5751d3cf5ba6794ba14722c1eab26e4020b2652942f38e9b6",
           "features": [
             "pos-workspace",
             "pos-end-of-day"
@@ -18562,7 +18574,7 @@
           ]
         },
         "lib/features/orders/presentation/cash_payment_dialog.dart": {
-          "sha256": "a31d93cc65cfa501381e57cb6e9ec66fdcbf45cc6ea59df375ab9e228170e967",
+          "sha256": "c0d3acbd03c635cdb1e34ce5230f2f3e928bdb355bdf4cb8c01611289d2595cc",
           "features": [
             "orders-managing-orders",
             "pos-comp-void",
@@ -19590,7 +19602,7 @@
           ]
         },
         "lib/main.dart": {
-          "sha256": "98fbe3ed74389b8019fefb85739f7ec218acdf6433b9affde986326395dc5a33",
+          "sha256": "6cefc69ae1c3758a1366bbf54b5ad523acdb43d6e7177d4029b62002add3f3ea",
           "features": [
             "device-kds",
             "pos-payments",
@@ -63206,6 +63218,10 @@
         },
         {
           "service": "foodypos",
+          "file": "lib/core/ui/pos_amount_keyboard.dart"
+        },
+        {
+          "service": "foodypos",
           "file": "lib/core/ui/pos_app_frame.dart"
         },
         {
@@ -65500,9 +65516,9 @@
             "he": "בדיקת היקף הסגירה"
           },
           "instructions": {
-            "fr": "Sur l’iPad principal, la clôture des espèces couvre le tiroir compté. Une clôture de terminal couvre les terminaux sélectionnés. Chaque clôture de terminal confirmée a son rapport Z dans l’historique. Les lots bancaires indépendants peuvent être clôturés à des moments différents. Les terminaux qui partagent un lot bancaire se clôturent ensemble. Sur les versions antérieures, le tiroir et les terminaux du restaurant peuvent être réunis dans une seule clôture.",
-            "en": "On the designated iPad, a cash drawer close covers the counted drawer. A terminal close covers the selected terminal or terminals. Each confirmed terminal close has its own Z report in Cash history. Independent bank batches can close at different times. Terminals sharing a bank batch close together. Older versions may use a single close covering the drawer and the restaurant’s terminals.",
-            "he": "באייפד הראשי, סגירת המזומן כוללת את הקופה שנספרה. סגירת מסופים כוללת את המסופים שנבחרו. לכל סגירת מסופים שאושרה יש דוח Z משלה בהיסטוריית הקופה. אפשר לסגור אצוות בנקאיות נפרדות בזמנים שונים. מסופים שמשתפים אצווה בנקאית נסגרים יחד. בגרסאות קודמות הקופה ומסופי המסעדה עשויים להיסגר בפעולה אחת."
+            "fr": "Sur l’iPad principal, la clôture des espèces couvre le tiroir compté. Une clôture de terminal couvre les terminaux sélectionnés. Chaque clôture confirmée a son rapport Z dans l’historique. Les lots bancaires indépendants peuvent être clôturés à des moments différents. Les terminaux qui partagent un même numéro SHVA sont regroupés. Une clôture globale envoie une seule transmission par lot bancaire. Sur les versions antérieures, le tiroir et les terminaux du restaurant peuvent être réunis dans une seule clôture.",
+            "en": "On the designated iPad, a cash drawer close covers the counted drawer. A terminal close covers the selected terminal or terminals. Each confirmed close has its own Z report in Cash history. Independent bank batches can close at different times. Terminals with the same SHVA number are grouped. Closing all payment terminals sends one transmission per bank batch. Older versions may use a single close covering the drawer and the restaurant’s terminals.",
+            "he": "באייפד הראשי, סגירת המזומן כוללת את הקופה שנספרה. סגירת מסופים כוללת את המסופים שנבחרו. לכל סגירה שאושרה יש דוח Z בהיסטוריית הקופה. אפשר לסגור אצוות שידור נפרדות בזמנים שונים. מסופים עם אותו מספר שב״א מופיעים יחד. סגירת כל המסופים שולחת שידור אחד לכל אצווה. בגרסאות קודמות הקופה ומסופי המסעדה עשויים להיסגר בפעולה אחת."
           }
         },
         {
@@ -65513,9 +65529,9 @@
             "he": "ספירה, שידור ושמירה"
           },
           "instructions": {
-            "en": "On the designated iPad, open **More → Reports → Cash balance** and tap **Close**. With the appropriate permissions, choose **Cash drawer**, a terminal, or **All payment terminals**. If the drawer is closed, select **Close payment terminals** to reach the terminal choices.\n\nFor a cash drawer close, enter the counted cash and tap **Close cash drawer session**. To close a terminal, confirm the selected terminal. Keep FoodyPOS open on Portables included in the close and follow the terminal shown on the iPad. The Z report appears in **Cash history** after the selected transmissions are confirmed. Tap the counted cash field to open the keypad. Use the check mark to finish entering the amount, then confirm the closing.\n\nUse **Resume closing** to return to an active close. If a Portable is still waiting to send, tap **Retry End of Day**. If it already sent, use **Check transmission** to check the original request.\n\nAfter closing the cash drawer, tap **Back to cash drawer balance** to prepare the next session.",
-            "fr": "Sur l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse** et touchez **Clôturer**. Avec les droits nécessaires, choisissez **Caisse espèces**, un terminal ou **Tous les terminaux**. Si la caisse est fermée, touchez **Clôturer les terminaux** pour accéder au choix des terminaux.\n\nPour clôturer les espèces, saisissez le montant compté et touchez **Clôturer la session de caisse**. Pour un terminal, confirmez le terminal sélectionné. Gardez FoodyPOS ouvert sur les Portables concernés et suivez le terminal affiché sur l’iPad. Le rapport Z apparaît dans **Historique de caisse** après confirmation des transmissions sélectionnées. Pour le comptage, touchez le champ des espèces pour ouvrir le pavé. La coche termine la saisie avant la confirmation de la clôture.\n\n**Reprendre la clôture** ouvre une clôture en cours. Si le Portable attend encore son envoi, touchez **Relancer End of Day**. Si l’envoi a déjà commencé, **Vérifier la transmission** relit la demande d’origine.\n\nLorsque la caisse espèces est clôturée, touchez **Revenir au solde** pour préparer la session suivante.",
-            "he": "באייפד הראשי, פתחו **עוד → דוחות → יתרת קופה** והקישו על **סגירה**. עם ההרשאות המתאימות, בחרו **קופת מזומן**, מסוף אחד או **כל המסופים**. אם הקופה סגורה, הקישו על **סגירת מסופים** כדי לבחור מסוף.\n\nלסגירת המזומן, הזינו את הסכום שנספר והקישו על **סגירת משמרת קופה**. לסגירת מסוף, אשרו את המסוף שנבחר. השאירו את FoodyPOS פתוחה במסופים הניידים שנכללים בסגירה ועקבו אחר המסוף שמוצג באייפד. דוח Z מופיע ב**היסטוריית הקופה** לאחר אישור השידורים שנבחרו. לחצו על שדה המזומן שנספר כדי לפתוח את לוח המקשים. סיימו את הזנת הסכום בלחיצה על סימן הווי ולאחר מכן אשרו את הסגירה.\n\nהשתמשו ב**המשך סגירה** כדי לחזור לסגירה פעילה. אם המסוף הנייד עדיין ממתין לשידור, הקישו על **הפעלת End of Day מחדש**. אם השידור כבר החל, הפעולה **בדיקת השידור** בודקת את הבקשה המקורית.\n\nלאחר סגירת קופת המזומן, לחצו על **חזרה ליתרת הקופה** כדי להכין את המשמרת הבאה."
+            "en": "On the designated iPad, open **More → Reports → Cash balance** and tap **Close**. With the appropriate permissions, choose **Cash drawer**, a terminal, a shared bank batch, or **All payment terminals**. If the drawer is closed, select **Close payment terminals** to reach the terminal choices.\n\nFor a cash drawer close, enter the counted cash and tap **Close cash drawer session**. For a shared batch, choose the row with the devices’ names, then tap **Close bank batch**. If the batch is unavailable, connect its terminals. Keep FoodyPOS open on the Portables that need to transmit and follow the step shown on the iPad. The Z report appears in **Cash history** after the selected transmissions are confirmed. Tap the counted cash field to open the keypad. Use the check mark to finish entering the amount, then confirm the closing.\n\nUse **Resume closing** to return to an active close. If a Portable is still waiting to send, tap **Retry End of Day**. If it already sent, use **Check transmission** to check the original request.\n\nAfter closing the cash drawer, tap **Back to cash drawer balance** to prepare the next session.",
+            "fr": "Sur l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse** et touchez **Clôturer**. Avec les droits nécessaires, choisissez **Caisse espèces**, un terminal, un lot bancaire partagé ou **Tous les terminaux**. Si la caisse est fermée, touchez **Clôturer les terminaux** pour accéder au choix des terminaux.\n\nPour clôturer les espèces, saisissez le montant compté et touchez **Clôturer la session de caisse**. Pour un lot partagé, touchez la ligne portant les noms des appareils puis **Clôturer le lot**. Si le lot est indisponible, connectez les terminaux concernés. Gardez FoodyPOS ouvert sur les Portables qui doivent transmettre et suivez l’étape affichée sur l’iPad. Le rapport Z apparaît dans **Historique de caisse** après confirmation des transmissions sélectionnées. Pour le comptage, touchez le champ des espèces pour ouvrir le pavé. La coche termine la saisie avant la confirmation de la clôture.\n\n**Reprendre la clôture** ouvre une clôture en cours. Si le Portable attend encore son envoi, touchez **Relancer End of Day**. Si l’envoi a déjà commencé, **Vérifier la transmission** relit la demande d’origine.\n\nLorsque la caisse espèces est clôturée, touchez **Revenir au solde** pour préparer la session suivante.",
+            "he": "באייפד הראשי, פתחו **עוד → דוחות → יתרת קופה** והקישו על **סגירה**. עם ההרשאות המתאימות, בחרו **קופת מזומן**, מסוף, אצוות שידור משותפת או **כל המסופים**. אם הקופה סגורה, הקישו על **סגירת מסופים** כדי לבחור מסוף.\n\nלסגירת המזומן, הזינו את הסכום שנספר והקישו על **סגירת משמרת קופה**. לסגירת אצווה משותפת, בחרו בשורה עם שמות המסופים והקישו על **סגירת אצוות שידור**. אם האצווה אינה זמינה, חברו את המסופים שלה. השאירו את FoodyPOS פתוחה במסופים הניידים שאמורים לשדר ועקבו אחר השלב שמוצג באייפד. דוח Z מופיע ב**היסטוריית הקופה** לאחר אישור השידורים שנבחרו. לחצו על שדה המזומן שנספר כדי לפתוח את לוח המקשים. סיימו את הזנת הסכום בלחיצה על סימן הווי ולאחר מכן אשרו את הסגירה.\n\nהשתמשו ב**המשך סגירה** כדי לחזור לסגירה פעילה. אם המסוף הנייד עדיין ממתין לשידור, הקישו על **הפעלת End of Day מחדש**. אם השידור כבר החל, הפעולה **בדיקת השידור** בודקת את הבקשה המקורית.\n\nלאחר סגירת קופת המזומן, לחצו על **חזרה ליתרת הקופה** כדי להכין את המשמרת הבאה."
           }
         },
         {
@@ -65725,6 +65741,10 @@
         {
           "service": "foodyserver",
           "file": "internal/orders/end_of_day.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/orders/end_of_day_bank_batch.go"
         },
         {
           "service": "foodyserver",
@@ -125799,10 +125819,10 @@
     }
   ],
   "coverage": {
-    "sharedRuntimeFiles": 430,
+    "sharedRuntimeFiles": 431,
     "features": 122,
     "operations": 1180,
-    "sourceFiles": 2881,
+    "sourceFiles": 2883,
     "surfaces": 2480,
     "unclassifiedRoutes": []
   }
