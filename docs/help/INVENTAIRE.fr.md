@@ -1,6 +1,6 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-12-05.
+Révision du relevé : 2026-10-18.
 
 122 fiches de fonctionnalités, 1180 procédures/sous-fonctionnalités, dont 109 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2881 fichiers applicatifs et 2480 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
@@ -10,9 +10,9 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 872 | 872 | c2ea96ecb394 ; versioned |
+| foodyadmin | 872 | 872 | afb67174bde3 ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 942 | 1123 | 352640e50fbc ; versioned |
+| foodyserver | 942 | 1123 | 635749fa25ff ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
 | foodypos | 454 | 192 | 466500114e22 ; versioned |
 | foodylanding | 158 | 31 | 07f2cb77acf0 ; versioned |

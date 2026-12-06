@@ -18,6 +18,17 @@ Sur des données synthétiques, vérifier deux tournées du même livreur, le ca
 de la carte et la liste de la tournée sélectionnée, puis le compteur d’adresses
 à préciser et l’accès aux réglages depuis le menu de la tournée.
 
+## Filtres de date dans Foody Admin (6 décembre 2026)
+
+Publier la procédure dans les trois langues avec la version d’Admin qui place la
+série actuelle en tête du filtre et donne accès aux lots terminés enregistrés sous
+**Séries précédentes**. Sur **Commandes** et **Accueil**, **Personnaliser** enregistre
+les raccourcis communs et le filtre par défaut de la page en une seule action. Les
+tests utilisent des séries fictives et vérifient le retour au réglage du restaurant,
+la reprise après un échec d’enregistrement et l’accès aux boutons sur écran court.
+Synchroniser le corpus de l’assistance avec ce guide et épingler la révision Landing
+revue avant la validation distante.
+
 ## Invitation d’un employé (1 décembre 2026)
 
 Publier les guides français, anglais et hébreu avec la version de Foody Admin qui
