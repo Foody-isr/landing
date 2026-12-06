@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "5e598f6694794f5b2911b01eb0b095c5005f58e3",
+  "ref": "1b743bfff1b65834e1388bf2995d14cedb442b55",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -389,7 +389,7 @@
       "id": "campaign-slide-controls",
       "source": "src/components/website-v3/CampaignSlidesEditor.tsx",
       "required": [
-        "t(\"campaignSlides\")",
+        "t(scrollStory ? \"editorKitchenStoryChapters\" : \"campaignSlides\")",
         "t(\"campaignAutoplay\")",
         "min={5} max={30}",
         "MAX_CAMPAIGN_SLIDES"
@@ -403,7 +403,10 @@
         "useCampaignCapability(\"campaign_hero\")",
         "useCampaignCapability(\"campaign_products\")",
         "useCampaignCapability(\"display_typography\")",
-        "disabled={theme.id === \"pink-coffee\" && !campaignSupported}"
+        "if (theme.id === \"pink-coffee\") return campaignSupported;",
+        "useCampaignCapability(\"campaign_scroll_story\")",
+        "if (theme.id === \"kitchen-story\") return scrollStory && campaignHero && displayTypography;",
+        "disabled={!themeAvailable(theme)}"
       ],
       "forbidden": []
     },
@@ -1280,15 +1283,21 @@
       "required": {
         "en": [
           "Pink Coffee requires the compatible Website and Admin release.",
-          "Applying a template changes the draft only."
+          "Applying a template changes the draft only.",
+          "kitchen-story-theme",
+          "four illustrated chapters"
         ],
         "fr": [
           "Pink Coffee nécessite les versions compatibles du site client et de l’Admin.",
-          "Appliquer un modèle modifie uniquement le brouillon."
+          "Appliquer un modèle modifie uniquement le brouillon.",
+          "kitchen-story-theme",
+          "quatre chapitres illustrés"
         ],
         "he": [
           "Pink Coffee דורשת גרסאות תואמות של אתר הלקוחות ושל Admin.",
-          "החלת תבנית משנה רק את הטיוטה."
+          "החלת תבנית משנה רק את הטיוטה.",
+          "kitchen-story-theme",
+          "בארבעה פרקים מאוירים"
         ]
       },
       "forbidden": {}
@@ -1305,7 +1314,9 @@
           "Navigation controls alignment",
           "Individual product backgrounds",
           "Select all visible products",
-          "Use shared or alternating background"
+          "Use shared or alternating background",
+          "kitchen-story-chapters",
+          "Story chapters"
         ],
         "fr": [
           "ajoutez jusqu’à six diapositives",
@@ -1316,7 +1327,9 @@
           "Alignement des commandes",
           "Fonds individuels des produits",
           "Sélectionner tous les produits affichés",
-          "Utiliser le fond commun ou alterné"
+          "Utiliser le fond commun ou alterné",
+          "kitchen-story-chapters",
+          "Chapitres du récit"
         ],
         "he": [
           "הוסיפו עד שש שקופיות",
@@ -1327,7 +1340,9 @@
           "יישור פקדי הניווט",
           "רקע נפרד לכל מוצר",
           "בחירת כל המוצרים המוצגים",
-          "שימוש ברקע המשותף או המתחלף"
+          "שימוש ברקע המשותף או המתחלף",
+          "kitchen-story-chapters",
+          "פרקי הסיפור"
         ]
       },
       "forbidden": {}
