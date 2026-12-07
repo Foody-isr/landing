@@ -14,7 +14,7 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
 | foodyserver | 954 | 1128 | 706ac1e708c7 ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
-| foodypos | 455 | 192 | ece01e7f6688 ; versioned |
+| foodypos | 455 | 192 | 9f71584544c4 ; versioned |
 | foodylanding | 158 | 31 | 07f2cb77acf0 ; versioned |
 
 ## getting-started

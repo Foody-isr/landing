@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-victa-mini
-updatedAt: '2026-11-30'
+updatedAt: '2026-12-07'
 featureId: pos-victa-mini
 audience: public
 releaseStatus: available
@@ -24,7 +24,9 @@ Tap **Save**. When FoodyPOS detects the terminal, compare the serial number on t
 
 The first paired terminal is the default on this iPad. With multiple verified terminals and permission to manage payments, choose **More → Settings → Checkout → Default terminal** to select the reader for new sales on this register. Resume an interrupted payment or closing on its original register and terminal. A Portable running FoodyPOS uses its integrated reader.
 
-On the active terminal’s detail screen, select **Check Ashrait gateway** to see whether the Mini or Portable is ready to take a payment. The network connection and bank readiness have separate checks. If Ashrait requests parameters or settlement, open **Reports → Cash balance**. Review any outstanding transmission first. Check the gateway again after closing. If the status is empty, verify the payment application version with Verifone.
+While a check needs verification, **Test connection** checks the link to its original Mini. On the original iPad, with permission to manage payments and orders, tap **Check Ashrait gateway**. When the gateway is ready, the Mini can serve another check and the first payment stays on its original check for review.
+
+On the active terminal’s detail screen, select **Check Ashrait gateway** to see whether the Mini or Portable is ready to take a payment. The network connection and bank readiness have separate checks. If Ashrait requests parameters or settlement, review any pending card payment on its original check. Then open **Reports → Cash balance** and review any outstanding transmission. Check the gateway again after closing. If the status is empty, verify the payment application version with Verifone.
 
 After turning a Mini back on, open its device details and tap **Check Ashrait gateway**. On a compatible build, FoodyPOS reconnects to the identified Mini. If service has already been resumed, the original deposit remains available for review during this check. The gateway message tells you when the Mini is ready for a new sale.
 

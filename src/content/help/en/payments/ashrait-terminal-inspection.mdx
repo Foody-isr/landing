@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-ashrait-terminal-inspection
-updatedAt: '2026-11-30'
+updatedAt: '2026-12-07'
 featureId: pos-ashrait-terminal-inspection
 audience: public
 releaseStatus: available
@@ -39,6 +39,8 @@ If the Mini’s reply is lost, restart it and open the check on the original iPa
 If the original attempt offers **Check and void if charged**, choose it when you intend to reverse the debit. Foody checks the original transaction and requests a void only on a matching approval. Wait for confirmation before collecting again. **Review the card payment** records a matching approval on the original check.
 
 With compatible FoodyPOS and API versions, an unresolved attempt stays on its original check. Once the Mini is ready for payments, open a different check and choose **Pay → Card** on the same Mini. Foody keeps the previous attempt available for review on its own check. Wait for a confirmed result before taking another payment on that check.
+
+On the original iPad, open the Mini's details and tap **Check Ashrait gateway**. When the gateway says it's ready, you can collect a different check on the same Mini.
 
 Keep the bank batch open while any payment in it still needs review. Settlement clears the transactions stored on the Mini. If the iPad cannot reconnect after a restart, check the local network and the saved terminal IP address.
 
