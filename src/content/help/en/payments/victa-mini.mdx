@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-victa-mini
-updatedAt: '2026-11-26'
+updatedAt: '2026-11-30'
 featureId: pos-victa-mini
 audience: public
 releaseStatus: available
@@ -36,11 +36,19 @@ On the main iPad, check any interrupted card payment first. If Ashrait still req
 
 After a restart, the paired Mini opens its session. Both a parameter request and a settlement request require the same full End of Day from the iPad.
 
+In the terminal details, tap **Test connection**. Starting with FoodyPOS 1.1.6, the message gives the cause identified by FoodyPOS and the next check. If initialization fails, check that the terminal is on, verify its IP address and check the local network. On iPad, also check the Local Network permission for FoodyPOS in Settings. If FoodyPOS cannot load the SHVA number, check internet access and ask your Foody Backoffice administrator to verify the terminal record. If the Ashrait parameters fail to download, check the terminal network and its Verifone configuration. If the terminal is reconnecting, wait before testing again. The result can include a numeric Verifone code for support.
+
+If the test shows a Verifone status code, include that number and the connection message when contacting support.
+
+In **Payment terminal**, check the restaurant name or number shown. If the serial is confirmed but the registration is missing, compare the restaurant on the register with the one on the Backoffice record. Open the correct restaurant on the iPad or have Foody assign the Mini to the restaurant using it. If its record was forgotten, Foody can register the same serial again. Then tap **Save** on the iPad.
+
+To refund a sale linked to this Mini, open the transaction from the original register. Foody checks the original terminal link before offering the refund.
+
 <span id="terminal-identifiers" />
 
 ## View terminal identifiers
 
-With permission to manage payments, open **Terminal identifiers** in the device details to read the serial number, DID, ten-digit SHVA terminal number and installment settings. Foody manages these values in Backoffice. Keep leading zeros in the SHVA number. If the Mini has no active SHVA assignment, ask Foody to check its fleet record before starting a new card operation. If Foody updates the SHVA number while the iPad is connected, reopen FoodyPOS to read the saved number. The iPad connects using that number automatically.
+With permission to manage payments, open **Terminal identifiers** in the device details to read the serial number, DID, ten-digit SHVA terminal number and installment settings. Foody manages these values in Backoffice. Keep leading zeros in the SHVA number. If the Mini has no active SHVA assignment, ask Foody to check its fleet record before starting a new card operation. If Foody updates the SHVA number while the iPad is connected, reopen FoodyPOS to read the saved number. The iPad connects using that number automatically. For refund and recovery tests on a CST-enrolled Mini, use its saved profile. Start the sale on the same iPad you will use to find it again. You can proceed without a change request or re-entering the terminal identifiers.
 
 <span id="explicit-terminal-selection" />
 

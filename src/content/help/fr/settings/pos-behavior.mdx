@@ -7,7 +7,7 @@ apps: both
 tags:
   - settings
   - pos-behavior
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-04'
 featureId: pos-behavior
 audience: public
 releaseStatus: available
@@ -30,7 +30,7 @@ Avec des versions API et POS compatibles, comparez le restaurant et le mode affe
 
 ## Reprendre une actualisation des réglages en échec
 
-Si la caisse affiche l’avertissement d’actualisation des réglages, vérifiez la connexion puis utilisez Réessayer dans la bannière, ou Actualiser dans Passage en caisse. Les derniers réglages confirmés restent utilisés ; l’avertissement ne signifie pas que les services ou additions ouvertes ont été désactivés volontairement. Réessayer est indisponible pendant une action de vente. Laissez l’action courante se terminer, puis vérifiez le mode affecté et ses valeurs avant de continuer. Lire les réglages ne renvoie pas les plats, n’encaisse rien et ne change pas les dépôts du terminal. Si l’enregistrement d’un réglage est refusé parce qu’un autre éditeur l’a modifié, actualisez avant de réappliquer seulement votre modification ; renvoyer l’ancien instantané complet n’est jamais une procédure de reprise.
+Sur l’iPad et le Victa, FoodyPOS charge automatiquement les réglages de service et de caisse pour le personnel autorisé. Si la bannière s’affiche, laissez l’action de vente en cours se terminer puis touchez **Réessayer**. Le POS continue d’utiliser les derniers réglages confirmés quand ils sont disponibles. Si le message revient, vérifiez la connexion et demandez à un responsable de vérifier le restaurant et le mode affecté dans **Plus → Paramètres → Passage en caisse**. Un responsable qui a accès à cet écran peut aussi toucher **Actualiser**. Si un autre responsable a enregistré une modification pendant votre saisie, actualisez puis réappliquez seulement votre modification.
 
 <span id="courses" />
 
@@ -100,13 +100,13 @@ Sur mobile, les réglages utilisent une seule pile de pages. Le retour quitte d�
 
 ## Se déplacer sur le terminal
 
-Sur un terminal mobile compatible, la barre affiche par défaut Plan de salle, Menu, Aperçu et Plus, selon le mode de caisse et vos droits. Retrouvez Commandes et Transactions dans Plus. Une pastille sur Plus signale les commandes entrantes si vous avez accès à Commandes. Ouvrez Plan de salle pour consulter les tables ou Toutes les additions. Touchez Aperçu dans la barre pour consulter les disponibilités. L’Aperçu présente des cartes repliables de disponibilités, commandes et tables autorisées. La liste complète permet de rechercher un article ; Non renseignée indique une disponibilité absente, pas un article disponible. Actualiser permet de reprendre une lecture en échec. Ces vues ne modifient ni le mode de caisse affecté ni les profils d’impression. La barre reste au-dessus de la navigation Android et se masque pendant la saisie. Dans une vente, Menu/Addition/Actions et le retour vers les additions gardent leur place propre.
+À partir de FoodyPOS 1.1.6, sur le terminal mobile, la barre affiche par défaut Plan de salle, Menu, Aperçu et Plus, selon le mode de caisse et vos droits. Retrouvez Commandes et Transactions dans Plus. Une pastille sur Plus signale les commandes entrantes si vous avez accès à Commandes. Ouvrez Plan de salle pour consulter les tables ou Toutes les additions. Touchez Aperçu dans la barre pour consulter les disponibilités. L’Aperçu présente des cartes repliables de disponibilités, commandes et tables autorisées. La liste complète permet de rechercher un article ; Non renseignée indique une disponibilité absente, pas un article disponible. Actualiser permet de reprendre une lecture en échec. Ces vues ne modifient ni le mode de caisse affecté ni les profils d’impression. La barre reste au-dessus de la navigation Android et se masque pendant la saisie. Dans une vente, Menu/Addition/Actions et le retour vers les additions gardent leur place propre.
 
 <span id="end-of-day-terminal-navigation" />
 
 ## Retrouver le dépôt dans le parcours de fin de journée
 
-Avec les versions compatibles, ouvrez Plus → Rapports → Clôture de journée sur l’iPad du comptoir. Le responsable peut y définir la caisse principale et y préparer la clôture et transmettre les lots des terminaux. Historique de caisse donne accès au Z finalisé et aux copies SHVA disponibles. Sur les versions antérieures, les actions restent accessibles selon les capacités de l’appareil. Consultez [la procédure de clôture](/fr/help/payments/end-of-day).
+Depuis l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse** et touchez **Clôturer** ou **Reprendre la clôture**. Choisissez la caisse espèces ou les terminaux. Gardez FoodyPOS ouvert sur les Portables concernés. Consultez le rapport archivé dans **Historique de caisse**. [Suivre les étapes de la clôture](/fr/help/payments/end-of-day#end-of-day-run). Le propriétaire peut [choisir ou remplacer l’iPad principal dans Matériel](/fr/help/payments/end-of-day#designate-main-register).
 
 <span id="victa-mini-hardware" />
 
@@ -118,6 +118,10 @@ Dans la version compatible, Matériel → Terminaux de paiement réunit les term
 
 Avec le droit de gérer les paiements, ouvrez **Identifiants du terminal** dans sa fiche pour consulter le numéro de série, le DID, le numéro SHVA à dix chiffres et les règles de paiement en plusieurs fois. Foody gère ces valeurs dans le Backoffice. Conservez les zéros initiaux du numéro SHVA. Si le Mini n’a pas de numéro SHVA actif, demandez à Foody de vérifier sa fiche avant toute nouvelle opération carte.
 
+Le test de connexion précise si le problème concerne le réseau local, le numéro SHVA ou les paramètres Ashrait. Suivez les [vérifications de connexion du Victa Mini](/fr/help/payments/victa-mini#connection).
+
+Lors de l’ajout du Mini, l’iPad affiche le restaurant de la caisse. Vérifiez qu’il correspond à celui de sa fiche Backoffice avant de sauvegarder. Consultez [la connexion et l’inscription du Mini](/fr/help/payments/victa-mini#connection).
+
 <span id="physical-card-destination" />
 
 ## Vérifier la destination physique du paiement carte
@@ -128,7 +132,9 @@ Avec les versions POS/API compatibles, vérifiez la destination physique avant l
 
 ## Utiliser le suivi de caisse commun
 
-Dans Plus → Rapports → Solde en caisse, saisissez le fonds initial puis touchez Ouvrir la session de caisse. Une fois la session ouverte, consultez ses montants, utilisez Entrées/sorties avec les droits de paiement, ou touchez Clôturer la session de caisse pour préparer le comptage. Pour les encaissements carte et le Mini, ouvrez Rapports → Clôture de journée, même si le tiroir est fermé. Historique de caisse présente les sessions closes et les rapports Z finalisés. [le parcours de caisse commun](/fr/help/payments/end-of-day#unified-cash-workspace).
+Le propriétaire désigne un iPad principal pour le restaurant. Les opérateurs ayant les droits de gestion des commandes et des paiements y ouvrent et clôturent la caisse. Dans **Solde en caisse**, saisissez le fonds initial et touchez **Ouvrir la session de caisse**. Si une clôture est en cours, **Reprendre la clôture** ramène à l’étape active. Le Z apparaît dans **Historique de caisse** après finalisation. Le comptage des espèces et le suivi des terminaux s’affichent dans **Solde en caisse**.
+
+[Voir le guide de caisse et de clôture](/fr/help/payments/end-of-day#unified-cash-workspace).
 
 <span id="ashrait-last-transaction-inspection" />
 
@@ -140,4 +146,4 @@ Avec la version compatible et le droit de gérer les paiements, ouvrez Matériel
 
 ## Activer l’aperçu cuisine pour une caisse
 
-Avec le droit de modifier les réglages, ouvrez Paramètres → Caisse → Saisie de commande rapide sur la caisse associée et activez « Afficher les paniers de cette caisse en cuisine ». Activez aussi la réception dans Tickets sur chaque poste cuisine concerné. La caisse partage ses paniers pour tous les modes de service autorisés par le poste. [Configurer le routage et vérifier l’aperçu](/fr/help/settings/devices-and-kitchen-displays).
+Avec le droit de modifier les réglages, ouvrez Paramètres → Caisse → Saisie de commande rapide sur la caisse associée et activez « Afficher les paniers de cette caisse en cuisine ». Activez aussi la réception dans Tickets sur chaque poste cuisine concerné. La caisse partage ses paniers pour tous les modes de service autorisés par le poste. [Configurer le routage et vérifier l’aperçu](/fr/help/settings/kitchen-display-tickets#drive-thru-preview).

@@ -93,11 +93,15 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
     // These screens and projections implement only the dedicated kitchen display on iPad and Android.
     const kitchenDisplay = (service === 'foodyserver' && ['internal/orders/device_kitchen.go','internal/orders/kitchen_source.go','internal/orders/kitchen_prep.go','internal/orders/kitchen_draft.go','internal/common/kitchen_draft.go','migrations/356_kitchen_draft_previews.sql'].includes(file))
       || (service === 'foodypos' && ['lib/features/kitchen/data/kitchen_tablet_platform.dart','lib/features/kitchen/data/kitchen_tablet_repository.dart','lib/features/kitchen/presentation/kitchen_tablet_page.dart','lib/features/kitchen/presentation/kitchen_ticket_layout.dart','lib/features/kitchen/presentation/kitchen_display_board.dart','lib/features/kitchen/presentation/kitchen_completion.dart','lib/features/kitchen/presentation/kitchen_ticket_style.dart','lib/features/kitchen/data/kitchen_draft_publisher.dart'].includes(file));
-    let ids = kitchenDisplay ? ['device-kds'] : backofficeMFA ? ['backoffice-access'] : commercialDocumentModule ? ['backoffice-commercial-documents'] : sandboxBillingModule ? ['foody-billing-sandbox'] : itemMenuAssignmentModule ? ['menu-categories-and-items', 'menu-creating-a-menu-item', 'menu-menus-and-groups'] : eventModule ? ['orders-events'] : endOfDayModule ? ['pos-end-of-day'] : guardedCash ? ['pos-payments', 'pos-end-of-day'] : cashGuaranteeModule ? ['stancer-cash-guarantee'] : service === 'foodyserver' && file === 'internal/orders/cash_drawer_context.go'
+    let ids = kitchenDisplay ? ['device-kds', ...matched.filter(id => id === 'kitchen-display-settings')] : backofficeMFA ? ['backoffice-access'] : commercialDocumentModule ? ['backoffice-commercial-documents'] : sandboxBillingModule ? ['foody-billing-sandbox'] : itemMenuAssignmentModule ? ['menu-categories-and-items', 'menu-creating-a-menu-item', 'menu-menus-and-groups'] : eventModule ? ['orders-events'] : endOfDayModule ? ['pos-end-of-day'] : guardedCash ? ['pos-payments', 'pos-end-of-day'] : cashGuaranteeModule ? ['stancer-cash-guarantee'] : service === 'foodyserver' && file === 'internal/orders/cash_drawer_context.go'
       ? ['pos-payments', 'pos-cash-access-diagnostics']
       : service === 'foodyserver' && /^internal\/orders\/transactions(?:_handler|_adjustments)?\.go$/.test(file)
         ? ['pos-payments'] : service === 'foodyserver' && file === 'internal/menu/item_photos.go'
           ? ['menu-product-photos'] : matched.length ? matched : ['shared-runtime'];
+    // The job catalogue is implemented in the restaurants package and belongs to the employee workflow.
+    if (service === 'foodyserver' && file === 'internal/restaurants/staff_jobs.go') ids = ['staff-invitations'];
+    // The handoff calculator is used only by the signed-in dispatch flow.
+    if (service === 'foodyserver' && file === 'internal/delivery/courier_handoff.go') ids = ['delivery-dispatch'];
     if (service === 'foodyserver' && file === 'internal/payment/verifone_iframe.go') {
       ids = ['guest-ordering', 'payments-how-payments-work', 'backoffice-entitlements'];
     }
@@ -118,6 +122,7 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
     // Dedicated fleet requests and registrations do not change onboarding or access.
     const terminalFleetModule = (service === 'foodyserver' && (
       /^internal\/admin\/terminal_fleet_(?:changes|mini|vhq)\.go$/.test(file) || file === 'internal/admin/vhq_client.go' ||
+      file === 'internal/orders/terminal_fleet_saved_mini.go' ||
       /^internal\/(?:admin|orders|common)\/terminal_fleet_maintenance\.go$/.test(file)
     )) || (service === 'foodypos' && /\/ashrait_maintenance(?:_repository|_tile|_worker)?\.dart$/.test(file));
     const terminalIdentifiersModule = (service === 'foodyserver' &&
@@ -125,7 +130,7 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
       (service === 'foodypos' && file === 'lib/services/devices/payment_terminal_identifiers.dart');
     const ashraitCSTModule = (service === 'foodyserver' && (
       /^internal\/(?:orders|common)\/ashrait_adjustment\.go$/.test(file) ||
-      file === 'internal/orders/transactions_ashrait.go'
+      file === 'internal/orders/transactions_ashrait.go' || file === 'internal/orders/pos_card_refund_evidence.go'
     )) || (service === 'foodypos' && file === 'lib/services/payments/ashrait_adjustment_repository.dart');
     // Receipt archives use the order database and shared printer transport.
     // Their contracts cover the payment details and receipt copies only.
@@ -148,6 +153,7 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
       : ashraitReceiptOwnership[`${service}:${file}`] ?? currentPOSProofOwnership[`${service}:${file}`]
         ?? focusedStockOwnership[`${service}:${file}`] ?? rescheduledDelivery ?? mobileHomeOwnership ?? ids;
     if (walletStudioModule) ids = ['customers-wallet-studio'];
+    if (service === 'foodyserver' && file === 'internal/printing/transaction_receipt.go') ids = ['payments-transactions', 'printer-profiles', 'pos-payments', 'platform-api'];
     // This confirmation only removes hardware from the device inventory.
     if (service === 'foodypos' && file === 'lib/features/settings/presentation/device_forget_confirmation.dart') ids = ['device-kds'];
     if (service === 'foodyadmin' && file === 'src/lib/combo-size.ts') ids = ['combos'];
@@ -173,6 +179,14 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
     for (const surface of found) {
       let featureIds = surface.kind === 'flutter-route' && surface.componentSources.length
         ? [...new Set(surface.componentSources.flatMap(component => selectors.filter(f => f.compiled[service]?.some(pattern => pattern.test(component))).map(f => f.id)))] : ids;
+      if (service === 'foodyserver' && surface.kind === 'api-registration'
+          && ['shiftHandler.CurrentDeviceAccess', 'shiftHandler.ConfirmOwnPOSSignIn', 'shiftHandler.FourDigitPINLogin'].includes(surface.handler)) {
+        featureIds = ['account-access', 'staff-devices-shifts'];
+      }
+      if (service === 'foodyserver' && surface.kind === 'api-registration'
+          && ['authHandler.ResendEmailMFA', 'authHandler.EnrollEmailMFA', 'authHandler.AdminSessionActivity'].includes(surface.handler)) {
+        featureIds = ['account-access', 'account-security'];
+      }
       if (service === 'foodypos' && surface.kind === 'flutter-route' && surface.route === 'kitchen-companion') featureIds = ['kitchen-companion'];
       if (service === 'foodypos' && surface.kind === 'flutter-route' && surface.route === 'pos-settings') featureIds = ['pos-workspace'];
       surfaces.push({ id: `${service}:${file}:${surface.kind}:${surface.line}`, service, source: file, features: featureIds, ...surface });

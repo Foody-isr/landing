@@ -5,7 +5,7 @@ apps: both
 tags:
   - staff
   - staff-devices-shifts
-updatedAt: '2026-11-26'
+updatedAt: '2026-12-03'
 featureId: staff-devices-shifts
 audience: public
 releaseStatus: available
@@ -18,7 +18,7 @@ Admin → Staff → POS access / Shift reports
 
 This flow needs the updated POS version and its matching API deployed before installation. This guide does not confirm availability on your installed device.
 
-1. On Sign in on an already enrolled device, tap Show hours. In Time tracking, enter your complete personal 4–6-digit passcode, then confirm it. Checking this status neither starts a shift nor signs you into the POS. Closing returns to PIN sign-in.
+1. On Sign in on an already enrolled device, tap Show hours. In Time tracking, enter your complete personal four-digit passcode, then confirm it. Checking this status neither starts a shift nor signs you into the POS. Closing returns to PIN sign-in.
 2. If no shift is active, tap Clock in to start explicitly. Wait for server confirmation. The active screen shows your actual account role, not an invented job or scheduled shift.
 3. During an active shift, Add notes opens an optional note for your employer, limited to 500 characters. Save applies the note to this shift; closing without saving does not apply it.
 4. Tap End shift to record your departure. An open cash drawer on the period’s original POS prevents completion: ask an authorized manager to finish its report and close cash on that device, then retry. This flow does not close the drawer or start a Verifone deposit.
@@ -68,7 +68,7 @@ Confirmation of a new shift end applies to the period just verified. If it chang
 
 ## Distinguish reports, cash and card deposits
 
-On a tablet, More → Reports opens Cash drawer balance when your role permits, otherwise permitted Sales or Terminal deposits. Open End of day for recorded card payments and terminal transmissions. The left rail contains only accessible sections. Choosing Cash movements replaces the content within this workspace without stacking another Reports page. Cash movements shows the session loaded on this device with date, type, amount and reason; it is not a history of other sessions. On a phone, Reports remains a destination list. Opening or refreshing a report closes nothing. Closing physical cash and the terminal’s Close and deposit remain separate actions even when both belong to the same end-of-day procedure.
+On a tablet, More → Reports opens Cash drawer balance when your role permits, otherwise permitted Sales or Terminal deposits. Cash counting and terminal progress appear within **Cash drawer balance**. The left rail contains only accessible sections. Choosing Cash movements replaces the content within this workspace without stacking another Reports page. Cash movements shows the session loaded on this device with date, type, amount and reason; it is not a history of other sessions. On updated handhelds, open Reports on the tablet at the counter. Reports is hidden on the handheld for every role. Opening or refreshing a report closes nothing. Closing physical cash and the terminal’s Close and deposit remain separate actions even when both belong to the same end-of-day procedure.
 
 <span id="pair" />
 
@@ -76,17 +76,21 @@ On a tablet, More → Reports opens Cash drawer balance when your role permits, 
 
 Review the restaurant device list and follow the device setup pairing flow. Confirm the device belongs to the intended restaurant before authorizing access.
 
+On first use, the owner or a member with Manage shifts signs in by email and password, selects the restaurant if asked, names the iPad and authorizes it. On an already authorized iPad, choose Continue to my POS code to verify the existing grant. Enter the personal code for the account you just verified. On a compatible version, this completes account sign-in using the MFA verification you already completed. If the iPad needs authorization, choose Sign in with an authorized account. A manager can renew authorization from terminal setup. A rejected PIN can also mean the grant needs renewal for this restaurant. After a lockout, wait five minutes.
+
 <span id="pin" />
 
 ## Use a personal POS code
 
-After activation, use the employee’s personal POS passcode. To change employees, finish the current shift normally from the POS, then enter the next employee’s personal code on Sign in. If a cash-drawer report prevents ending the shift, resolve it with an authorized manager before leaving the session. Do not share a manager session. A separate FoodyAdmin sign-in does not change the employee signed into the POS.
+On compatible versions, the fourth digit submits the personal code and starts or resumes the shift after authentication. After activation, use the employee’s personal POS passcode. To change employees, finish the current shift normally from the POS, then enter the next employee’s personal code on Sign in. If a cash-drawer report prevents ending the shift, resolve it with an authorized manager before leaving the session. Do not share a manager session. A separate FoodyAdmin sign-in does not change the employee signed into the POS.
 
 After an update or an employee change, an online profile read may be needed to restore your permissions. Another employee’s last known access is not reused. Restore the network connection; if access remains unavailable, ask a manager. Keep pending operations and do not erase terminal data.
 
 The personal passcode must differ from those of other accounts configured in this restaurant. The same code may be used in a different restaurant. The displayed profile must belong to the employee whose personal code was recognized. If a code matches several accounts configured in the same restaurant, sign-in and time tracking are refused with a generic error: no new sales session or clock-in is created. The refusal does not identify those accounts. Ask a manager or support to check access, without repeated attempts or erasing terminal data.
 
 If you forgot an already configured code, use the [password-authenticated reset flow](/en/help/getting-started/first-login#replace-personal-pos-code) in the compatible POS version. The sign-in keypad checks an existing code; it does not create a new one.
+
+On a paired POS, staff sign in with their personal PIN to start their shift. A Foody support operator uses account sign-in and an authenticator. Closing support and signing out returns the terminal to the staff PIN screen.
 
 <span id="report" />
 
@@ -100,11 +104,13 @@ Choose the report period and employee/device filters, then inspect recorded star
 
 If End shift says the cash drawer is open, open More → Reports → Cash drawer balance on the same enrolled POS. Resolve any pending cash operation, count the physical cash and close that device's cash session before trying End shift again. The shift is not ended by a Verifone card-batch deposit, and ending a shift does not itself transmit a card batch. If the count or payment result is uncertain, reconcile it with an authorized manager instead of forcing a sign-out or taking a second payment.
 
+When a main iPad is set, close the shared cash session from that device with order and payment management permissions. Before a main iPad is set, an authorized operator can still close an existing local Portable session via **End shift → Finish report**. Use this recovery entry to check pending local cash operations with their original request.
+
 <span id="mobile-terminal-pages" />
 
 ## Read the cash-drawer report on a handheld
 
-More → Reports → Cash drawer uses a vertical page on a handheld terminal. Amounts, sessions, permissions and confirmations retain their existing behavior. Colors and insets do not turn a report into a drawer closure or a card deposit.
+On updated handhelds, open Reports on the tablet at the counter. Reports is hidden on the handheld for every role.
 
 <span id="no-active-shift-sign-out" />
 
@@ -130,4 +136,4 @@ For a restaurant enrolled in the versioned development catalogue, this function 
 
 ## Managers signing in by POS code
 
-When authenticator protection is enabled, a responsible account must also supply an app code or recovery code after its personal POS code. Set up the authenticator first using email and password if the POS asks you to do so. The protected PIN sign-in starts no session or shift before the factor succeeds. The limited attendance-only time clock does not grant a POS session or fiscal access. Ordinary cashier accounts keep the existing PIN flow. See [Account security](/en/help/account/security#authenticator).
+Enter your personal POS code on the authorized register. If your Shaam-enabled account displays the email verification screen, use the code sent to your account address. If the register asks for your authenticator, enter the code from the app or a recovery code. Foody opens the register and starts or resumes your shift once verification succeeds. The attendance-only screen records time. [Account security](/en/help/account/security#email-verification).

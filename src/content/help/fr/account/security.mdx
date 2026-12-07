@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - account-security
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-04'
 featureId: account-security
 audience: public
 releaseStatus: available
@@ -34,13 +34,39 @@ Sélectionnez une clé inutilisée dans la sécurité et confirmez sa suppressio
 
 ## Utiliser une application d’authentification
 
-Lorsque Foody a activé cette protection dans votre environnement, les propriétaires, responsables et comptes disposant de permissions d’administration ou fiscales doivent confirmer un second facteur. Connectez-vous avec votre mot de passe ou votre clé d’accès. À la première connexion sur FoodyAdmin ou FoodyPOS, ouvrez votre application d’authentification sur votre téléphone, choisissez d’ajouter un compte et scannez le QR code. Sur FoodyAdmin, vous pouvez aussi choisir « Saisir la clé de configuration manuellement », par exemple si vous vous connectez depuis le même téléphone. Si votre écran affiche uniquement une clé, saisissez-la dans l’application. Entrez le code à six chiffres affiché pour FoodyPOS, puis conservez les dix codes de secours en privé avant de continuer. Aux connexions suivantes, utilisez le compte déjà enregistré dans votre application. Chaque code de secours sert une seule fois. Ne transmettez jamais ces clés ou codes au support. La demande expire après cinq minutes. Après cinq codes refusés, attendez 15 minutes puis recommencez la connexion. Attendez un nouveau code de l’application si le précédent a déjà servi. Les caissiers sans ces responsabilités conservent leur connexion habituelle. Une activation ou un changement de permissions peut imposer une nouvelle connexion ; les sessions protégées durent au plus 12 heures.
+Lorsque Foody demande un second facteur, connectez-vous avec votre mot de passe ou votre clé d’accès. À la première connexion sur FoodyAdmin ou FoodyPOS, ouvrez votre application d’authentification sur votre téléphone, choisissez d’ajouter un compte et scannez le QR code. Sur FoodyAdmin, vous pouvez aussi choisir « Saisir la clé de configuration manuellement », par exemple si vous vous connectez depuis le même téléphone. Si votre écran affiche uniquement une clé, saisissez-la dans l’application. Entrez le code à six chiffres affiché pour FoodyPOS, puis conservez les dix codes de secours en privé avant de continuer. Aux connexions suivantes, utilisez le compte déjà enregistré dans votre application. Chaque code de secours sert une seule fois. Ne transmettez jamais ces clés ou codes au support. La demande expire après cinq minutes. Après cinq codes refusés, attendez 15 minutes puis recommencez la connexion. Attendez un nouveau code de l’application si le précédent a déjà servi.
+
+Avec la règle standard, le propriétaire, les gérants et les personnes qui gèrent les rôles, gèrent l’équipe ou modifient les paramètres doivent fournir un second facteur. Pour les autres rôles, il est demandé si le restaurant l’impose dans Équipe → Autorisations, si une autre responsabilité l’exige ou si le membre l’a déjà activé sur son compte. Les opérations fiscales et les superadmins Foody exigent une application d’authentification.
+
+Lorsque la règle de connexion Shaam s’applique, un membre de l’équipe reçoit le code par e-mail si l’une de ses affectations inclut « Gérer l’accès à Shaam ». Foody envoie le code à l’adresse de son compte. Les superadmins de Foody utilisent l’application d’authentification.
 
 <span id="replace-authenticator" />
 
 ## Remplacer une application perdue
 
 Si l’application est perdue, connectez-vous avec un code de secours puis, dans les cinq minutes, ouvrez Admin → Paramètres → Sécurité → Application d’authentification. Saisissez votre mot de passe actuel et choisissez Remplacer mon application. Configurez la nouvelle application, confirmez son code et gardez les nouveaux codes de secours. La confirmation révoque l’ancienne application, les anciens codes et les autres sessions ; une annulation avant confirmation conserve l’ancienne application. Si tous les facteurs sont perdus, contactez l’administrateur Foody habilité pour une récupération avec contrôle d’identité. Réinitialiser le mot de passe ne supprime pas le second facteur. Cette section est utilisable après activation ; un message d’indisponibilité signifie que la session ne permet pas de gérer l’application.
+
+<span id="email-verification" />
+
+## Confirmer sa connexion avec un code par e-mail
+
+Utilisez votre compte Foody personnel et une boîte à laquelle vous seul avez accès. Lorsque la règle de connexion Shaam s’applique, Foody envoie automatiquement le code au compte habilité après vérification du mot de passe ou de la clé d’accès. Saisissez le dernier code à six chiffres dans les cinq minutes. Pour recevoir un autre code, utilisez « Renvoyer le code » après une minute. Lorsque l’écran propose plusieurs méthodes, sélectionnez « Recevoir un code par e-mail ». Si un ancien compte affiche « Ajouter la vérification par e-mail », connectez-vous avec l’application et ouvrez Paramètres → Sécurité dans les cinq minutes pour confirmer l’adresse du compte.
+
+<span id="admin-session" />
+
+## Revenir dans FoodyAdmin depuis le même navigateur
+
+Après une connexion par mot de passe ou clé d’accès seule sur une version compatible de FoodyAdmin, rouvrez le portail avec le même profil de navigateur. L’espace de votre compte restaurant s’ouvre automatiquement pendant 30 jours à partir de la connexion, même après avoir fermé le navigateur ou après plusieurs jours d’absence. Sur un appareil partagé, choisissez Déconnexion pour fermer la session de ce navigateur. Réinitialiser votre mot de passe met fin aux sessions précédentes. Si le formulaire de connexion s’affiche, reconnectez-vous.
+
+Les sessions FoodyAdmin vérifiées par un second facteur, notamment celles des comptes habilités à Shaam et des comptes de l’équipe Foody, expirent après 30 minutes d’inactivité ou 24 heures depuis la connexion. Reconnectez-vous et confirmez le second facteur. Les sessions protégées de FoodyPOS et de Foody Backoffice durent au maximum 12 heures.
+
+<span id="restaurant-support-session" />
+
+## Reconnaître une intervention de l’assistance Foody
+
+Pendant une intervention, la mention « Assistance Foody en cours » apparaît dans l’espace de travail Foody Admin du restaurant et sur sa caisse connectée. Le superadmin peut vérifier quels terminaux acceptent les PIN du personnel, le dernier contact des appareils et les autorisations par rôle. Il peut renommer un appareil. Foody consigne l’opérateur, le restaurant, le ticket et l’appareil renommé. L’intervention prend fin à sa fermeture, à l’ouverture d’une autre intervention par le même opérateur ou après 30 minutes. Les ventes, remboursements et clôtures de caisse se font avec les comptes du personnel du restaurant.
+
+Le superadmin peut parcourir les rubriques habituelles de Foody Admin et enregistrer des modifications, par exemple corriger un article, une fiche employé ou un réglage du site. Foody consigne chaque requête autorisée avec l’opérateur, le restaurant et le ticket. Dans le bandeau, « Diagnostic des appareils » ouvre le détail des terminaux et des rôles. « Terminer l’assistance » ferme l’intervention. L’autorisation des caisses et les identifiants de paiement disposent de leurs propres parcours.
 
 ## En cas d’échec
 

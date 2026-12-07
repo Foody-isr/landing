@@ -1,0 +1,909 @@
+---
+title: הגדרות מסך המטבח של FoodyPOS בתמונות
+description: השוו בין עמדות הכנה ופס וראו מה כל הגדרה משנה בכרטיסי המטבח.
+apps: foodypos
+tags:
+  - settings
+  - kitchen-display-settings
+updatedAt: '2026-12-03'
+featureId: kitchen-display-settings
+audience: public
+releaseStatus: available
+---
+ב־FoodyPOS, פתחו **עוד ← מסך מטבח ← ☰ ← הגדרות**. בחרו הגדרה, לחצו **שמור** ובדקו מה השתנה בכרטיסים הפתוחים או בכרטיסים שהושלמו. בכל הצילומים מופיעות הזמנות הדגמה. לחצו על צילום כדי להגדיל אותו.
+
+- [הכנה והוצאה](#role)
+- [ניתוב הזמנות ופריטים](#routing)
+- [הזמנות מקוונות מתוזמנות](#scheduled)
+- [פריסה וקריאות](#layout)
+- [מראה הפתקים](#appearance)
+- [סיום, תצוגה מקדימה וסדר פריטים](#tickets)
+- [מנות שהוזנקו ומנות בהמתנה](#courses)
+- [טיימרים והתראות](#alerts)
+- [מדפסות](#printers)
+
+<span id="role" />
+
+## הכנה והוצאה
+
+- **הכנה** מתאימה למי שמכין את המנות או המשקאות. במסך הזה מסמנים כל פריט כשהוא מוכן.
+- **הוצאה** מתאימה למי שמרכיב את ההזמנה לפני המסירה למלצר או ללקוח. בעמדה בודקים שכל הפריטים מוכנים ואז מסיימים את הכרטיס.
+
+**משתמשים במסך אחד למעקב אחר ההכנה?** מצב **הכנה** מספיק לסימון פריטים ולסיום כרטיסים.
+
+**הזמנה של בורגר ולימונדה**
+
+1. ב־**גריל**, כרטיס 12 מציג פריט אחד, הבורגר. כשהטבח מסמן אותו כמוכן, הכרטיס עובר לרשימת **הושלמו** בעמדה.
+2. ב־**הוצאה** אותו הכרטיס עדיין נמצא ברשימת **פתוחים**. הסימון הירוק ליד הבורגר מראה שהגריל סיים. הלימונדה עדיין בהכנה.
+3. כששני הפריטים מוכנים, הצוות בעמדת ההוצאה לוחץ על כותרת הכרטיס ומסיים אותו לפני המסירה.
+
+<details className="help-kitchen-captures" open>
+  <summary>השוואת כרטיס 12 בגריל ובעמדת ההוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-prep-completed-result-he.webp"><img src="/assets/help-guides/kitchen-settings/handoff-prep-ticket-12-he.webp" alt="גריל · הבורגר מוכן וכרטיס 12 הושלם" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>גריל · הבורגר מוכן וכרטיס 12 הושלם</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-pending-result-he.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-ticket-12-he.webp" alt="הוצאה · הבורגר מוכן והלימונדה עדיין בהכנה" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>הוצאה · הבורגר מוכן והלימונדה עדיין בהכנה</figcaption>
+    </figure>
+  </div>
+</details>
+
+הגדרות **ניתוב** קובעות אילו פריטים מגיעים לכל מסך. כשנבחרים אותם מסננים, שני מסכים יכולים להציג את אותם פריטים.
+
+<span id="prep" />
+
+### הכנה
+
+תחת **כללי**, בחרו **הכנה**. ב־**ניתוב** בחרו את הקטגוריות שהעמדה מכינה. בגריל לחצו על **בורגר הבית**. זה הפריט האחרון של העמדה בכרטיס 12, ולכן הכרטיס עובר לרשימת הכרטיסים שהושלמו בגריל.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והכרטיס שמגיע לגריל</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-prep-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/handoff-prep-settings-he.webp" alt="הגריל מוגדר כעמדת הכנה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הגריל מוגדר כעמדת הכנה</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-prep-open-result-he.webp"><img src="/assets/help-guides/kitchen-settings/handoff-prep-open-result-he.webp" alt="לפני הסיום בגריל, כרטיס 12 כולל רק את הבורגר" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>לפני הסיום בגריל, כרטיס 12 כולל רק את הבורגר</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="expo" />
+
+### הוצאה
+
+תחת **כללי**, בחרו **הוצאה**. סימן ירוק מופיע ליד הבורגר ברגע שעמדת הכנה מסיימת אותו. הלימונדה עדיין בטיפול והכרטיס עדיין **פתוח** בעמדת ההוצאה. כדי לקדם אותו בתור, לחצו על החץ שמתחת לכרטיס. כשההזמנה מוכנה ליציאה, לחצו על הכותרת לסיום הכרטיס בעמדת ההוצאה.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת הגדרת ההוצאה, מתן עדיפות וסיום</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-settings-he.webp" alt="עמדת ההוצאה הראשית מוגדרת להוצאה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>עמדת ההוצאה הראשית מוגדרת להוצאה</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-prioritized-result-he.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-prioritized-result-he.webp" alt="החץ מקדם את כרטיס 12 לפני 08" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>החץ מקדם את כרטיס 12 לפני 08</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-completed-result-he.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-completed-result-he.webp" alt="אחרי האישור בעמדת ההוצאה, כרטיס 12 נמצא בכרטיסים שהושלמו" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>אחרי האישור בעמדת ההוצאה, כרטיס 12 נמצא בכרטיסים שהושלמו</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="routing" />
+
+## ניתוב הזמנות ופריטים
+
+Foody בודקת קודם את המקור ואת אופן ההגשה של ההזמנה. אחר כך היא משאירה את הפריטים מהקטגוריות שסומנו. אותו כרטיס יכול להיראות אחרת בגריל ובבר. הכרטיס יוצג בעמדה אם נותר בו לפחות פריט אחד שמנותב אליה.
+
+<span id="sources" />
+
+### הזמנות מהקופה או מהאתר
+
+פתחו **ניתוב ← מקורות ואופן הגשה**. כשמופעלת רק האפשרות **הזמנות מהקופה**, מופיעים הכרטיסים 12 ו־18. כשרק **הזמנות מקוונות** מופעלת, מופיע כרטיס 26. הפעילו את שתיהן כדי לקבל את שלושתם.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת הזמנות מהקופה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/source-pos-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/source-pos-settings-he.webp" alt="הזמנות מהקופה מופעלות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הזמנות מהקופה מופעלות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/source-pos-result-he.webp"><img src="/assets/help-guides/kitchen-settings/source-pos-result-he.webp" alt="מוצגים רק כרטיסי הקופה 12 ו־18" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>מוצגים רק כרטיסי הקופה 12 ו־18</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת הזמנות מהאתר</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/source-online-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/source-online-settings-he.webp" alt="הזמנות מקוונות מופעלות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הזמנות מקוונות מופעלות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/source-online-result-he.webp"><img src="/assets/help-guides/kitchen-settings/source-online-result-he.webp" alt="מוצג רק כרטיס 26 מהאתר" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>מוצג רק כרטיס 26 מהאתר</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="registers" />
+
+### קופות מורשות
+
+תחת **מקורות ואופן הגשה ← קופות** השאירו רק את **קופת הדלפק** מסומנת. שמרו את הבחירה ואז את הגדרות העמדה. כרטיס 12 מהדלפק נשאר. כרטיס 18 מהמרפסת נעלם. כרטיס 26 מהאתר נשאר כל עוד המקור שלו מופעל.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/register-one-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/register-one-settings-he.webp" alt="רק קופת הדלפק מסומנת" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>רק קופת הדלפק מסומנת</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/register-one-result-he.webp"><img src="/assets/help-guides/kitchen-settings/register-one-result-he.webp" alt="כרטיס 12 מהדלפק וכרטיס 26 מהאתר נשארים בלוח" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיס 12 מהדלפק וכרטיס 26 מהאתר נשארים בלוח</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="dining" />
+
+### אופני הגשה
+
+תחת **אפשרויות שירות** השאירו רק את האפשרות **באכילה**. כרטיס 12 נשאר במסך. כרטיסי איסוף ומשלוח מסוננים משני המקורות.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/service-one-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/service-one-settings-he.webp" alt="רק אופן ההגשה באכילה מסומן" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>רק אופן ההגשה באכילה מסומן</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/service-one-result-he.webp"><img src="/assets/help-guides/kitchen-settings/service-one-result-he.webp" alt="העמדה מציגה את כרטיס 12 לאכילה במקום" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>העמדה מציגה את כרטיס 12 לאכילה במקום</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="categories" />
+
+### קטגוריות ופריטים ללא קטגוריה
+
+תחת **ניתוב ← פריטים וקטגוריות** סמנו רק את **הגריל**. בכרטיס 12 יופיע רק הבורגר. סמנו גם **פריטים ללא קטגוריה** כדי להציג את מנת היום. הלימונדה נשארת מחוץ לניתוב של העמדה.
+
+<details className="help-kitchen-captures" open>
+  <summary>הצגת הכרטיס בסינון לגריל</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/category-one-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/category-one-settings-he.webp" alt="רק קטגוריית הגריל מסומנת" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>רק קטגוריית הגריל מסומנת</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/category-one-result-he.webp"><img src="/assets/help-guides/kitchen-settings/category-one-result-he.webp" alt="הבורגר הוא השורה היחידה בכרטיס 12" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הבורגר הוא השורה היחידה בכרטיס 12</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>מה משתנה כשכוללים פריטים ללא קטגוריה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/category-none-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/category-none-settings-he.webp" alt="גם פריטים ללא קטגוריה מורשים" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>גם פריטים ללא קטגוריה מורשים</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/category-none-result-he.webp"><img src="/assets/help-guides/kitchen-settings/category-none-result-he.webp" alt="מנת היום נוספה לכרטיס 12" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>מנת היום נוספה לכרטיס 12</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="future" />
+
+### קופות, קטגוריות ואופני הגשה חדשים
+
+שלושת מתגי הכללת הפריטים החדשים קובעים את ברירת המחדל לתוספות עתידיות. הבחירות הקיימות נשמרות. **בחירת הכול** ו־**ביטול בחירת הכול** חלים על הרשימה הקיימת. בדוגמה, 32 מגיע מקופה חדשה, 42 מקטגוריה חדשה ו־48 מאופן הגשה חדש.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-off-result-he.webp"><img src="/assets/help-guides/kitchen-settings/future-off-result-he.webp" alt="כשכל המתגים כבויים מוצגים הכרטיסים 12, 18 ו־26" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כשכל המתגים כבויים מוצגים הכרטיסים 12, 18 ו־26</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-register-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/future-register-settings-he.webp" alt="קופות חדשות נכללות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>קופות חדשות נכללות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-register-result-he.webp"><img src="/assets/help-guides/kitchen-settings/future-register-result-he.webp" alt="כרטיס 32 מהקופה החדשה מופיע" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיס 32 מהקופה החדשה מופיע</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-service-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/future-service-settings-he.webp" alt="אופני הגשה חדשים נכללים" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>אופני הגשה חדשים נכללים</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-service-result-he.webp"><img src="/assets/help-guides/kitchen-settings/future-service-result-he.webp" alt="כרטיס 48 מאופן ההגשה החדש מופיע" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיס 48 מאופן ההגשה החדש מופיע</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-category-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/future-category-settings-he.webp" alt="קטגוריות חדשות נכללות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>קטגוריות חדשות נכללות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/future-on-result-he.webp"><img src="/assets/help-guides/kitchen-settings/future-on-result-he.webp" alt="גם כרטיס 42 מהקטגוריה החדשה מופיע" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>גם כרטיס 42 מהקטגוריה החדשה מופיע</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="scheduled" />
+
+## הזמנות מקוונות מתוזמנות
+
+תחת **ניתוב ← מקורות ואופן הגשה**, הפעילו **הזמנות מקוונות**. הצילומים מציגים איסוף ששולם ומתוכנן ל־**12:00**. עד שההזמנה נשלחת למטבח, התצוגה המקדימה מופיעה בהמתנה ובקריאה בלבד.
+
+<span id="schedule-modes" />
+
+### מתי הכרטיס מופיע
+
+- **בעת שליחה למטבח**. הכרטיס מופיע כששולחים אותו והצוות יכול לטפל בשורות.
+- **לאחר ביצוע הזמנה ששולמה**. איסוף מתוזמן ששולם מופיע מיד ככרטיס בהמתנה.
+- **לפני האיסוף המתוכנן**. הגדירו את מספר הדקות מראש. ב־11:40 הכרטיס עדיין לא מופיע כשמוגדרות 10 דקות מראש. עם 30 דקות מראש הוא כבר מופיע. החישוב מבוסס על שעת חלון האיסוף.
+
+<details className="help-kitchen-captures">
+  <summary>הצגה בעת שליחה למטבח</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-fired-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-fired-settings-he.webp" alt="נבחר בעת שליחה למטבח" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחר בעת שליחה למטבח</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-fired-before-result-he.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-fired-before-result-he.webp" alt="לפני השליחה אין כרטיס" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>לפני השליחה אין כרטיס</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-fired-result-he.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-fired-result-he.webp" alt="אחרי השליחה ניתן לטפל בכרטיס" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>אחרי השליחה ניתן לטפל בכרטיס</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגה מיד לאחר התשלום</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-placed-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-placed-settings-he.webp" alt="נבחר לאחר ביצוע הזמנה ששולמה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחר לאחר ביצוע הזמנה ששולמה</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-placed-result-he.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-placed-result-he.webp" alt="כרטיס האיסוף של 12:00 מופיע בהמתנה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיס האיסוף של 12:00 מופיע בהמתנה</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>השוואה בין 10 ל־30 דקות מראש</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-pickup-short-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-pickup-short-settings-he.webp" alt="איסוף מתוכנן עם 10 דקות מראש" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>איסוף מתוכנן עם 10 דקות מראש</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-pickup-short-result-he.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-pickup-short-result-he.webp" alt="עם 10 דקות מראש אין כרטיס ב־11:40" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>עם 10 דקות מראש אין כרטיס ב־11:40</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-pickup-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-pickup-settings-he.webp" alt="איסוף מתוכנן עם 30 דקות מראש" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>איסוף מתוכנן עם 30 דקות מראש</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/scheduled-pickup-result-he.webp"><img src="/assets/help-guides/kitchen-settings/scheduled-pickup-result-he.webp" alt="ב־11:40, האיסוף של 12:00 מופיע בהמתנה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>ב־11:40, האיסוף של 12:00 מופיע בהמתנה</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="layout" />
+
+## פריסה וקריאות
+
+פתחו **פריסת כרטיסים**. בכל דוגמה מוצגת אותה קבוצת הזמנות.
+
+<span id="layout-modes" />
+
+### שורות, אריחים ומצב אוטומטי
+
+- **שורות גמישות**. כל כרטיס חדש מתחיל בעמודה חדשה. כרטיס ארוך מאוד יכול להמשיך לעמודה הבאה.
+- **אריחים**. כמה כרטיסים קצרים יכולים להיערם באותה עמודה.
+- **שורה אחת, שתיים או שלוש**. הכרטיסים מופיעים בתאים בגובה קבוע.
+- **אוטומטי**. Foody בוחרת בין שורה אחת לשלוש לפי הגובה הזמין.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת שורות גמישות</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-flex-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-flex-settings-he.webp" alt="בחירה בפריסה שורות גמישות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>בחירה בפריסה שורות גמישות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-flex-result-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-flex-result-he.webp" alt="ארבעה כרטיסים מתחילים בראש העמודות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>ארבעה כרטיסים מתחילים בראש העמודות</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת אריחים</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-tiles-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-tiles-settings-he.webp" alt="בחירה בפריסה אריחים" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>בחירה בפריסה אריחים</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-tiles-result-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-tiles-result-he.webp" alt="כרטיסים קצרים תופסים פחות מקום ונערמים" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיסים קצרים תופסים פחות מקום ונערמים</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת שורה אחת</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-one-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-one-settings-he.webp" alt="בחירה בפריסה שורה אחת" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>בחירה בפריסה שורה אחת</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-one-result-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-one-result-he.webp" alt="הכרטיסים מוצגים בשורה אחת" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הכרטיסים מוצגים בשורה אחת</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת שתי שורות</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-two-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-two-settings-he.webp" alt="בחירה בפריסה שתי שורות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>בחירה בפריסה שתי שורות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-two-result-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-two-result-he.webp" alt="שתי שורות של כרטיסים בגובה קבוע" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>שתי שורות של כרטיסים בגובה קבוע</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת שלוש שורות</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-three-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-three-settings-he.webp" alt="בחירה בפריסה שלוש שורות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>בחירה בפריסה שלוש שורות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-three-result-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-three-result-he.webp" alt="שלוש שורות עם תאים נמוכים יותר" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>שלוש שורות עם תאים נמוכים יותר</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת אוטומטי</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-auto-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-auto-settings-he.webp" alt="בחירה בפריסה אוטומטי" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>בחירה בפריסה אוטומטי</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/layout-auto-result-he.webp"><img src="/assets/help-guides/kitchen-settings/layout-auto-result-he.webp" alt="בגובה הזה Foody מציגה שתי שורות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>בגובה הזה Foody מציגה שתי שורות</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="columns" />
+
+### מספר עמודות
+
+הגדירו תקרה של **4 עד 10 עמודות**. באותו טאבלט, בחירה ב־4 נותנת כרטיסים רחבים יותר. בבחירה ב־6 נכנסים יותר כרטיסים כשהרוחב מאפשר זאת.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/columns-4-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/columns-4-settings-he.webp" alt="עד 4 עמודות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>עד 4 עמודות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/columns-4-result-he.webp"><img src="/assets/help-guides/kitchen-settings/columns-4-result-he.webp" alt="ארבע עמודות רחבות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>ארבע עמודות רחבות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/columns-6-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/columns-6-settings-he.webp" alt="עד 6 עמודות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>עד 6 עמודות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/columns-6-result-he.webp"><img src="/assets/help-guides/kitchen-settings/columns-6-result-he.webp" alt="שש עמודות באותו טאבלט" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>שש עמודות באותו טאבלט</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="text-size" />
+
+### גודל הטקסט
+
+**קטן**, **בינוני** ו־**גדול** משנים את גודל הטקסט בכרטיסים. השוו את אותו בורגר בשלושת הגדלים.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-small-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/text-small-settings-he.webp" alt="גודל טקסט קטן" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>גודל טקסט קטן</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-small-result-he.webp"><img src="/assets/help-guides/kitchen-settings/text-small-result-he.webp" alt="כרטיסים בגודל טקסט קטן" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיסים בגודל טקסט קטן</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-medium-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/text-medium-settings-he.webp" alt="גודל טקסט בינוני" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>גודל טקסט בינוני</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-medium-result-he.webp"><img src="/assets/help-guides/kitchen-settings/text-medium-result-he.webp" alt="כרטיסים בגודל טקסט בינוני" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיסים בגודל טקסט בינוני</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-large-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/text-large-settings-he.webp" alt="גודל טקסט גדול" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>גודל טקסט גדול</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/text-large-result-he.webp"><img src="/assets/help-guides/kitchen-settings/text-large-result-he.webp" alt="כרטיסים בגודל טקסט גדול" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיסים בגודל טקסט גדול</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="appearance" />
+
+## מראה הפתקים
+
+פתחו **מראה הפתקים**. בראש המסך יש תצוגה מקדימה. שמרו כדי לראות את אותו עיצוב בלוח.
+
+<span id="headers" />
+
+### כותרת קומפקטית או הדגשת אופן ההגשה
+
+**קומפקטי** מציג את אופן ההגשה ליד הטיימר. **הדגשת אופן ההגשה** מציגה אותו בפס נפרד מתחת למספר הכרטיס.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת מצב קומפקטי</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/header-compact-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/header-compact-settings-he.webp" alt="נבחרה כותרת קומפקטית" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחרה כותרת קומפקטית</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/header-compact-result-he.webp"><img src="/assets/help-guides/kitchen-settings/header-compact-result-he.webp" alt="אופן ההגשה והטיימר באותה שורה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>אופן ההגשה והטיימר באותה שורה</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת אופן ההגשה המודגש</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/header-service-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/header-service-settings-he.webp" alt="נבחרה הדגשת אופן ההגשה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחרה הדגשת אופן ההגשה</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/header-service-result-he.webp"><img src="/assets/help-guides/kitchen-settings/header-service-result-he.webp" alt="לאכילה במקום ולאיסוף יש פס נפרד" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>לאכילה במקום ולאיסוף יש פס נפרד</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="service-colors" />
+
+### צבעי כותרת לפי אופן הגשה
+
+הפעילו את צביעת הכותרות לפי אופן הגשה ובחרו צבע לכל אופן. בדוגמה, **באכילה** מקבל צבע ורוד. כבו את המתג לכותרות אפורות. התראות צהובות ואדומות עדיין יוצגו.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת צבעים לפי אופן הגשה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-service-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/colors-service-settings-he.webp" alt="נבחר ורוד לאכילה במקום" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחר ורוד לאכילה במקום</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-service-result-he.webp"><img src="/assets/help-guides/kitchen-settings/colors-service-result-he.webp" alt="לכרטיסי אכילה במקום יש כותרת ורודה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>לכרטיסי אכילה במקום יש כותרת ורודה</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת כותרות אפורות</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-mono-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/colors-mono-settings-he.webp" alt="צביעה לפי אופן הגשה כבויה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>צביעה לפי אופן הגשה כבויה</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-mono-result-he.webp"><img src="/assets/help-guides/kitchen-settings/colors-mono-result-he.webp" alt="כותרות רגילות מוצגות באפור" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כותרות רגילות מוצגות באפור</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="modifier-color" />
+
+### צבע הטקסט של התוספות
+
+תחת **צבע טקסט השינויים והתוספות**, בחרו **ירוק**. הטקסט של המלפפון החמוץ מופיע בירוק. מידת העשייה שומרת על הצבע שקיבל הפריט בקטלוג.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-modifier-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/colors-modifier-settings-he.webp" alt="נבחר ירוק לטקסט התוספות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחר ירוק לטקסט התוספות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/colors-modifier-result-he.webp"><img src="/assets/help-guides/kitchen-settings/colors-modifier-result-he.webp" alt="המלפפון החמוץ בירוק ומידת העשייה נשארת כחולה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>המלפפון החמוץ בירוק ומידת העשייה נשארת כחולה</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="tickets" />
+
+## סיום, תצוגה מקדימה וסדר פריטים
+
+ההגדרות הבאות נמצאות תחת **פתקים**.
+
+<span id="completion" />
+
+### סיום והחזרה
+
+- **מכשיר זה בלבד** מחיל את הפעולה על העמדה הנוכחית. כשהמטבח מסיים את כרטיס 12, הכרטיס נשאר **פתוח** בגריל.
+- **כל העמדות מסוג זה** מחיל את הפעולה על הפריטים התואמים בעמדות אחרות מאותו סוג. ב־**פס** הדבר כולל גם עמדות הכנה. כשהפס מסיים את 12, הכרטיס יוצא מרשימת הכרטיסים הפתוחים בגריל.
+- בפס, עם ההגדרה הזאת, **החזרת כרטיס** יכולה להחזיר את הכרטיס להכנה, לפס או לשניהם, לפי האפשרויות המוצגות.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת סיום בעמדה אחת</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-device-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/completion-device-settings-he.webp" alt="נבחר מכשיר זה בלבד" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחר מכשיר זה בלבד</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-device-result-he.webp"><img src="/assets/help-guides/kitchen-settings/completion-device-result-he.webp" alt="כרטיס 12 הושלם בעמדת המטבח" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיס 12 הושלם בעמדת המטבח</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-device-other-result-he.webp"><img src="/assets/help-guides/kitchen-settings/completion-device-other-result-he.webp" alt="כרטיס 12 נשאר פתוח בגריל" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיס 12 נשאר פתוח בגריל</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת סיום והחזרה מהפס</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-all-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/completion-all-settings-he.webp" alt="הפס מוגדר לכל העמדות הרלוונטיות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הפס מוגדר לכל העמדות הרלוונטיות</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-all-result-he.webp"><img src="/assets/help-guides/kitchen-settings/completion-all-result-he.webp" alt="כרטיס 12 הושלם בפס" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיס 12 הושלם בפס</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-all-other-result-he.webp"><img src="/assets/help-guides/kitchen-settings/completion-all-other-result-he.webp" alt="כרטיס 12 הוסר מהכרטיסים הפתוחים בגריל" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיס 12 הוסר מהכרטיסים הפתוחים בגריל</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-recall-result-he.webp"><img src="/assets/help-guides/kitchen-settings/completion-recall-result-he.webp" alt="תפריט החזרת כרטיס 12 בפס" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>תפריט החזרת כרטיס 12 בפס</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/completion-recalled-prep-result-he.webp"><img src="/assets/help-guides/kitchen-settings/completion-recalled-prep-result-he.webp" alt="החזרה להכנה בלבד מחזירה את כרטיס 12 לרשימת הכרטיסים הפתוחים בגריל" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>החזרה להכנה בלבד מחזירה את כרטיס 12 לרשימת הכרטיסים הפתוחים בגריל</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="draft-preview" />
+
+### הזמנות בהקלדה
+
+הפעילו בעמדה את **הצגת הזמנות שעדיין בהקלדה** ואפשרו שיתוף בקופה. בזמן ההקלדה מופיע בתחתית הלוח כרטיס **בהקלדה** לקריאה בלבד. לאחר השליחה מופיע במקומו כרטיס ההכנה הרגיל.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/drafts-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/drafts-settings-he.webp" alt="תצוגה מקדימה של הזמנות בהקלדה מופעלת" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>תצוגה מקדימה של הזמנות בהקלדה מופעלת</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/drafts-result-he.webp"><img src="/assets/help-guides/kitchen-settings/drafts-result-he.webp" alt="הסל מקופת הדלפק מופיע בפס בהקלדה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הסל מקופת הדלפק מופיע בפס בהקלדה</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="item-order" />
+
+### סדר הפריטים בכרטיס
+
+**לפי סדר ההזנה** שומר על סדר ההקלדה בקופה. **לפי מקום** מסדר לפי מספר מקום. **לפי האלף־בית** ממיין לפי שם פריט. **קטגוריה** ממיינת לפי שם קטגוריה. ב־**סדר קטגוריות מותאם אישית**, הזיזו קטגוריה עם החצים ובדקו איפה הפריטים שלה מופיעים בכרטיס.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת מיון לפי סדר הזנה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-entry-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/sort-entry-settings-he.webp" alt="נבחר מיון לפי סדר הזנה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחר מיון לפי סדר הזנה</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-entry-result-he.webp"><img src="/assets/help-guides/kitchen-settings/sort-entry-result-he.webp" alt="הבורגר שהוזן ראשון נשאר בראש" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הבורגר שהוזן ראשון נשאר בראש</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת מיון לפי מקום</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-seat-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/sort-seat-settings-he.webp" alt="נבחר מיון לפי מקום" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחר מיון לפי מקום</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-seat-result-he.webp"><img src="/assets/help-guides/kitchen-settings/sort-seat-result-he.webp" alt="הקינוח של מקום 1 עובר לראש" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הקינוח של מקום 1 עובר לראש</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת מיון אלפביתי</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-alpha-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/sort-alpha-settings-he.webp" alt="נבחר מיון אלפביתי" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחר מיון אלפביתי</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-alpha-result-he.webp"><img src="/assets/help-guides/kitchen-settings/sort-alpha-result-he.webp" alt="בורגר, גלידה ולימונדה מוצגים בסדר אלפביתי" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>בורגר, גלידה ולימונדה מוצגים בסדר אלפביתי</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת מיון לפי קטגוריה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-category-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/sort-category-settings-he.webp" alt="נבחר מיון לפי קטגוריה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחר מיון לפי קטגוריה</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-category-result-he.webp"><img src="/assets/help-guides/kitchen-settings/sort-category-result-he.webp" alt="בר מופיע לפני גריל וקינוחים לפי שמות הדוגמה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>בר מופיע לפני גריל וקינוחים לפי שמות הדוגמה</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת מיון מותאם אישית</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-custom-category-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/sort-custom-category-settings-he.webp" alt="נבחר מיון מותאם אישית" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחר מיון מותאם אישית</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sort-custom-category-result-he.webp"><img src="/assets/help-guides/kitchen-settings/sort-custom-category-result-he.webp" alt="הקינוחים הועברו לראש בעזרת החצים" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הקינוחים הועברו לראש בעזרת החצים</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="modifier-order" />
+
+### סדר קבוצות השינויים
+
+כשיש לפחות שתי קבוצות, פתחו **סדר קבוצות התוספות**. העבירו את **מידת עשייה** מעל **רטבים**. בפרטי הבורגר, מידת העשייה מופיעה לפני החרדל.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/modifiers-order-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/modifiers-order-settings-he.webp" alt="מידת עשייה מופיעה לפני רטבים" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>מידת עשייה מופיעה לפני רטבים</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/modifiers-order-result-he.webp"><img src="/assets/help-guides/kitchen-settings/modifiers-order-result-he.webp" alt="מידת העשייה מופיעה מעל החרדל" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>מידת העשייה מופיעה מעל החרדל</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="stagger" />
+
+### הצגה מדורגת לפי זמן ההכנה
+
+בלי הצגה מדורגת, שני הפריטים נראים מיד לאחר השליחה. הפעילו **הצגת פריטים בהדרגה לפי זמן ההכנה**. בורגר של 12 דקות מופיע לפני לימונדה של 3 דקות. הלימונדה מתווספת 9 דקות אחרי השליחה. פריט ללא זמן הכנה מופיע מיד.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/pace-off-result-he.webp"><img src="/assets/help-guides/kitchen-settings/pace-off-result-he.webp" alt="ללא הצגה מדורגת רואים בורגר ולימונדה יחד" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>ללא הצגה מדורגת רואים בורגר ולימונדה יחד</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/pace-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/pace-settings-he.webp" alt="הצגה מדורגת לפי זמן ההכנה מופעלת" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הצגה מדורגת לפי זמן ההכנה מופעלת</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/pace-early-result-he.webp"><img src="/assets/help-guides/kitchen-settings/pace-early-result-he.webp" alt="בדקות הראשונות מוצג רק הבורגר" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>בדקות הראשונות מוצג רק הבורגר</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/pace-later-result-he.webp"><img src="/assets/help-guides/kitchen-settings/pace-later-result-he.webp" alt="הלימונדה מופיעה אחרי ההמתנה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הלימונדה מופיעה אחרי ההמתנה</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="courses" />
+
+## מנות שהוזנקו ומנות בהמתנה
+
+פתחו **ניהול שלבי הגשה**. בהזמנת ההדגמה העיקריות הוזנקו והקינוחים ממתינים.
+
+<span id="held-visibility" />
+
+### הצגת מנות בהמתנה
+
+עם **הצגת מנות שהוזנקו בלבד** מופיעות רק העיקריות. עם **הצגת מנות שהוזנקו ומנות בהמתנה** רואים גם את הקינוחים עם סימון המתנה. אפשר לראות אותם ולסמן מוכנות לאחר ההזנקה.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת מנות שהוזנקו</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-fired-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/courses-fired-settings-he.webp" alt="נבחרה הצגת מנות שהוזנקו בלבד" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחרה הצגת מנות שהוזנקו בלבד</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-fired-result-he.webp"><img src="/assets/help-guides/kitchen-settings/courses-fired-result-he.webp" alt="הלוח מציג רק את העיקריות שהוזנקו" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הלוח מציג רק את העיקריות שהוזנקו</figcaption>
+    </figure>
+  </div>
+</details>
+
+<details className="help-kitchen-captures">
+  <summary>הצגת מנות בהמתנה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-held-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/courses-held-settings-he.webp" alt="נבחרה הצגה שכוללת מנות בהמתנה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>נבחרה הצגה שכוללת מנות בהמתנה</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-held-result-he.webp"><img src="/assets/help-guides/kitchen-settings/courses-held-result-he.webp" alt="הקינוחים מופיעים בהמתנה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הקינוחים מופיעים בהמתנה</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="held-counts" />
+
+### הפרדת הכמויות
+
+הפעילו **ספירה נפרדת לפריטים בהכנה ובהמתנה**. בסיכום להכנה, שני בורגרים יחד הופכים ל־**1 + 1 ⏸**. סמל ההשהיה מציין את הכמות בהמתנה.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-counts-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/courses-counts-settings-he.webp" alt="ספירה נפרדת מופעלת" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>ספירה נפרדת מופעלת</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/courses-counts-result-he.webp"><img src="/assets/help-guides/kitchen-settings/courses-counts-result-he.webp" alt="הסיכום מבחין בין בורגר אחד שהוזנק לבורגר אחד בהמתנה" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הסיכום מבחין בין בורגר אחד שהוזנק לבורגר אחד בהמתנה</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="alerts" />
+
+## טיימרים והתראות
+
+פתחו **טיימרים והתראות**.
+
+<span id="timers" />
+
+### סף צהוב ואדום
+
+הזינו **5 דקות** לצהוב ו־**8 דקות** לאדום. הכרטיס שעברו עליו 6 דקות הופך צהוב וזה שעברו עליו 9 דקות הופך אדום. הסף האדום חייב להיות גבוה מהצהוב. הטווח הוא 1 עד 240 דקות.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/timers-before-result-he.webp"><img src="/assets/help-guides/kitchen-settings/timers-before-result-he.webp" alt="הכרטיסים בני 6 ו־9 דקות מתחת לספים הקודמים" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הכרטיסים בני 6 ו־9 דקות מתחת לספים הקודמים</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/timers-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/timers-settings-he.webp" alt="סף צהוב ב־5 דקות ואדום ב־8" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>סף צהוב ב־5 דקות ואדום ב־8</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/timers-after-result-he.webp"><img src="/assets/help-guides/kitchen-settings/timers-after-result-he.webp" alt="כרטיס בן 6 דקות צהוב וכרטיס בן 9 דקות אדום" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיס בן 6 דקות צהוב וכרטיס בן 9 דקות אדום</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="sound" />
+
+### צליל הגעה ועוצמת קול
+
+הפעילו **צליל בהגעת כרטיסים** וכוונו את **עוצמת ההתראה**. שלחו כרטיס חדש כדי לשמוע את הצליל בטאבלט. בצילום כרטיס 32 הגיע ללוח. בעוצמה 0 ההתראה שקטה.
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sound-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/sound-settings-he.webp" alt="הצליל מופעל בעוצמה 30" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הצליל מופעל בעוצמה 30</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/sound-result-he.webp"><img src="/assets/help-guides/kitchen-settings/sound-result-he.webp" alt="כרטיס 32 הגיע עכשיו" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>כרטיס 32 הגיע עכשיו</figcaption>
+    </figure>
+  </div>
+</details>
+
+<span id="printers" />
+
+## מדפסות
+
+בהגדרות העמדה, פתחו **מדפסות ← מדפסות** כדי להגיע לניהול המדפסות. ניתוב כרטיסי נייר נקבע בפרופילי ההדפסה. [מדריך פרופילי הדפסה](/he/help/printers/profiles-and-routing).
+
+<details className="help-kitchen-captures">
+  <summary>הצגת ההגדרה והתוצאה</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/printers-settings-he.webp"><img src="/assets/help-guides/kitchen-settings/printers-settings-he.webp" alt="קיצור למדפסות בהגדרות המטבח" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>קיצור למדפסות בהגדרות המטבח</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/printers-result-he.webp"><img src="/assets/help-guides/kitchen-settings/printers-result-he.webp" alt="הקיצור פותח את ניהול המדפסות" width="1465" height="925" loading="lazy" decoding="async" /></a>
+      <figcaption>הקיצור פותח את ניהול המדפסות</figcaption>
+    </figure>
+  </div>
+</details>

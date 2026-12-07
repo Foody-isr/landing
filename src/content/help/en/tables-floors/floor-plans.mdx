@@ -41,7 +41,7 @@ Open table QR settings, select the intended table and customize the available ca
 
 ## Use the live table view
 
-Select a free table and enter the guest count if prompted. If the cash drawer session is closed, the register asks for the starting cash when you select the table’s first item.
+Select a free table and enter the guest count if prompted. In FoodyPOS 1.1.5, enter the opening float under More → Reports → Cash drawer balance. In FoodyPOS 1.1.6 or later, if the cash drawer session is closed, the register asks for the starting cash when you select the table’s first item.
 
 Select the correct floor plan on the POS and inspect table status before opening a check. An already open table resumes its current session without asking for covers again. Its usual Menu workspace shows the existing check and permitted actions; separated financial bills still require their own selection. Only a free table starting a new service requests covers according to the assigned mode. Reopening does not alter existing covers, seats, orders or payments. If the latest table/check read fails or its session changes, retry the read rather than opening a replacement service. Review covers/seats separately and confirm the saved check before payment or transfer. Selecting a table after changing a draft's fulfillment method is not a bill move or merge. A table with an existing financial check refuses and cancels that pending transfer, keeping the source draft intact; see [changing a draft's service](/en/help/orders/order-types#pos-change-draft). Several QR guests keep distinct order IDs and payments even when their food appears in the same table session.
 
@@ -67,6 +67,8 @@ A financial summary does not prove that food is in the kitchen: review the check
 
 ## Switch between the table list and floor plan on mobile
 
-On a compatible handheld, tap Floor plan in the bottom bar to open the table list. Tap Floor to see the room and tap the room name to choose another. Spread two fingers to zoom in, then drag the plan to move it. Your terminal remembers the zoom and position for each room. Return to Floor plan in the same session to see the List or Floor view you were using. After a restart, Floor plan opens in List. Tap Floor to restore the room’s saved framing. When zoomed in, tap Reset floor view to see the whole room again.
+On a handheld running FoodyPOS 1.1.6 or later, tap Floor plan in the bottom bar to open the table list. Tap Floor to see the room and tap the room name to choose another. Spread two fingers to zoom in, then drag the plan to move it. Your terminal remembers the zoom and position for each room. Return to Floor plan in the same session to see the List or Floor view you were using. After a restart, Floor plan opens in List. Tap Floor to restore the room’s saved framing. When zoomed in, tap Reset floor view to see the whole room again.
 
 The All checks button at the top opens the searchable list of accessible named checks and open tables. Use its selector to go straight to a room plan. Scroll if the options extend past the screen. When opening a free table, choose the guest count or No covers if prompted. Back cancels the choice. The + button opens authorized sales and tools, including Actions for staff filters, To do and Refresh.
+
+Reset floor view applies to the room on screen. Other rooms keep their saved zoom and position on this terminal.

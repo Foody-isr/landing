@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-117 fiches de fonctionnalités, 1122 procédures/sous-fonctionnalités, dont 105 guides publics en trois langues et 12 fiches opérateur internes. Le relevé machine contient 2818 fichiers applicatifs et 2419 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+122 fiches de fonctionnalités, 1182 procédures/sous-fonctionnalités, dont 109 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2887 fichiers applicatifs et 2481 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,28 +10,30 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 853 | 855 | 12eb7a7e59f2 ; versioned |
-| foodybackoffice | 56 | 52 | 68b7b6c9b0fa ; versioned |
-| foodylanding | 158 | 31 | 33c92c3e1440 ; versioned |
-| foodypos | 449 | 188 | 489d1fb5bd9e ; versioned |
-| foodyserver | 907 | 1086 | 986d1eb6d4e4 ; versioned |
-| foodyweb | 395 | 207 | 1de0276b5ce3 ; versioned |
+| foodyadmin | 872 | 872 | 5bbc707137d4 ; versioned |
+| foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
+| foodyserver | 945 | 1123 | 1f40c153f9e8 ; versioned |
+| foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
+| foodypos | 457 | 193 | 2e837cba6f60 ; versioned |
+| foodylanding | 158 | 31 | 07f2cb77acf0 ; versioned |
 
 ## getting-started
 
 ### [Se connecter et récupérer un accès](../../src/content/help/fr/getting-started/first-login.mdx)
 
-Identifiant : `account-access`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `account-access`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Activer une invitation](../../src/content/help/fr/getting-started/first-login.mdx#activate)
 - [Sélectionner le restaurant](../../src/content/help/fr/getting-started/first-login.mdx#restaurant)
 - [Récupérer l’accès](../../src/content/help/fr/getting-started/first-login.mdx#recover)
+- [Réinitialiser son mot de passe par e-mail](../../src/content/help/fr/getting-started/first-login.mdx#reset-password-email)
 - [Ouvrir Foody POS](../../src/content/help/fr/getting-started/first-login.mdx#pos-cold-start)
 - [Entrer en service sur le terminal](../../src/content/help/fr/getting-started/first-login.mdx#terminal-pin-sign-in)
 - [Terminer un shift de caisse en sécurité](../../src/content/help/fr/getting-started/first-login.mdx#end-pos-shift)
 - [Accès commercial en développement](../../src/content/help/fr/getting-started/first-login.mdx#versioned-commercial-access)
 - [Terminer une connexion protégée](../../src/content/help/fr/getting-started/first-login.mdx#second-factor)
 - [Redéfinir un code caisse oublié](../../src/content/help/fr/getting-started/first-login.mdx#replace-personal-pos-code)
+- [Choisir le mot de passe d’un compte propriétaire existant](../../src/content/help/fr/getting-started/first-login.mdx#owner-password-link)
 
 ### [Configurer votre restaurant avec Foody](../../src/content/help/fr/getting-started/complete-setup-guide.mdx)
 
@@ -58,7 +60,7 @@ Identifiant : `getting-started-how-it-all-connects`. Public : public. Disponibil
 
 ### [Utiliser le centre d’aide et l’assistant Foody](../../src/content/help/fr/getting-started/using-support.mdx)
 
-Identifiant : `getting-started-using-support`. Public : public. Disponibilité : available. Services : foodyadmin, foodylanding, foodyserver.
+Identifiant : `getting-started-using-support`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodylanding.
 
 - [Demander de l’aide sur les modes POS sans données client](../../src/content/help/fr/getting-started/using-support.mdx#pos-fulfillment-question)
 - [Trouver une réponse](../../src/content/help/fr/getting-started/using-support.mdx#section-1)
@@ -101,17 +103,20 @@ Identifiant : `global-search`. Public : public. Disponibilité : available. Serv
 
 ### [Sécurité du compte et clés d’accès](../../src/content/help/fr/account/security.mdx)
 
-Identifiant : `account-security`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `account-security`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Ajouter une clé d’accès](../../src/content/help/fr/account/security.mdx#enrol)
 - [Se connecter avec une clé d’accès](../../src/content/help/fr/account/security.mdx#use)
 - [Retirer une clé inutilisée](../../src/content/help/fr/account/security.mdx#remove)
 - [Utiliser une application d’authentification](../../src/content/help/fr/account/security.mdx#authenticator)
 - [Remplacer une application perdue](../../src/content/help/fr/account/security.mdx#replace-authenticator)
+- [Confirmer sa connexion avec un code par e-mail](../../src/content/help/fr/account/security.mdx#email-verification)
+- [Revenir dans FoodyAdmin depuis le même navigateur](../../src/content/help/fr/account/security.mdx#admin-session)
+- [Reconnaître une intervention de l’assistance Foody](../../src/content/help/fr/account/security.mdx#restaurant-support-session)
 
 ### [Abonnement et facturation](../../src/content/help/fr/account/subscription.mdx)
 
-Identifiant : `billing`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `billing`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Lire l’abonnement actuel](../../src/content/help/fr/account/subscription.mdx#read)
 - [Vérifier un changement de formule](../../src/content/help/fr/account/subscription.mdx#change)
@@ -142,11 +147,13 @@ Identifiant : `foody-billing-sandbox`. Public : internal. Disponibilité : local
 
 ### [Employés et invitations](../../src/content/help/fr/staff/invite-staff.mdx)
 
-Identifiant : `staff-invitations`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `staff-invitations`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Inviter un employé](../../src/content/help/fr/staff/invite-staff.mdx#invite)
+- [Modifier les postes d’un employé](../../src/content/help/fr/staff/invite-staff.mdx#employee-jobs)
 - [Renvoyer une invitation](../../src/content/help/fr/staff/invite-staff.mdx#resend)
 - [Vérifier et retirer un accès](../../src/content/help/fr/staff/invite-staff.mdx#review)
+- [Livreurs qui utilisent un lien](../../src/content/help/fr/staff/invite-staff.mdx#delivery-link-contact)
 - [Modifier les coordonnées et la destination du livreur](../../src/content/help/fr/staff/invite-staff.mdx#edit-staff-contacts)
 - [Reprendre une livraison après un départ de test](../../src/content/help/fr/staff/invite-staff.mdx#delivery-test-departure-recovery)
 - [Consulter le personnel depuis le POS mobile](../../src/content/help/fr/staff/invite-staff.mdx#mobile-terminal-pages)
@@ -154,18 +161,20 @@ Identifiant : `staff-invitations`. Public : public. Disponibilité : available. 
 
 ### [Rôles et permissions](../../src/content/help/fr/staff/roles-and-permissions.mdx)
 
-Identifiant : `staff-roles`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `staff-roles`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Créer un rôle](../../src/content/help/fr/staff/roles-and-permissions.mdx#create)
 - [Affecter et vérifier](../../src/content/help/fr/staff/roles-and-permissions.mdx#assign)
+- [Modifier un ensemble d’autorisations pendant une invitation](../../src/content/help/fr/staff/roles-and-permissions.mdx#edit-during-invitation)
 - [Modifier ou retirer un rôle](../../src/content/help/fr/staff/roles-and-permissions.mdx#change)
+- [Désigner le responsable de l’accès à Shaam](../../src/content/help/fr/staff/roles-and-permissions.mdx#shaam-access)
 - [Code caisse à l’activation du personnel](../../src/content/help/fr/staff/roles-and-permissions.mdx#staff-activation-pos-code)
 - [Autoriser une clôture de journée](../../src/content/help/fr/staff/roles-and-permissions.mdx#end-of-day-permissions)
 - [Vérifier les licences avant un nouvel accès](../../src/content/help/fr/staff/roles-and-permissions.mdx#commercial-capacity)
 
 ### [Accès POS, appareils et shifts](../../src/content/help/fr/staff/devices-and-shifts.mdx)
 
-Identifiant : `staff-devices-shifts`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `staff-devices-shifts`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Enregistrer ses heures sans ouvrir le POS](../../src/content/help/fr/staff/devices-and-shifts.mdx#personal-time-tracking)
 - [Vérifier la liaison entre période de travail et appareil](../../src/content/help/fr/staff/devices-and-shifts.mdx#shift-device-access-integrity)
@@ -187,7 +196,7 @@ Identifiant : `staff-devices-shifts`. Public : public. Disponibilité : availabl
 
 ### [Clients, adresses et doublons](../../src/content/help/fr/customers/managing-customers.mdx)
 
-Identifiant : `customers-profiles`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `customers-profiles`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Retrouver un client](../../src/content/help/fr/customers/managing-customers.mdx#find)
 - [Modifier la fiche client](../../src/content/help/fr/customers/managing-customers.mdx#edit)
@@ -200,7 +209,7 @@ Identifiant : `customers-profiles`. Public : public. Disponibilité : available.
 
 ### [Configurer un programme de fidélité](../../src/content/help/fr/customers/loyalty-program.mdx)
 
-Identifiant : `customers-loyalty-program`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `customers-loyalty-program`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Lire la vue d’ensemble](../../src/content/help/fr/customers/loyalty-program.mdx#overview)
 - [Préparer le programme](../../src/content/help/fr/customers/loyalty-program.mdx#configure)
@@ -255,7 +264,7 @@ Identifiant : `social-stories`. Public : public. Disponibilité : available. Ser
 
 ### [Lire le tableau de bord et les rapports](../../src/content/help/fr/analytics/dashboard.mdx)
 
-Identifiant : `analytics-dashboard`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `analytics-dashboard`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Lire les réductions des commandes payées](../../src/content/help/fr/analytics/dashboard.mdx#pos-discount-basis)
 - [Lire les ventes sur la caisse](../../src/content/help/fr/analytics/dashboard.mdx#pos-sales-report)
@@ -277,7 +286,7 @@ Identifiant : `business-ai`. Public : public. Disponibilité : available. Servic
 
 ### [Disponibilité (épuisé & stock faible)](../../src/content/help/fr/kitchen/availability.mdx)
 
-Identifiant : `kitchen-availability`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `kitchen-availability`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Ouvrir Stock & disponibilité](../../src/content/help/fr/kitchen/availability.mdx#section-1)
 - [Choisir la source du stock](../../src/content/help/fr/kitchen/availability.mdx#section-2)
@@ -299,7 +308,7 @@ Identifiant : `kitchen-availability`. Public : public. Disponibilité : availabl
 
 ### [Operations Quotidiennes](../../src/content/help/fr/kitchen/daily-operations.mdx)
 
-Identifiant : `kitchen-daily-operations`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `kitchen-daily-operations`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Ouvrir la bonne journée](../../src/content/help/fr/kitchen/daily-operations.mdx#section-3)
 - [Accès et données nécessaires](../../src/content/help/fr/kitchen/daily-operations.mdx#section-23)
@@ -322,7 +331,7 @@ Identifiant : `kitchen-daily-operations`. Public : public. Disponibilité : avai
 
 ### [Coût matière](../../src/content/help/fr/kitchen/food-cost.mdx)
 
-Identifiant : `kitchen-food-cost`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `kitchen-food-cost`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Qu'est-ce que c'est ?](../../src/content/help/fr/kitchen/food-cost.mdx#section-1)
 - [Comment ça marche (simplement)](../../src/content/help/fr/kitchen/food-cost.mdx#section-2)
@@ -333,7 +342,7 @@ Identifiant : `kitchen-food-cost`. Public : public. Disponibilité : available. 
 
 ### [Préparations](../../src/content/help/fr/kitchen/preparations.mdx)
 
-Identifiant : `kitchen-preparations`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `kitchen-preparations`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Qu'est-ce que c'est ?](../../src/content/help/fr/kitchen/preparations.mdx#section-1)
 - [Comment ça marche (simplement)](../../src/content/help/fr/kitchen/preparations.mdx#section-2)
@@ -344,7 +353,7 @@ Identifiant : `kitchen-preparations`. Public : public. Disponibilité : availabl
 
 ### [Gestion des Stocks](../../src/content/help/fr/kitchen/stock-management.mdx)
 
-Identifiant : `kitchen-stock-management`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `kitchen-stock-management`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Lire la liste de stock actuelle](../../src/content/help/fr/kitchen/stock-management.mdx#section-1)
 - [Rechercher et filtrer par catégorie ou état](../../src/content/help/fr/kitchen/stock-management.mdx#section-34)
@@ -372,7 +381,7 @@ Identifiant : `suppliers-purchasing`. Public : public. Disponibilité : availabl
 
 ### [Scanner et vérifier les livraisons fournisseurs](../../src/content/help/fr/kitchen/delivery-note-import.mdx)
 
-Identifiant : `delivery-import`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `delivery-import`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Capturer le document](../../src/content/help/fr/kitchen/delivery-note-import.mdx#capture)
 - [Associer produits et unités](../../src/content/help/fr/kitchen/delivery-note-import.mdx#mapping)
@@ -416,7 +425,7 @@ Identifiant : `stock-units-policy`. Public : public. Disponibilité : available.
 
 ### [Articles, catégories et menus clients](../../src/content/help/fr/menu/categories-and-items.mdx)
 
-Identifiant : `menu-categories-and-items`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `menu-categories-and-items`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Consulter la bibliothèque Articles](../../src/content/help/fr/menu/categories-and-items.mdx#section-1)
 - [Rechercher, filtrer et choisir les colonnes](../../src/content/help/fr/menu/categories-and-items.mdx#filters)
@@ -435,7 +444,7 @@ Identifiant : `menu-categories-and-items`. Public : public. Disponibilité : ava
 
 ### [Créer un article du menu, étape par étape](../../src/content/help/fr/menu/creating-a-menu-item.mdx)
 
-Identifiant : `menu-creating-a-menu-item`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `menu-creating-a-menu-item`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Vérifier les accès et ouvrir l’éditeur](../../src/content/help/fr/menu/creating-a-menu-item.mdx#section-1)
 - [Informations de l’article et photos](../../src/content/help/fr/menu/creating-a-menu-item.mdx#section-3)
@@ -455,7 +464,7 @@ Identifiant : `menu-creating-a-menu-item`. Public : public. Disponibilité : ava
 
 ### [Configurer les ingrédients et portions](../../src/content/help/fr/menu/ingredients-and-portions.mdx)
 
-Identifiant : `menu-ingredients-and-portions`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `menu-ingredients-and-portions`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Ouvrir la recette dans l’éditeur continu](../../src/content/help/fr/menu/ingredients-and-portions.mdx#section-1)
 - [Ajouter une matière première ou une préparation](../../src/content/help/fr/menu/ingredients-and-portions.mdx#section-2)
@@ -472,7 +481,7 @@ Identifiant : `menu-ingredients-and-portions`. Public : public. Disponibilité :
 
 ### [Menus, cartes & groupes (ce que voient les clients)](../../src/content/help/fr/menu/menus-and-groups.mdx)
 
-Identifiant : `menu-menus-and-groups`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `menu-menus-and-groups`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Qu'est-ce que c'est ?](../../src/content/help/fr/menu/menus-and-groups.mdx#section-1)
 - [La structure](../../src/content/help/fr/menu/menus-and-groups.mdx#section-2)
@@ -499,7 +508,7 @@ Identifiant : `menu-menus-and-groups`. Public : public. Disponibilité : availab
 
 ### [Sous-groupes de carte](../../src/content/help/fr/menu/subgroups.mdx)
 
-Identifiant : `menu-subgroups`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `menu-subgroups`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Créer et publier un sous-groupe](../../src/content/help/fr/menu/subgroups.mdx#group-hierarchy)
 - [Parcourir les sous-groupes sur Commander](../../src/content/help/fr/menu/subgroups.mdx#order-page-subgroups)
@@ -508,7 +517,7 @@ Identifiant : `menu-subgroups`. Public : public. Disponibilité : available. Ser
 
 ### [Variantes et tailles](../../src/content/help/fr/menu/variants-and-sizes.mdx)
 
-Identifiant : `menu-variants-and-sizes`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `menu-variants-and-sizes`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Comprendre le prix et la portion](../../src/content/help/fr/menu/variants-and-sizes.mdx#section-1)
 - [Ajouter et enregistrer les variantes](../../src/content/help/fr/menu/variants-and-sizes.mdx#section-2)
@@ -528,7 +537,7 @@ Identifiant : `menu-variants-and-sizes`. Public : public. Disponibilité : avail
 
 ### [Modificateurs et règles de sélection](../../src/content/help/fr/menu/modifiers.mdx)
 
-Identifiant : `menu-modifiers`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `menu-modifiers`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Créer un groupe réutilisable](../../src/content/help/fr/menu/modifiers.mdx#group)
 - [Afficher les opérateurs en caisse](../../src/content/help/fr/menu/modifiers.mdx#pos-quick-customization)
@@ -553,7 +562,7 @@ Identifiant : `catalog-import`. Public : public. Disponibilité : available. Ser
 
 ### [Combos et formules configurables](../../src/content/help/fr/menu/combos.mdx)
 
-Identifiant : `combos`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `combos`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Définir les étapes de la formule](../../src/content/help/fr/menu/combos.mdx#steps)
 - [Réutiliser une taille du catalogue dans plusieurs articles](../../src/content/help/fr/menu/combos.mdx#shared-catalogue-sizes)
@@ -584,7 +593,7 @@ Identifiant : `menu-product-photos`. Public : public. Disponibilité : available
 
 ### [Gérer les commandes](../../src/content/help/fr/orders/managing-orders.mdx)
 
-Identifiant : `orders-managing-orders`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `orders-managing-orders`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Consulter les additions ouvertes sur iPad](../../src/content/help/fr/orders/managing-orders.mdx#ipad-open-checks)
 - [Ouvrir une commande dans Menu sans fusionner les paiements QR](../../src/content/help/fr/orders/managing-orders.mdx#open-saved-order-in-menu)
@@ -625,7 +634,7 @@ Identifiant : `orders-managing-orders`. Public : public. Disponibilité : availa
 
 ### [Types de commandes et remise](../../src/content/help/fr/orders/order-types.mdx)
 
-Identifiant : `order-types`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `order-types`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Encaisser les espèces selon le type de commande](../../src/content/help/fr/orders/order-types.mdx#pos-cash-by-order-type)
 - [Vérifier le plafond de préautorisation au poids](../../src/content/help/fr/orders/order-types.mdx#weight-hold-margin)
@@ -658,7 +667,7 @@ Identifiant : `order-types`. Public : public. Disponibilité : available. Servic
 
 ### [Prendre une commande sur la caisse](../../src/content/help/fr/orders/taking-an-order-pos.mdx)
 
-Identifiant : `pos-order-entry`. Public : public. Disponibilité : available. Services : foodypos, foodyserver.
+Identifiant : `pos-order-entry`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
 
 - [Confirmer le mode et les coordonnées de toute l’addition](../../src/content/help/fr/orders/taking-an-order-pos.mdx#whole-check-contact)
 - [Préparer cette caisse pour les espèces](../../src/content/help/fr/orders/taking-an-order-pos.mdx#cash-drawer-before-collection)
@@ -726,7 +735,7 @@ Identifiant : `calendar`. Public : public. Disponibilité : available. Services 
 
 ### [Précommandes, créneaux et séries](../../src/content/help/fr/orders/preorders-and-batches.mdx)
 
-Identifiant : `preorders`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `preorders`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Choisir la politique de prise de commande](../../src/content/help/fr/orders/preorders-and-batches.mdx#policy)
 - [Configurer les créneaux](../../src/content/help/fr/orders/preorders-and-batches.mdx#slots)
@@ -740,7 +749,7 @@ Identifiant : `preorders`. Public : public. Disponibilité : available. Services
 
 ### [Quantités de production et préparation des colis](../../src/content/help/fr/orders/production-planning.mdx)
 
-Identifiant : `production`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `production`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Choisir la date de service](../../src/content/help/fr/orders/production-planning.mdx#scope)
 - [Vérifier quantités et portions](../../src/content/help/fr/orders/production-planning.mdx#quantities)
@@ -753,7 +762,7 @@ Identifiant : `production`. Public : public. Disponibilité : available. Service
 
 ### [Partager et regrouper les additions](../../src/content/help/fr/orders/split-bills.mdx)
 
-Identifiant : `pos-check-split`. Public : public. Disponibilité : available. Services : foodypos, foodyserver.
+Identifiant : `pos-check-split`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
 
 - [Débloquer un fractionnement après un paiement non confirmé](../../src/content/help/fr/orders/split-bills.mdx#pending-payment-recovery)
 - [Encaisser une addition partagée en espèces](../../src/content/help/fr/orders/split-bills.mdx#split-cash-collection)
@@ -765,7 +774,7 @@ Identifiant : `pos-check-split`. Public : public. Disponibilité : available. Se
 
 ### [Déplacer, fusionner et transférer les articles](../../src/content/help/fr/orders/move-and-merge-bills.mdx)
 
-Identifiant : `pos-check-move`. Public : public. Disponibilité : available. Services : foodypos, foodyserver.
+Identifiant : `pos-check-move`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
 
 - [Déplacer une addition sans doubler les espèces](../../src/content/help/fr/orders/move-and-merge-bills.mdx#move-payment-boundary)
 - [Déplacer une addition](../../src/content/help/fr/orders/move-and-merge-bills.mdx#move)
@@ -776,7 +785,7 @@ Identifiant : `pos-check-move`. Public : public. Disponibilité : available. Ser
 
 ### [Couverts, services, attente et envoi cuisine](../../src/content/help/fr/orders/courses-and-kitchen-release.mdx)
 
-Identifiant : `pos-courses`. Public : public. Disponibilité : available. Services : foodypos, foodyserver.
+Identifiant : `pos-courses`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
 
 - [Séparer envoi cuisine et encaissement espèces](../../src/content/help/fr/orders/courses-and-kitchen-release.mdx#course-vs-cash-status)
 - [Affecter couverts et services](../../src/content/help/fr/orders/courses-and-kitchen-release.mdx#seats)
@@ -787,7 +796,7 @@ Identifiant : `pos-courses`. Public : public. Disponibilité : available. Servic
 
 ### [Remise, offert et annulation](../../src/content/help/fr/orders/discount-comp-void.mdx)
 
-Identifiant : `pos-comp-void`. Public : public. Disponibilité : available. Services : foodypos, foodyserver.
+Identifiant : `pos-comp-void`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
 
 - [Ne pas modifier les lignes d’une commande QR consultée](../../src/content/help/fr/orders/discount-comp-void.mdx#saved-qr-read-only-lines)
 - [Commandes historiques en lecture seule](../../src/content/help/fr/orders/discount-comp-void.mdx#historical-order-read-only)
@@ -803,7 +812,7 @@ Identifiant : `pos-comp-void`. Public : public. Disponibilité : available. Serv
 
 ### [Addition, paiement, préparation et remise](../../src/content/help/fr/orders/payment-preparation-and-handoff.mdx)
 
-Identifiant : `order-lifecycle`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `order-lifecycle`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Distinguer addition, paiement, préparation et remise](../../src/content/help/fr/orders/payment-preparation-and-handoff.mdx#order-lifecycle-axes)
 - [Lire les montants enregistrés](../../src/content/help/fr/orders/payment-preparation-and-handoff.mdx#recorded-money-summary)
@@ -831,7 +840,7 @@ Identifiant : `orders-internal-sumit-checkout`. Public : public. Disponibilité 
 
 ### [Commandes événement depuis le parcours habituel](../../src/content/help/fr/orders/event-orders.mdx)
 
-Identifiant : `orders-events`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `orders-events`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Identifier les cartes catering](../../src/content/help/fr/orders/event-orders.mdx#setup)
 - [Préparer la commande événement](../../src/content/help/fr/orders/event-orders.mdx#create)
@@ -889,7 +898,7 @@ Identifiant : `order-payment-links`. Public : public. Disponibilité : available
 
 ### [Encaisser sur la caisse](../../src/content/help/fr/payments/pos-checkout.mdx)
 
-Identifiant : `pos-payments`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `pos-payments`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Rembourser ou annuler un paiement en ligne Verifone](../../src/content/help/fr/payments/pos-checkout.mdx#verifone-admin-money-operations)
 - [Garder la page de paiement lisible](../../src/content/help/fr/payments/pos-checkout.mdx#verifone-readable-hosted-theme)
@@ -919,7 +928,7 @@ Identifiant : `pos-payments`. Public : public. Disponibilité : available. Servi
 
 ### [Connecter et retrouver le Victa Mini sur iPad](../../src/content/help/fr/payments/victa-mini.mdx)
 
-Identifiant : `pos-victa-mini`. Public : public. Disponibilité : available. Services : foodybackoffice, foodypos, foodyserver.
+Identifiant : `pos-victa-mini`. Public : public. Disponibilité : available. Services : foodybackoffice, foodyserver, foodypos.
 
 - [Connecter et retrouver le Victa Mini sur iPad](../../src/content/help/fr/payments/victa-mini.mdx#connection)
 - [Consulter les identifiants du terminal](../../src/content/help/fr/payments/victa-mini.mdx#terminal-identifiers)
@@ -931,7 +940,7 @@ Identifiant : `pos-victa-mini`. Public : public. Disponibilité : available. Ser
 
 ### [Comprendre un refus d’accès à la caisse](../../src/content/help/fr/payments/cash-access.mdx)
 
-Identifiant : `pos-cash-access-diagnostics`. Public : public. Disponibilité : local-release-unverified. Services : foodypos, foodyserver.
+Identifiant : `pos-cash-access-diagnostics`. Public : public. Disponibilité : local-release-unverified. Services : foodyserver, foodypos.
 
 - [Vérifier le refus sans remplacer la période ou la caisse](../../src/content/help/fr/payments/cash-access.mdx#cash-access-refusal)
 - [Distinguer la caisse espèces du terminal Verifone](../../src/content/help/fr/payments/cash-access.mdx#cash-versus-terminal)
@@ -958,7 +967,7 @@ Identifiant : `payment-configuration`. Public : public. Disponibilité : availab
 
 ### [Paiement en espèces avec garantie bancaire Stancer](../../src/content/help/fr/payments/cash-card-guarantee.mdx)
 
-Identifiant : `stancer-cash-guarantee`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `stancer-cash-guarantee`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Configurer les espèces et la garantie bancaire](../../src/content/help/fr/payments/cash-card-guarantee.mdx#activate)
 - [Réserver la carte et conserver les espèces à recevoir](../../src/content/help/fr/payments/cash-card-guarantee.mdx#checkout)
@@ -968,7 +977,7 @@ Identifiant : `stancer-cash-guarantee`. Public : public. Disponibilité : availa
 
 ### [Solde en caisse, clôture et rapport Z](../../src/content/help/fr/payments/end-of-day.mdx)
 
-Identifiant : `pos-end-of-day`. Public : public. Disponibilité : local-release-unverified. Services : foodypos, foodyserver.
+Identifiant : `pos-end-of-day`. Public : public. Disponibilité : local-release-unverified. Services : foodyserver, foodypos.
 
 - [Vérifier ce que couvre la clôture](../../src/content/help/fr/payments/end-of-day.mdx#end-of-day-scope)
 - [Compter, transmettre et archiver](../../src/content/help/fr/payments/end-of-day.mdx#end-of-day-run)
@@ -983,10 +992,12 @@ Identifiant : `pos-end-of-day`. Public : public. Disponibilité : local-release-
 - [Définir la caisse principale](../../src/content/help/fr/payments/end-of-day.mdx#designate-main-register)
 - [Réimprimer un rapport de transmission SHVA](../../src/content/help/fr/payments/end-of-day.mdx#reprint-consolidated-shva)
 - [Vérifier le jour du restaurant en caisse](../../src/content/help/fr/payments/end-of-day.mdx#restaurant-local-pos-operations)
+- [Servir sur le terminal avec la caisse du comptoir](../../src/content/help/fr/payments/end-of-day.mdx#counter-drawer-handheld-service)
+- [Clôturer le Mini puis le Portable à un autre moment](../../src/content/help/fr/payments/end-of-day.mdx#independent-terminal-and-cash-closing)
 
 ### [Consulter les transactions](../../src/content/help/fr/payments/transactions.mdx)
 
-Identifiant : `payments-transactions`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `payments-transactions`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Retrouver un paiement confirmé dans Transactions](../../src/content/help/fr/payments/transactions.mdx#transaction-history)
 - [Comprendre l’origine du paiement](../../src/content/help/fr/payments/transactions.mdx#transaction-payment-origin)
@@ -1012,7 +1023,7 @@ Identifiant : `pos-ashrait-terminal-inspection`. Public : public. Disponibilité
 
 ### [Installer une Epson TM-U220IIB avec Foody](../../src/content/help/fr/printers/epson-tm-u220iib.mdx)
 
-Identifiant : `printers-epson-tm-u220iib`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `printers-epson-tm-u220iib`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Ce qu'il vous faut](../../src/content/help/fr/printers/epson-tm-u220iib.mdx#section-1)
 - [1. Déballez et contrôlez le matériel](../../src/content/help/fr/printers/epson-tm-u220iib.mdx#section-2)
@@ -1035,7 +1046,7 @@ Identifiant : `printers-epson-tm-u220iib`. Public : public. Disponibilité : ava
 
 ### [Profils d’impression et routage](../../src/content/help/fr/printers/profiles-and-routing.mdx)
 
-Identifiant : `printer-profiles`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `printer-profiles`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Trouver une imprimante Epson sur le réseau local](../../src/content/help/fr/printers/profiles-and-routing.mdx#discover-epson)
 - [Connecter une SNBC BTP-R880NPV en Ethernet](../../src/content/help/fr/printers/profiles-and-routing.mdx#connect-snbc)
@@ -1048,7 +1059,7 @@ Identifiant : `printer-profiles`. Public : public. Disponibilité : available. S
 
 ### [Statut et historique d’impression](../../src/content/help/fr/printers/status-and-history.mdx)
 
-Identifiant : `printer-diagnostics`. Public : public. Disponibilité : available. Services : foodypos, foodyserver.
+Identifiant : `printer-diagnostics`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
 
 - [Vérifier la connexion](../../src/content/help/fr/printers/status-and-history.mdx#status)
 - [Lire les dernières 24 heures](../../src/content/help/fr/printers/status-and-history.mdx#history)
@@ -1167,7 +1178,7 @@ Identifiant : `website-pages`. Public : public. Disponibilité : available. Serv
 
 ### [Modes de service et profils d’appareil](../../src/content/help/fr/settings/service-mode.mdx)
 
-Identifiant : `pos-service-modes`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `pos-service-modes`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Choisir un profil de mode](../../src/content/help/fr/settings/service-mode.mdx#mode)
 - [Configurer le service à table et au comptoir](../../src/content/help/fr/settings/service-mode.mdx#service)
@@ -1242,7 +1253,7 @@ Identifiant : `fulfillment-policy`. Public : public. Disponibilité : available.
 
 ### [Comportement POS, services et ajustements](../../src/content/help/fr/settings/pos-behavior.mdx)
 
-Identifiant : `pos-behavior`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `pos-behavior`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Régler le comportement du menu](../../src/content/help/fr/settings/pos-behavior.mdx#menu-behavior)
 - [Synchroniser Admin et le mode affecté au POS](../../src/content/help/fr/settings/pos-behavior.mdx#shared-mode-sync)
@@ -1265,22 +1276,73 @@ Identifiant : `pos-behavior`. Public : public. Disponibilité : available. Servi
 - [Consulter la dernière transaction du terminal](../../src/content/help/fr/settings/pos-behavior.mdx#ashrait-last-transaction-inspection)
 - [Activer l’aperçu cuisine pour une caisse](../../src/content/help/fr/settings/pos-behavior.mdx#register-kitchen-previews)
 
-### [Appareils et écrans cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx)
+### [Configurer les écrans cuisine dans FoodyPOS](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx)
 
-Identifiant : `device-kds`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `device-kds`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
-- [Conserver le lien du Victa enregistré et de son imprimante intégrée](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#victa-identity-preservation)
-- [Configurer les appareils](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#devices)
-- [Régler les postes cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#stations)
-- [Traiter les tickets cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#service)
-- [Vérifier l’impression sur iPad après une mise à jour](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#ipad-printing-after-update)
-- [Associer un iPad ou une tablette Android à la cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#pair-android)
-- [Changer de poste ou configurer une vue d’ensemble au passe](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#station-selection)
-- [Lire et régler le tableau cuisine](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#board-display)
-- [Terminer au toucher et reprendre après une coupure](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#touch-and-recovery)
-- [Oublier un appareil dans FoodyPOS](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#forget-hardware)
-- [Distinguer comptes et postes autorisés](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#commercial-device-capacity)
-- [Voir le panier en cuisine pendant la saisie au drive](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#drive-thru-preview)
+- [Quel type de poste choisir ?](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#station-type)
+- [Configurer un premier poste](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#stations)
+- [Choisir ce que reçoit chaque poste](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#routing)
+- [Afficher les retraits en ligne programmés](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#routing-online-timing)
+- [Associer une tablette dédiée](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#pair-android)
+- [Guides associés](../../src/content/help/fr/settings/devices-and-kitchen-displays.mdx#related-guides)
+
+### [Utiliser l’écran cuisine pendant le service](../../src/content/help/fr/settings/kitchen-display-tickets.mdx)
+
+Identifiant : `kitchen-display-tickets`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
+
+- [Ouvrir et traiter les tickets](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#service)
+- [Choisir où une action s’applique](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#completion-scope)
+- [Régler l’affichage](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#board-display)
+- [Retrouver un ticket ou reprendre après une coupure](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#ticket-missing)
+- [Voir les paniers du drive en cours de saisie](../../src/content/help/fr/settings/kitchen-display-tickets.mdx#drive-thru-preview)
+
+### [Écran cuisine FoodyPOS · Chaque réglage en images](../../src/content/help/fr/settings/kitchen-display-settings.mdx)
+
+Identifiant : `kitchen-display-settings`. Public : public. Disponibilité : available. Services : foodyserver, foodypos, foodylanding.
+
+- [Préparation et Passe](../../src/content/help/fr/settings/kitchen-display-settings.mdx#role)
+- [Préparation](../../src/content/help/fr/settings/kitchen-display-settings.mdx#prep)
+- [Passe](../../src/content/help/fr/settings/kitchen-display-settings.mdx#expo)
+- [Routage des commandes et des articles](../../src/content/help/fr/settings/kitchen-display-settings.mdx#routing)
+- [Commandes de la caisse ou en ligne](../../src/content/help/fr/settings/kitchen-display-settings.mdx#sources)
+- [Caisses autorisées](../../src/content/help/fr/settings/kitchen-display-settings.mdx#registers)
+- [Modes de service](../../src/content/help/fr/settings/kitchen-display-settings.mdx#dining)
+- [Catégories et articles sans catégorie](../../src/content/help/fr/settings/kitchen-display-settings.mdx#categories)
+- [Nouvelles caisses, catégories et modes de service](../../src/content/help/fr/settings/kitchen-display-settings.mdx#future)
+- [Commandes en ligne programmées](../../src/content/help/fr/settings/kitchen-display-settings.mdx#scheduled)
+- [Quand le ticket apparaît](../../src/content/help/fr/settings/kitchen-display-settings.mdx#schedule-modes)
+- [Disposition et lisibilité](../../src/content/help/fr/settings/kitchen-display-settings.mdx#layout)
+- [Rangées, mosaïque et mode automatique](../../src/content/help/fr/settings/kitchen-display-settings.mdx#layout-modes)
+- [Nombre de colonnes](../../src/content/help/fr/settings/kitchen-display-settings.mdx#columns)
+- [Taille du texte](../../src/content/help/fr/settings/kitchen-display-settings.mdx#text-size)
+- [Apparence des tickets](../../src/content/help/fr/settings/kitchen-display-settings.mdx#appearance)
+- [En-tête compact ou service en évidence](../../src/content/help/fr/settings/kitchen-display-settings.mdx#headers)
+- [Couleur des en-têtes par service](../../src/content/help/fr/settings/kitchen-display-settings.mdx#service-colors)
+- [Couleur du texte des suppléments](../../src/content/help/fr/settings/kitchen-display-settings.mdx#modifier-color)
+- [Traitement, aperçu et ordre des tickets](../../src/content/help/fr/settings/kitchen-display-settings.mdx#tickets)
+- [Terminer et rappeler](../../src/content/help/fr/settings/kitchen-display-settings.mdx#completion)
+- [Paniers en cours de saisie](../../src/content/help/fr/settings/kitchen-display-settings.mdx#draft-preview)
+- [Ordre des articles dans un ticket](../../src/content/help/fr/settings/kitchen-display-settings.mdx#item-order)
+- [Ordre des groupes de modificateurs](../../src/content/help/fr/settings/kitchen-display-settings.mdx#modifier-order)
+- [Échelonner selon le temps de préparation](../../src/content/help/fr/settings/kitchen-display-settings.mdx#stagger)
+- [Services lancés et en attente](../../src/content/help/fr/settings/kitchen-display-settings.mdx#courses)
+- [Afficher les services en attente](../../src/content/help/fr/settings/kitchen-display-settings.mdx#held-visibility)
+- [Séparer les quantités](../../src/content/help/fr/settings/kitchen-display-settings.mdx#held-counts)
+- [Minuteries et alertes](../../src/content/help/fr/settings/kitchen-display-settings.mdx#alerts)
+- [Seuils jaune et rouge](../../src/content/help/fr/settings/kitchen-display-settings.mdx#timers)
+- [Son à l’arrivée et volume](../../src/content/help/fr/settings/kitchen-display-settings.mdx#sound)
+- [Imprimantes](../../src/content/help/fr/settings/kitchen-display-settings.mdx#printers)
+
+### [Gérer les appareils FoodyPOS](../../src/content/help/fr/settings/pos-hardware.mdx)
+
+Identifiant : `pos-hardware`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
+
+- [Retrouver un appareil](../../src/content/help/fr/settings/pos-hardware.mdx#devices)
+- [Définir la caisse principale](../../src/content/help/fr/settings/pos-hardware.mdx#assign-cash-counter)
+- [Vérifier le matériel après une mise à jour](../../src/content/help/fr/settings/pos-hardware.mdx#ipad-printing-after-update)
+- [Retirer ou remplacer un appareil](../../src/content/help/fr/settings/pos-hardware.mdx#forget-hardware)
+- [Vérifier le nombre d’appareils autorisés](../../src/content/help/fr/settings/pos-hardware.mdx#commercial-device-capacity)
 
 ### [Configurer l’assistant de commande client](../../src/content/help/fr/settings/guest-order-assistant.mdx)
 
@@ -1329,7 +1391,7 @@ Identifiant : `external-api-quotas`. Public : public. Disponibilité : available
 
 ### [Plans de salle, tables et QR codes](../../src/content/help/fr/tables-floors/floor-plans.mdx)
 
-Identifiant : `floor-plans`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `floor-plans`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Créer un plan](../../src/content/help/fr/tables-floors/floor-plans.mdx#plan)
 - [Organiser les zones de service](../../src/content/help/fr/tables-floors/floor-plans.mdx#sections)
@@ -1341,7 +1403,7 @@ Identifiant : `floor-plans`. Public : public. Disponibilité : available. Servic
 
 ### [Accès aux tables, statuts et assistance](../../src/content/help/fr/tables-floors/staff-and-assistance.mdx)
 
-Identifiant : `table-service-policy`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver.
+Identifiant : `table-service-policy`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Affecter salles, sections et tables](../../src/content/help/fr/tables-floors/staff-and-assistance.mdx#assign)
 - [Maintenir l’état des tables](../../src/content/help/fr/tables-floors/staff-and-assistance.mdx#status)
@@ -1377,12 +1439,13 @@ Identifiant : `delivery-zones`. Public : public. Disponibilité : available. Ser
 
 ### [Dispatch et planification des tournées](../../src/content/help/fr/delivery/dispatch-and-routes.mdx)
 
-Identifiant : `delivery-dispatch`. Public : public. Disponibilité : available. Services : foodyadmin, foodypos, foodyserver, foodyweb.
+Identifiant : `delivery-dispatch`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
 
 - [Rembourser ou annuler un paiement en ligne Verifone](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#verifone-admin-money-operations)
 - [Vérifier le plafond de préautorisation au poids](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#weight-hold-margin)
 - [Choisir les livraisons d’une date](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#date)
 - [Lire le tableau de répartition](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#dispatch-workspace)
+- [Partager une tournée](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#share-courier-route)
 - [Parcourir une tournée en plein écran](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#fullscreen-route-map)
 - [Retrouver une tournée passée](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#route-history)
 - [Affecter coursiers et arrêts](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#assign)
@@ -1410,11 +1473,20 @@ Identifiant : `delivery-dispatch`. Public : public. Disponibilité : available. 
 - [Suivre les départs et les résultats](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#courier-results-and-reminders)
 - [Que devient un ancien lien de tournée de vente ?](../../src/content/help/fr/delivery/dispatch-and-routes.mdx#retired-sales-links)
 
+### [Comparer les tournées de livraison](../../src/content/help/fr/delivery/compare-routes.mdx)
+
+Identifiant : `delivery-route-overview`. Public : public. Disponibilité : available. Services : foodyadmin.
+
+- [Comparer et ouvrir les tournées du jour](../../src/content/help/fr/delivery/compare-routes.mdx#compare-routes)
+- [Choisir ce que voit le livreur](../../src/content/help/fr/delivery/compare-routes.mdx#courier-preview-access)
+- [Déplacer les arrêts avant le départ](../../src/content/help/fr/delivery/compare-routes.mdx#reorder-route-stops)
+
 ### [Parcours coursier et confirmation des livraisons](../../src/content/help/fr/delivery/courier-workspace.mdx)
 
 Identifiant : `courier`. Public : public. Disponibilité : available. Services : foodyadmin.
 
 - [Ouvrir la tournée affectée](../../src/content/help/fr/delivery/courier-workspace.mdx#itinerary)
+- [Ouvrir un lien de tournée](../../src/content/help/fr/delivery/courier-workspace.mdx#open-shared-route)
 - [Naviguer et contacter](../../src/content/help/fr/delivery/courier-workspace.mdx#navigate)
 - [Confirmer le résultat réel](../../src/content/help/fr/delivery/courier-workspace.mdx#complete)
 - [Vérifier le plan et démarrer la tournée](../../src/content/help/fr/delivery/courier-workspace.mdx#departure-settings)
@@ -1561,7 +1633,7 @@ Identifiant : `guest-ordering`. Public : public. Disponibilité : available. Ser
 
 ### [Suivi, reçus et moyens enregistrés](../../src/content/help/fr/guest/tracking-and-account.mdx)
 
-Identifiant : `guest-account-tracking`. Public : public. Disponibilité : available. Services : foodylanding, foodyserver, foodyweb.
+Identifiant : `guest-account-tracking`. Public : public. Disponibilité : available. Services : foodyserver, foodyweb, foodylanding.
 
 - [Se connecter avant de commander](../../src/content/help/fr/guest/tracking-and-account.mdx#entry-sign-in)
 - [Se déconnecter pour commander sans compte](../../src/content/help/fr/guest/tracking-and-account.mdx#order-as-guest-after-sign-out)
@@ -1605,6 +1677,7 @@ Identifiant : `backoffice-access`. Public : internal. Disponibilité : available
 - [Accès aux nouveaux réglages](internal/fr/access-and-dashboard.md#related-service-controls)
 - [Retrouver un outil du Backoffice](internal/fr/access-and-dashboard.md#navigation)
 - [Application et journal de connexion](internal/fr/access-and-dashboard.md#connection-security)
+- [Assister un restaurant avec son compte nominatif](internal/fr/access-and-dashboard.md#assist-restaurant)
 
 ### [Création interne de restaurants et utilisateurs](internal/fr/restaurant-onboarding.md)
 
@@ -1615,6 +1688,7 @@ Identifiant : `backoffice-onboarding`. Public : internal. Disponibilité : avail
 - [Accès aux nouveaux réglages](internal/fr/restaurant-onboarding.md#related-service-controls)
 - [Rechercher des restaurants et des utilisateurs](internal/fr/restaurant-onboarding.md#search)
 - [Accès commercial en développement](internal/fr/restaurant-onboarding.md#versioned-commercial-access)
+- [Envoyer un lien de mot de passe au propriétaire](internal/fr/restaurant-onboarding.md#send-owner-password-link)
 
 ### [Fonctions, abonnements et paiements internes](internal/fr/features-and-payments.md)
 
@@ -1662,7 +1736,7 @@ Identifiant : `backoffice-operations`. Public : internal. Disponibilité : avail
 
 ### [Contrats API et opérations de livraison](internal/fr/api-and-release.md)
 
-Identifiant : `platform-api`. Public : internal. Disponibilité : available. Services : foodybackoffice, foodypos, foodyserver, foodyweb.
+Identifiant : `platform-api`. Public : internal. Disponibilité : available. Services : foodybackoffice, foodyserver, foodyweb, foodypos.
 
 - [Vérifier la restauration d’un instantané dev](internal/fr/api-and-release.md#development-snapshot-restore)
 - [Vérifier l’émission des cartes de fidélité personnelles](internal/fr/api-and-release.md#loyalty-wallet-customer-issuance)
@@ -1704,6 +1778,7 @@ Identifiant : `platform-api`. Public : internal. Disponibilité : available. Ser
 - [Contrat des choix de variante facultatifs](internal/fr/api-and-release.md#option-choice-requirement)
 - [Contrat additif des confirmations de commande](internal/fr/api-and-release.md#order-lifecycle-v2-contract)
 - [Publier le contrat EOD avant le POS](internal/fr/api-and-release.md#end-of-day-protocol)
+- [Affectation de caisse principale depuis Matériel](internal/fr/api-and-release.md#cash-counter-inventory-assignment)
 - [Vérifier les compteurs SHVA dans le Z](internal/fr/api-and-release.md#end-of-day-shva-counts)
 - [Évaluer un panier avec une heure simulée privée](internal/fr/api-and-release.md#ordering-simulation-clock)
 - [Compatibilité de l’acceptation programmée](internal/fr/api-and-release.md#scheduled-acceptance-capability)
@@ -1719,9 +1794,12 @@ Identifiant : `platform-api`. Public : internal. Disponibilité : available. Ser
 - [Contrat de navigation et de résultat livreur](internal/fr/api-and-release.md#courier-stop-results)
 - [Réinitialiser les données de commande et de caisse d’un restaurant de test](internal/fr/api-and-release.md#reset-order-and-cash-test-data)
 - [Vérifier le catalogue logiciel et les droits côté Backoffice](internal/fr/api-and-release.md#backoffice-module-access-contract)
-- [Retirer du matériel depuis Backoffice](internal/fr/api-and-release.md#forget-device-inventory)
+- [Oublier un appareil ou le supprimer de l’inventaire](internal/fr/api-and-release.md#forget-device-inventory)
 - [Déployer la protection des accès en développement](internal/fr/api-and-release.md#authentication-security-rollout)
 - [Limiter les documents fiscaux natifs aux essais](internal/fr/api-and-release.md#native-fiscal-test-scope)
+- [Terminer la connexion par compte à la caisse](internal/fr/api-and-release.md#confirm-account-pos-sign-in)
+- [Activer le push d’impression en développement](internal/fr/api-and-release.md#development-print-push)
+- [Visibilité et ordre des tournées partagées](internal/fr/api-and-release.md#courier-preview-and-manual-sequence)
 
 ### [Aperçus internes et alias de routes](internal/fr/design-previews.md)
 
@@ -1731,7 +1809,7 @@ Identifiant : `design-sandboxes`. Public : internal. Disponibilité : available.
 
 ### [Socle applicatif partagé](internal/fr/shared-runtime.md)
 
-Identifiant : `shared-runtime`. Public : internal. Disponibilité : available. Services : foodyadmin, foodybackoffice, foodylanding, foodypos, foodyserver, foodyweb.
+Identifiant : `shared-runtime`. Public : internal. Disponibilité : available. Services : foodyadmin, foodybackoffice, foodyserver, foodyweb, foodypos, foodylanding.
 
 - [Vérifier la disponibilité de Wallet sur le site client](internal/fr/shared-runtime.md#loyalty-wallet-web-capabilities)
 - [Distinguer rapports, espèces et dépôt carte](internal/fr/shared-runtime.md#pos-reports-navigation)
@@ -1763,6 +1841,13 @@ Identifiant : `backoffice-commercial-documents`. Public : internal. Disponibilit
 - [Distinguer paiement unique, mensualités et prépaiement](internal/fr/commercial-documents.md#schedule)
 - [Vérifier et sauvegarder](internal/fr/commercial-documents.md#review)
 - [Finaliser le PDF et préparer la commande](internal/fr/commercial-documents.md#finalize)
+
+### [Pilote d’impression Foody Online en arrière-plan](internal/fr/foody-online-background-printing.md)
+
+Identifiant : `pos-online-background-printing`. Public : internal. Disponibilité : local-release-unverified. Services : foodyserver, foodypos.
+
+- [Préparer l’iPad et l’imprimante](internal/fr/foody-online-background-printing.md#prepare-ipad-print-profile)
+- [Vérifier le réveil serveur et le Double ding](internal/fr/foody-online-background-printing.md#verify-server-wake-and-double-ding)
 
 ## Traçabilité détaillée
 

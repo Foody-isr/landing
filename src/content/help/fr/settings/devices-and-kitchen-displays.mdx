@@ -1,91 +1,124 @@
 ---
-title: Appareils et écrans cuisine
-description: Ouvrez Paramètres → Appareils ou Écrans cuisine. Configurez routage et permissions avant le service.
+title: Configurer les écrans cuisine dans FoodyPOS
+description: 'Choisissez un poste Préparation ou Passe, réglez le routage des commandes et testez votre écran cuisine dans FoodyPOS.'
 apps: both
 tags:
   - settings
   - device-kds
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-03'
 featureId: device-kds
 audience: public
 releaseStatus: available
 ---
-Ouvrez Paramètres → Appareils ou Écrans cuisine. Configurez routage et permissions avant le service.
+Choisissez le **type de poste** dans **Général**, puis réglez les commandes que cet écran doit recevoir.
 
-<span id="victa-identity-preservation" />
+<span id="station-type" />
 
-## Conserver le lien du Victa enregistré et de son imprimante intégrée
+## Quel type de poste choisir ?
 
-Un Victa qui exécute Foody peut se signaler par l’agent d’impression POS et par sa capacité de terminal de paiement. Avec l’API corrigée, un ancien signalement matériel Android générique ne dégrade pas une capacité de terminal déjà enregistrée pour cet appareil actif. Son imprimante intégrée conserve le même parent du restaurant, son identité, ses profils et l’historique des travaux. Ce n’est ni une découverte automatique ni une certification de paiement, et cela ne transforme pas une tablette ordinaire en terminal. Si l’appareil ou son imprimante intégrée devient indisponible après une mise à jour, conservez l’erreur et faites vérifier l’inventaire des appareils et la version API. N’oubliez pas, ne recréez pas et ne déplacez pas les appareils entre restaurants pour contourner le problème ; ne renvoyez pas des documents en attente ou des paiements pour tester la connexion. Un appareil oublié reste oublié ; le routage et la reprise des impressions incertaines gardent leurs propres vérifications.
+- **Préparation** pour la personne qui prépare les plats ou les boissons. Sur cet écran, elle coche chaque article quand il est prêt.
+- **Passe** pour la personne qui rassemble la commande avant de la remettre au serveur ou au client. Elle vérifie que tout est prêt, puis termine le ticket.
 
-<span id="devices" />
+**Vous avez un seul écran pour suivre la préparation ?** Le mode **Préparation** suffit pour cocher les articles et terminer les tickets.
 
-## Configurer les appareils
+**Une commande de burger et de limonade**
 
-Le Mini associé à cet iPad apparaît dans **Appareils du restaurant** et dans **Terminaux de paiement**. Ses deux lignes ouvrent la même fiche et affichent le même nom et le même état de connexion. **Connecté** indique que FoodyPOS a vérifié l’identité du terminal sur cette connexion.
+1. Au **Grill**, le ticket 12 affiche un seul article, le burger. Quand le cuisinier le coche, le ticket passe dans **Terminés** sur son écran.
+2. Au **Passe**, le même ticket reste **En cours**. La coche verte sur le burger indique que le Grill a fini. La limonade est encore à faire.
+3. Quand les deux articles sont prêts, la personne au Passe touche l’en-tête du ticket pour le terminer avant la remise.
 
-Retrouvez l’appareil, vérifiez identité, état actif et profil POS. Ne réutilisez pas un code d’activation entre restaurants. Rôle employé et profil d’appareil sont distincts ; vérifiez les deux si un écran ou une action manque. Après l’oubli ou le remplacement d’un appareil, contrôlez explicitement le mode affecté à l’appareil actuel. Le nettoyage d’une affectation oubliée ne transfère pas le profil au remplaçant ; voir [l’enregistrement après oubli d’un appareil](/fr/help/settings/pos-behavior#forgotten-device-assignment) pour les versions compatibles et la reprise.
+<details className="help-kitchen-captures" open>
+  <summary>Comparer le ticket 12 au Grill et au Passe</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-prep-completed-result-fr.webp"><img src="/assets/help-guides/kitchen-settings/handoff-prep-ticket-12-fr.webp" alt="Grill · Le burger est prêt, le ticket 12 est terminé" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>Grill · Le burger est prêt, le ticket 12 est terminé</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-pending-result-fr.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-ticket-12-fr.webp" alt="Passe · Le burger est prêt et la limonade reste à faire" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>Passe · Le burger est prêt et la limonade reste à faire</figcaption>
+    </figure>
+  </div>
+</details>
+
+Le réglage **Routage** détermine quels articles arrivent sur chaque écran. Avec les mêmes filtres, deux écrans peuvent afficher les mêmes articles.
+
+[Voir le réglage du Passe et la flèche de priorité](/fr/help/settings/kitchen-display-settings#expo).
 
 <span id="stations" />
 
-## Régler les postes cuisine
+## Configurer un premier poste
 
-Dans FoodyPOS, ouvrez Plus → Écran cuisine, puis les réglages du poste dans le menu. Pour un premier poste, choisissez l’appareil, son rôle Préparation ou Passe et enregistrez. Si le pilote est actif, un gestionnaire peut ajouter une tablette depuis Général. Sous Routage, choisissez les caisses sources, les commandes en ligne, les modes de service et les catégories de cuisine. Dans chaque liste, la sélection des éléments actuels et l’inclusion des futurs éléments se règlent séparément. Pour ne recevoir aucun élément d’une liste, désactivez l’inclusion future et touchez Tout désélectionner. Une catégorie interne peut alimenter un poste sans changer le menu public.
+1. Avec un compte autorisé à modifier les réglages, ouvrez **Plus → Écran cuisine**. Pour un premier poste, touchez **Configurer un appareil cuisine**. Sur un poste existant, ouvrez le menu **☰ → Paramètres**.
+2. Dans **Général**, sélectionnez la tablette si vous créez le poste, puis choisissez **Préparation** ou **Passe** selon le travail de l’équipe.
+3. Dans **Routage → Sources et service**, vérifiez que **Commandes de la caisse** est activé. Incluez votre caisse et le mode de service que vous allez tester, par exemple **Sur place**.
+4. Pour un seul poste, laissez toutes les catégories actives dans **Routage → Articles et catégories**. Touchez **Enregistrer**. Depuis la caisse sélectionnée, envoyez un article de test en cuisine. Vérifiez qu’il apparaît dans **En cours** sur le poste choisi.
 
-Sur cette tablette, le thème choisi dans Plus → Paramètres → Apparence s’applique aux réglages cuisine et à l’écran d’association. Choisissez Clair ou Sombre, ou sélectionnez Système pour suivre l’apparence de la tablette.
+<span id="routing" />
 
-<span id="service" />
+## Choisir ce que reçoit chaque poste
 
-## Traiter les tickets cuisine
+Un article apparaît sur un poste si la source de sa commande, le mode de service et sa catégorie sont autorisés.
 
-Ouvrez le KDS affecté, vérifiez les tickets lancés et avancez ou terminez-les avec les actions autorisées. Un plat en attente n’est pas un ticket lancé. Rappel/priorité ciblent le ticket affiché ; ne renvoyez pas une commande uniquement parce que le poste est hors ligne.
+1. **Source.** Dans **Routage → Sources et service**, activez **Commandes de la caisse** et sélectionnez les **Caisses** voulues. Activez **Commandes en ligne** si ce poste doit aussi les recevoir.
+2. **Mode de service.** Dans le même écran, sélectionnez les modes acceptés. Par exemple, autorisez **Sur place** et **À emporter** pour recevoir ces commandes.
+3. **Catégorie.** Dans **Routage → Articles et catégories**, activez les catégories du catalogue à afficher. Utilisez **Articles sans catégorie** pour inclure ces articles.
 
-<span id="ipad-printing-after-update" />
+**Exemple.** Pour une commande avec un burger et une citronnade, le poste Grill reçoit la catégorie **Grill**, le poste Bar reçoit **Bar**, et le Passe reçoit les deux. Vérifiez que les trois postes acceptent la même caisse et le même mode de service pour cette commande.
 
-## Vérifier l’impression sur iPad après une mise à jour
+Les interrupteurs choisissent les éléments actuels. **Inclure les futures catégories** décide si les nouvelles catégories s’ajoutent automatiquement. Les listes de caisses et de modes de service ont leur propre réglage. Pour limiter le poste Grill, désactivez les futures catégories, touchez **Tout désélectionner**, puis activez seulement **Grill**.
 
-Avec l’API mise à jour, une installation FoodyPOS active conserve ses affectations d’impression si une mise à jour sur l’iPad renvoie l’identité d’une ancienne fiche déjà fusionnée. Ouvrez **Plus → Paramètres → Matériel**, actualisez la liste et vérifiez les imprimantes affectées. Si **Autoriser cet iPad** s’affiche sur un iPad qui devrait encore être actif, demandez à un responsable de vérifier sa fiche et la version de l’API. Après un retrait volontaire, un responsable doit réautoriser l’iPad.
+![Réglages de routage avec la catégorie Grill activée et les futures catégories désactivées](/assets/help-guides/kitchen-displays/routing-fr.webp)
+[Ouvrir la capture en grand](/assets/help-guides/kitchen-displays/routing-fr.webp)
+
+<span id="routing-online-timing" />
+
+## Afficher les retraits en ligne programmés
+
+Dans **Sources et service → Afficher les commandes en ligne programmées**, choisissez **À l’envoi en cuisine**, **Dès la commande payée** ou **Avant le retrait prévu**. Pour la dernière option, indiquez le nombre de minutes d’avance.
+
+Un aperçu peut se consulter avant l’envoi. Les actions s’activent quand la commande est envoyée en cuisine.
 
 <span id="pair-android" />
 
-## Associer un iPad ou une tablette Android à la cuisine
+## Associer une tablette dédiée
 
-Sur la version pilote compatible, le propriétaire ou un gestionnaire autorisé à modifier les réglages ouvre **Paramètres → Écrans cuisine** dans FoodyAdmin et active les tablettes cuisine dédiées du restaurant. Sélectionnez la tablette dans l’inventaire ou enregistrez-la avec un nom reconnaissable. Si le restaurant débute, enregistrez un profil cuisine. Choisissez le poste par défaut. Autorisez un poste, plusieurs postes ou tous les postes du restaurant. Choisissez le droit de modifier les tickets, puis enregistrez l’affectation. Générez le code à huit caractères. Sur l’iPad ou la tablette Android, ouvrez **Écran cuisine dédié** depuis l’écran de connexion de FoodyPOS, saisissez le code dans les dix minutes et vérifiez le nom du poste. Le code associe une seule tablette. Un code de remplacement met fin à l’identité précédente.
+Avec une version compatible et l’accès au pilote, un responsable disposant du droit de modifier les réglages peut associer un iPad ou une tablette Android.
+
+1. Dans FoodyAdmin, ouvrez **Paramètres → Systèmes d’affichage en cuisine**. Sous **Tablettes cuisine dédiées**, cochez **Activer les tablettes cuisine pour ce restaurant**. Créez un profil cuisine si nécessaire, puis sélectionnez ou ajoutez la tablette.
+2. Autorisez cette tablette et choisissez son **Poste par défaut**. Autorisez un ou plusieurs postes, ou choisissez **Tous les postes actuels et futurs du restaurant**. Activez les actions sur les tickets si l’équipe doit les modifier. Enregistrez.
+3. Générez le code d’association. Depuis l’écran de connexion de FoodyPOS sur la tablette, touchez **Écran cuisine dédié** et saisissez le code à huit caractères dans les dix minutes.
+4. Vérifiez le nom du poste sur la tablette. Pour changer le type de poste, le routage ou la portée des actions d’une tablette dédiée, ouvrez le profil du poste dans FoodyAdmin.
+
+Pour remplacer une tablette perdue, vérifiez son dernier contact dans FoodyAdmin, révoquez son accès et associez la remplaçante.
+
+<span id="related-guides" />
+
+<span id="service" />
 
 <span id="station-selection" />
 
-## Changer de poste ou configurer une vue d’ensemble au passe
-
-Le tableau affiche le nom et le rôle du poste. Le sélecteur permet de changer de poste parmi ceux autorisés. Un profil Passe peut regrouper les caisses et catégories de plusieurs postes. Sur une tablette dédiée, le gestionnaire choisit les postes autorisés, l’accès en lecture seule ou les actions en cuisine depuis FoodyAdmin. L’option Tous les postes comprend aussi les nouveaux postes du restaurant.
-
 <span id="board-display" />
-
-## Lire et régler le tableau cuisine
-
-Passez des tickets ouverts aux tickets terminés avec les deux onglets. Les flèches changent de page. Ouvrez le volet latéral pour consulter les quantités par article et la disponibilité des articles acheminés à ce poste. Dans les réglages, Disposition ajuste les rails, la mosaïque et le nombre de colonnes. Apparence propose un en-tête compact ou un bandeau de mode de service et ses couleurs. Minuteries et alertes règle les deux seuils et le son d’arrivée. En service par plats, affichez les plats en attente avec les plats lancés de la même addition, ou affichez chaque plat à son envoi. Sur une tablette dédiée, les réglages d’affichage sont mémorisés pour cette tablette et ce poste. Dans Tickets, classez les articles par saisie, siège, nom ou catégorie. Pour un ordre de catégories personnalisé ou pour classer les groupes de modificateurs, utilisez les flèches. L’échelonnement utilise les durées de préparation du catalogue pour afficher les articles courts plus tard sur ce poste. Un article sans durée apparaît dès l’envoi. Un toucher d’en-tête termine les lignes déjà affichées.
 
 <span id="touch-and-recovery" />
 
-## Terminer au toucher et reprendre après une coupure
+<span id="drive-thru-preview" />
 
-Touchez un plat pour griser immédiatement sa ligne. Touchez-la de nouveau pour remettre le plat en préparation. Quand vous touchez le dernier plat à préparer ou directement l’en-tête du ticket, celui-ci devient bleu et affiche « Finalisation » avec un cercle de progression de trois secondes. Touchez cet en-tête pendant le décompte pour annuler. Les plats déjà marqués restent gris. À la fin du décompte, le ticket passe dans Terminés dès que le poste confirme que tous ses plats sont prêts. Retrouvez un ticket dans les terminés pour le rappeler. Au passe, les marques de préparation montrent les articles déjà prêts. Un plat en attente ou un retrait programmé affiché à l’avance devient actionnable après son envoi en cuisine. Les alertes, la priorité et la complétion concernent la cuisine. L’encaissement et la libération de table ont leurs propres parcours dans FoodyPOS. Hors connexion, l’écran indique l’ancienneté du tableau et suspend les actions. Reconnectez la tablette, actualisez et lisez l’état confirmé avant un nouveau geste. Une relance ordinaire restaure l’association. Pour une tablette perdue ou remplacée, vérifiez le dernier contact dans Admin, révoquez son identité et associez la remplaçante. Au Passe, le rappel peut cibler les postes de préparation, les postes de passe ou tous les postes selon les options proposées et la portée configurée.
+<span id="victa-identity-preservation" />
+
+<span id="devices" />
+
+<span id="assign-cash-counter" />
+
+<span id="ipad-printing-after-update" />
 
 <span id="forget-hardware" />
 
-## Oublier un appareil dans FoodyPOS
-
-Sur une version compatible de FoodyPOS, ouvrez **Plus → Paramètres → Matériel**. Ouvrez la fiche voulue, choisissez **Oublier l’appareil**, puis confirmez son nom. Pour une imprimante autonome, ouvrez **Imprimantes**, sélectionnez-la et utilisez le menu **…**. Pour un terminal Verifone, ouvrez **Terminaux de paiement** et sélectionnez le terminal. Vous devez avoir le droit de gérer toutes les fonctions de l’appareil sélectionné.
-
-Les connexions et affectations Foody liées à l’appareil sont retirées. Pour réutiliser une caisse retirée, autorisez à nouveau l’appareil. Les paiements, rapports de caisse clôturés et impressions terminées restent dans l’historique. Clôturez la session de caisse ouverte avant de retirer sa caisse. Si vous retirez la caisse principale, désignez sa remplaçante dans Rapports.
-
 <span id="commercial-device-capacity" />
 
-## Distinguer comptes et postes autorisés
+## Guides associés
 
-Pour les offres versionnées de développement, Personnel → Appareils affiche la capacité de postes POS séparément des comptes employés. Réautoriser le même appareil identifié ne consomme pas une nouvelle place ; un second appareil au-delà du quota est refusé et le propriétaire doit ajouter une licence depuis Facturation. Une autorisation révoquée ou expirée ne compte plus dans les postes actifs. Les écrans cuisine ont leur propre quantité contractuelle ; la création d’une nouvelle station est refusée lorsque celle-ci est atteinte. Les contrats historiques gardent leurs droits.
-
-<span id="drive-thru-preview" />
-
-## Voir le panier en cuisine pendant la saisie au drive
-
-Sur la caisse associée, ouvrez Paramètres → Caisse → Saisie de commande rapide et activez « Afficher les paniers de cette caisse en cuisine ». Dans les réglages du poste cuisine, ouvrez Tickets et activez « Afficher les paniers en cours de saisie ». Sous Routage, autorisez les commandes de cette caisse, les modes de service et les catégories voulus. Saisissez deux articles puis changez une quantité. Le volet « En saisie » affiche la mise à jour et le nom de la caisse, quel que soit le mode de service admissible. L’aperçu est en lecture seule et le compteur de tickets ouverts reste stable. Vider le panier retire l’aperçu. Si la caisse perd la connexion, l’aperçu expire après une minute sans mise à jour. Quand la commande est envoyée en cuisine, traitez le ticket habituel.
+- [Suivre l’arrivée des bons et traiter les tickets](/fr/help/settings/kitchen-display-tickets#service)
+- [Régler l’affichage des tickets](/fr/help/settings/kitchen-display-tickets#board-display)
+- [Voir les paniers du drive en cours de saisie](/fr/help/settings/kitchen-display-tickets#drive-thru-preview)
+- [Gérer les appareils FoodyPOS](/fr/help/settings/pos-hardware)

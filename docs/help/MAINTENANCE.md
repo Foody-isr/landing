@@ -1,3 +1,58 @@
+## Reprise automatique de FoodyAdmin (4 décembre 2026)
+
+Appliquer la migration 373 avant la version FoodyAdmin correspondante.
+Après une nouvelle connexion par mot de passe ou clé d’accès, un compte
+restaurant sans MFA retrouve son espace sur le même profil de navigateur
+pendant 30 jours à compter de la connexion. Pour la recette, rouvrir FoodyAdmin
+après plusieurs jours simulés avec un jeton d’accès expiré. Vérifier la reprise,
+la déconnexion volontaire et la révocation des anciennes sessions.
+Contrôler les délais des comptes qui utilisent un second facteur avec des
+comptes synthétiques. Publier les guides de connexion et de sécurité FR, EN et
+HE avec cette version et leur corpus d’assistance.
+
+## Vue d’ensemble des tournées du jour (2 décembre 2026)
+
+Publier le guide Comparer les tournées de livraison dans les trois langues avec
+la vue Répartition de Foody Admin et le corpus d’assistance correspondant.
+Sur des données synthétiques, vérifier deux tournées du même livreur, le cadrage
+de la carte et la liste de la tournée sélectionnée, puis le compteur d’adresses
+à préciser et l’accès aux réglages depuis le menu de la tournée.
+
+## Filtres de date dans Foody Admin (6 décembre 2026)
+
+Publier la procédure dans les trois langues avec la version d’Admin qui place la
+série actuelle en tête du filtre et donne accès aux lots terminés enregistrés sous
+**Séries précédentes**. Sur **Commandes** et **Accueil**, **Personnaliser** enregistre
+les raccourcis communs et le filtre par défaut de la page en une seule action. Les
+tests utilisent des séries fictives et vérifient le retour au réglage du restaurant,
+la reprise après un échec d’enregistrement et l’accès aux boutons sur écran court.
+Synchroniser le corpus de l’assistance avec ce guide et épingler la révision Landing
+revue avant la validation distante.
+
+## Invitation d’un employé (1 décembre 2026)
+
+Publier les guides français, anglais et hébreu avec la version de Foody Admin qui
+permet de modifier un ensemble d’autorisations depuis Accès et de choisir
+Se connecter après l’activation. Vérifier sur des données de test que la
+modification revient à l’invitation avec les postes et le profil encore saisis.
+Synchroniser le corpus de l’assistance avec cette publication.
+
+## Accès fiscal et récupération par e-mail (1 décembre 2026)
+
+Publier les guides de connexion, de sécurité et d’équipe dans les trois
+langues avec les versions compatibles de l’API et de FoodyAdmin. Dans
+l’environnement de développement, faites la vérification avec des comptes
+synthétiques et une boîte de test. Connectez un gérant déjà enrôlé avec son
+mot de passe. Affectez ensuite « Gérer l’accès à Shaam » à un compte personnel
+et vérifiez la réception du code par e-mail, son expiration et son usage unique.
+Vérifiez aussi l’envoi du lien de récupération, son usage unique et la
+révocation des anciennes sessions. Le raccordement et le test de transmission
+Shaam se vérifient dans le parcours fiscal.
+
+## Vérification de connexion et sessions FoodyAdmin (29 novembre 2026)
+
+Publier les guides de première connexion et de sécurité avec les versions compatibles de l’API, de FoodyAdmin et de FoodyPOS. Vérifier sur un compte restaurant personnel le choix du facteur, la réception du code à l’adresse du compte et le maintien de l’application d’authentification pour les accès fiscaux. Dans FoodyAdmin, vérifier qu’une interaction ordinaire pendant la dernière minute prolonge l’activité, et que l’écran de connexion s’affiche après 30 minutes d’inactivité ou 24 heures depuis la connexion. Vérifier aussi l’expiration à la sortie de veille. Publier cette procédure dans les trois langues et dans le corpus d’assistance avec la version de FoodyAdmin qui retire le popup.
+
 ## Tableau cuisine FoodyPOS du 27 novembre 2026
 
 Publier les procédures du tableau et du routage avec les versions compatibles de FoodyPOS, de FoodyAdmin et de l’API. Les choix explicites de routage, le rappel au Passe et les préférences visuelles concernent les sessions de caisse et les tablettes dédiées Android et iPad. Appliquer la migration 355 avec la version de l’API qui conserve la couleur de chaque supplément dans la commande. Vérifier avec une commande synthétique que la couleur et l’ordre des groupes apparaissent sur les tickets de la caisse et de la tablette dédiée. La migration 356 active la prise en charge de l’aperçu drive-thru. Activer l’aperçu sur une caisse de test et sur un seul de deux postes. Vérifier la modification d’une quantité, l’abandon du panier et le remplacement de l’aperçu par un seul ticket après l’envoi en cuisine. Les captures de vérification utilisent des commandes synthétiques. La procédure publique et le corpus d’assistance reprennent le même catalogue français, anglais et hébreu.
@@ -10,7 +65,7 @@ Les contrats API, Admin et POS épinglent le commit Landing de cette recette. Pu
 
 ## SNBC BTP-R880NPV en Ethernet (24 novembre 2026)
 
-Associer la migration 364 et la version FoodyPOS compatible aux procédures
+Associer la migration 377 et la version FoodyPOS compatible aux procédures
 FR/HE/EN de connexion, de routage et de diagnostic. Sur iPad et Android/Victa,
 vérifier l’ajout par IP privée, le profil de reçus et de cuisine, un seul ticket
 long en hébreu, la coupe et la reprise après une coupure. La vérification
@@ -25,6 +80,16 @@ Publier ensemble les guides en français, hébreu et anglais avec l’API, les c
 ## Première échéance d’un abonnement Foody (22 novembre 2026)
 
 Pour les nouveaux checkouts de développement, contrôler le montant TTC du mois ou de l’année dans Verifone CST et la même référence dans la demande de facture. Vérifier le renouvellement à l’échéance convenue, puis son arrêt après résiliation. Les liens de vérification de carte émis avant la migration 344 conservent leur parcours de règlement. La récupération du PDF Invoice4U et la réception en boîte de test font chacune l’objet d’une vérification distincte.
+
+## Mandats récurrents ABS Web (3 décembre 2026)
+
+Appliquer la migration 372 et vérifier le nouveau parcours en développement avec la version correspondante de Foody Admin. Contrôler le `SIGNUP` de 0,01 ₪, la date affichée, le prélèvement `CHARGE` au montant TTC à l’échéance prévue et l’annulation d’un mandat avant son premier prélèvement. L’année renouvelable reste prépayée après validation du mandat. Contrôler séparément l’original Invoice4U associé à la référence `-P1`, son PDF et sa réception en boîte de test. Le parcours est disponible dans le périmètre du pilote CST.
+
+Publier les procédures FR, HE et EN avec les versions compatibles de l’API et d’Admin. Épingler le commit Landing immuable dans leurs contrats et intégrer le même corpus public dans l’API.
+
+### Première échéance le jour de la souscription (5 décembre 2026)
+
+Appliquer la migration 376 et vérifier que le récapitulatif de Foody Admin affiche la première échéance le jour de la validation du mandat mensuel. Accepter la date dans le formulaire et vérifier en CST le `SIGNUP` de 0,01 ₪ puis un seul `CHARGE` au montant TTC ce jour-là. Contrôler la date du renouvellement suivant, y compris pour un mandat validé le dernier jour du mois. Pour un mandat déjà accepté, contrôler la date affichée dans Abonnement. Vérifier séparément la réception de la facture Invoice4U et le téléchargement de son PDF après confirmation de l’encaissement.
 
 ## Factures d’abonnement via Verifone CST (20 novembre 2026)
 
@@ -156,6 +221,15 @@ Verifone organization and environment. The public payment guides describe the
 appearance of a synchronized Foody theme and of a theme managed in the portal.
 The public search corpus and the API's embedded corpus must match. Verify a new
 Checkout page in CST before publishing the matching guides.
+
+## Verifone iframe dans le checkout (26 novembre 2026)
+
+Le bouton Afficher le formulaire de paiement prépare la session de la commande.
+Le formulaire Verifone s’affiche dans la section Paiement avec le récapitulatif
+de la commande. Après un rechargement, Foody relit cette commande et sa session.
+Les tests navigateur utilisent des données synthétiques pour vérifier le parcours
+et la confirmation après validation par l’API. Les guides FR, HE et EN et le
+corpus de l’assistant accompagnent la version Web qui intègre ce formulaire.
 
 ## Wallet Studio
 
@@ -2019,3 +2093,19 @@ Revoir explicitement les configurations historiques dont la taille ne peut pas
 être déduite de la mesure. Tester aussi une étape sans choix et un article
 manuel hors carte avec supplément. Déployer l’API et sa migration avant les
 clients. Épingler la révision Landing revue avant la validation distante.
+
+## Références du terminal associées à une vente (29 novembre 2026)
+
+Le contrat interne de collecte décrit en français, anglais et hébreu la conservation chiffrée des références d’un paiement confirmé. La recette sur restaurant de démonstration vérifie la vente simple, le paiement d’une addition séparée et la reprise sur la même caisse. Une référence absente ou incohérente laisse le champ d’archive vide. Les opérateurs gardent le parcours de remboursement CST décrit dans le guide Transactions.
+
+## Caisse principale et départ de la clôture (2 décembre 2026)
+
+Les guides Matériel et Clôture de journée décrivent le choix de l’iPad dans les deux applications avec le compte propriétaire. Tester une première affectation, un changement de caisse et un refus pour un appareil d’un autre restaurant. Une session ouverte sur l’ancienne caisse se termine avant le transfert. Une clôture commune en cours utilise le parcours de reprise de clôture.
+
+Le test FoodyPOS confirme qu’après le comptage, le premier envoi au Mini part une fois et le Portable reste dans sa file. La finalisation attend la réponse de chaque terminal et archive le Z en fermant le tiroir. Vérifier l’écran et l’impression avec les terminaux physiques lors de la recette.
+
+## Session de caisse commune et clôture guidée (2 décembre 2026)
+
+Déployer l’API compatible avant FoodyPOS. Le propriétaire désigne un iPad principal. La désignation demande de terminer d’abord toute ancienne session ouverte sur un autre appareil. Les droits de gestion des commandes et des paiements autorisent l’ouverture et la clôture sur la caisse principale. Un Portable enrôlé consulte la session commune pour commencer une addition.
+
+Sur des données synthétiques, ouvrir la caisse sur l’iPad, démarrer deux additions sur le Portable avec un compte serveur, puis lancer la clôture depuis Solde en caisse. Vérifier l’envoi initial au Mini, le passage au Portable après confirmation, l’archivage du Z et l’ouverture de la prochaine session. Vérifier en français, hébreu et anglais les guides correspondants et le corpus d’assistance. Épingler la révision Landing validée avant la livraison.

@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-entitlements
-updatedAt: '2026-11-22'
+updatedAt: '2026-11-29'
 featureId: backoffice-entitlements
 audience: internal
 releaseStatus: available
@@ -50,7 +50,7 @@ releaseStatus: available
 
 ## הפעלת Verifone iframe למסעדה
 
-ב-Backoffice פתחו Restaurants, בחרו את המסעדה ופתחו את Payment. שמרו את הגדרות Verifone Cloud (GreenBox) Checkout למסעדה שמחייבת בשקלים. תחת Card payment flow בחרו Verifone iframe. הבחירה נשמרת מיד. אם צריך, השתמשו ב-Verifone Checkout appearance כדי לקשר או לסנכרן את ערכת העיצוב של המסעדה. ב-CST Sandbox בדקו הזמנה חדשה בתשלום מראש לאיסוף או למשלוח באתר המסעדה. ודאו שהטופס מוצג במחשב ובנייד, שהסכום המדויק חויב פעם אחת ושההזמנה ששולמה מופיעה בקופה. ודאו גם שטעינה מחדש או אישור שמתעכב משאירים את אותה הזמנה. כדי לפתוח תשלומים עתידיים בעמוד החיצוני, בחרו Verifone Checkout באותה הגדרה. לפני שימוש בייצור, אשרו את ההתאמה עם Verifone והסולק.
+ב-Backoffice פתחו Restaurants, בחרו את המסעדה ופתחו את Payment. שמרו את הגדרות Verifone Cloud (GreenBox) Checkout למסעדה שמחייבת בשקלים. תחת Card payment flow בחרו Verifone iframe. הבחירה נשמרת מיד. אם צריך, השתמשו ב-Verifone Checkout appearance כדי לקשר או לסנכרן את ערכת העיצוב של המסעדה. ב-CST Sandbox בדקו הזמנה חדשה בתשלום מראש לאיסוף או למשלוח באתר המסעדה. בחרו ״פתיחת טופס התשלום״. ודאו שהטופס נפתח בקטע התשלום באותו עמוד במחשב ובנייד, שהסכום המדויק חויב פעם אחת ושההזמנה ששולמה מופיעה בקופה. ודאו גם שטעינה מחדש או אישור שמתעכב משאירים את אותה הזמנה. כדי לפתוח תשלומים עתידיים בעמוד החיצוני, בחרו Verifone Checkout באותה הגדרה. לפני שימוש בייצור, אשרו את ההתאמה עם Verifone והסולק.
 
 <span id="configure-verifone-direct-wallets" />
 

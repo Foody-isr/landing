@@ -1,91 +1,124 @@
 ---
-title: Devices and kitchen displays
-description: Open Settings → Devices or Kitchen displays. Configure routing and permissions before using a device in service.
+title: Set up kitchen displays in FoodyPOS
+description: 'Choose a Preparation or Expeditor station, set up order routing, and test your FoodyPOS kitchen display.'
 apps: both
 tags:
   - settings
   - device-kds
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-03'
 featureId: device-kds
 audience: public
 releaseStatus: available
 ---
-Open Settings → Devices or Kitchen displays. Configure routing and permissions before using a device in service.
+Choose the **station type** under **General**, then set which orders the screen should receive.
 
-<span id="victa-identity-preservation" />
+<span id="station-type" />
 
-## Keep an enrolled Victa and its integrated printer linked
+## Which station type should I choose?
 
-A Victa running Foody can report itself through the POS print agent as well as through its payment-terminal capability. With the corrected API, an older generic Android hardware report does not downgrade a terminal capability already registered for that active device. Its integrated printer keeps the same owned parent, identity, profiles and job history. This is not automatic discovery or payment certification, and it does not turn an ordinary tablet into a payment terminal. If the device or integrated printer becomes unavailable after an update, retain the error and have the device inventory and API version checked. Do not forget, recreate or move devices between restaurants as a workaround, and do not resend queued documents or payments merely to test connectivity. Forgotten devices remain forgotten; printer routing and uncertain-job recovery still require their own checks.
+- **Preparation** for the person making food or drinks. On this screen, they check off each item when it is ready.
+- **Expeditor** for the person putting the order together before handing it to a server or customer. They check that everything is ready and complete the ticket.
 
-<span id="devices" />
+**One screen for tracking prep?** **Preparation** covers checking off items and completing tickets.
 
-## Configure devices
+**A burger and lemonade order**
 
-The Mini paired to this iPad appears in both **Restaurant devices** and **Payment terminals**. Both entries open the same device details and show the same name and connection status. **Connected** means FoodyPOS verified the terminal’s identity on that connection.
+1. At **Grill**, ticket 12 has one item, the burger. When the cook checks it off, the ticket moves to **Completed** on that screen.
+2. At the **pass**, the same ticket stays **Open**. The green check beside the burger shows Grill has finished. The lemonade still needs to be made.
+3. Once both items are ready, the person at the pass taps the ticket header to complete it before handoff.
 
-Find the correct device, review its identity, active state and selected POS profile. Do not reuse an activation code across restaurants. A staff role and a device profile have different responsibilities; check both if a screen or action is unavailable. After forgetting or replacing a device, check the current device's mode assignment explicitly. Cleanup of a forgotten assignment does not transfer the profile to a replacement; see [saving settings after a forgotten device](/en/help/settings/pos-behavior#forgotten-device-assignment) for compatible-version requirements and recovery.
+<details className="help-kitchen-captures" open>
+  <summary>Compare ticket 12 at Grill and at the pass</summary>
+  <div className="help-kitchen-captures-grid">
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-prep-completed-result-en.webp"><img src="/assets/help-guides/kitchen-settings/handoff-prep-ticket-12-en.webp" alt="Grill · The burger is ready and ticket 12 is completed" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>Grill · The burger is ready and ticket 12 is completed</figcaption>
+    </figure>
+    <figure>
+      <a href="/assets/help-guides/kitchen-settings/handoff-pass-pending-result-en.webp"><img src="/assets/help-guides/kitchen-settings/handoff-pass-ticket-12-en.webp" alt="Pass · The burger is ready and the lemonade still needs to be made" width="500" height="355" loading="lazy" decoding="async" /></a>
+      <figcaption>Pass · The burger is ready and the lemonade still needs to be made</figcaption>
+    </figure>
+  </div>
+</details>
+
+**Routing** decides which items reach each screen. With the same filters, two screens can show the same items.
+
+[See the Expeditor setting and priority arrow](/en/help/settings/kitchen-display-settings#expo).
 
 <span id="stations" />
 
-## Set kitchen stations
+## Set up your first station
 
-In FoodyPOS, open More → Kitchen display and open the station settings from the menu. For a new station, select the device, choose Prep or Expo, and save. When the pilot is enabled, a manager can add a tablet from General. Under Routing, select source registers, online orders, dining options and kitchen categories. Each list controls its current choices and future additions separately. To receive nothing from a list, turn off future additions and choose Deselect all. Routing an internal category to a station keeps the public menu layout intact.
+1. With permission to edit settings, open **More → Kitchen display**. For a first station, tap **Configure a kitchen device**. On an existing station, open **☰ → Settings**.
+2. Under **General**, select the tablet if you’re creating a station, then choose **Preparation** or **Expeditor** for the team’s work.
+3. In **Routing → Sources & fulfillment**, check that **POS orders** is on. Include your register and the dining option you will test, such as **Dine-In**.
+4. For a single station, keep all categories on in **Routing → Items & categories**. Tap **Save**. From the selected register, send a test item to the kitchen. Check that the item appears under **Open** on the chosen station.
 
-On this tablet, More → Settings → Appearance sets the theme for kitchen display settings and pairing. Choose Light or Dark, or select System to follow the tablet’s appearance.
+<span id="routing" />
 
-<span id="service" />
+## Choose what each station receives
 
-## Work with kitchen tickets
+Routing uses three choices. An item appears when it matches all three filters.
 
-Open the assigned KDS, inspect released tickets and advance or complete them using permitted controls. Held food is not a released ticket. Recall/priority actions must target the displayed ticket; do not re-send an order merely because its station is offline.
+1. **Source.** In **Routing → Sources & fulfillment**, turn on **POS orders** and choose the **Points of sale** to include. Turn on **Online orders** if this station also handles them.
+2. **Dining option.** On the same screen, select the options the station accepts, such as **Dine-In** and **Pickup**.
+3. **Category.** In **Routing → Items & categories**, select the catalog categories to display. To include items without a category, turn on **Uncategorized items**.
 
-<span id="ipad-printing-after-update" />
+**Example.** For an order with a burger and a lemonade, the Grill station receives **Grill**, the Bar station receives **Bar**, and the pass receives both. Check that all three accept the same register and dining option for this order.
 
-## Check iPad printing after an update
+The switches select existing entries. **Include future categories**, and the equivalent settings for registers and dining options, control new entries. To limit Grill to its own category, turn off future inclusion, tap **Deselect all**, then turn on **Grill**.
 
-With the updated API, an active FoodyPOS installation keeps its printer assignments if an iPad update reports the identity of an older, merged device record. Open **More → Settings → Hardware**, refresh the list and check the assigned printers. If **Authorize this iPad** appears on an iPad that should still be active, ask a manager to check its device record and the API version. A manager must authorize the iPad again after intentionally forgetting it.
+![Routing settings with the Grill category turned on and future categories turned off](/assets/help-guides/kitchen-displays/routing-en.webp)
+[Open the full-size screenshot](/assets/help-guides/kitchen-displays/routing-en.webp)
+
+<span id="routing-online-timing" />
+
+## Show scheduled online pickups
+
+In **Sources & fulfillment → Show scheduled online orders**, choose **When sent to the kitchen**, **When the paid order is placed** or **Before the scheduled pickup**. For the last option, set how many minutes in advance it should appear.
+
+You can read the preview before the order is sent. Ticket actions become available when the order is sent to the kitchen.
 
 <span id="pair-android" />
 
-## Pair an iPad or Android kitchen display
+## Pair a dedicated tablet
 
-On the compatible pilot release, an owner or manager with permission to edit settings opens **Settings → Kitchen displays** in FoodyAdmin and enables dedicated kitchen tablets for the restaurant. Select the tablet in inventory, or register it with a recognisable name. Save a kitchen profile if the restaurant has none. Choose a default station and grant access to one, several or all stations in the restaurant, select whether the tablet can update tickets, then save its assignment. Generate an eight-character code. On the iPad or Android tablet, open **Dedicated kitchen display** on the FoodyPOS sign-in screen, enter the code within ten minutes and check the station name. A code activates one tablet. Issuing a replacement ends the previous identity.
+With a compatible release and access to the pilot, a manager with permission to edit settings can pair an iPad or Android tablet.
+
+1. In FoodyAdmin, open **Settings → Kitchen displays**. Enable **Dedicated kitchen tablets** for the location. Create a kitchen station profile if needed, then select or add the tablet.
+2. Authorize the tablet and choose its **Default station**. Allow one or more stations, or choose **All current and future stations in this location**. Allow ticket actions if the team needs to make changes. Save the assignment.
+3. Generate a pairing code. On the tablet, open **Dedicated kitchen display** from the FoodyPOS sign-in screen and enter the eight-character code within ten minutes.
+4. Check the station name on the tablet. To change a dedicated tablet’s station type, routing or completion scope, open its station profile in FoodyAdmin.
+
+To replace a lost tablet, check its last contact in FoodyAdmin, revoke its access, and pair the replacement.
+
+<span id="related-guides" />
+
+<span id="service" />
 
 <span id="station-selection" />
 
-## Switch stations or set up a pass overview
-
-The board shows the active station name and role. Use the station selector to switch among allowed stations. An Expo profile can cover multiple registers and categories. For a dedicated tablet, a manager selects the allowed stations and read-only or kitchen-action access in FoodyAdmin. All stations includes future stations at this restaurant.
-
 <span id="board-display" />
-
-## Read and configure the kitchen board
-
-Switch between open and completed tickets using the two tabs. Use the arrows to change pages. Open the sidebar for item counts and availability for items routed to this station. In settings, Layout changes the rails, tiled layout and column count. Ticket appearance offers a compact header or a dining-option banner with configurable colors. Timers and alerts controls the two thresholds and the arrival sound. With coursing, show held courses with a fired course from the same check, or display courses as they fire. On a dedicated tablet, display preferences are saved for that tablet and station. In Tickets, sort items by entry, seat, name or category. Use the arrows to customize category or modifier set order. Staggered preparation uses catalog prep times to display shorter items later at this station. Items without a duration appear at dispatch. Completing the header finishes the lines already on display.
 
 <span id="touch-and-recovery" />
 
-## Complete by touch and recover after disconnection
+<span id="drive-thru-preview" />
 
-Tap a dish to gray out its line immediately. Tap it again to mark it as still in preparation. Tapping the last unfinished dish or the ticket header turns the header blue and shows “Completing” with a three-second progress ring. Tap that header during the countdown to cancel and keep previously marked dishes. When the countdown ends, the ticket moves to Completed once the station confirms completion of all its dishes. The completed tab offers recall. At the pass, prep marks help coordinate the rest of the ticket. A held course or an advance preview of a scheduled pickup becomes actionable after kitchen release. Setting an alert time, priority or ticket completion affects kitchen work. Cash settlement and table occupancy use their respective FoodyPOS workflows. During a network outage the display shows the age of its last update and suspends actions. Reconnect, refresh and read the confirmed state before touching again. A normal app restart restores the association. For a lost or replaced device, check last contact in Admin, revoke its identity and pair the replacement. At Expo, recall can target prep stations, expo stations or all stations, according to the available options and the configured completion scope.
+<span id="victa-identity-preservation" />
+
+<span id="devices" />
+
+<span id="assign-cash-counter" />
+
+<span id="ipad-printing-after-update" />
 
 <span id="forget-hardware" />
 
-## Forget a device in FoodyPOS
-
-On a compatible version of FoodyPOS, open **More → Settings → Hardware**. Select the device, choose **Forget device**, then confirm its name. For a standalone printer, open **Printers**, select it, and use the **…** menu. For a Verifone terminal, open **Payment terminals** and select the terminal. You need permission to manage all of the selected device’s functions.
-
-The device’s Foody connections and assignments are removed. A POS that you remove must be authorized again to use its device access. Payments, closed cash reports and completed print jobs stay in history. Close any open cash drawer session before removing its POS. If you remove the main register, designate a replacement in Reports.
-
 <span id="commercial-device-capacity" />
 
-## Distinguish accounts and authorized devices
+## Related guides
 
-For versioned development offers, Staff → Devices shows physical POS capacity separately from employee accounts. Reauthorizing the same identified device does not consume another slot; a second device above the limit is rejected and the owner must add a licence in Billing. Revoked or expired credentials no longer count as active POS devices. Kitchen displays have their own contracted quantity; adding a new station is rejected at that limit. Historical contracts keep their rights.
-
-<span id="drive-thru-preview" />
-
-## Preview a drive-thru cart as the cashier takes the order
-
-On the paired register, open Settings → Checkout → Fast order entry and enable “Preview this register’s carts in the kitchen”. In the kitchen station’s Tickets settings, enable “Show tickets for draft orders”. Under Routing, allow this register, the dining options and the categories for the station. Enter two items and change a quantity. The “In entry” panel shows the update and the register name for any eligible dining option. The preview is read-only and the open ticket count stays the same. Clearing the cart removes the preview. If the register loses its connection, the preview expires after one minute without an update. When the order is sent to the kitchen, work from the regular ticket.
+- [Follow new tickets and complete preparation](/en/help/settings/kitchen-display-tickets#service)
+- [Adjust how tickets appear](/en/help/settings/kitchen-display-tickets#board-display)
+- [Preview drive-thru carts during entry](/en/help/settings/kitchen-display-tickets#drive-thru-preview)
+- [Manage FoodyPOS devices](/en/help/settings/pos-hardware)

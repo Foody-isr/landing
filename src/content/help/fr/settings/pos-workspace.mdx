@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - settings
   - pos-workspace
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-04'
 featureId: pos-workspace
 audience: public
 releaseStatus: available
@@ -52,7 +52,7 @@ Les informations du restaurant et le rapport de ventes utilisent la devise enreg
 
 ## Distinguer rapports, espèces et dépôt carte
 
-Sur tablette, Plus → Rapports ouvre le Solde en caisse si votre rôle l’autorise, sinon les Ventes ou les Dépôts du terminal autorisés. Ouvrez Clôture de journée pour consulter les encaissements carte et les transmissions. La colonne de gauche présente uniquement les rubriques accessibles. Choisir Mouvements de caisse remplace le contenu dans ce même espace, sans superposer une seconde page Rapports. Mouvements de caisse montre la session chargée sur cet appareil avec date, type, montant et motif ; ce n’est pas un historique des autres sessions. Sur téléphone, Rapports reste une liste de destinations. Ouvrir ou actualiser un rapport ne clôture rien. La clôture d’espèces et Clôturer et déposer du terminal restent deux actions distinctes, même si elles font partie de la même fin de journée.
+Sur tablette, Plus → Rapports ouvre le Solde en caisse si votre rôle l’autorise, sinon les Ventes ou les Dépôts du terminal autorisés. Le comptage des espèces et le suivi des terminaux s’affichent dans **Solde en caisse**. La colonne de gauche présente uniquement les rubriques accessibles. Choisir Mouvements de caisse remplace le contenu dans ce même espace, sans superposer une seconde page Rapports. Mouvements de caisse montre la session chargée sur cet appareil avec date, type, montant et motif ; ce n’est pas un historique des autres sessions. Avec la version mobile mise à jour, ouvrez Rapports sur la tablette du comptoir. Rapports est masqué sur le terminal quel que soit votre rôle. Ouvrir ou actualiser un rapport ne clôture rien. La clôture d’espèces et Clôturer et déposer du terminal restent deux actions distinctes, même si elles font partie de la même fin de journée.
 
 Si l’établissement, la connexion ou le terminal change, [rouvrez la confirmation dans le bon contexte](/fr/help/payments/cash-access#terminal-report-context).
 
@@ -80,7 +80,7 @@ Vérifiez Internet, restaurant/appareil et statut explicite. Actualisez avant de
 
 ## Parcourir les pages du terminal mobile
 
-Sur un terminal mobile compatible, utilisez Plan de salle, Menu et Aperçu dans la barre du bas. Ouvrez Plus pour Commandes, Transactions et les autres destinations autorisées, dont le matériel, l’apparence et les rapports. Le rôle et le mode affecté sont affichés lorsqu’ils sont disponibles. La carte du mode ouvre ses réglages avec l’autorisation correspondante. Dans Bibliothèque, le filtre ouvre Articles, Formules ou Remises, et le sélecteur de catégories reste au-dessus des articles. La barre reste au-dessus des boutons système Android et se masque pendant la saisie. Dans une vente, utilisez Menu, Addition, Actions et le bouton de retour aux additions.
+Sur un terminal mobile équipé de FoodyPOS 1.1.6 ou d’une version ultérieure, plan de salle apparaît dans la barre du bas si le service à table est actif et accessible à votre rôle. Menu et Aperçu donnent accès à la vente et au suivi du service. Ouvrez Plus pour Commandes, Transactions et les autres destinations autorisées, dont le matériel et l’apparence. Avec la version mobile mise à jour, ouvrez Rapports sur la tablette du comptoir. Rapports est masqué sur le terminal quel que soit votre rôle. Le rôle et le mode affecté sont affichés lorsqu’ils sont disponibles. La carte du mode ouvre ses réglages avec l’autorisation correspondante. Dans Bibliothèque, le filtre ouvre Articles, Formules ou Remises, et le sélecteur de catégories reste au-dessus des articles. La barre reste au-dessus des boutons système Android et se masque pendant la saisie. Dans une vente, utilisez Menu, Addition, Actions et le bouton de retour aux additions.
 
 <span id="operational-overview" />
 
@@ -100,7 +100,7 @@ Pour une addition ouverte, vérifiez l’envoi dans Addition et l’avancement a
 
 ## Ouvrir la clôture de journée
 
-Avec les versions compatibles, ouvrez Plus → Rapports → Clôture de journée sur l’iPad du comptoir. Le responsable peut y définir la caisse principale et y préparer la clôture et transmettre les lots des terminaux. Historique de caisse donne accès au Z finalisé et aux copies SHVA disponibles. Sur les versions antérieures, les actions restent accessibles selon les capacités de l’appareil. Consultez [la procédure de clôture](/fr/help/payments/end-of-day).
+Depuis l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse** et touchez **Clôturer** ou **Reprendre la clôture**. Choisissez la caisse espèces ou les terminaux. Gardez FoodyPOS ouvert sur les Portables concernés. Consultez le rapport archivé dans **Historique de caisse**. [Suivre les étapes de la clôture](/fr/help/payments/end-of-day#end-of-day-run). Le propriétaire peut [choisir ou remplacer l’iPad principal dans Matériel](/fr/help/payments/end-of-day#designate-main-register).
 
 <span id="victa-mini-hardware" />
 
@@ -112,6 +112,10 @@ Dans la version compatible, Matériel → Terminaux de paiement réunit les term
 
 Avec le droit de gérer les paiements, ouvrez **Identifiants du terminal** dans sa fiche pour consulter le numéro de série, le DID, le numéro SHVA à dix chiffres et les règles de paiement en plusieurs fois. Foody gère ces valeurs dans le Backoffice. Conservez les zéros initiaux du numéro SHVA. Si le Mini n’a pas de numéro SHVA actif, demandez à Foody de vérifier sa fiche avant toute nouvelle opération carte.
 
+Le test de connexion précise si le problème concerne le réseau local, le numéro SHVA ou les paramètres Ashrait. Suivez les [vérifications de connexion du Victa Mini](/fr/help/payments/victa-mini#connection).
+
+Lors de l’ajout du Mini, l’iPad affiche le restaurant de la caisse. Vérifiez qu’il correspond à celui de sa fiche Backoffice avant de sauvegarder. Consultez [la connexion et l’inscription du Mini](/fr/help/payments/victa-mini#connection).
+
 <span id="physical-card-destination" />
 
 ## Vérifier la destination physique du paiement carte
@@ -122,9 +126,11 @@ Avec les versions POS/API compatibles, vérifiez la destination physique avant l
 
 ## Utiliser le suivi de caisse commun
 
-Si vous commencez le service depuis le menu et que la session de caisse est fermée, le premier article ouvre le formulaire du fonds de caisse. Saisissez le montant compté, puis touchez **Enregistrer** pour reprendre l’ajout.
+Le propriétaire désigne un iPad principal pour le restaurant. Les opérateurs ayant les droits de gestion des commandes et des paiements y ouvrent et clôturent la caisse. Dans **Solde en caisse**, saisissez le fonds initial et touchez **Ouvrir la session de caisse**. Si une clôture est en cours, **Reprendre la clôture** ramène à l’étape active. Le Z apparaît dans **Historique de caisse** après finalisation. Le comptage des espèces et le suivi des terminaux s’affichent dans **Solde en caisse**.
 
-Dans Plus → Rapports → Solde en caisse, saisissez le fonds initial puis touchez Ouvrir la session de caisse. Une fois la session ouverte, consultez ses montants, utilisez Entrées/sorties avec les droits de paiement, ou touchez Clôturer la session de caisse pour préparer le comptage. Pour les encaissements carte et le Mini, ouvrez Rapports → Clôture de journée, même si le tiroir est fermé. Historique de caisse présente les sessions closes et les rapports Z finalisés. [le parcours de caisse commun](/fr/help/payments/end-of-day#unified-cash-workspace).
+Une fois l’iPad principal désigné, tous les POS enrôlés du restaurant consultent sa session au démarrage d’une addition. Ouvrez la session une seule fois sur l’iPad principal. Les serveurs peuvent ensuite démarrer leurs additions sur le Portable avec leurs droits habituels. Si le Portable indique que la caisse est fermée, demandez à un opérateur autorisé de l’ouvrir sur l’iPad principal, puis choisissez de nouveau l’article. Encaissez les espèces au comptoir. Avant de désigner une caisse principale, un Portable autonome peut démarrer une addition pour un service par carte.
+
+Sur l’iPad principal, si la caisse est fermée et que vous avez le droit de l’ouvrir, le premier article affiche le formulaire du fonds de caisse. Saisissez le montant puis touchez **Enregistrer** pour reprendre l’ajout. Fermer le formulaire laisse l’addition telle quelle. [Voir le guide de caisse et de clôture](/fr/help/payments/end-of-day#unified-cash-workspace).
 
 <span id="ashrait-last-transaction-inspection" />
 

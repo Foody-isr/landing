@@ -1,0 +1,78 @@
+---
+title: Utiliser l’écran cuisine pendant le service
+description: 'Marquez les articles prêts, rappelez un ticket et adaptez l’écran cuisine à votre service.'
+apps: foodypos
+tags:
+  - settings
+  - kitchen-display-tickets
+updatedAt: '2026-12-03'
+featureId: kitchen-display-tickets
+audience: public
+releaseStatus: available
+---
+Suivez les articles à préparer depuis l’arrivée d’un ticket jusqu’à sa finalisation. Pour créer votre premier poste, suivez le [guide de configuration](/fr/help/settings/devices-and-kitchen-displays).
+
+[Voir chaque réglage et son résultat en images](/fr/help/settings/kitchen-display-settings).
+
+<span id="service" />
+
+<span id="station-selection" />
+
+<span id="touch-and-recovery" />
+
+## Ouvrir et traiter les tickets
+
+1. Dans FoodyPOS, ouvrez **Plus → Écran cuisine** ou utilisez la tablette dédiée. Vérifiez le poste affiché. Touchez son nom pour changer de poste si plusieurs sont autorisés.
+2. Dans **En cours**, touchez une ligne quand l’article est prêt. La ligne se grise. Tant que le ticket est ouvert, un nouveau toucher remet l’article à préparer.
+3. Touchez l’en-tête pour terminer les lignes déjà visibles, ou marquez le dernier article. **Finalisation** affiche un compte à rebours de trois secondes. Touchez de nouveau l’en-tête pendant le décompte pour annuler la finalisation.
+4. Quand le poste confirme que toutes les lignes sont prêtes, retrouvez le ticket dans **Terminés**. Pour le rouvrir, choisissez **Rappeler le ticket**.
+
+Avec les versions compatibles de FoodyPOS et de l’API, les bons envoyés à ce poste apparaissent automatiquement dans **En cours** pendant que le tableau reste ouvert.
+
+Au Passe, les marques de préparation signalent les articles prêts sur un poste Préparation. Utilisez la flèche sous le ticket pour le rendre prioritaire.
+
+![Tableau du Passe avec des tickets en cours et un burger signalé comme prêt](/assets/help-guides/kitchen-displays/tickets-fr.webp)
+[Ouvrir la capture en grand](/assets/help-guides/kitchen-displays/tickets-fr.webp)
+
+<span id="completion-scope" />
+
+## Choisir où une action s’applique
+
+Dans **Paramètres → Tickets → Terminer et rappeler**, choisissez la portée.
+
+- **Cet appareil uniquement** applique l’action sur le poste affiché.
+- **Tous les postes de ce type** applique l’action aux postes concernés qui reçoivent les mêmes articles. Depuis un poste **Préparation**, seules les autres vues de préparation sont concernées. Depuis le **Passe**, les postes de préparation et de passe peuvent être concernés.
+
+Lors d’un rappel au Passe, choisissez la cible parmi les options affichées. Pour un réglage partagé sur une tablette dédiée, modifiez le profil du poste dans FoodyAdmin.
+
+<span id="board-display" />
+
+## Régler l’affichage
+
+Ouvrez le menu **☰ → Paramètres** du tableau.
+
+- **Disposition des tickets** règle les rangées, la mosaïque, les colonnes et la taille du texte.
+- **Apparence des tickets** règle l’en-tête compact ou la mise en évidence du service, ainsi que les couleurs du bandeau et des suppléments.
+- **Minuteries et alertes** règle les seuils jaune et rouge, le son d’arrivée et son volume.
+- **Tickets** règle l’ordre des articles par saisie, place, nom ou catégorie. Les flèches servent à ordonner les catégories ou les groupes de modificateurs. L’échelonnement fait apparaître les articles rapides plus tard, selon les durées du catalogue.
+- **Gestion des services** permet d’afficher les plats en attente avec les plats déjà lancés. Dans le volet latéral, ouvrez **À préparer** pour les quantités ou **Disponibilité des articles** pour vérifier les articles du poste.
+
+En mode dédié, l’écran mémorise les préférences d’affichage pour la tablette et le poste. Modifiez l’ordre des articles dans le profil du poste sur FoodyAdmin. Depuis une session FoodyPOS, le thème **Clair**, **Sombre** ou **Système** se choisit dans **Plus → Paramètres → Apparence**.
+
+<span id="ticket-missing" />
+
+## Retrouver un ticket ou reprendre après une coupure
+
+- **Le ticket manque.** Vérifiez le poste affiché, l’envoi en cuisine, puis la source, le mode de service et la catégorie dans le [routage du poste](/fr/help/settings/devices-and-kitchen-displays#routing). Un plat en attente devient actionnable à son envoi.
+- **Le tableau est hors ligne.** Les actions sont suspendues. Reconnectez la tablette et attendez la mise à jour automatique du tableau. Relisez l’état du ticket avant de reprendre. Un redémarrage ordinaire retrouve l’association de la tablette dédiée.
+- **La recette a changé.** Relisez la ligne actualisée, puis marquez l’article prêt quand il correspond à la nouvelle demande.
+
+<span id="drive-thru-preview" />
+
+## Voir les paniers du drive en cours de saisie
+
+1. Sur la caisse associée, dans **Paramètres → Caisse → Saisie de commande rapide**, activez **Afficher les paniers de cette caisse en cuisine**.
+2. Dans les réglages du poste, ouvrez **Tickets** et activez **Afficher les paniers en cours de saisie**. Autorisez cette caisse, les modes et les catégories concernés dans **Routage**. Sur une tablette dédiée, modifiez le profil du poste dans FoodyAdmin.
+3. Saisissez un article et modifiez sa quantité. Le volet **En saisie** se met à jour. Le panier reste en lecture seule et le ticket apparaît dans **En cours** après l’envoi en cuisine.
+
+Vider le panier retire l’aperçu. Si la caisse perd la connexion, l’aperçu disparaît après une minute sans mise à jour.

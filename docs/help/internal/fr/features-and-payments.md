@@ -7,7 +7,7 @@ apps: both
 tags:
   - internal
   - backoffice-entitlements
-updatedAt: '2026-11-22'
+updatedAt: '2026-11-29'
 featureId: backoffice-entitlements
 audience: internal
 releaseStatus: available
@@ -52,7 +52,7 @@ Dans le Backoffice, ouvrez Restaurants → fiche du restaurant → Payment. Pour
 
 ## Activer Verifone iframe pour un restaurant
 
-Dans le Backoffice, ouvrez Restaurants → fiche du restaurant → Payment. Enregistrez la configuration Verifone Cloud (GreenBox) Checkout du restaurant qui facture en ILS. Sous Card payment flow, choisissez Verifone iframe. Le choix est enregistré immédiatement. Si nécessaire, utilisez Verifone Checkout appearance pour lier ou synchroniser le thème du restaurant. Dans CST Sandbox, testez une nouvelle commande prépayée en retrait ou en livraison sur le site du restaurant. Vérifiez l’affichage sur ordinateur et mobile, un seul paiement du montant exact et l’arrivée de la commande payée au POS. Vérifiez qu’un rechargement ou une confirmation lente conserve la même commande. Sélectionnez Verifone Checkout dans le même réglage pour ouvrir les futurs paiements sur la page externe. Validez l’éligibilité auprès de Verifone et de l’acquéreur avant d’utiliser l’iframe en production.
+Dans le Backoffice, ouvrez Restaurants → fiche du restaurant → Payment. Enregistrez la configuration Verifone Cloud (GreenBox) Checkout du restaurant qui facture en ILS. Sous Card payment flow, choisissez Verifone iframe. Le choix est enregistré immédiatement. Si nécessaire, utilisez Verifone Checkout appearance pour lier ou synchroniser le thème du restaurant. Dans CST Sandbox, testez une nouvelle commande prépayée en retrait ou en livraison sur le site du restaurant. Choisissez Afficher le formulaire de paiement. Vérifiez que le formulaire s’ouvre dans la section Paiement de la même page sur ordinateur et mobile. Vérifiez qu’un seul paiement du montant exact est effectué et que la commande payée arrive au POS. Vérifiez qu’un rechargement ou une confirmation lente conserve la même commande. Sélectionnez Verifone Checkout dans le même réglage pour ouvrir les futurs paiements sur la page externe. Validez l’éligibilité auprès de Verifone et de l’acquéreur avant d’utiliser l’iframe en production.
 
 <span id="configure-verifone-direct-wallets" />
 

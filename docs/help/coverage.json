@@ -10,16 +10,20 @@
         "foodyadmin": [
           "src/app/login/**",
           "src/app/setup-account/**",
+          "src/app/forgot-password/**",
           "src/app/reset-password/**",
           "src/app/select-restaurant/**",
           "src/components/RestaurantAccountMenu.tsx",
           "src/components/RestaurantRedirect.tsx",
-          "src/components/IdleModal.tsx",
           "src/components/brand/AccessShell.tsx",
-          "src/lib/portal-session.ts"
+          "src/lib/portal-session.ts",
+          "src/lib/use-fiscal-mfa-only.ts",
+          "src/lib/i18n.tsx"
         ],
         "foodyserver": [
-          "internal/auth/**"
+          "internal/auth/**",
+          "internal/email/invitation.go",
+          "migrations/374_pos_four_digit_pin_proof.sql"
         ],
         "foodypos": [
           "lib/features/auth/**",
@@ -28,7 +32,8 @@
           "ios/Runner/Assets.xcassets/LaunchBackground.colorset/Contents.json",
           "ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json",
           "lib/core/routing/app_router.dart",
-          "lib/shared/widgets/foody_spinner.dart"
+          "lib/shared/widgets/foody_spinner.dart",
+          "lib/core/l10n/app_*.arb"
         ]
       }
     },
@@ -41,7 +46,19 @@
           "src/app/[restaurantId]/settings/security/**",
           "src/components/settings/*Passkey*",
           "src/components/MFA*.tsx",
-          "src/lib/mfa*.ts"
+          "src/lib/mfa*.ts",
+          "src/lib/use-idle-timeout.ts",
+          "src/lib/auth-context.tsx",
+          "src/components/AdminSessionTimeout.tsx",
+          "src/lib/portal-session.ts",
+          "src/app/layout.tsx",
+          "src/components/PlatformSupport.tsx",
+          "src/components/SupportPresence.tsx",
+          "src/app/[restaurantId]/layout.tsx",
+          "src/components/SupportWorkspace.tsx",
+          "src/app/[restaurantId]/support/**",
+          "src/lib/ws-context.tsx",
+          "src/lib/use-fiscal-mfa-only.ts"
         ],
         "foodyserver": [
           "internal/auth/webauthn*",
@@ -50,10 +67,25 @@
           "internal/common/auth_security.go",
           "internal/crypto/keyring.go",
           "migrations/329_auth_security.sql",
-          "config/auth_security_file.go"
+          "config/auth_security_file.go",
+          "internal/auth/email_mfa.go",
+          "internal/auth/portal_session.go",
+          "internal/websocket/handler.go",
+          "migrations/358_staff_email_mfa.sql",
+          "migrations/359_admin_portal_sessions.sql",
+          "internal/platformsupport/**",
+          "internal/auth/platform_support.go",
+          "internal/common/support_session.go",
+          "migrations/366_platform_support_sessions.sql",
+          "internal/auth/support_portal.go",
+          "internal/websocket/hub.go",
+          "migrations/373_persistent_admin_sessions.sql"
         ],
         "foodypos": [
-          "lib/features/auth/presentation/mfa_dialog.dart"
+          "lib/features/auth/presentation/mfa_dialog.dart",
+          "lib/features/auth/data/platform_support_repository.dart",
+          "lib/features/auth/presentation/platform_support_page.dart",
+          "lib/features/auth/presentation/support_presence.dart"
         ]
       }
     },
@@ -71,9 +103,12 @@
           "internal/staff/**",
           "internal/restaurants/staff_handler.go",
           "internal/restaurants/staff_profile.go",
+          "internal/email/invitation.go",
           "internal/common/staff_profile.go",
           "cmd/server/boot_models.go",
-          "cmd/server/main.go"
+          "cmd/server/main.go",
+          "internal/restaurants/staff_jobs.go",
+          "migrations/365_staff_jobs.sql"
         ],
         "foodypos": [
           "lib/features/staff/**"
@@ -87,7 +122,9 @@
       "selectors": {
         "foodyadmin": [
           "src/app/[restaurantId]/roles/**",
-          "src/lib/route-permissions.ts"
+          "src/lib/route-permissions.ts",
+          "src/components/team/PermissionSetEditor.tsx",
+          "src/components/team/EmployeeInvitation.tsx"
         ],
         "foodyserver": [
           "internal/rbac/**",
@@ -109,7 +146,8 @@
         ],
         "foodyserver": [
           "internal/common/shift_models.go",
-          "internal/shifts/**"
+          "internal/shifts/**",
+          "migrations/374_pos_four_digit_pin_proof.sql"
         ],
         "foodypos": [
           "lib/features/auth/presentation/*service*",
@@ -120,7 +158,8 @@
           "lib/services/network/api_service.dart",
           "lib/features/more/presentation/cash_drawer_page.dart",
           "lib/features/auth/data/auth_repository.dart",
-          "lib/features/auth/providers/auth_state_notifier.dart"
+          "lib/features/auth/providers/auth_state_notifier.dart",
+          "lib/features/auth/domain/pos_pin.dart"
         ]
       }
     },
@@ -235,7 +274,9 @@
           "migrations/339_foody_billing_verifone_invoices.sql",
           "internal/subscription/foody_lifecycle.go",
           "migrations/343_foody_billing_lifecycle.sql",
-          "migrations/344_foody_billing_checkout_amount.sql"
+          "migrations/344_foody_billing_checkout_amount.sql",
+          "migrations/372_foody_standing_order_first_charge.sql",
+          "migrations/376_foody_monthly_first_charge_consent.sql"
         ]
       }
     },
@@ -635,7 +676,9 @@
           "app/r/[restaurantId]/payment/**",
           "lib/i18n.tsx",
           "app/order/payment/**",
-          "lib/verifone-iframe.ts"
+          "lib/verifone-iframe.ts",
+          "app/order/checkout/CheckoutIframe.tsx",
+          "components/VerifoneIframePayment.tsx"
         ],
         "foodypos": [
           "lib/features/payment/**"
@@ -893,7 +936,8 @@
           "src/app/[restaurantId]/settings/scheduled-orders/**",
           "src/app/[restaurantId]/settings/orders/OrderingSimulation.tsx",
           "src/app/[restaurantId]/settings/orders/PreparationPreview.tsx",
-          "src/components/orders/SeriesDayEditor.tsx"
+          "src/components/orders/SeriesDayEditor.tsx",
+          "src/components/orders/NewOrderCheckoutPanel.tsx"
         ],
         "foodyserver": [
           "internal/orders/intake*",
@@ -984,7 +1028,10 @@
           "src/app/[restaurantId]/layout.tsx",
           "src/lib/delivery-navigation.ts",
           "src/components/delivery/DeliveryNavigation.tsx",
-          "src/lib/restaurant-timezone-context.ts"
+          "src/lib/restaurant-timezone-context.ts",
+          "src/components/delivery/RouteShareDialog.tsx",
+          "src/components/delivery/CreateCourierProfile.tsx",
+          "src/lib/orders/delivery-reminder.ts"
         ],
         "foodyserver": [
           "internal/delivery/**",
@@ -1003,7 +1050,10 @@
           "internal/common/delivery_entrance.go",
           "internal/orders/delivery_route_date.go",
           "migrations/340_delivery_route_recalculation.sql",
-          "migrations/341_delivery_entrance_confirmations.sql"
+          "migrations/341_delivery_entrance_confirmations.sql",
+          "internal/common/delivery_share.go",
+          "migrations/369_delivery_route_share.sql",
+          "migrations/371_delivery_courier_preview.sql"
         ],
         "foodyweb": [
           "store/useCartStore.ts",
@@ -1016,6 +1066,16 @@
       }
     },
     {
+      "id": "delivery-route-overview",
+      "article": "delivery/compare-routes",
+      "audience": "public",
+      "selectors": {
+        "foodyadmin": [
+          "src/components/delivery/DispatcherView.tsx"
+        ]
+      }
+    },
+    {
       "id": "courier",
       "article": "delivery/courier-workspace",
       "audience": "public",
@@ -1024,7 +1084,10 @@
           "src/app/[restaurantId]/orders/courier-mode/**",
           "src/components/delivery/Courier*",
           "src/components/delivery/NavigationAppMenu.tsx",
-          "src/lib/useLocationReporter.ts"
+          "src/lib/useLocationReporter.ts",
+          "src/app/courier-route/**",
+          "src/components/delivery/SharedCourierPage.tsx",
+          "src/lib/courier-route-access.ts"
         ]
       }
     },
@@ -1495,7 +1558,8 @@
           "internal/common/full_service.go",
           "internal/common/pos_fulfillment.go",
           "internal/restaurants/full_service_merge.go",
-          "internal/restaurants/pos_settings.go"
+          "internal/restaurants/pos_settings.go",
+          "internal/restaurants/handler.go"
         ]
       }
     },
@@ -1585,6 +1649,72 @@
           "lib/features/orders/data/order_repository.dart",
           "lib/features/orders/presentation/pos_page.dart",
           "lib/features/settings/presentation/checkout_settings_page.dart"
+        ]
+      }
+    },
+    {
+      "id": "kitchen-display-tickets",
+      "article": "settings/kitchen-display-tickets",
+      "audience": "public",
+      "selectors": {
+        "foodypos": [
+          "lib/features/kitchen/presentation/service_kitchen_page.dart",
+          "lib/features/kitchen/presentation/kitchen_ticket_card.dart",
+          "lib/features/kitchen/presentation/kitchen_station_settings.dart",
+          "lib/services/network/ws_service.dart"
+        ],
+        "foodyserver": [
+          "internal/orders/kitchen_stations.go",
+          "internal/orders/order_lifecycle_v2_kitchen.go",
+          "internal/kds/handler.go",
+          "internal/websocket/hub.go"
+        ]
+      }
+    },
+    {
+      "id": "kitchen-display-settings",
+      "article": "settings/kitchen-display-settings",
+      "audience": "public",
+      "selectors": {
+        "foodylanding": [
+          "src/app/globals.css"
+        ],
+        "foodypos": [
+          "lib/features/kitchen/domain/kitchen_station.dart",
+          "lib/features/kitchen/presentation/kitchen_station_settings.dart",
+          "lib/features/kitchen/presentation/kitchen_display_board.dart",
+          "lib/features/kitchen/presentation/kitchen_ticket_card.dart",
+          "lib/features/kitchen/presentation/kitchen_ticket_style.dart",
+          "lib/features/kitchen/presentation/kitchen_ticket_layout.dart",
+          "lib/features/kitchen/presentation/service_kitchen_page.dart",
+          "lib/features/kitchen/presentation/kitchen_tablet_page.dart"
+        ],
+        "foodyserver": [
+          "internal/orders/kitchen_stations.go",
+          "internal/orders/kitchen_prep.go",
+          "internal/orders/kitchen_checks.go",
+          "internal/orders/kitchen_draft.go",
+          "internal/common/kitchen_models.go"
+        ]
+      }
+    },
+    {
+      "id": "pos-hardware",
+      "article": "settings/pos-hardware",
+      "audience": "public",
+      "selectors": {
+        "foodyadmin": [
+          "src/app/[restaurantId]/settings/devices/**"
+        ],
+        "foodypos": [
+          "lib/features/settings/presentation/hardware_settings_page.dart"
+        ],
+        "foodyserver": [
+          "internal/devices/handler.go",
+          "internal/devices/service.go",
+          "internal/devices/registry.go",
+          "internal/devices/cash_counter.go",
+          "internal/devices/payment_terminals.go"
         ]
       }
     },
@@ -1867,7 +1997,7 @@
           "internal/printing/snbc.go",
           "internal/common/printing_models.go",
           "cmd/server/printing_schema.go",
-          "migrations/364_snbc_lan_printers.sql"
+          "migrations/377_snbc_lan_printers.sql"
         ]
       }
     },
@@ -2122,7 +2252,8 @@
           "app/r/[restaurantId]/payment/failed/page.tsx",
           "app/order/payment/**",
           "lib/verifone-iframe.ts",
-          "lib/customer-api-proxy.ts"
+          "lib/customer-api-proxy.ts",
+          "components/VerifoneIframePayment.tsx"
         ],
         "foodyserver": [
           "internal/common/phone.go",
@@ -2270,7 +2401,8 @@
         "foodybackoffice": [
           "src/app/dashboard/restaurants/**",
           "src/app/dashboard/onboard/**",
-          "src/app/dashboard/users/**"
+          "src/app/dashboard/users/**",
+          "src/components/OwnerEmailActions.tsx"
         ],
         "foodyserver": [
           "internal/onboarding/**",
@@ -2374,8 +2506,10 @@
           "migrations/317_verifone_direct_card.sql",
           "internal/payment/verifone_wallet.go",
           "migrations/318_verifone_direct_wallets.sql",
+          "migrations/363_pos_card_refund_evidence.sql",
           "internal/common/terminal_fleet_maintenance.go",
-          "scripts/cleanup_orders.sh"
+          "scripts/cleanup_orders.sh",
+          "migrations/371_delivery_courier_preview.sql"
         ],
         "foodyweb": [
           "app/api/**",
@@ -2723,7 +2857,8 @@
           "cmd/server/end_of_day_schema.go",
           "cmd/server/boot_models.go",
           "internal/common/terminal_fleet_maintenance.go",
-          "migrations/353_end_of_day_terminal_resets.sql"
+          "migrations/353_end_of_day_terminal_resets.sql",
+          "migrations/375_independent_end_of_day_scopes.sql"
         ]
       }
     },
@@ -3021,6 +3156,36 @@
         "foodyserver": [
           "internal/commercial/**",
           "migrations/321_foody_commercial_documents.sql"
+        ]
+      }
+    },
+    {
+      "id": "pos-online-background-printing",
+      "article": "internal/foody-online-background-printing",
+      "audience": "internal",
+      "selectors": {
+        "foodyserver": [
+          "cmd/server/boot_models.go",
+          "cmd/server/main.go",
+          "cmd/server/print_wake.go",
+          "internal/common/print_push.go",
+          "internal/push/print_wake*.go",
+          "internal/push/sender.go",
+          "internal/push/i18n.go",
+          "migrations/370_pos_print_push.sql"
+        ],
+        "foodypos": [
+          "ios/Runner/AppDelegate.swift",
+          "ios/Runner/EpsonPrinterBridge.m",
+          "lib/main.dart",
+          "lib/services/network/api_service.dart",
+          "lib/services/notifications/push_service.dart",
+          "lib/services/printing/epson_epos_models.dart",
+          "lib/services/printing/epson_native_printer_driver.dart",
+          "lib/services/printing/foody_print_spooler.dart",
+          "lib/services/printing/print_spooler_fleet.dart",
+          "lib/services/printing/print_spooler_models.dart",
+          "lib/services/printing/print_spooler_repository.dart"
         ]
       }
     }

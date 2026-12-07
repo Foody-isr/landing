@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-onboarding
-updatedAt: '2026-11-15'
+updatedAt: '2026-11-29'
 featureId: backoffice-onboarding
 audience: internal
 releaseStatus: available
@@ -17,6 +17,8 @@ Backoffice → Management → Restaurants ou Users. Lancez Onboard New depuis Re
 ## Préparer une création de restaurant
 
 Vérifiez invitation ou création manuelle, identité, langue, devise et propriétaire avant envoi. Répétez en dev. Création et invitations prod sont des mutations réelles soumises à autorisation humaine applicable. Dans le pilote de développement, ce même assistant publie l’offre sandbox et ses réglages d’essai avant l’invitation. Consultez la procédure interne de facturation sandbox.
+
+Le propriétaire et le nouveau responsable d’établissement reçoivent leur invitation dans la langue par défaut du restaurant concerné. Vérifiez l’établissement et la langue du message avant de tester l’activation.
 
 <span id="users" />
 
@@ -43,3 +45,9 @@ Dans Restaurants, recherchez par nom ou par slug. Dans Users, recherchez par nom
 ## Accès commercial en développement
 
 Pour un restaurant inscrit au catalogue versionné de développement, cette fonction doit être incluse dans son offre ou dans son essai actif, en plus des autorisations du rôle. Une fonctionnalité retirée est refusée côté serveur. Consultez Facturation pour voir les modules et les licences, puis faites examiner un ajout par le propriétaire. Les quotas de comptes et de postes POS sont distincts ; un dépassement nécessite les licences correspondantes. Les contrats historiques ne sont pas modifiés automatiquement.
+
+<span id="send-owner-password-link" />
+
+## Envoyer un lien de mot de passe au propriétaire
+
+Dans le Backoffice, ouvre **Restaurants → le restaurant → Features & access → Owner**. Vérifie l’adresse enregistrée. Pour la modifier, saisis la nouvelle adresse de connexion et clique sur **Save**. Clique sur **Envoyer le lien** pour envoyer à l’adresse enregistrée un lien à usage unique valable 24 h. Le même bouton permet un renvoi. Le message de succès confirme la prise en charge par le service e-mail. Si l’envoi reste incertain, vérifie l’adresse et réessaie. Si l’adresse a changé dans un autre onglet, recharge d’abord la fiche. Pour assister le restaurant, connecte-toi à FoodyAdmin avec ton propre compte superadmin et ton application d’authentification, puis sélectionne le restaurant s’il est rattaché à ton compte.

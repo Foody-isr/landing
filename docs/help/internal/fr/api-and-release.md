@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - platform-api
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-02'
 featureId: platform-api
 audience: internal
 releaseStatus: available
@@ -156,6 +156,8 @@ POST /api/v1/menu/items/:id/sales-stock/restock accepte désormais les stocks re
 
 validate-invite renvoie pos_pin_required selon les permissions actuelles de l’affectation au restaurant (orders.manage ou payments.manage), sans se fonder sur le rôle global ou son ancien libellé. setup-account revérifie indépendamment le périmètre, le rôle et l’obligation du code. Un PIN envoyé par un ancien client pour un membre sans droits caisse est ignoré sans écriture. Mot de passe, PIN éventuel, consommation du lien unique et génération du JWT sont atomiques ; un échec préserve l’invitation et les identifiants existants. Les liens utilisés, expirés, anciens et ambigus ou révoqués restent bloqués par des codes d’erreur autorisés ; les erreurs de persistance inattendues n’exposent ni SQL ni jeton. Aucune migration ni variable d’environnement. Déployer l’API avant l’Admin ; un lien e-mail encore inutilisé ne nécessite aucune réparation de données ni renvoi.
 
+Une invitation valide renvoie la langue actuelle du restaurant dans restaurant.default_locale. Les nouveaux liens portent aussi le paramètre lang pour afficher la page avant validation. La langue choisie sur l’écran d’activation s’applique à l’invitation en cours. Les messages aux employés, propriétaires et responsables d’établissement reprennent la langue du restaurant concerné et incluent une version HTML et une version texte.
+
 <span id="modifier-position-contract" />
 
 ## Contrat des modificateurs conditionnels
@@ -262,6 +264,12 @@ Le champ lifecycle v1 est conservé. La capacité order_lifecycle_v2 annonce lif
 
 Le contrat end-of-day v1 et la migration additive 285 introduisent begin, current, lecture par ID, terminal-result et finalize sous /orders/end-of-day. Les écritures conservent leurs UUID et vérifient restaurant, acteur, autorisation physique et installation. La capacité end_of_day est une déclaration de support, sans permission de paiement. La transaction serveur réserve le comptage et les identités de terminal ; elle ne contacte aucun prestataire. Dispatched précède l’appel natif et un résultat inconnu ne redevient pas une autorisation de transmettre. Une confirmation durable peut être réenregistrée avec la même identité. Finalize crée le rapport opérationnel immuable et ferme la caisse réservée atomiquement, sans pointage ni clôture commerciale. Publier l’API avant le POS, valider en développement puis promouvoir les mêmes artefacts. Les callbacks Ashrait actuels ne justifient aucun total, numéro de lot ni certificat fiscal inventé. Conserver les anciens journaux et les vérifications de droits et de provenance. Voir docs/contracts/end-of-day-v1.json et le guide public payments/end-of-day.
 
+<span id="cash-counter-inventory-assignment" />
+
+## Affectation de caisse principale depuis Matériel
+
+La liste des appareils retourne cash_counter_role pour l’iPad principal et les iPad éligibles inscrits à FoodyPOS. Le propriétaire du restaurant peut utiliser PUT /api/v1/restaurants/:id/devices/:deviceId/cash-counter. Répéter l’affectation au même iPad retourne 204. Le transfert est verrouillé avec les clôtures et refuse une clôture ouverte ou une session d’espèces ouverte sur l’ancienne caisse. La reprise de clôture conserve la responsabilité du tiroir d’origine et ses preuves. Vérifier les restrictions par restaurant et par rôle.
+
 <span id="end-of-day-shva-counts" />
 
 ## Vérifier les compteurs SHVA dans le Z
@@ -288,6 +296,10 @@ Sur iPad, choisissez Carte sur la commande ou l’addition financière existante
 
 Si le résultat est inconnu, conservez le POS et le terminal d’origine puis reprenez l’opération existante. Ni le temps écoulé ni un redémarrage n’autorisent un nouveau débit. Un refus ou une annulation définitive permet un nouvel essai revu. Une approbation confirmée doit être enregistrée avec sa réservation d’origine avant libération. Ce changement concerne le choix de destination, sans modifier les réglages d’impression existants ; validez le matériel, le contrôle distant du Portable et l’impression intégrée avec Verifone.
 
+Lorsque la capacité terminal_refund_evidence est active, la caisse enregistrée peut joindre les références du terminal à la confirmation du paiement. L’API vérifie la vente, le montant, le terminal et l’installation, puis chiffre les références concordantes. Une nouvelle tentative conserve la première archive. Les décisions de remboursement suivent la procédure CST du restaurant.
+
+Après une fusion interne des fiches iPad, l’installation scellée doit correspondre à l’unique iPad actif enrôlé et l’ancienne fiche doit porter la preuve de fusion. La déclaration du terminal d’origine et le reçu archivé doivent toujours correspondre. Le montant restant dans Transactions provient des crédits confirmés sur l’encaissement d’origine, indépendamment de la connexion ou des tentatives en cours.
+
 <span id="scoped-end-of-day-report-history" />
 
 ## Lire les références des rapports POS finalisés
@@ -308,6 +320,8 @@ POST /api/v1/orders accepte le booléen staff facultatif production_plan. Son ab
 
 Préparation locale : appliquer la migration 289 et déployer l’API compatible avant le POS. La capacité receipt-capabilities annonce device_receipts_version=1 ; les clients mis à jour transmettent receipt_on_request=true aux règlements ordinaires simples ou groupés. Le paiement est enregistré avec ses journaux existants, sans reçu automatique supplémentaire. Le POST staff /restaurants/:id/printing/spooler/receipts exige orders.manage et un contexte restaurant identique. Il lie request_id, spooler_id, order_ids payés, printer_ids affectés et locale à une demande immuable ; une reprise exacte retourne les travaux initiaux et une intention différente renvoie 409. La preuve d’appartenance du terminal intégré reste exigée. Le GET de statut est en lecture seule et n’envoie aucun document. Les anciens clients et les partages financiers conservent leurs contrats ; la cuisine reste séparée. Les tests synthétiques ne certifient pas l’installation physique ni une livraison en production. Valider en développement avant promotion approuvée du même artefact.
 
+La capacité transaction_receipts signale la prise en charge des reçus de l’historique. L’API authentifie le restaurant et les droits sur les paiements avant de fournir l’image PNG. Pour le papier, la caisse envoie la transaction sélectionnée et un identifiant de demande stable pour toutes ses destinations. La reprise renvoie les travaux déjà créés.
+
 <span id="terminal-fleet-declarations" />
 
 ## Déclarations du parc de terminaux
@@ -317,6 +331,8 @@ Dans **Payments & devices → Terminal fleet**, recherchez le terminal par resta
 L’inventaire réservé au personnel peut inclure un composant payment_terminal avec une clé physical_key dérivée du numéro de série du parc. Les versions POS compatibles l’utilisent pour rapprocher un profil réseau vérifié de la fiche du même appareil. L’inventaire renvoie uniquement la clé dérivée pour cette opération.
 
 FoodyPOS affiche les identifiants et les règles de paiement en plusieurs fois en lecture seule. Dans **Terminal fleet → Terminal settings → Installment payments**, cochez **Offer installments on this terminal**, saisissez le minimum et le maximum de la vente en ILS et, si nécessaire, le nombre maximal d’échéances autorisé à la caisse (2 à 999). Laissez ce nombre vide pour choisir les échéances sur le terminal. Cliquez sur **Save**. Pour désactiver l’offre, décochez la case et enregistrez. La caisse lit ces règles lors de la prochaine vente. Un paiement ou une clôture en cours peut nécessiter un rapprochement avant la modification de la fiche.
+
+Après **Forget device**, utilisez **Register a Mini** avec le même numéro de série, avec ou sans les tirets du format numérique Verifone. Dans son dernier restaurant, le Mini retrouve sa fiche et ses réglages. Pour changer de restaurant, oubliez-le dans le restaurant d’origine, puis enregistrez-le dans le restaurant de destination. Saisissez dans sa nouvelle fiche les identifiants bancaires prévus pour cette destination. Les anciens lots restent associés à leur restaurant.
 
 <span id="terminal-fleet-change-requests" />
 
@@ -328,7 +344,9 @@ Ouvrez Verifone maintenance sur le terminal d’origine. Choisissez un changemen
 
 ## Tester la maintenance Ashrait sur un terminal CST
 
-Procédure CST interne. Autorisez les terminaux physiques vérifiés sur l’API avec les migrations 309 à 312 et utilisez un build POS de diagnostic compatible. Résolvez les paiements en attente et le lot précédent. Dans Backoffice → Terminal fleet → Verifone maintenance, préparez un changement sur le même appareil et le même restaurant avec les valeurs attribuées par Verifone. Gardez l’identifiant de connexion courant comme configuration de départ. Autorisez le DID uniquement s’il change ; FoodyPOS envoie SetVhqDeviceId avec le DID demandé. Après l’accusé de réception, ou directement pour un changement SHVA seul, autorisez le téléchargement des paramètres. Si le numéro SHVA change, le POS utilise le nouveau numéro pour DownloadAshraitParameters. Aucun compte API VHQ direct n’est nécessaire. Lisez les valeurs appliquées sur le bon terminal et enregistrez la vérification dans Backoffice. La nouvelle configuration devient alors disponible pour la synchronisation normale du POS. Si le résultat est inconnu, enregistrez le résultat conservé ou vérifiez l’état sur le terminal d’origine avant toute nouvelle autorisation. Le remplacement et le transfert restent des procédures distinctes.
+Procédure CST interne. Autorisez les terminaux physiques vérifiés sur l’API avec les migrations 309 à 312 et utilisez un build POS de diagnostic compatible. Pour filmer un remboursement ou la reprise d’une vente sur un Victa Mini autorisé en CST, utilisez le profil déjà enregistré et l’iPad qui a commencé la vente. Vous pouvez commencer directement. Si un téléchargement des mêmes paramètres a déjà été lancé, sa confirmation par le Mini ferme automatiquement la demande.
+
+Pour modifier les identifiants bancaires, résolvez les paiements en attente et clôturez le lot précédent. Dans Backoffice → Terminal fleet → Verifone maintenance, préparez un changement sur le même appareil et le même restaurant avec les valeurs attribuées par Verifone. Gardez l’identifiant de connexion courant comme configuration de départ. Autorisez le DID uniquement s’il change ; FoodyPOS envoie SetVhqDeviceId avec le DID demandé. Après l’accusé de réception, ou directement pour un changement SHVA seul, autorisez le téléchargement des paramètres. Si le numéro SHVA change, le POS utilise le nouveau numéro pour DownloadAshraitParameters. Aucun compte API VHQ direct n’est nécessaire. Lisez les valeurs appliquées sur le bon terminal et enregistrez la vérification dans Backoffice. La nouvelle configuration devient alors disponible pour la synchronisation normale du POS. Si le résultat est inconnu, enregistrez le résultat conservé ou vérifiez l’état sur le terminal d’origine avant toute nouvelle autorisation. Le remplacement et le transfert restent des procédures distinctes.
 
 Sur le Mini et le Portable, vérifiez la reprise d’une vente CST interrompue depuis l’addition d’origine. Un débit corrélé déclenche un Void 400. Attendez sa confirmation avant un nouvel encaissement. Depuis Transactions sur le POS d’origine, vérifiez aussi un remboursement total ou partiel et contrôlez le couple 53 / MTI 100 dans la trace CST.
 
@@ -368,11 +386,13 @@ Comme superadmin Foody, chargez le catalogue de fonctions. Vérifiez que le cata
 
 <span id="forget-device-inventory" />
 
-## Retirer du matériel depuis Backoffice
+## Oublier un appareil ou le supprimer de l’inventaire
 
-Dans une version compatible de Backoffice, ouvrez **Terminal fleet → All devices**. Recherchez le restaurant ou le nom de l’appareil. Sur la bonne ligne, choisissez **Forget device**, vérifiez le restaurant et confirmez. Les appareils retirés sont masqués par défaut. Cochez **Show forgotten devices** pour les consulter. Pour les terminaux de paiement, la même action est accessible dans **Payment terminals**.
+Ouvrez **Terminal fleet → All devices**, recherchez l’appareil et vérifiez le restaurant indiqué sur sa ligne. Cliquez sur **Forget device** et confirmez pour déconnecter l’appareil et retirer ses affectations. Il disparaît alors de la liste active. Pour un terminal de paiement, cette action est aussi disponible dans **Payment terminals**. Avant de l’oublier, terminez les opérations de paiement ou d’impression en attente et résolvez les dépendances indiquées.
 
-Le retrait est le même que dans FoodyPOS et reste limité au restaurant. L’historique des opérations terminées est conservé et les connexions existantes ne réinscrivent pas l’appareil automatiquement. Ce parcours ne réinitialise pas la configuration bancaire. Résolvez les opérations terminal et les dépendances d’impression en attente avant de réessayer. Terminez ou annulez toute modification de terminal préparée avant de retirer ce terminal.
+Pour retirer aussi sa fiche, cochez **Show forgotten devices** (ou **Show forgotten terminals**), cliquez sur **Delete from inventory** sur sa ligne, puis confirmez. La fiche disparaît des deux vues de l’inventaire. Les transactions et les clôtures passées conservent leur référence à l’appareil.
+
+Pour réutiliser un Mini oublié, cliquez sur **Register a Mini** et saisissez le numéro de série imprimé sur le terminal. Vous pouvez le réinscrire dès l’oubli. Si vous avez aussi supprimé sa fiche, sa nouvelle inscription crée une déclaration de terminal vierge.
 
 <span id="authentication-security-rollout" />
 
@@ -385,3 +405,21 @@ Déployez d’abord l’API compatible avec la protection désactivée, puis Adm
 ## Limiter les documents fiscaux natifs aux essais
 
 Les reçus, factures, avoirs et exports natifs du module fiscal restent réservés aux essais hors production, à un administrateur habilité et aux restaurants de démonstration explicitement configurés. Ils sont désactivés par défaut. Les documents portent la mention TEST et suivent leurs séries de numérotation propres. Vérifiez les archives, l’intégrité, la restauration et le simulateur d’export avant toute évolution du périmètre. Le succès du simulateur ne constitue pas l’enregistrement du logiciel ; Invoice4U reste l’émetteur opérationnel tant que la mise en service fiscale n’a pas été validée.
+
+<span id="confirm-account-pos-sign-in" />
+
+## Terminer la connexion par compte à la caisse
+
+Déployez l’API avant le client POS compatible. Après la vérification du compte, POST /restaurants/:id/pos-devices/current/confirm-pin contrôle la session du membre, l’autorisation de l’appareil pour le restaurant et le PIN du même compte. Le statut 204 confirme le démarrage ou la reprise du shift avec la session existante. Testez avec un compte fictif en validant le MFA une fois, en confirmant son PIN, en répétant la requête et en vérifiant le refus du PIN d’un autre compte. L’écran partagé utilise /auth/pos/pin-login et la politique de second facteur du compte.
+
+<span id="development-print-push" />
+
+## Activer le push d’impression en développement
+
+Utilisez le workflow de développement avec la clé APNs Sandbox de FoodyPOS et une liste explicite de restaurants de développement. Compose monte la clé en lecture seule. Vérifiez le réveil silencieux et la bannière Double ding sur un iPad enrôlé en dev avant de demander une promotion en production.
+
+<span id="courier-preview-and-manual-sequence" />
+
+## Visibilité et ordre des tournées partagées
+
+Appliquez la migration 371 avec l’API compatible avant Admin. La planification Admin transmet courier_full_preview. Pour une tournée existante, utilisez le réglage de visibilité. Le lien valide expose la tournée affectée. Le mode arrêt par arrêt retire les destinations fermées et le tracé. L’aperçu complet expose les noms, adresses, positions et le tracé. Le contact et les consignes détaillées s’ouvrent avec l’arrêt courant. Le réordonnancement contrôle l’ordre affiché et la version courante avant l’écriture. Le point d’entrée de calcul accepte preserve_order pour mesurer la séquence enregistrée.

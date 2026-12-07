@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-11-22'
+updatedAt: '2026-12-05'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -45,7 +45,9 @@ The hosted checkout uses the Foody CST merchant for subscription tests. In produ
 
 ## Verify the first recurring sale
 
-For a new renewable subscription, compare the hosted checkout total with the accepted monthly or annual price including VAT. The first sale enrolls the card for that recurring series. Check its amount and merchant reference in Verifone Central. Foody schedules charges monthly or every twelve months, according to consent. After the owner stops renewal, the current paid period runs to its end. For an older link already issued for ₪0.01, **Test card verified** allows the owner to confirm the separate full sale. Only that legacy sale uses the merchant reference ending in `-P1`. If the amount differs on a new link, verify the existing attempt before starting another payment.
+For a renewable subscription, find the ILS 0.01 `SIGNUP` and its recurring mandate in Verifone Central. In **Billing → Subscription**, check the amount including VAT and the date under **Test mandate confirmed**. For a new monthly subscription whose summary specifies a first charge on confirmation, Foody submits the first `CHARGE` on that day. Subsequent charges are monthly. For an existing mandate, follow the date shown under **Subscription**. With annual renewal, Foody submits the prepaid annual charge after confirmation and renews every 12 months. The first sale for the full price uses the mandate reference followed by `-P1`. Verify the captured amount before checking the paid period or invoice. The owner can cancel the test mandate while the first charge is scheduled. An older verification link can still show **Test card verified** with a separate owner confirmation.
+
+The monthly due date follows the original day in Israel local time. If the next month is shorter, the date falls on its last day. If the sale is still pending verification, look up its `-P1` reference in Verifone Central first.
 
 <span id="renewal" />
 
@@ -73,6 +75,8 @@ Follow the invitation to confirm the account and open Billing for the specified 
 
 Standard monthly software has no minimum term. Annual prepayment covers 12 months for the price of 11 on software modules and plans: ILS 590/month becomes ILS 6,490/year excluding VAT, saving ILS 590. Additional licences, hardware, options and payment services do not receive this discount. Accepted offers, saved invitations and negotiated prices retain their agreed terms.
 
+The email uses the restaurant language. A new owner uses Set up my account. An owner with an active account uses Sign in to open Billing.
+
 <span id="modular-access" />
 
 ## Review module access
@@ -93,7 +97,7 @@ The catalogue also previews an annual amount of 11 months for each module or pla
 
 For the CST pilot, configure the API with Foody’s Invoice4U QA organization, a synthetic customer in that organization and a controlled test inbox. The owner enables email delivery in the test restaurant’s Admin. Verify a collected monthly or annual installment, its amount and PDF under **Subscription invoices**, then check the message in the test inbox. Card registration and declines create no document. After an uncertain issue response, the server looks up the original reference in Invoice4U. **Foody review needed** requires checking the accounting record. If email delivery is uncertain, check the inbox before requesting a resend.
 
-For Verifone issuance, select the development restaurant and configure its authorized test inbox. Verify that the Foody merchant organization has an Invoice4U receipt contract. The first hosted sale requests an invoice-receipt for the full monthly or annual price including VAT. Each subsequent renewal requests its own invoice-receipt. Admin shows the request until the original is matched. Check the fiscal document type, sale reference, buyer, document number, VAT, total and delivery to the authorized inbox. If the original is missing, locate the existing sale before taking accounting action.
+For Verifone issuance, select the development restaurant and configure its authorized test inbox. Verify that the Foody merchant organization has an Invoice4U receipt contract. Foody requests an invoice-receipt on the first charge for the full monthly or annual price including VAT. Central shows the ILS 0.01 mandate signup separately. Each subsequent renewal requests its own invoice-receipt. Admin shows the request until the original is matched. Check the fiscal document type, sale reference, buyer, document number, VAT, total and delivery to the authorized inbox. If the original is missing, locate the existing sale before taking accounting action.
 
 <span id="manage-trial" />
 

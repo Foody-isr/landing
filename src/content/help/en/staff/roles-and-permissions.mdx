@@ -5,7 +5,7 @@ apps: both
 tags:
   - staff
   - staff-roles
-updatedAt: '2026-11-19'
+updatedAt: '2026-12-01'
 featureId: staff-roles
 audience: public
 releaseStatus: available
@@ -20,19 +20,33 @@ Requires role-management permission; restaurant scope always applies.
 
 ## Create a role
 
-Open the role library, create a named role and select the required permissions. Save before assigning employees.
+Open Team → Permissions and choose Create permission set. Name it and select Standard, Advanced or Full. Standard includes everyday register operations, Advanced adds service supervision, and Full selects the operational permission catalogue. To change the selection, choose Customize, search for a permission or open its domain, and select the operations needed. Next shows the sign-in access for that selection. Check the two-factor rule and save. Manage Roles is required to create or edit sets. For Shaam, use the permission under Tax.
 
 <span id="assign" />
 
 ## Assign and verify
 
-Assign the role from the employee profile. Verify the permitted pages and actions with that employee; menu visibility alone is not proof of authorization. The Verifone Terminal deposits screen and its batch-changing actions require payments.manage; payments.view is not enough.
+Assign the role from the employee profile. Verify the permitted pages and actions with that employee; menu visibility alone is not proof of authorization. The Verifone Terminal deposits screen and its batch-changing actions require payments.manage; payments.view is not enough. Each employee can manage their own sign-in methods in Settings → Security. [Account security](/en/help/account/security#email-verification).
+
+In the Access step, the selector shows how many rights each set grants. With Manage Roles, open Permission set and choose Create permission set in the list. Saving selects it and returns to the employee with their profile and jobs intact. Other restaurant roles or the account’s own security settings may also require a second factor.
+
+<span id="edit-during-invitation" />
+
+## Edit a permission set during an invitation
+
+If you have Manage Roles, select the set in the Access step and choose Edit followed by its name. Update the rights and select Save. You return to Access with the same set selected and the employee’s details and jobs still filled in. Saved rights apply to everyone assigned to the set in this restaurant. If you close the editor and discard changes, the invitation still uses the last saved set.
 
 <span id="change" />
 
 ## Change or retire a role
 
-Review assigned employees before changing permissions or deleting a role. Respect protected system/owner roles and check resulting access after saving.
+In Team → Permissions, open the role and adjust its rights. For an environment using the older sign-in policy, the role can show “Require two-factor authentication for this role”. Save and check the listed sign-in requirement with the member. With the Shaam sign-in policy, restaurant team members enter a second factor when any of their assignments includes Manage Shaam access. Foody sends the code to their account email. Platform superadmins use an authenticator app.
+
+<span id="shaam-access" />
+
+## Designate a member for Shaam access
+
+In Team → Permissions, create or edit a set for the designated member. Choose Customize → Tax, select “Manage Shaam access”, save, and assign the set to their personal account. When the Shaam sign-in policy applies, the next sign-in sends a code to their email address. The Full preset includes operational rights. Add the Shaam permission in Tax. In the employee profile, change the role to withdraw the permission.
 
 <span id="staff-activation-pos-code" />
 

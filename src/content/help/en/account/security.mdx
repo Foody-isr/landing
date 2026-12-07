@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - account-security
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-04'
 featureId: account-security
 audience: public
 releaseStatus: available
@@ -34,13 +34,39 @@ Select an unused passkey in security settings and confirm removal. Keep a workin
 
 ## Use an authenticator app
 
-When Foody has enabled this protection for your environment, owners, managers and accounts with administration or fiscal permissions must verify a second factor. Sign in with your password or passkey. On first use in FoodyAdmin or FoodyPOS, open your authenticator app on your phone, choose to add an account, and scan the QR code. In FoodyAdmin you can also choose “Enter the setup key manually”, for example if you are signing in on the same phone. If your screen only shows a setup key, enter it in the app. Enter the six-digit code shown for FoodyPOS, then save the ten recovery codes privately before continuing. On later sign-ins, use the existing entry in your app. Each recovery code works once. Never send setup keys or codes to support. The setup prompt expires after five minutes. After five refused factors, wait 15 minutes and restart sign-in. Wait for a new app code if one was already used. Cashiers without these responsibilities keep their existing sign-in. An existing session may require sign-in again when this protection is activated or permissions change; protected sessions last at most 12 hours.
+When Foody requests a second factor, sign in with your password or passkey. On first use in FoodyAdmin or FoodyPOS, open your authenticator app on your phone, choose to add an account, and scan the QR code. In FoodyAdmin you can also choose “Enter the setup key manually”, for example if you are signing in on the same phone. If your screen only shows a setup key, enter it in the app. Enter the six-digit code shown for FoodyPOS, then save the ten recovery codes privately before continuing. On later sign-ins, use the existing entry in your app. Each recovery code works once. Never send setup keys or codes to support. The setup prompt expires after five minutes. After five refused factors, wait 15 minutes and restart sign-in. Wait for a new app code if one was already used.
+
+Under the standard policy, owners, managers and anyone who manages roles or staff or edits settings must verify a second factor. Other roles require it when the restaurant enables it under Team → Permissions, or when another responsibility or the member’s account already requires it. Fiscal operations and Foody platform superadmins require an authenticator app.
+
+With the Shaam sign-in policy, restaurant team members enter a second factor when any of their assignments includes Manage Shaam access. Foody sends the code to their account email. Platform superadmins use an authenticator app.
 
 <span id="replace-authenticator" />
 
 ## Replace a lost authenticator
 
 If the authenticator is lost, sign in with a recovery code, then within five minutes open Admin → Settings → Security → Authenticator app. Enter your current password and choose Replace my authenticator. Configure the new app, confirm its code and save the new recovery codes. Confirmation revokes the old authenticator, old recovery codes and other sessions; cancellation before confirmation leaves the old app active. If every factor is lost, contact your authorized Foody administrator for verified account recovery. A password reset alone does not remove the second factor. This section is usable only after activation; an unavailable message means the current session cannot manage an authenticator.
+
+<span id="email-verification" />
+
+## Verify with a code by email
+
+Use your personal Foody account with an inbox you control. For a restaurant account designated for Shaam under the Shaam sign-in policy, Foody sends a code automatically after you verify your password or passkey. Enter the latest six-digit code within five minutes. If you need another code, use Resend after one minute. When the screen offers a choice of methods, select “Use a code by email”. For an older account offering “Add email verification”, sign in with your app and open Settings → Security within five minutes to verify the account address.
+
+<span id="admin-session" />
+
+## Return to FoodyAdmin on the same browser
+
+After signing in to a compatible version of FoodyAdmin with a restaurant account that uses a password or passkey alone, reopen the portal with the same browser profile. Your workspace opens automatically for up to 30 days from sign-in, even if you closed the browser or were away for several days. Sign out on shared devices. Signing out ends that browser session. Resetting your password ends earlier sessions. If the sign-in form appears, sign in again.
+
+FoodyAdmin sessions verified with a second factor, including Shaam and Foody platform accounts, expire after 30 minutes of inactivity or 24 hours from sign-in. Sign in again and verify your second factor. Protected FoodyPOS and Foody Backoffice sessions last up to 12 hours.
+
+<span id="restaurant-support-session" />
+
+## Identify a Foody support session
+
+During a visit, the restaurant workspace in Foody Admin and the signed-in shared POS show “Foody support session in progress”. The operator can check which terminals accept staff PINs, the last device contact and permissions by role. The operator can rename a device. Foody records the operator, restaurant and ticket for the visit and the device involved in a name change. The visit ends when closed, when the same operator opens another visit, or after 30 minutes. Sales, refunds and cash closing use the restaurant staff’s own accounts.
+
+The operator can use the restaurant’s regular Foody Admin pages and save everyday changes, such as correcting an item, a staff profile or website settings. Foody records each authorized portal request with the operator, restaurant and ticket. Select Device diagnostics in the support banner for terminal and role details, or End support session to leave. Device enrollment and payment credentials use their dedicated workflows.
 
 ## If the operation fails
 

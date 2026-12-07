@@ -1,0 +1,38 @@
+{
+  "reviewedAt": "2026-12-03",
+  "guides": [
+    "settings/devices-and-kitchen-displays",
+    "settings/kitchen-display-tickets",
+    "settings/kitchen-display-settings"
+  ],
+  "sourceRevisions": {
+    "foodypos": "466500114e224304da7f927785e8d6872562dbc9",
+    "foodyserver": "a56dd44c40f7c79f37e5dabc7b9d7ac310b50850"
+  },
+  "screenshots": {
+    "directory": "public/assets/help-guides/kitchen-settings",
+    "locales": [
+      "fr",
+      "en",
+      "he"
+    ],
+    "data": "Toutes les commandes, appareils et valeurs sont fictifs. Les captures proviennent des widgets FoodyPOS en format tablette et sont exportées en WebP sans perte.",
+    "captureMethod": "Tests Flutter des réglages, de leur enregistrement et du tableau cuisine avec un dépôt de test. Les projections de routage, de minutage des retraits, de tri, d’échelonnement, de gestion des services et de complétion proviennent du service Go avec une base PostgreSQL locale. La fenêtre de retrait est simulée côté API.",
+    "audio": "Le test vérifie que l’arrivée d’un nouveau ticket demande la lecture à l’interface audio iOS au volume de démonstration. Le rendu audio physique de la tablette requiert un essai à l’écoute.",
+    "printing": "Le raccourci ouvre la gestion des imprimantes avec un appareil de démonstration. La validation porte sur la navigation.",
+    "stationHandoff": "La commande 12 contient un burger et une limonade. Le service Go confirme que le ticket est terminé au Grill et ouvert au Passe au même instant. La validation couvre aussi le changement de priorité devant le 08 et la finalisation du Passe propagée au Bar."
+  },
+  "files": [
+    {
+      "path": "src/lib/help/corpus.mjs",
+      "sha256": "b85f5a05df39c79ef0c3f47117e8f362749ea36dd56419947fee536e1249b314",
+      "baseSha256": "814065215f80abd0c630f5987017a10f75818109fab55e5727967ab9eb46260a",
+      "features": [
+        "shared-runtime"
+      ],
+      "disposition": "no-user-impact",
+      "reason": "La validation de publication vérifie les références locales des illustrations MDX, comme pour les images Markdown. Les guides valides, les données de recherche et la navigation du centre d’aide conservent leurs comportements existants."
+    }
+  ],
+  "stationChoice": "Le guide de configuration commence par le choix du poste. Les deux images recadrent le même ticket après la validation du burger au Grill et renvoient aux captures FoodyPOS originales. Le rôle et le filtrage sont expliqués séparément dans les trois langues."
+}

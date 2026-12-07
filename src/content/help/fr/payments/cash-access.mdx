@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-cash-access-diagnostics
-updatedAt: '2026-11-04'
+updatedAt: '2026-12-03'
 featureId: pos-cash-access-diagnostics
 audience: public
 releaseStatus: local-release-unverified
@@ -28,6 +28,14 @@ Un message précis peut demander de vérifier la connexion PIN ou la période ou
 Une opération déjà en attente suit sa récupération existante avec le même identifiant ; ne la recréez pas et n’effacez pas les données locales. Une session absente doit être confirmée par la réponse métier de l’API, pas déduite d’une erreur de connexion, d’accès ou d’une route introuvable.
 
 La fin de votre période et l’accès actuel aux espèces restent deux contrôles distincts. Une autorisation historique expirée ou révoquée encore retrouvée peut permettre une fin de période quand sa caisse est fermée, sans rétablir les boutons espèces. Se déconnecter vérifie la période avant confirmation ; une référence absente ou étrangère ou une lecture impossible ne permet pas de contourner ce contrôle. Si aucune période active n’est confirmée, [le verrouillage demande sa propre confirmation](/fr/help/staff/devices-and-shifts#no-active-shift-sign-out), sans nouveau départ ni clôture de caisse.
+
+Dans FoodyPOS 1.1.6, si la caisse confirme qu’aucune session n’est ouverte, l’ajout du premier article ouvre la saisie des espèces en caisse pour les rôles autorisés à ouvrir une session.
+
+Avec la version mobile mise à jour, consultez le rapport de caisse sur l’iPad du comptoir. Si le terminal demande d’ouvrir la caisse principale, ouvrez-la sur l’iPad puis sélectionnez de nouveau l’article sur le terminal.
+
+Si **Solde en caisse** affiche qu’une clôture de journée est en cours, touchez **Reprendre la clôture** dans ce même écran et attendez les confirmations. **Finaliser et générer le rapport Z** ferme le tiroir et permet d’ouvrir la session suivante. Consultez [la procédure de clôture](/fr/help/payments/end-of-day#end-of-day-run).
+
+Avec une caisse principale définie, utilisez cet iPad et un compte qui gère les commandes et les paiements pour ouvrir ou clôturer la caisse. Si le Portable demande une session, faites-la ouvrir sur l’iPad principal et reprenez la commande.
 
 <span id="cash-versus-terminal" />
 

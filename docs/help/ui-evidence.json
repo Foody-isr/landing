@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "5e83f69a248314dd6bf1a2e6f9a838c9175229ad",
+  "ref": "5e598f6694794f5b2911b01eb0b095c5005f58e3",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -630,7 +630,7 @@
       "id": "courier-stop-result-gate",
       "source": "src/components/delivery/CourierItineraryView.tsx",
       "required": [
-        "await beginStopNavigation",
+        "await access.navigate",
         "const actionStop = awaitingResult ??",
         "onClick={onReportIssue}",
         "courierStartAndNavigate",
@@ -704,6 +704,79 @@
         "SupplementInvoiceRow"
       ],
       "forbidden": []
+    },
+    {
+      "id": "staff-invite-role-access-and-sign-in",
+      "source": "src/components/team/EmployeeInvitation.tsx",
+      "required": [
+        "roleMfaLabel(",
+        "const steps = ['teamProfile', 'teamJobs', 'teamAccess', 'teamReview']",
+        "await inviteStaff(rid,",
+        "onRoleSaved(saved)",
+        "if (!requestedEditor.role) setRoleId(saved.id)",
+        "openSetEditor(event.currentTarget, role)",
+        "roleKeys.map(",
+        "openSetEditor(setPicker.current)",
+        "t(step === 3 ? 'ok' : 'next')"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "staff-invite-complete-sign-in",
+      "source": "src/app/setup-account/page.tsx",
+      "required": [
+        "href={isStaff ? '/login' : dashboardUrl}",
+        "t(isStaff ? 'signIn' : 'goToDashboard')",
+        "supportedLocale(invite?.restaurant?.default_locale)"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "platform-support-restaurant-selector",
+      "source": "src/app/select-restaurant/page.tsx",
+      "required": [
+        "user?.role === 'superadmin'",
+        "<PlatformSupport />",
+        "restaurantHomePath"
+      ],
+      "forbidden": [
+        "listAccessibleRestaurants()"
+      ]
+    },
+    {
+      "id": "platform-support-ticket-and-diagnostics",
+      "source": "src/components/PlatformSupport.tsx",
+      "required": [
+        "listSupportRestaurants()",
+        "startSupportVisit(Number(selected), ticket.trim())",
+        "renameSupportDevice(visit.session.id",
+        "endSupportVisit(active.session.id)",
+        "supportUntil"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "restaurant-role-mfa-policy",
+      "source": "src/components/team/PermissionSetEditor.tsx",
+      "required": [
+        "minimum === 'optional' && canManage",
+        "t('roleMfaEnforce')",
+        "require_mfa: requireMfa",
+        "['Standard', 'Advanced', 'Full']",
+        "permissionDomainLabel(t, current.domain)"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "dispatch-route-overview-and-actions",
+      "source": "src/components/delivery/DispatcherView.tsx",
+      "required": [
+        "showRouteOverview",
+        "dispatchPartialEstimate",
+        "selectFilter('address'); chooseRoute(id)",
+        "setRouteSettingsId(route.id)",
+        "<ActionMenu"
+      ]
     }
   ],
   "guides": [
@@ -1503,6 +1576,48 @@
         "fr": [],
         "he": [],
         "en": []
+      }
+    },
+    {
+      "article": "getting-started/first-login",
+      "required": {
+        "fr": [
+          "choisit le restaurant dans Assistance Foody",
+          "saisit la référence du ticket"
+        ],
+        "en": [
+          "choose the restaurant in Foody support",
+          "enter the support ticket reference"
+        ],
+        "he": [
+          "בוחרים מסעדה במסך תמיכת Foody",
+          "מספר פניית התמיכה"
+        ]
+      },
+      "forbidden": {
+        "fr": [],
+        "en": [],
+        "he": []
+      }
+    },
+    {
+      "article": "delivery/compare-routes",
+      "required": {
+        "fr": [
+          "Toutes les tournées",
+          "Estimation partielle",
+          "⋯"
+        ],
+        "en": [
+          "All routes",
+          "Partial estimate",
+          "⋯"
+        ],
+        "he": [
+          "כל המסלולים",
+          "אומדן חלקי",
+          "⋯"
+        ]
       }
     }
   ]

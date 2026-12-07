@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - settings
   - pos-workspace
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-04'
 featureId: pos-workspace
 audience: public
 releaseStatus: available
@@ -52,7 +52,7 @@ Restaurant information and the sales report use the saved currency returned by t
 
 ## Distinguish reports, cash and card deposits
 
-On a tablet, More → Reports opens Cash drawer balance when your role permits, otherwise permitted Sales or Terminal deposits. Open End of day for recorded card payments and terminal transmissions. The left rail contains only accessible sections. Choosing Cash movements replaces the content within this workspace without stacking another Reports page. Cash movements shows the session loaded on this device with date, type, amount and reason; it is not a history of other sessions. On a phone, Reports remains a destination list. Opening or refreshing a report closes nothing. Closing physical cash and the terminal’s Close and deposit remain separate actions even when both belong to the same end-of-day procedure.
+On a tablet, More → Reports opens Cash drawer balance when your role permits, otherwise permitted Sales or Terminal deposits. Cash counting and terminal progress appear within **Cash drawer balance**. The left rail contains only accessible sections. Choosing Cash movements replaces the content within this workspace without stacking another Reports page. Cash movements shows the session loaded on this device with date, type, amount and reason; it is not a history of other sessions. On updated handhelds, open Reports on the tablet at the counter. Reports is hidden on the handheld for every role. Opening or refreshing a report closes nothing. Closing physical cash and the terminal’s Close and deposit remain separate actions even when both belong to the same end-of-day procedure.
 
 If the restaurant, sign-in or terminal changes, [reopen confirmation in the correct context](/en/help/payments/cash-access#terminal-report-context).
 
@@ -80,7 +80,7 @@ Check Internet, the selected restaurant/device and explicit connection status. R
 
 ## Browse handheld terminal pages
 
-On a compatible handheld, use Floor plan, Menu and Overview in the bottom bar. Open More for Orders, Transactions and other permitted destinations, including Hardware, Appearance and Reports. The assigned role and mode appear when available. The mode card opens its settings with the corresponding permission. In Library, the filter opens Items, Combos or Discounts and the category selector stays above the items. The bar stays above Android system buttons and hides while typing. In a sale, use Menu, Check, Actions and the return-to-checks button.
+On a handheld running FoodyPOS 1.1.6 or later, floor plan appears in the bottom bar when table service is enabled and your role has access. Use Menu to enter a sale and Overview to follow service. Open More for Orders, Transactions and other permitted destinations, including Hardware and Appearance. On updated handhelds, open Reports on the tablet at the counter. Reports is hidden on the handheld for every role. The assigned role and mode appear when available. The mode card opens its settings with the corresponding permission. In Library, the filter opens Items, Combos or Discounts and the category selector stays above the items. The bar stays above Android system buttons and hides while typing. In a sale, use Menu, Check, Actions and the return-to-checks button.
 
 <span id="operational-overview" />
 
@@ -100,7 +100,7 @@ For an open check, verify dispatch in Check and preparation at the expo KDS. See
 
 ## Open end-of-day closing
 
-With compatible versions, open More → Reports → End of day on the counter iPad. A manager can set the main register there and prepare the closing and transmit terminal batches. Drawer history provides access to the finalized Z and available SHVA copies. On older versions, actions remain available according to the device’s capabilities. See [the closing procedure](/en/help/payments/end-of-day).
+From the main iPad, open **More → Reports → Cash balance** and tap **Close** or **Resume closing**. Choose the drawer or the payment terminals. Keep FoodyPOS open on the Portables included in a terminal close. Find the archived result in **Cash history**. [Follow the closing steps](/en/help/payments/end-of-day#end-of-day-run). The owner can [select or replace the main iPad in Hardware](/en/help/payments/end-of-day#designate-main-register).
 
 <span id="victa-mini-hardware" />
 
@@ -112,6 +112,10 @@ In the compatible version, Hardware → Payment terminals lists terminals saved 
 
 With permission to manage payments, open **Terminal identifiers** in the device details to read the serial number, DID, ten-digit SHVA terminal number and installment settings. Foody manages these values in Backoffice. Keep leading zeros in the SHVA number. If the Mini has no active SHVA assignment, ask Foody to check its fleet record before starting a new card operation.
 
+The connection test identifies problems with the local network, the SHVA number or the Ashrait parameters. Follow the [Victa Mini connection checks](/en/help/payments/victa-mini#connection).
+
+When pairing a Mini, the iPad shows the restaurant for the connection. Match it to the terminal’s Backoffice record before saving. See [Victa Mini setup and registration](/en/help/payments/victa-mini#connection).
+
 <span id="physical-card-destination" />
 
 ## Review the physical card destination
@@ -122,9 +126,11 @@ With the compatible POS/API, review the physical card destination before collect
 
 ## Use the unified cash workspace
 
-If you start service from the menu while the cash drawer session is closed, selecting the first item opens the starting cash form. Enter the amount counted and tap **Save** to continue adding the item.
+The owner sets one main iPad for the restaurant. Staff with order and payment management permissions open and close the cash session on that iPad. In **Cash drawer balance**, enter the opening float and tap **Open cash drawer session**. If closing has already started, choose **Resume closing** to return to the current step. The Z appears in **Drawer history** after finalization. Cash counting and terminal progress appear within **Cash drawer balance**.
 
-In More → Reports → Cash drawer balance, enter the starting cash and tap Open cash drawer session. With a session open, review its balances, use Paid in/out with payment permissions, or choose Close drawer session to prepare the count. Open Reports → End of day for card collections and the Mini, including on a card-only day. Drawer history lists closed sessions and finalized Z reports. [the unified cash workflow](/en/help/payments/end-of-day#unified-cash-workspace).
+Once the main iPad is set, all enrolled POS devices in the restaurant use its cash session when starting a check. Open the session once on the main iPad. Staff can then start checks on the Portable with their usual order permissions. If it asks for the drawer, have an authorized operator open it on the main iPad and then select the item again. Take cash at the counter. A standalone Portable can take orders for card service before a main register is set.
+
+On the main iPad, if the drawer is closed and you have permission to open it, selecting the first item opens the starting cash form. Enter the amount and tap **Save** to continue adding the item. Closing the form leaves the check as it was. [Read the cash and closing guide](/en/help/payments/end-of-day#unified-cash-workspace).
 
 <span id="ashrait-last-transaction-inspection" />
 

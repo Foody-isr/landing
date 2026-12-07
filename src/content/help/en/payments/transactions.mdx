@@ -7,7 +7,7 @@ apps: both
 tags:
   - payments
   - payments-transactions
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-04'
 featureId: payments-transactions
 audience: public
 releaseStatus: available
@@ -36,11 +36,11 @@ Search Transactions by any item in a linked order, including items after the fir
 
 ## Read refunds and payment voids in Transactions
 
-A successful Verifone Checkout refund or void initiated in Foody appears as its own return transaction, linked to the original payment. A confirmed cash return also appears separately, linked to its original cash tender. On the POS, an owner or manager with payments.manage can open an eligible payment in Transactions. For a journaled cash sale, choose Issue refund only when the server confirms an exact refundable portion and an open enrolled drawer. Select the order or check portion, enter an amount within the limit and a reason, then hand over cash only after Foody confirms. For one captured Verifone Checkout card payment linked to one exact order allocation, choose Refund to original card or Cancel card payment if offered. Enter a reason and, for a refund, an amount within the displayed limit. Foody sends the return to the original card, never to the cash drawer. An uncertain card result must be rechecked using the same saved request before another return; do not issue cash instead. Legacy unattributed, split/multi-order and Victa card payments do not offer this card action. Admin shows gross collections separately from returns recorded in Foody; neither figure is net revenue. Returns made directly in Verifone Central or on Victa are not included automatically. Also review [recorded net and balance](/en/help/orders/payment-preparation-and-handoff#recorded-money-summary).
+A successful Verifone Checkout refund or void initiated in Foody appears as its own return transaction, linked to the original payment. A confirmed cash return also appears separately, linked to its original cash tender. On the POS, an owner or manager with payments.manage can open an eligible payment in Transactions. For a journaled cash sale, choose Issue refund only when the server confirms an exact refundable portion and an open enrolled drawer. Select the order or check portion, enter an amount within the limit and a reason, then hand over cash only after Foody confirms. For one captured Verifone Checkout card payment linked to one exact order allocation, choose Refund to original card or Cancel card payment if offered. Enter a reason and, for a refund, an amount within the displayed limit. Foody sends the return to the original card, never to the cash drawer. An uncertain card result must be rechecked using the same saved request before another return; do not issue cash instead. This Checkout action requires an eligible original Checkout payment. Admin shows gross collections separately from returns recorded in Foody; neither figure is net revenue. Returns made directly in Verifone Central or on Victa are not included automatically. Also review [recorded net and balance](/en/help/orders/payment-preparation-and-handoff#recorded-money-summary).
 
-During a Verifone CST rehearsal, a manager using the diagnostic POS can choose **Refund card · CST** for a test sale made on the authorized terminal after its fleet verification. Open the sale on the same POS, review the refundable amount and confirm once. If the reply is interrupted, reopen that sale to check the saved refund. Once confirmed, open the credit entry to print its customer card slip.
+On a compatible FoodyPOS version, an owner or manager can open a recorded Verifone terminal sale in Transactions and choose **Refund to card**. Foody checks the original terminal and the remaining amount. A sale can still be refunded after Foody merges the tablet record if the enrolled installation and original terminal evidence match. A decline leaves the action available. After a partial refund, only the remainder can be credited. The action disappears once Foody confirms the full amount. Confirm once and present the original card when asked by the terminal. If connectivity is lost, reopen the same sale to check the existing refund.
 
-The authorized pilot build lets a manager refund on a verified CST terminal and the cashier void a matched interrupted sale. If a refund is confirmed and its card receipt is pending, open that refund in Transactions and select **Retrieve the refund receipt** on the original terminal. Foody matches the credit reference. Once the receipt is available, select the copy to print. Retrieval and reprinting do not charge or credit the card.
+After confirmation, open the credit entry to print its customer card receipt. If the copy is pending, choose **Retrieve the refund receipt** on the original terminal. Foody matches the credit reference and offers the copy when it becomes available. In FoodyPOS, tap the amount field to open the keypad and use the check mark to finish entry before confirming the refund.
 
 <span id="transaction-gross-total" />
 
@@ -65,6 +65,10 @@ A confirmed cash sale or return remains in the immutable cash ledger even when i
 ## Print or share a new receipt from FoodyPOS
 
 Open Transactions from the POS bar. On a compatible handheld, use More → Transactions. Select a completed sale, then New receipt. Print receipt uses this POS’s default printers. Other printers… lets you select an eligible destination for this copy. Share receipt prepares an image and opens the device’s share menu. Choose email or another available app, then confirm sending there. Done or No receipt closes the page. Payment read and order management permissions govern the available actions. The receipt shows the selected transaction’s amount. For a partial payment or unavailable original items, it uses the available payment details. Check the paper before requesting a copy if printing is uncertain.
+
+The shared image and the printed receipt use the language of the restaurant’s country. For a bill of 10 paid in two parts, select the payment of 6 to get a receipt for 6. Items appear when the saved records link them to the full amount of the selected sale.
+
+When you pay a split bill on a register that manages its printers, only the selected destinations receive the receipt. The receipt stays available in Transactions if you need to issue it later.
 
 <span id="transaction-ashrait-card-receipt" />
 
