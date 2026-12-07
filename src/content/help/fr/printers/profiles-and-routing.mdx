@@ -24,6 +24,17 @@ Ouvrez POS → Plus → Paramètres → Matériel → Imprimantes/Profils, ou Ad
 
 Si aucune imprimante n’est trouvée, vérifiez que le Wi-Fi autorise les échanges entre appareils et qu’ils ne sont pas sur des réseaux invités isolés. L’ajout par IP reste disponible lorsque la découverte par diffusion est bloquée. La détection ne confirme pas l’impression : lancez volontairement un seul test et vérifiez le papier avant de demander une autre copie.
 
+<span id="connect-snbc" />
+
+## Connecter une SNBC BTP-R880NPV en Ethernet
+
+Cette procédure s’applique quand l’option SNBC BTP-R880NPV apparaît sur votre caisse iPad ou Android. Elle nécessite des versions compatibles de FoodyPOS et de Foody Cloud ainsi que le droit de gérer les imprimantes.
+
+1. Installez un rouleau thermique de 80 mm. Branchez l’imprimante en Ethernet sur le réseau local de la caisse. Repérez son adresse IPv4 privée sur la feuille de configuration réseau ou dans la liste des appareils du routeur. Si possible, réservez cette adresse à l’imprimante dans le routeur.
+2. Ouvrez **Plus → Paramètres → Matériel → Imprimantes → Connecter une imprimante → Sélectionnez une imprimante → Configuration avancée de l’imprimante → SNBC BTP-R880NPV**. Saisissez l’adresse et choisissez **Terminé**. La caisse vérifie le port TCP 9100. Sur iPad, autorisez FoodyPOS à accéder au réseau local si iOS le demande.
+3. Choisissez **Terminé** sur l’écran de résultat, nommez l’imprimante puis sélectionnez **Enregistrer**. Utilisez le profil par défaut ou attribuez les profils de reçus et de cuisine à cette installation. Choisissez les catégories de cuisine qui doivent sortir à ce poste. Pour imprimer les reçus d’encaissement sur la SNBC par défaut, choisissez-la dans **Reçus de cet appareil**.
+4. Ouvrez les détails de l’imprimante et choisissez **Test d’impression**. Vérifiez sur le papier que le texte, notamment l’hébreu, est lisible et que le ticket a été coupé. En cas d’échec de connexion, vérifiez l’adresse, le câble et le port 9100. Si l’envoi est incertain, consultez le papier et [l’historique d’impression](/fr/help/printers/status-and-history#snbc-result) avant de demander un autre exemplaire.
+
 <span id="profile" />
 
 ## Créer ou modifier un profil partagé

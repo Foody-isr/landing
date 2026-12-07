@@ -1742,7 +1742,11 @@
           "src/app/[restaurantId]/settings/ai-assistant/**"
         ],
         "foodyserver": [
-          "internal/assistant/**"
+          "internal/assistant/**",
+          "internal/aiorder/**",
+          "internal/common/assistant_catalog.go",
+          "internal/restaurants/assistant_catalog.go",
+          "migrations/378_guest_ordering_assistant_catalog.sql"
         ],
         "foodyweb": [
           "components/ai-assistant/**",
@@ -1972,7 +1976,9 @@
           "lib/services/printing/print_spooler_repository.dart",
           "ios/Runner/EpsonPrinterBridge.m",
           "lib/services/printing/receipt_bitmap_renderer.dart",
-          "lib/services/printing/printer_fleet_service.dart"
+          "lib/services/printing/printer_fleet_service.dart",
+          "lib/services/printing/snbc_printer_driver.dart",
+          "lib/services/printing/print_spooler_models.dart"
         ],
         "foodyadmin": [
           "src/app/[restaurantId]/settings/printers/**",
@@ -1991,7 +1997,11 @@
           "internal/printing/ticket.go",
           "internal/upload/service.go",
           "internal/common/receipt_locale.go",
-          "internal/printing/sale_receipt_raster.go"
+          "internal/printing/sale_receipt_raster.go",
+          "internal/printing/snbc.go",
+          "internal/common/printing_models.go",
+          "cmd/server/printing_schema.go",
+          "migrations/377_snbc_lan_printers.sql"
         ]
       }
     },
@@ -2266,6 +2276,24 @@
       }
     },
     {
+      "id": "guest-ordering-assistant",
+      "article": "guest/ordering-assistant",
+      "audience": "public",
+      "selectors": {
+        "foodyweb": [
+          "components/AIOrderCard.tsx",
+          "components/AIOrderSelection.tsx",
+          "lib/order-assistant-copy.ts",
+          "lib/assistant-cart.ts",
+          "lib/assistant-metrics.ts",
+          "components/AIOrderAssistant.tsx"
+        ],
+        "foodyserver": [
+          "internal/aiorder/**"
+        ]
+      }
+    },
+    {
       "id": "guest-account-tracking",
       "article": "guest/tracking-and-account",
       "audience": "public",
@@ -2326,7 +2354,8 @@
         ],
         "foodyserver": [
           "internal/qr/**",
-          "internal/tables/**"
+          "internal/tables/**",
+          "internal/aiorder/table_ideas.go"
         ]
       }
     },
