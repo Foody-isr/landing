@@ -24,6 +24,17 @@ Open POS → More → Settings → Hardware → Printers/Profiles, or Admin → 
 
 If no printer is found, check that the Wi-Fi allows local device communication and that the devices are not on isolated guest networks. Manual IP entry remains available when broadcast discovery is blocked. Discovery does not prove printing: deliberately run one test and check the paper before requesting another copy.
 
+<span id="connect-snbc" />
+
+## Connect a SNBC BTP-R880NPV over Ethernet
+
+This setup applies when the SNBC BTP-R880NPV option appears on your iPad or Android POS. It requires compatible FoodyPOS and Foody Cloud versions and printer-management permission.
+
+1. Load an 80 mm thermal roll. Connect the printer by Ethernet to the POS local network. Find its private IPv4 address on the network configuration sheet or in the router’s device list. If possible, reserve that address in the router for the printer.
+2. Open **More → Settings → Hardware → Printers → Connect a printer → Select a printer → Advanced printer configuration → SNBC BTP-R880NPV**. Enter the address and choose **Done**. The POS checks TCP port 9100. On iPad, allow FoodyPOS to access the local network if asked.
+3. Choose **Done** on the result screen, name the printer and select **Save settings**. Use the default profile or assign the receipt and kitchen profiles for this POS installation. Use the corresponding kitchen categories to route tickets to the correct station. To make SNBC the default for checkout receipts, select it under **Receipts from this device**.
+4. Open the printer’s details and select **Test print**. Check the paper for legible text, including Hebrew, and a cut. If the connection fails, check the address, cable and port 9100. If sending was uncertain, inspect the paper and [print history](/en/help/printers/status-and-history#snbc-result) before asking for another copy.
+
 <span id="profile" />
 
 ## Create or edit a shared profile
