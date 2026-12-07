@@ -1742,7 +1742,11 @@
           "src/app/[restaurantId]/settings/ai-assistant/**"
         ],
         "foodyserver": [
-          "internal/assistant/**"
+          "internal/assistant/**",
+          "internal/aiorder/**",
+          "internal/common/assistant_catalog.go",
+          "internal/restaurants/assistant_catalog.go",
+          "migrations/378_guest_ordering_assistant_catalog.sql"
         ],
         "foodyweb": [
           "components/ai-assistant/**",
@@ -2272,6 +2276,24 @@
       }
     },
     {
+      "id": "guest-ordering-assistant",
+      "article": "guest/ordering-assistant",
+      "audience": "public",
+      "selectors": {
+        "foodyweb": [
+          "components/AIOrderCard.tsx",
+          "components/AIOrderSelection.tsx",
+          "lib/order-assistant-copy.ts",
+          "lib/assistant-cart.ts",
+          "lib/assistant-metrics.ts",
+          "components/AIOrderAssistant.tsx"
+        ],
+        "foodyserver": [
+          "internal/aiorder/**"
+        ]
+      }
+    },
+    {
       "id": "guest-account-tracking",
       "article": "guest/tracking-and-account",
       "audience": "public",
@@ -2332,7 +2354,8 @@
         ],
         "foodyserver": [
           "internal/qr/**",
-          "internal/tables/**"
+          "internal/tables/**",
+          "internal/aiorder/table_ideas.go"
         ]
       }
     },

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "42843ae5e4e73ed3f152ad0cac013a887212def08837fa73ef008caabe142191",
+  "revision": "73afdf7f0ed419cae866650e645697088c8be48d88aaa20bb2445ca427ef35c6",
   "articles": {
     "getting-started/first-login": {
       "feature": "account-access",
@@ -1320,15 +1320,15 @@
       "translations": {
         "en": {
           "path": "src/content/help/en/settings/guest-order-assistant.mdx",
-          "sha256": "4766b34edf8c5fd765b6306b83048e43bc44e64960a7e253705456b262c716b4"
+          "sha256": "06459b38597e5ad56f5b11f686e5ebf09e0050faf3f5226d0d2f1091be5771a4"
         },
         "fr": {
           "path": "src/content/help/fr/settings/guest-order-assistant.mdx",
-          "sha256": "b29664b17df193dff0c9ad983521cf2dcc29bd2b5893c6ea5b8a430800b23753"
+          "sha256": "c15e5916685e7d14ffd89aa1ed2f6312c15e7faf61dcf5803886f46b545e4165"
         },
         "he": {
           "path": "src/content/help/he/settings/guest-order-assistant.mdx",
-          "sha256": "58a67ed3adb789bae3c86b9c7a1b5e1599e8a5f941cb5eb349810b23843827ea"
+          "sha256": "8449047eaae870a60932953b7069e12d31755fe522dff6fb92762a616896c7f9"
         }
       }
     },
@@ -1738,15 +1738,34 @@
       "translations": {
         "en": {
           "path": "src/content/help/en/guest/online-ordering.mdx",
-          "sha256": "630e42488af4e7a73d347c9da5a9ce25997f4bc8ff10b8b93fb2c7a4aec37b24"
+          "sha256": "0fa647240e3e5dd2ca16309baff9d2dd7192b2859e4bfa73f5e5f554aab8fbe3"
         },
         "fr": {
           "path": "src/content/help/fr/guest/online-ordering.mdx",
-          "sha256": "e23494cbb0226e4c9e535847f65c7566353019d360eeee85ad8ec51d8ed56de1"
+          "sha256": "ad8d4d517c48947b2d4d57c305a6634f8fc0689cb8a2c070ea61c59faabd12ad"
         },
         "he": {
           "path": "src/content/help/he/guest/online-ordering.mdx",
-          "sha256": "4ee1370d9a70f2a7f9d47bdaea8b719beca49b12197c8f34c8ca44c5a95c0781"
+          "sha256": "41564fd5669feeb7f3bf090e07fa63c330c8be1f51fad01cd4e2f524851abd8e"
+        }
+      }
+    },
+    "guest/ordering-assistant": {
+      "feature": "guest-ordering-assistant",
+      "audience": "public",
+      "status": "available",
+      "translations": {
+        "en": {
+          "path": "src/content/help/en/guest/ordering-assistant.mdx",
+          "sha256": "227640ca7d1e76c8b66a78d98dc0e6e82d88be075e1749a0ef6b7e5e801e8322"
+        },
+        "fr": {
+          "path": "src/content/help/fr/guest/ordering-assistant.mdx",
+          "sha256": "9eb77f628b631145f98062f0dab66adec2480583ddb3a3cde6a41afd30d672bf"
+        },
+        "he": {
+          "path": "src/content/help/he/guest/ordering-assistant.mdx",
+          "sha256": "e03b0b0456a5612ca4a9ccabaf7d259006c79aac4415822c906669fc99f0a470"
         }
       }
     },
@@ -1776,15 +1795,15 @@
       "translations": {
         "en": {
           "path": "src/content/help/en/guest/table-qr.mdx",
-          "sha256": "4f6e8e1721d83c779780f0eff6b7f209e40fd3a3fb8400b705f6315d15e86bd0"
+          "sha256": "5bd8f94940c8b85a7029786b559860bccac1d475be19176ec0411d689c14c4c5"
         },
         "fr": {
           "path": "src/content/help/fr/guest/table-qr.mdx",
-          "sha256": "df885bc214ca8b5d3674d7a7f58088c301ed529d048bce2a7cc2883080562779"
+          "sha256": "d4e7cb5129a503209b89cc7f2f6da1db569d8823931d489f8793fa150783fad0"
         },
         "he": {
           "path": "src/content/help/he/guest/table-qr.mdx",
-          "sha256": "e25b970db024c99e89ffe3251503e30e3d3d6712ffdd96bdb48f053f1ae80d60"
+          "sha256": "f75e580e05f0a97151da89d8775f43c8a2b6603db2a7e7c04bfb52646c475755"
         }
       }
     },
@@ -2321,7 +2340,7 @@
       }
     }
   },
-  "publicArticleCount": 109,
+  "publicArticleCount": 110,
   "features": [
     {
       "id": "account-access",
@@ -3703,7 +3722,10 @@
       "status": "available",
       "operations": [
         "activation",
-        "guidance"
+        "guidance",
+        "configure-house-pairings",
+        "prepare-advice-media",
+        "preview-guest-advice"
       ]
     },
     {
@@ -4074,7 +4096,19 @@
         "service-first",
         "versioned-commercial-access",
         "contact-phone-format",
-        "series-service-days"
+        "series-service-days",
+        "ordering-assistant-guide"
+      ]
+    },
+    {
+      "id": "guest-ordering-assistant",
+      "article": "guest/ordering-assistant",
+      "module": "guest",
+      "audience": "public",
+      "status": "available",
+      "operations": [
+        "ask-order-assistant",
+        "review-product-and-pairing"
       ]
     },
     {
@@ -4109,7 +4143,8 @@
         "session",
         "ordering",
         "service-ended",
-        "independent-lifecycle-confirmations"
+        "independent-lifecycle-confirmations",
+        "table-ordering-ideas"
       ]
     },
     {
