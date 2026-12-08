@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-ashrait-terminal-inspection
-updatedAt: '2026-11-30'
+updatedAt: '2026-12-07'
 featureId: pos-ashrait-terminal-inspection
 audience: public
 releaseStatus: available
@@ -34,19 +34,17 @@ For a new operation on a Mini connected by IP, FoodyPOS checks the SHVA number a
 
 ## Recover an interrupted Ashrait payment
 
-If the terminal response is lost, open the check on the original register with the same terminal connected. Choose Pay, Card, then Review the card payment. This checks the existing attempt without starting another debit. You can start again if Foody confirms the attempt stopped before collection, was declined, or was cancelled. A matching authorization is recorded against the original check. If the terminal returns an empty or different result, give the displayed reference to a manager to check the Verifone journal. The result needs confirmation before taking another payment on this check. A separate register with a different terminal can collect a different check.
+If the Mini’s reply is lost, restart it and open the check on the original iPad. Choose Pay, Card, then **Review the card payment**. Foody reads the original attempt from the Mini. A matching approval is recorded on that check. You can collect again after Foody confirms a decline, a cancellation or that the attempt stopped before collection.
 
 If the original attempt offers **Check and void if charged**, choose it when you intend to reverse the debit. Foody checks the original transaction and requests a void only on a matching approval. Wait for confirmation before collecting again. **Review the card payment** records a matching approval on the original check.
 
-If the gateway blocks a request before it reaches the bank, select **Check Ashrait gateway** in the active terminal’s details. For a connection lost during payment, use **Review the card payment** on the original check. Gateway readiness tells you whether a new request can start. Review the earlier attempt on its check.
+With compatible FoodyPOS and API versions, an unresolved attempt stays on its original check. Once the Mini is ready for payments, open a different check and choose **Pay → Card** on the same Mini. Foody keeps the previous attempt available for review on its own check. Wait for a confirmed result before taking another payment on that check.
 
-Ashrait retains the last stored transaction across a terminal restart. Review the payment on its original check before starting a new sale or running End of Day on that terminal. A new sale can become the last transaction, and End of Day clears the transactions stored on the terminal. Foody checks the identifiers on the original payment, its type, amount and currency. An empty response or conflicting identifier leaves the attempt pending review.
+On the original iPad, open the Mini's details and tap **Check Ashrait gateway**. When the gateway says it's ready, you can collect a different check on the same Mini.
 
-On a compatible iPad build, if the Mini was switched off, turn it back on and open More → Settings → Hardware → Payment terminals → the saved Mini. Tap Check Ashrait gateway. FoodyPOS reconnects to the verified Mini and reads its status. When the gateway is ready, return to the check. If a card was already presented for that check, use Review the card payment to recover the original attempt. If the POS cannot reach the Mini, check that both devices are on the same local network and that the saved IP matches the address on the terminal.
+Keep the bank batch open while any payment in it still needs review. Settlement clears the transactions stored on the Mini. If the iPad cannot reconnect after a restart, check the local network and the saved terminal IP address.
 
-If the connection fails, open the Mini’s details in Hardware and follow the [Victa Mini connection checks](/en/help/payments/victa-mini#connection). Once the connection is restored, return to the original check to review the payment.
-
-Starting with FoodyPOS 1.1.6, if diagnostics report that the SHVA number is unavailable, check internet access and ask a manager to review the terminal record in Foody Backoffice. If the active restaurant changed, reopen Hardware to run the test again.
+Use [the bank batch closing procedure](/en/help/payments/end-of-day#independent-terminal-and-cash-closing) when the Mini needs End of Day while a check is under review. Its local lookup history is cleared at End of Day. Follow the original check’s verification status in Foody.
 
 <span id="ashrait-portable-card-copy" />
 
