@@ -13055,7 +13055,10 @@
         "internal/aiorder/**",
         "internal/common/assistant_catalog.go",
         "internal/restaurants/assistant_catalog.go",
-        "migrations/378_guest_ordering_assistant_catalog.sql"
+        "migrations/378_guest_ordering_assistant_catalog.sql",
+        "internal/llmconfig/**",
+        "internal/common/ai_provider_profile.go",
+        "migrations/381_ai_provider_profiles.sql"
       ],
       "foodyweb": [
         "components/ai-assistant/**",
@@ -13126,6 +13129,19 @@
           "en": "In Try it, choose a menu and order mode, then use a group, family budget, healthy or discovery example or enter your own question. Continue below the cards and check the food subtotal. In the family budget example, compare the quantities of mains with the number of adults and children. Try the available product views and accompaniments. Adding to the preview follows the Add dishes from the chat setting. Compare two drafts with the same question before saving. The preview does not place orders. Then ask for two options for a single dessert and compare their individual prices.",
           "fr": "Dans Tester, choisissez la carte et le mode de commande, puis touchez Une tablée, Famille et budget, Healthy ou Découverte, ou saisissez votre question. Poursuivez sous les fiches et vérifiez le total des plats. Dans Famille et budget, comparez les quantités de plats principaux au nombre d’adultes et d’enfants. Essayez les vues du produit et les accompagnements disponibles. L’ajout à l’aperçu suit le réglage Ajouter des plats depuis le chat. Comparez deux brouillons avec la même demande avant d’enregistrer. L’aperçu ne passe aucune commande. Demandez ensuite un dessert avec deux options et comparez le prix sur chaque fiche.",
           "he": "בלשונית הבדיקה בחרו תפריט ואופן הזמנה, ובחרו דוגמת קבוצה, משפחה עם תקציב, מנה קלילה או מנת בית חדשה, או הקלידו שאלה. המשיכו מתחת לכרטיסי המנות ובדקו את סכום המנות. בדוגמת התקציב המשפחתי השוו את כמות המנות העיקריות למספר המבוגרים והילדים. נסו את התמונות והשילובים הזמינים. ההוספה לתצוגה תלויה בהגדרה להוספה מהשיחה. השוו שתי טיוטות בעזרת אותה שאלה לפני השמירה. התצוגה אינה יוצרת הזמנה. לאחר מכן בקשו שתי אפשרויות לקינוח אחד והשוו את המחירים בכרטיסים."
+        }
+      },
+      {
+        "id": "billing-account",
+        "title": {
+          "en": "Choose who pays for the ordering assistant",
+          "fr": "Choisir qui paie l’assistant de commande",
+          "he": "בחירת החשבון שמשלם על עוזר ההזמנות"
+        },
+        "instructions": {
+          "en": "In Service, open AI account and billing. The restaurant owner chooses OpenAI or Claude (Anthropic), enters an API key from the restaurant’s provider account and selects Save AI account. The provider bills that account for guest conversations and admin previews. A saved key stays hidden. Leave the field empty to keep it when switching back to that provider. Saving No restaurant key removes the restaurant’s keys. A restaurant approved for a Foody-funded demo can then use the provider selected by Foody. Check the billing status before testing.",
+          "fr": "Dans Service, ouvrez Compte IA et facturation. Le propriétaire choisit OpenAI ou Claude (Anthropic), saisit une clé API du restaurant et clique sur Enregistrer le compte IA. Le fournisseur facture les conversations des clients et les tests de l’aperçu admin au compte du restaurant. Une clé enregistrée reste masquée. Laissez le champ vide pour la conserver si vous revenez à ce fournisseur. Enregistrer Aucune clé du restaurant supprime les clés du restaurant. Un établissement autorisé à utiliser la démo Foody peut alors utiliser le fournisseur choisi par Foody. Vérifiez le compte facturé avant de tester.",
+          "he": "בלשונית השירות פתחו חשבון AI וחיוב. בעלי המסעדה בוחרים OpenAI או Claude (Anthropic), מזינים מפתח API מחשבון המסעדה אצל הספק ולוחצים על שמירת חשבון AI. הספק מחייב את חשבון המסעדה על שיחות עם אורחים ועל בדיקות בתצוגה המקדימה בניהול. מפתח שנשמר נשאר מוסתר. כשחוזרים לספק שכבר הוגדר, אפשר להשאיר את השדה ריק כדי לשמור את המפתח הקיים. שמירת האפשרות ללא מפתח של המסעדה מסירה את המפתחות שלה. מסעדה שאושרה לה הדגמה במימון Foody יכולה אז להשתמש בספק שנבחר ב־Foody. בדקו את החשבון שמחויב לפני הבדיקה."
         }
       }
     ],
@@ -17491,12 +17507,18 @@
         "src/app/dashboard/operations/**",
         "src/app/dashboard/servers/**",
         "src/app/dashboard/clone/**",
-        "src/app/api/operations/**"
+        "src/app/api/operations/**",
+        "src/app/dashboard/ai-providers/**",
+        "src/components/AIProviderSettings.tsx",
+        "src/app/dashboard/restaurants/[id]/page.tsx"
       ],
       "foodyserver": [
         "internal/infra/**",
         "internal/clone/**",
-        "internal/envclone/refresh.go"
+        "internal/envclone/refresh.go",
+        "internal/llmconfig/**",
+        "internal/common/ai_provider_profile.go",
+        "internal/envclone/registry.go"
       ]
     },
     "operations": [
@@ -17564,6 +17586,19 @@
           "fr": "Après l’activation de la configuration Google du serveur dev, utilisez une adresse fictive dans un restaurant de test. Vérifiez les suggestions, la sélection d’une adresse complète, un trajet court et la carte de livraison. Pour le parcours client, publiez l’autocomplétion d’adresse sur le site dev et vérifiez une suggestion avant toute commande de test. Si les suggestions ou la carte sont indisponibles, faites vérifier les restrictions d’API et les quotas associés aux identifiants dev.",
           "he": "לאחר שצוות התפעול מפעיל את הגדרות Google בשרת הפיתוח, השתמשו בכתובת לדוגמה במסעדת בדיקה. בדקו הצעות, בחירה של כתובת מלאה, מסלול קצר ומפת משלוחים. בקופה ללקוחות פרסמו את ההשלמה האוטומטית של כתובות באתר הפיתוח ובדקו הצעה לפני יצירת הזמנת בדיקה. אם ההצעות או המפה אינן זמינות, בקשו מצוות התפעול לבדוק את מגבלות ה־API ואת המכסות של מזהי הפיתוח."
         }
+      },
+      {
+        "id": "ordering-ai-demo",
+        "title": {
+          "en": "Manage Foody’s AI account and authorize a restaurant demo",
+          "fr": "Choisir le fournisseur IA de Foody et autoriser une démo",
+          "he": "הגדרת ספק ה־AI של Foody ואישור הדגמה למסעדה"
+        },
+        "instructions": {
+          "en": "In Platform → AI providers, choose OpenAI or Claude (Anthropic) for the ordering assistant. Enter each provider’s API key or select Use existing Foody server keys for empty slots. Enable Foody funding and select Save AI account. In Restaurants, open the restaurant and select AI account. Enable its Foody demo access and save. The billing status shows the effective provider and payer. A restaurant with its own selected key pays for its guest chats and admin previews, even when demo access is enabled. A provider rejection keeps the bill with the same account. Keys stay hidden after saving. Restaurant cloning excludes the accounts and demo grants.",
+          "fr": "Dans Platform → AI providers, choisissez OpenAI ou Claude (Anthropic) pour l’assistant de commande. Saisissez les clés ou cochez Use existing Foody server keys for empty slots pour importer les clés déjà présentes sur le serveur de cet environnement. Autorisez le financement des démos et cliquez sur Save AI account. Dans Restaurants, ouvrez l’établissement puis AI account, autorisez sa démo Foody et enregistrez. Le statut indique le fournisseur actif et le compte facturé. Les conversations et l’aperçu d’un restaurant qui utilise sa propre clé restent à sa charge, y compris si sa démo Foody est autorisée. Un refus du fournisseur conserve le même payeur. Les clés restent masquées après enregistrement. Le clonage exclut les comptes IA et les autorisations de démo.",
+          "he": "ב־Platform → AI providers בחרו OpenAI או Claude (Anthropic) לעוזר ההזמנות. הזינו מפתח לכל ספק או סמנו Use existing Foody server keys for empty slots כדי לייבא מפתחות שכבר קיימים בשרת הסביבה. הפעילו מימון הדגמות ולחצו על Save AI account. ב־Restaurants פתחו את המסעדה ואז את AI account, אשרו לה הדגמה במימון Foody ושמרו. הסטטוס מציג את הספק הפעיל ואת החשבון שמחויב. מסעדה שבחרה מפתח משלה משלמת על שיחות האורחים ועל התצוגה המקדימה, גם אם אושרה לה הדגמה. סירוב של הספק משאיר את החיוב באותו חשבון. המפתחות מוסתרים אחרי השמירה. שכפול מסעדה אינו מעביר את חשבונות ה־AI או את הרשאות ההדגמה."
+        }
       }
     ],
     "audience": "internal",
@@ -17574,7 +17609,7 @@
       "fr": "Backoffice → Platform → Operations, Servers ou Clone data. Consultez l’état des services avant toute intervention.",
       "he": "ב־Backoffice, פתחו Platform ואז Operations, Servers או Clone data. בדקו את מצב השירותים לפני פעולה."
     },
-    "procedureUpdatedAt": "2026-11-24"
+    "procedureUpdatedAt": "2026-12-09"
   },
   {
     "id": "platform-api",

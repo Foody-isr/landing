@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-operations
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-09'
 featureId: backoffice-operations
 audience: internal
 releaseStatus: available
@@ -41,3 +41,9 @@ Have an operator stage an anonymized production snapshot compatible with the dev
 ## Check Google Maps in development delivery
 
 After the operator enables the development server’s Google configuration, use a synthetic address in a test restaurant. Check suggestions, selecting a full address, a short route and the dispatch map. For guest checkout, publish Address autocomplete on the development website and verify a suggestion before placing any sandbox order. If suggestions or the map are unavailable, ask the operator to check the API restrictions and quota for the development credentials.
+
+<span id="ordering-ai-demo" />
+
+## Manage Foody’s AI account and authorize a restaurant demo
+
+In Platform → AI providers, choose OpenAI or Claude (Anthropic) for the ordering assistant. Enter each provider’s API key or select Use existing Foody server keys for empty slots. Enable Foody funding and select Save AI account. In Restaurants, open the restaurant and select AI account. Enable its Foody demo access and save. The billing status shows the effective provider and payer. A restaurant with its own selected key pays for its guest chats and admin previews, even when demo access is enabled. A provider rejection keeps the bill with the same account. Keys stay hidden after saving. Restaurant cloning excludes the accounts and demo grants.

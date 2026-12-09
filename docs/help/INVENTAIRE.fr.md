@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-124 fiches de fonctionnalités, 1196 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2921 fichiers applicatifs et 2501 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+124 fiches de fonctionnalités, 1198 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2929 fichiers applicatifs et 2510 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,9 +10,9 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 881 | 879 | b0b06930c339 ; versioned |
-| foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 964 | 1133 | 5d0c94dd58f1 ; versioned |
+| foodyadmin | 882 | 880 | 1bc81f8e0820 ; versioned |
+| foodybackoffice | 59 | 55 | 98368d6e0f00 ; versioned |
+| foodyserver | 969 | 1139 | 2b63bbdfc399 ; versioned |
 | foodyweb | 406 | 213 | c98c49decd29 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
 | foodylanding | 158 | 31 | f25d492fd94f ; versioned |
@@ -1364,6 +1364,7 @@ Identifiant : `guest-ai-settings`. Public : public. Disponibilité : available. 
 - [Choisir les produits et les accords de la maison](../../src/content/help/fr/settings/guest-order-assistant.mdx#configure-house-pairings)
 - [Préparer les médias du produit](../../src/content/help/fr/settings/guest-order-assistant.mdx#prepare-advice-media)
 - [Tester le brouillon sur votre carte](../../src/content/help/fr/settings/guest-order-assistant.mdx#preview-guest-advice)
+- [Choisir qui paie l’assistant de commande](../../src/content/help/fr/settings/guest-order-assistant.mdx#billing-account)
 
 ### [Notifications et préférences d’équipe](../../src/content/help/fr/settings/notifications-and-team.mdx)
 
@@ -1757,6 +1758,7 @@ Identifiant : `backoffice-operations`. Public : internal. Disponibilité : avail
 - [Prévisualiser un clonage avant import](internal/fr/operations-and-cloning.md#clone)
 - [Restaurer un instantané de production validé en développement](internal/fr/operations-and-cloning.md#refresh-development-data)
 - [Vérifier Google Maps pour la livraison en développement](internal/fr/operations-and-cloning.md#check-development-google-delivery)
+- [Choisir le fournisseur IA de Foody et autoriser une démo](internal/fr/operations-and-cloning.md#ordering-ai-demo)
 
 ### [Contrats API et opérations de livraison](internal/fr/api-and-release.md)
 
