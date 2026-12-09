@@ -34,6 +34,9 @@
           "lib/core/routing/app_router.dart",
           "lib/shared/widgets/foody_spinner.dart",
           "lib/core/l10n/app_*.arb"
+        ],
+        "foodyowner": [
+          "lib/features/auth/**"
         ]
       }
     },
@@ -297,6 +300,9 @@
         ],
         "foodypos": [
           "lib/features/analytics/**"
+        ],
+        "foodyowner": [
+          "lib/features/home/**"
         ]
       }
     },
@@ -448,6 +454,10 @@
         ],
         "foodypos": [
           "lib/features/kitchen/**"
+        ],
+        "foodyowner": [
+          "lib/features/stock/**",
+          "lib/features/scan_delivery/**"
         ]
       }
     },
@@ -471,6 +481,9 @@
         ],
         "foodyweb": [
           "components/ItemModal*"
+        ],
+        "foodyowner": [
+          "lib/features/items/**"
         ]
       }
     },
@@ -652,6 +665,9 @@
           "internal/orders/**"
         ],
         "foodypos": [
+          "lib/features/orders/**"
+        ],
+        "foodyowner": [
           "lib/features/orders/**"
         ]
       }
@@ -1770,6 +1786,10 @@
         ],
         "foodypos": [
           "lib/features/notifications/**"
+        ],
+        "foodyowner": [
+          "lib/features/settings/**",
+          "lib/services/notifications/**"
         ]
       }
     },
@@ -3211,6 +3231,33 @@
           "lib/services/printing/print_spooler_fleet.dart",
           "lib/services/printing/print_spooler_models.dart",
           "lib/services/printing/print_spooler_repository.dart"
+        ]
+      }
+    },
+    {
+      "id": "owner-assistant",
+      "article": "internal/owner-assistant",
+      "audience": "internal",
+      "selectors": {
+        "foodyserver": [
+          "internal/ai/owner*.go",
+          "internal/ai/service.go",
+          "internal/common/owner_assistant.go",
+          "migrations/381_owner_assistant_turns.sql",
+          "cmd/server/main.go",
+          "cmd/server/boot_models.go",
+          "internal/menu/series_activation.go"
+        ],
+        "foodyowner": [
+          "lib/features/assistant/**",
+          "lib/core/routing/app_router.dart",
+          "lib/main.dart",
+          "ios/Runner/AppDelegate.swift",
+          "lib/core/branding/**",
+          "lib/core/theme/**",
+          "lib/core/ui/pos_navigation_icon.dart",
+          "lib/core/ui/pos_surface_colors.dart",
+          "lib/core/config/app_config.dart"
         ]
       }
     }

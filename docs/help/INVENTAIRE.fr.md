@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-123 fiches de fonctionnalités, 1189 procédures/sous-fonctionnalités, dont 110 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2900 fichiers applicatifs et 2487 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+124 fiches de fonctionnalités, 1192 procédures/sous-fonctionnalités, dont 110 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2947 fichiers applicatifs et 2510 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,16 +12,17 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 875 | 874 | 45ce11ac67fb ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 957 | 1128 | ec4535f30b95 ; versioned |
+| foodyserver | 963 | 1131 | d5487ad3ad59 ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 158 | 31 | 07f2cb77acf0 ; versioned |
+| foodylanding | 158 | 31 | 476e387fbcbd ; versioned |
+| foodyowner | 41 | 20 | 7dd129dc6eef ; local-release-unverified |
 
 ## getting-started
 
 ### [Se connecter et récupérer un accès](../../src/content/help/fr/getting-started/first-login.mdx)
 
-Identifiant : `account-access`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
+Identifiant : `account-access`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos, foodyowner.
 
 - [Activer une invitation](../../src/content/help/fr/getting-started/first-login.mdx#activate)
 - [Sélectionner le restaurant](../../src/content/help/fr/getting-started/first-login.mdx#restaurant)
@@ -264,7 +265,7 @@ Identifiant : `social-stories`. Public : public. Disponibilité : available. Ser
 
 ### [Lire le tableau de bord et les rapports](../../src/content/help/fr/analytics/dashboard.mdx)
 
-Identifiant : `analytics-dashboard`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
+Identifiant : `analytics-dashboard`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos, foodyowner.
 
 - [Lire les réductions des commandes payées](../../src/content/help/fr/analytics/dashboard.mdx#pos-discount-basis)
 - [Lire les ventes sur la caisse](../../src/content/help/fr/analytics/dashboard.mdx#pos-sales-report)
@@ -281,6 +282,14 @@ Identifiant : `business-ai`. Public : public. Disponibilité : available. Servic
 
 - [Interroger les données métier](../../src/content/help/fr/analytics/business-assistant.mdx#question)
 - [Comprendre le périmètre du panneau](../../src/content/help/fr/analytics/business-assistant.mdx#limits)
+
+### [Utiliser Foody Assistant sur iPhone](internal/fr/owner-assistant.md)
+
+Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-release-unverified. Services : foodyserver, foodyowner.
+
+- [Consulter et exporter les ventes du jour](internal/fr/owner-assistant.md#sales-report)
+- [Signaler la rupture d’un article](internal/fr/owner-assistant.md#current-series-stock)
+- [Retrouver une conversation](internal/fr/owner-assistant.md#resume)
 
 ## kitchen
 
@@ -353,7 +362,7 @@ Identifiant : `kitchen-preparations`. Public : public. Disponibilité : availabl
 
 ### [Gestion des Stocks](../../src/content/help/fr/kitchen/stock-management.mdx)
 
-Identifiant : `kitchen-stock-management`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
+Identifiant : `kitchen-stock-management`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos, foodyowner.
 
 - [Lire la liste de stock actuelle](../../src/content/help/fr/kitchen/stock-management.mdx#section-1)
 - [Rechercher et filtrer par catégorie ou état](../../src/content/help/fr/kitchen/stock-management.mdx#section-34)
@@ -425,7 +434,7 @@ Identifiant : `stock-units-policy`. Public : public. Disponibilité : available.
 
 ### [Articles, catégories et menus clients](../../src/content/help/fr/menu/categories-and-items.mdx)
 
-Identifiant : `menu-categories-and-items`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos.
+Identifiant : `menu-categories-and-items`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb, foodypos, foodyowner.
 
 - [Consulter la bibliothèque Articles](../../src/content/help/fr/menu/categories-and-items.mdx#section-1)
 - [Rechercher, filtrer et choisir les colonnes](../../src/content/help/fr/menu/categories-and-items.mdx#filters)
@@ -593,7 +602,7 @@ Identifiant : `menu-product-photos`. Public : public. Disponibilité : available
 
 ### [Gérer les commandes](../../src/content/help/fr/orders/managing-orders.mdx)
 
-Identifiant : `orders-managing-orders`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
+Identifiant : `orders-managing-orders`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos, foodyowner.
 
 - [Consulter les additions ouvertes sur iPad](../../src/content/help/fr/orders/managing-orders.mdx#ipad-open-checks)
 - [Ouvrir une commande dans Menu sans fusionner les paiements QR](../../src/content/help/fr/orders/managing-orders.mdx#open-saved-order-in-menu)
@@ -1012,7 +1021,7 @@ Identifiant : `payments-transactions`. Public : public. Disponibilité : availab
 
 ### [Consulter la dernière transaction du terminal](../../src/content/help/fr/payments/ashrait-terminal-inspection.mdx)
 
-Identifiant : `pos-ashrait-terminal-inspection`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
+Identifiant : `pos-ashrait-terminal-inspection`. Public : public. Disponibilité : available. Services : foodypos.
 
 - [Consulter la dernière transaction du terminal](../../src/content/help/fr/payments/ashrait-terminal-inspection.mdx#ashrait-last-transaction-inspection)
 - [Capacités des rapports Ashrait en Israël](../../src/content/help/fr/payments/ashrait-terminal-inspection.mdx#terminal-reports-advanced)
@@ -1356,7 +1365,7 @@ Identifiant : `guest-ai-settings`. Public : public. Disponibilité : available. 
 
 ### [Notifications et préférences d’équipe](../../src/content/help/fr/settings/notifications-and-team.mdx)
 
-Identifiant : `notifications-team`. Public : public. Disponibilité : available. Services : foodyadmin.
+Identifiant : `notifications-team`. Public : public. Disponibilité : available. Services : foodyadmin, foodyowner.
 
 - [Choisir les préférences de notification](../../src/content/help/fr/settings/notifications-and-team.mdx#preferences)
 - [Vérifier les paramètres d’équipe](../../src/content/help/fr/settings/notifications-and-team.mdx#team)
@@ -1821,7 +1830,7 @@ Identifiant : `design-sandboxes`. Public : internal. Disponibilité : available.
 
 ### [Socle applicatif partagé](internal/fr/shared-runtime.md)
 
-Identifiant : `shared-runtime`. Public : internal. Disponibilité : available. Services : foodyadmin, foodybackoffice, foodyserver, foodyweb, foodypos, foodylanding.
+Identifiant : `shared-runtime`. Public : internal. Disponibilité : available. Services : foodyadmin, foodybackoffice, foodyserver, foodyweb, foodypos, foodylanding, foodyowner.
 
 - [Vérifier la disponibilité de Wallet sur le site client](internal/fr/shared-runtime.md#loyalty-wallet-web-capabilities)
 - [Distinguer rapports, espèces et dépôt carte](internal/fr/shared-runtime.md#pos-reports-navigation)

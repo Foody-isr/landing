@@ -1,0 +1,40 @@
+---
+title: Use Foody Assistant on iPhone
+description: >-
+  This guide accompanies the iPhone chat pilot for restaurant owners and managers. The restaurant name appears at the
+  top of the conversation.
+apps: both
+tags:
+  - analytics
+  - owner-assistant
+updatedAt: '2026-12-09'
+featureId: owner-assistant
+audience: internal
+releaseStatus: local-release-unverified
+---
+This guide accompanies the iPhone chat pilot for restaurant owners and managers. The restaurant name appears at the top of the conversation.
+
+> **Release availability must be confirmed**
+> This application exists in the source workspace. This guide does not confirm public distribution or availability in your installed release.
+
+## Availability and access
+
+Sign in with your Foody account and choose the restaurant. Its AI Assistant feature must be enabled. Reports require analytics access. Marking an item sold out requires menu editing access.
+
+<span id="sales-report" />
+
+## View and export today’s sales
+
+Tap the sales suggestion and open Sales report for revenue, order count and average ticket. The report shows the date, time zone and date basis. The chart compares the two displayed days. Export PDF opens the iOS share sheet with the saved figures.
+
+<span id="current-series-stock" />
+
+## Mark an item sold out
+
+For a restaurant using fulfillment series, choose Mark an item sold out, enter its name and send the prepared message. An exact, unique name applies the change immediately. When a name or a free-form request needs clarification, choose the item using its category and series. The result identifies the item and series changed.
+
+<span id="resume" />
+
+## Resume a conversation
+
+Reopen the app or tap Conversations to find your dated results for this restaurant. New conversation starts a separate thread. After a network interruption, Retry reuses the same request. The three-line menu at the top right opens the restaurant dashboard. You can still open this menu if the server reports that chat is unavailable.
