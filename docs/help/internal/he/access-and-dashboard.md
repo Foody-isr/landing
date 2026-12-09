@@ -38,7 +38,7 @@ Usage and quotas מציג השוואת צריכה לפי שירות ומסעדה
 
 ## מציאת כלי ב־Backoffice
 
-בדקו את שם ה־API מתחת ל־Foody Backoffice. בחרו **Management** למסעדות ולמשתמשים, **Payments & devices** לבדיקות חיוב, לצי המסופים ול־Cibus, **POS content** לאייקוני מרכיבים ולמסך כניסת הקופה, או **Platform** למכסות, לתפעול, לשרתים ולהעתקת נתונים. במסך קטן בחרו **Open navigation**. אפשר לגלול טבלאות רחבות בציר האופקי. להדגמת הזמנות במימון Foody פתחו Platform → AI providers ובחרו את חשבון הפלטפורמה. לאחר מכן פתחו Restaurants, בחרו במסעדה וב־AI account, אשרו גישה ובדקו מי משלם.
+בדקו את שם ה־API מתחת ל־Foody Backoffice. בחרו **Management** למסעדות ולמשתמשים, **Payments & devices** לבדיקות חיוב, לצי המסופים ול־Cibus, **POS content** לאייקוני מרכיבים ולמסך כניסת הקופה, או **Platform** למכסות, לתפעול, לשרתים ולהעתקת נתונים. במסך קטן בחרו **Open navigation**. אפשר לגלול טבלאות רחבות בציר האופקי. להדגמת הזמנות במימון Foody פתחו Platform → AI providers ובחרו את חשבון הפלטפורמה. לאחר מכן פתחו Restaurants, בחרו במסעדה וב־AI account, אשרו גישה ובדקו מי משלם. מסך AI providers מנהל גם את חשבון Foody לעזרה הציבורית ולספריית הסמלים.
 
 <span id="connection-security" />
 

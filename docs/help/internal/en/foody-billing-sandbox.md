@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-05'
+updatedAt: '2026-12-09'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -59,7 +59,7 @@ After the initial payment and mandate are confirmed, open **Restaurants → sele
 
 ## Read observed usage
 
-Open **Billing → Usage** to view recorded SMS verification requests, WhatsApp order messages and supported OpenAI and Claude activity for the UTC month.
+Open **Billing → Usage** to view recorded SMS verification requests, WhatsApp order messages and supported OpenAI and Claude activity for the UTC month. Streamed delivery-note extractions appear under input and output tokens for the provider used, OpenAI or Claude. The provider’s usage statement shows the actual charge.
 
 <span id="modular-provisioning" />
 

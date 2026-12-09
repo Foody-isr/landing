@@ -7,7 +7,7 @@ apps: both
 tags:
   - internal
   - backoffice-assets
-updatedAt: '2026-11-15'
+updatedAt: '2026-12-09'
 featureId: backoffice-assets
 audience: internal
 releaseStatus: available
@@ -24,7 +24,7 @@ Connectez-vous à Foody Admin avec un compte autorisé pour le restaurant. Ouvre
 
 ## Générer et vérifier les icônes
 
-Cherchez les icônes existantes avant génération. Vérifiez image, libellés et pertinence avant sauvegarde. Retirez uniquement la ressource inutilisée voulue. Une image IA n’est pas une photo réelle de client/produit.
+Cherchez les icônes existantes avant génération. Vérifiez image, libellés et pertinence avant sauvegarde. Retirez uniquement la ressource inutilisée voulue. Une image IA n’est pas une photo réelle de client/produit. Dans Platform → AI providers, enregistrez la clé OpenAI de Foody pour générer les icônes partagées.
 
 <span id="login-slides" />
 
