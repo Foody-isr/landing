@@ -1739,7 +1739,9 @@
       "audience": "public",
       "selectors": {
         "foodyadmin": [
-          "src/app/[restaurantId]/settings/ai-assistant/**"
+          "src/app/[restaurantId]/settings/ai-assistant/**",
+          "src/lib/order-assistant-stream.ts",
+          "src/lib/api.ts"
         ],
         "foodyserver": [
           "internal/assistant/**",
@@ -2288,7 +2290,9 @@
           "lib/order-assistant-copy.ts",
           "lib/assistant-cart.ts",
           "lib/assistant-metrics.ts",
-          "components/AIOrderAssistant.tsx"
+          "components/AIOrderAssistant.tsx",
+          "lib/assistant-favorites.ts",
+          "services/api.ts"
         ],
         "foodyserver": [
           "internal/aiorder/**"

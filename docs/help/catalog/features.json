@@ -13006,7 +13006,9 @@
     },
     "selectors": {
       "foodyadmin": [
-        "src/app/[restaurantId]/settings/ai-assistant/**"
+        "src/app/[restaurantId]/settings/ai-assistant/**",
+        "src/lib/order-assistant-stream.ts",
+        "src/lib/api.ts"
       ],
       "foodyserver": [
         "internal/assistant/**",
@@ -13029,9 +13031,9 @@
           "he": "הפעלה ובחירת טריגר"
         },
         "instructions": {
-          "en": "Enable the assistant and choose manual, immediate or delayed opening. Enable complementary suggestions to show pairings. Enable ordering to let guests add from the assistant. Guests still use the usual product selectors, cart and checkout. Save and verify the saved status.",
-          "fr": "Activez l’assistant et choisissez une ouverture manuelle, immédiate ou différée. Autorisez les suggestions complémentaires pour afficher les accords. Autorisez la prise de commande pour permettre l’ajout depuis l’assistant. Les clients utilisent les sélecteurs habituels, le panier et le passage en caisse. Enregistrez puis vérifiez l’état enregistré.",
-          "he": "הפעילו את העוזר ובחרו פתיחה ידנית, מיידית או מושהית. אפשרו הצעות משלימות להצגת שילובים. אפשרו קבלת הזמנות כדי שהלקוחות יוכלו להוסיף מהעוזר. הבחירות, הסל והתשלום נעשים במסכים הרגילים. שמרו ובדקו את המצב שנשמר."
+          "en": "In Service, choose when guests see the invitation. Manual leaves the assistant button available. Immediate shows an invitation on arrival. Delay waits the number of seconds shown while the cart is empty. A saved delay of zero is shown as its effective value of 45 seconds. You can test the draft before enabling the assistant. Save to publish.",
+          "fr": "Dans Service, choisissez quand inviter le client. En mode manuel, il ouvre lui-même l’assistant. L’invitation peut aussi apparaître à son arrivée ou après le délai indiqué si son panier est vide. Un ancien délai nul s’affiche à sa valeur effective de 45 secondes. Vous pouvez tester le brouillon avant d’activer l’assistant. Enregistrez pour publier.",
+          "he": "בלשונית השירות בחרו מתי להציג הזמנה. במצב ידני האורח פותח את העוזר בעצמו. אפשר להציג הזמנה עם הכניסה או אחרי מספר השניות שנבחר כל עוד הסל ריק. ערך ישן של אפס מוצג כזמן ההמתנה בפועל, 45 שניות. אפשר לבדוק טיוטה לפני הפעלת העוזר. שמרו כדי לפרסם."
         }
       },
       {
@@ -13042,9 +13044,9 @@
           "he": "תחזוקת הנחיות ושאלות נפוצות"
         },
         "instructions": {
-          "en": "Keep guidance, aliases, pairing context and FAQs current. Use verified menu facts and leave personal customer data out of these fields. The Chef’s choice label is used for pairings you configure in House pairings.",
-          "fr": "Tenez à jour les consignes, les alias, le contexte des accords et les questions fréquentes. Utilisez les faits vérifiés de la carte et laissez les données personnelles en dehors de ces champs. La mention Le choix du chef est réservée aux accords que vous configurez dans Les accords de la maison.",
-          "he": "עדכנו את ההנחיות, הכינויים, ההקשר לשילובים והשאלות הנפוצות. השתמשו בפרטי תפריט מאומתים והשאירו מידע אישי מחוץ לשדות האלה. התווית בחירת השף מופיעה בשילובים שתגדירו בשילובים של הבית."
+          "en": "Describe how your team speaks to guests in the service guidance. In More about your menu, enter nicknames guests use for actual products and answers to frequently asked questions. A guest’s saved dishes and the restaurant’s frequently ordered dishes can guide relevant recommendations.",
+          "fr": "Dans les consignes de Service, décrivez comment votre équipe s’adresse aux clients. Dans Précisions sur votre carte, indiquez les surnoms que les clients donnent aux produits et les réponses aux questions fréquentes. Les favoris enregistrés par le client et les plats souvent commandés au restaurant peuvent orienter une suggestion adaptée à sa demande.",
+          "he": "בהנחיות השירות ציינו איך הצוות שלכם פונה לאורחים. בפרטים נוספים על התפריט הזינו כינויים שהאורחים נותנים למוצרים ותשובות לשאלות נפוצות. מנות שהאורח שמר ומנות שמרבים להזמין במסעדה עשויות להשפיע על המלצה שמתאימה לבקשתו."
         }
       },
       {
@@ -13055,9 +13057,9 @@
           "he": "בחירת מוצרים ושילובים של הבית"
         },
         "instructions": {
-          "en": "In Products to highlight, choose dishes from your catalog. In House pairings, add a starting product and optionally select a variant or customization that triggers the pairing. Choose a catalog product or a customization for that dish. Enter the reason and optional serving format. You can add a verified alcohol-free alternative with its own reason. Only products available on the guest’s current menu can be offered.",
-          "fr": "Dans Produits à faire découvrir, choisissez des plats du catalogue. Dans Les accords de la maison, ajoutez un produit de départ et, si besoin, la variante ou la personnalisation qui déclenche l’accord. Sélectionnez un produit du catalogue ou une personnalisation du plat. Renseignez la raison et, si utile, le format. Vous pouvez préciser une alternative sans alcool et expliquer son intérêt. L’assistant propose les produits disponibles sur la carte du client.",
-          "he": "במוצרים שכדאי להכיר בחרו מנות מהקטלוג. בשילובים של הבית בחרו מוצר התחלתי, ואם צריך בחרו גודל או התאמה להפעלת השילוב. בחרו מוצר מהקטלוג או אפשרות התאמה למנה. הזינו סיבה ואפשר להוסיף צורת הגשה וחלופה מאומתת ללא אלכוהול עם סיבה משלה. יוצעו רק מוצרים שזמינים בתפריט של הלקוח."
+          "en": "In Suggestions, select products for discovery. Under Enjoy with, add an accompaniment, choose the dish and product and give a reason. Options include a variant, serving format and an alcohol-free alternative. The assistant gives the configured match priority when available. Earlier pairing notes remain accessible to restaurants that had them. Enable accompaniments in Service to show these suggestions to guests.",
+          "fr": "Dans Suggestions, désignez les produits à faire découvrir. Sous À déguster avec, choisissez Ajouter un accompagnement, le plat, le produit à proposer et la raison. Les options permettent de préciser la variante, le format ou une alternative sans alcool. Le conseil privilégie cette association lorsqu’elle est disponible. Les anciennes notes restent accessibles aux restaurants qui en avaient. Activez Proposer un accompagnement dans Service pour montrer ces suggestions aux clients.",
+          "he": "בלשונית ההמלצות בחרו מוצרים שכדאי להכיר. תחת מומלץ לצד הוסיפו שילוב, בחרו מנה ומוצר והוסיפו סיבה. באפשרויות אפשר לבחור גרסה, צורת הגשה או חלופה ללא אלכוהול. העוזר מעדיף את השילוב המוגדר כשהוא זמין. הערות שילוב קודמות זמינות למסעדות שהזינו אותן בעבר. הפעילו הצעת שילובים בשירות כדי להציג אותם לאורחים."
         }
       },
       {
@@ -13081,15 +13083,16 @@
           "he": "בדיקת הטיוטה בתפריט שלכם"
         },
         "instructions": {
-          "en": "In Preview with your menu, select a published web menu and a service mode. Enter a request or use the suggested question. Test this request shows recommendations on your published menu using the draft settings. Add a pairing to the preview and check the image and price. When the result is ready, save the settings.",
-          "fr": "Dans Aperçu sur votre carte, sélectionnez une carte web publiée et un mode de commande. Saisissez une demande ou utilisez la question proposée. Tester la demande utilise votre carte publiée et le brouillon. Ajoutez un accord à l’aperçu et vérifiez l’image et le prix. Lorsque le résultat vous convient, enregistrez les réglages.",
-          "he": "בתצוגה מקדימה עם התפריט שלכם בחרו תפריט אינטרנט מפורסם ואופן הזמנה. הזינו בקשה או השתמשו בשאלה המוצעת. בדיקת הבקשה משתמשת בתפריט המפורסם ובטיוטת ההגדרות. הוסיפו שילוב לתצוגה ובדקו את התמונה והמחיר. שמרו כשהתוצאה מתאימה."
+          "en": "In Try it, choose a menu and order mode, then use a group, family budget, healthy or discovery example or enter your own question. Continue below the cards and check the food subtotal. Try the available product views and accompaniments. Adding to the preview follows the Add dishes from the chat setting. Compare two drafts with the same question before saving. The preview does not place orders.",
+          "fr": "Dans Tester, choisissez la carte et le mode de commande, puis touchez Une tablée, Famille et budget, Healthy ou Découverte, ou saisissez votre question. Poursuivez sous les fiches et vérifiez le total des plats. Essayez les vues du produit et les accompagnements disponibles. L’ajout à l’aperçu suit le réglage Ajouter des plats depuis le chat. Comparez deux brouillons avec la même demande avant d’enregistrer. L’aperçu ne passe aucune commande.",
+          "he": "בלשונית הבדיקה בחרו תפריט ואופן הזמנה, ובחרו דוגמת קבוצה, משפחה עם תקציב, מנה קלילה או מנת בית חדשה, או הקלידו שאלה. המשיכו מתחת לכרטיסי המנות ובדקו את סכום המנות. נסו את התמונות והשילובים הזמינים. ההוספה לתצוגה תלויה בהגדרה להוספה מהשיחה. השוו שתי טיוטות בעזרת אותה שאלה לפני השמירה. התצוגה אינה יוצרת הזמנה."
         }
       }
     ],
     "audience": "public",
     "status": "available",
-    "preserveExisting": false
+    "preserveExisting": false,
+    "procedureUpdatedAt": "2026-12-09"
   },
   {
     "id": "notifications-team",
@@ -16282,7 +16285,9 @@
         "lib/order-assistant-copy.ts",
         "lib/assistant-cart.ts",
         "lib/assistant-metrics.ts",
-        "components/AIOrderAssistant.tsx"
+        "components/AIOrderAssistant.tsx",
+        "lib/assistant-favorites.ts",
+        "services/api.ts"
       ],
       "foodyserver": [
         "internal/aiorder/**"
@@ -16297,9 +16302,9 @@
           "he": "בקשת המלצה או הרכבת ארוחה"
         },
         "instructions": {
-          "en": "If the restaurant has enabled the order assistant, open it from the order page. Ask for a specific dish and quantity, choose a craving or describe a meal to share and give a budget. Add a simple product directly or use the standard selector for a format, customization or combo. Food subtotal includes the items in the plan and eligible items already in the cart. Checkout shows service fees. If there is a budgeted selection, Swap this dish requests one replacement while keeping the other dishes.",
-          "fr": "Si le restaurant a activé l’assistant de commande, ouvrez-le depuis la page de commande. Indiquez un plat et une quantité, choisissez une envie ou décrivez un repas à partager et son budget. Ajoutez un produit simple directement. Pour un format, une personnalisation ou un combo, utilisez le sélecteur habituel. Le total des plats tient compte de la sélection et des articles éligibles déjà au panier. Les frais de service apparaissent lors du passage en caisse. Pour une sélection sous budget, Changer ce plat remplace une proposition et conserve les autres.",
-          "he": "אם המסעדה הפעילה את עוזר ההזמנות, פתחו אותו מדף ההזמנה. בקשו מנה וכמות, בחרו מה מתחשק לכם או תארו ארוחה לחלוקה ותקציב. הוסיפו מוצר פשוט ישירות. לגודל, התאמות או קומבו השתמשו בבורר הרגיל. סכום המנות כולל את ההצעות ואת המוצרים המתאימים שכבר בסל. דמי השירות מופיעים בתשלום. בהצעה עם תקציב, החלפת המנה מבקשת חלופה אחת ושומרת את שאר המנות."
+          "en": "Open the assistant from the order page. For a group meal, give the numbers of adults and children and your total budget. Check the quantities on the cards. Where shown, the subtotal includes the suggested dishes and eligible items already in the cart. Checkout shows service fees. Ask your next question below the photos. Swap this dish replaces one item of a budgeted selection. Add each dish or customize it in the usual picker. General recommendations can use your tastes and frequently ordered dishes. Discovery gives priority to the restaurant’s picks. Choose Healthy · light and fresh for a lighter suggestion.",
+          "fr": "Depuis la page de commande, ouvrez l’assistant. Pour un repas en groupe, indiquez le nombre d’adultes et d’enfants et votre budget total. Lisez les quantités proposées sur les fiches. Si un total est affiché, il inclut les plats proposés et les articles éligibles déjà au panier. Les frais de service apparaissent au passage en caisse. Posez votre prochaine question sous les photos. Changer ce plat permet de remplacer un élément d’une sélection sous budget. Ajoutez chaque plat ou personnalisez-le avec le sélecteur habituel. « Que me conseilles-tu ? » tient compte de vos goûts et des plats souvent commandés. « Fais-moi découvrir » privilégie les produits à découvrir choisis par le restaurant. « Healthy · léger et frais » demande une suggestion légère.",
+          "he": "פתחו את העוזר מדף ההזמנה. לארוחה קבוצתית ציינו כמה מבוגרים וילדים אתם ומה התקציב הכולל. בדקו את הכמויות בכרטיסים. אם מופיע סכום, הוא כולל את המנות המוצעות ואת הפריטים המתאימים שכבר בסל. דמי השירות מופיעים בתשלום. המשיכו בשאלה מתחת לתמונות. החלפת המנה מחליפה פריט אחד בהצעה עם תקציב. הוסיפו כל מנה או התאימו אותה בבורר הרגיל. המלצה כללית יכולה להתחשב בטעם שלכם ובמנות שמרבים להזמין. גילוי מנות חדשות נותן עדיפות לבחירות המסעדה. בחרו בריא, קליל ורענן להצעה קלילה."
         }
       },
       {
@@ -16314,11 +16319,25 @@
           "fr": "Ouvrez la coupe, la vue de service ou la vidéo sans son si le restaurant l’a fournie. Dépliez Allergènes déclarés pour consulter les ingrédients, les allergènes déclarés et les traces possibles. Confirmez les informations manquantes avec le restaurant. Un autre accord et Sans alcool affinent la proposition. Ajoutez l’accord pour mettre à jour le panier et la photo ensemble. En le retirant du panier, vous le retirez aussi de la photo. La carte et le panier restent accessibles si l’assistant est indisponible.",
           "he": "אם המסעדה הוסיפה מדיה, פתחו את תמונת החתך או ההגשה, או הפעילו את הסרטון המושתק. פתחו אלרגנים מוצהרים למרכיבים, אלרגנים מוצהרים ועקבות אפשריות. אמתו מידע חסר עם המסעדה. שילוב אחר וללא אלכוהול מאפשרים לדייק את ההצעה. הוספת שילוב מעדכנת את הסל ואת התמונה יחד. הסרתו מהסל מסירה אותו גם מהתמונה. התפריט והסל זמינים אם העוזר לא יכול לענות."
         }
+      },
+      {
+        "id": "remember-a-dish",
+        "title": {
+          "en": "Remember favorite dishes",
+          "fr": "Retrouver ses plats favoris",
+          "he": "שמירת מנות במועדפים"
+        },
+        "instructions": {
+          "en": "Under a dish, choose Save dish to favorites. On a later visit to this restaurant from the same browser, the assistant can use it when it suits your request. Up to twelve dishes are kept with the kind of request they were saved for. Remove a single favorite or choose Clear my favorites on this device at the bottom of the conversation.",
+          "fr": "Sous une fiche, touchez Garder ce plat en favori. L’assistant peut s’en inspirer lors d’une prochaine visite dans ce restaurant depuis le même navigateur. Il conserve jusqu’à douze plats avec le type de demande associé. Vous pouvez en retirer un ou toucher Effacer mes favoris sur cet appareil dans le bas de la conversation.",
+          "he": "מתחת למנה בחרו שמירת המנה במועדפים. בביקור הבא במסעדה מאותו דפדפן העוזר יכול להיעזר בה אם היא מתאימה לבקשה. אפשר לשמור עד שתים־עשרה מנות עם סוג הבקשה שבה נשמרו. אפשר להסיר מנה אחת או לבחור מחיקת המועדפים שלי במכשיר הזה בתחתית השיחה."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
-    "preserveExisting": false
+    "preserveExisting": false,
+    "procedureUpdatedAt": "2026-12-09"
   },
   {
     "id": "guest-account-tracking",

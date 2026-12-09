@@ -4,10 +4,10 @@
   "services": {
     "foodyadmin": {
       "repository": "https://github.com/Foody-isr/admin",
-      "sourceCommit": "45ce11ac67fbea2b286777ffa35b26e47f62e002",
+      "sourceCommit": "d49845cb5106324250f0ac15fd798a68902c8d51",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "e4b3340cfd842ef19685d96468d9e5a1cc5bdb274cbb2a562cc6a40c505972e9",
-      "workingTreeHasChanges": false,
+      "sourceSnapshot": "ceab2bbe0997c1eabb8ec7f17cefbf4dd7b2d28daec1fc73ff20df169950f5af",
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "src/app/[restaurantId]/analytics/customers/CustomerDetailPanel.tsx": {
           "sha256": "13c58bc11284d66c7fb9c4d79c1b3e92c6e05539164f2147a5e966d9c17ac275",
@@ -1133,25 +1133,25 @@
           ]
         },
         "src/app/[restaurantId]/settings/ai-assistant/AssistantCatalogEditor.tsx": {
-          "sha256": "92c387bd54959533010f3fd70b3992fc66fc0949ac021c8e9e33367109312992",
+          "sha256": "d60847e125e3a7392fb48b9c4aad12ef3f6d6c91a6b7b4e3a6cc1c75f8c9c279",
           "features": [
             "guest-ai-settings"
           ]
         },
         "src/app/[restaurantId]/settings/ai-assistant/AssistantPreview.tsx": {
-          "sha256": "e5de414c93a5cedacd305b5b4120ce3a01b34b19611e3d44a093931f809ac88e",
+          "sha256": "cc40b88548284b92bf9e4eab67f5858fa1d2809720e4c233ec6bf3746e36b6e0",
           "features": [
             "guest-ai-settings"
           ]
         },
         "src/app/[restaurantId]/settings/ai-assistant/copy.ts": {
-          "sha256": "0ba8f9c2c076eca3264e465ff95a159e2031f4917eecdd22386451d9591967aa",
+          "sha256": "9a6f2a5caba79617a4438702d3eb0ecc8b02c0613bc9654fd7afd7ed3074ae2f",
           "features": [
             "guest-ai-settings"
           ]
         },
         "src/app/[restaurantId]/settings/ai-assistant/page.tsx": {
-          "sha256": "553ea639fa11382e68ea8032c3954f504010f1d12b07ae3045de7b4d005c0ad6",
+          "sha256": "14a72fc6ceaa390238f77ab125ead28b4eaaee380efd85ba8273b5595d6089c6",
           "features": [
             "guest-ai-settings"
           ]
@@ -4783,7 +4783,7 @@
           ]
         },
         "src/lib/api.ts": {
-          "sha256": "29198b5352ea08ee8f727c4d400034e45ff3fe670227f74808b536c258bbfa6d",
+          "sha256": "59ef2e74a0288527c4aff332a72e4f1bbd0087a9668df21f305adaeaec039bb1",
           "features": [
             "customers-profiles",
             "menu-subgroups",
@@ -4792,6 +4792,7 @@
             "delivery-zones",
             "delivery-dispatch",
             "device-kds",
+            "guest-ai-settings",
             "pos-payments",
             "shared-runtime",
             "menu-product-photos",
@@ -5199,6 +5200,13 @@
           "sha256": "ccc669e3ff7cf840ae5571312a0afe7125d8a5287eca43d487fe5327c233cf7c",
           "features": [
             "foody-billing-sandbox"
+          ]
+        },
+        "src/lib/order-assistant-stream.ts": {
+          "sha256": "023f567e1291c277de1cb1441c45aa7db063b3a6bb6a093e9a6501daaa87b5df",
+          "features": [
+            "guest-ai-settings",
+            "shared-runtime"
           ]
         },
         "src/lib/ordering-test-access.ts": {
@@ -6616,10 +6624,10 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "ec4535f30b95a8cde4b84117a7c72eb048b2b0ed",
+      "sourceCommit": "f0249343e9725124294e72fa6c96b1587288d9be",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "ac813333d5532d6aa6be6c6ec0c0e84ec0417e10bd6044c7ef1c93dacfd0cd18",
-      "workingTreeHasChanges": false,
+      "sourceSnapshot": "810ec1faea4c2a39001a13777f544f4a03874b8e003baf402507932ce7dea698",
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
           "sha256": "33cf30b683837b76977ed47c14d5d91ccb1b34bd60e9f62d124b8cc1079231aa",
@@ -6934,52 +6942,59 @@
           ]
         },
         "internal/aiorder/advice.go": {
-          "sha256": "dcdf43640ec4559a28e687580c3abcae52e58b6a1b00829d62678bd384fc77c5",
+          "sha256": "532639dfba3a9b6dd8ad8c659ec8f7f6219c4b300363b98bbdcea9fb0f2660af",
           "features": [
-            "platform-api",
-            "guest-ordering-assistant"
+            "guest-ai-settings",
+            "guest-ordering-assistant",
+            "platform-api"
           ]
         },
         "internal/aiorder/cart_prompt.go": {
-          "sha256": "f0840957ec85ce877c273d682da50bed2a47874478c4793698892b68509a8e9d",
+          "sha256": "3ac024e8e2a4389103f39d4cac724e12b66ff1d846c385debb6db263ed3770cc",
           "features": [
-            "platform-api",
-            "guest-ordering-assistant"
+            "guest-ai-settings",
+            "guest-ordering-assistant",
+            "platform-api"
           ]
         },
         "internal/aiorder/handler.go": {
-          "sha256": "dfff562a3d0ae2e210f0e7029cc0ead1f6516d9999ea05f93169fcbe978ea867",
+          "sha256": "65cb9c48afb820765f9ef960f58aa553948f8e31cfafceb7690926712c4186cd",
           "features": [
-            "platform-api",
-            "guest-ordering-assistant"
+            "guest-ai-settings",
+            "guest-ordering-assistant",
+            "platform-api"
           ]
         },
         "internal/aiorder/models.go": {
-          "sha256": "c3080754ffca0e3eb495f26b246f6113ff868f9eac5b9f1b3777c4941642d773",
+          "sha256": "6e3125b0c0574ece8912cb588346223b73f3503e82ec517de76e0559e679ea91",
           "features": [
-            "platform-api",
-            "guest-ordering-assistant"
+            "guest-ai-settings",
+            "guest-ordering-assistant",
+            "platform-api"
           ]
         },
         "internal/aiorder/needs.go": {
-          "sha256": "4712633f75f3639b3b7bc4086b61b24029a3ab031e328a8cb9630579b7d8201b",
+          "sha256": "21dea0e9eedf50c1e87cf4b976e905c9478fe4d2d515f512812c84463f5f4bf2",
           "features": [
-            "platform-api",
-            "guest-ordering-assistant"
+            "guest-ai-settings",
+            "guest-ordering-assistant",
+            "platform-api"
           ]
         },
         "internal/aiorder/preview.go": {
-          "sha256": "f6b05ab3564571e6bfebb8779d1c7578560e80e08a874c45922895e625ffcb08",
+          "sha256": "b5ffb70112310072ee3798f735b76860186fc3b50139c82ce41c86463c599dfe",
           "features": [
-            "platform-api",
-            "guest-ordering-assistant"
+            "guest-ai-settings",
+            "guest-ordering-assistant",
+            "platform-api"
           ]
         },
         "internal/aiorder/service.go": {
-          "sha256": "15649f63a972925fc325bf83d40d0ce00f4c196f3b55192ffd9303a6d1ca3f36",
+          "sha256": "ca31ac33712c2a0d8017dd6c4036d613d6404751666b8844ac11f0c1a7dbff29",
           "features": [
-            "platform-api",
-            "guest-ordering-assistant"
+            "guest-ai-settings",
+            "guest-ordering-assistant",
+            "platform-api"
           ]
         },
         "internal/aiorder/stream.go": {
@@ -6997,10 +7012,11 @@
           ]
         },
         "internal/aiorder/tools.go": {
-          "sha256": "d10e5380609e8279b190873c86127e3f237afaa72141f444db3490312152676a",
+          "sha256": "dbb705a22ad0f6980e5dd60e91ee67a8a2eb8ca39477bfa43478eaad7b63c719",
           "features": [
-            "platform-api",
-            "guest-ordering-assistant"
+            "guest-ai-settings",
+            "guest-ordering-assistant",
+            "platform-api"
           ]
         },
         "internal/analytics/breakdown.go": {
@@ -13251,7 +13267,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "9436f1710835dc6ac740cb58a853f96c1986c27f162340aacb18ec3e6726d37b",
+          "sha256": "0026ba37988c6d5900b640452ca3319995a8c123d19a9079604a1daf0595ef32",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -14119,10 +14135,10 @@
     },
     "foodyweb": {
       "repository": "https://github.com/Foody-isr/web",
-      "sourceCommit": "3740f05bcd17debc047ef1ffd35973e62c8df544",
+      "sourceCommit": "7f182c9b9fbb9a648476a66af45493ffd2244a08",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "1d641f691cc03681abcdf698858d6037677487b0c7361aca9750d3e9e0e84a0a",
-      "workingTreeHasChanges": false,
+      "sourceSnapshot": "5c1e01f50154008cdaa2b25e4617bc3568d1acbee83d8d82785118e17506c086",
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "app/.well-known/apple-developer-merchantid-domain-association.txt/route.ts": {
           "sha256": "a264b51d4e4e5593d426cd88ad160277a886b1476b36796ed90b2120e585d439",
@@ -14155,7 +14171,7 @@
           ]
         },
         "app/api/customer-api/[...path]/route.ts": {
-          "sha256": "c8896a1e4f4083690e69a5abaa328e8ff4c55bd4fb35bd35934c5d0b80580898",
+          "sha256": "43f5a0cb54921cc184530343d72944c86f23fb4334fc94ebef778c3bfc33fc02",
           "features": [
             "platform-api"
           ]
@@ -14586,9 +14602,22 @@
           ]
         },
         "components/AIOrderAssistant.tsx": {
-          "sha256": "0ddda52e800f452102ecdc734530e90fd9da7472071a2ddbe0c0f8498d2017f8",
+          "sha256": "fa1c6a66a21b9a0ab9cc0e19d84826bc459f0abf18e39374f3ee05a2770a240d",
           "features": [
-            "guest-ordering"
+            "guest-ordering",
+            "guest-ordering-assistant"
+          ]
+        },
+        "components/AIOrderCard.tsx": {
+          "sha256": "5509188be6bdd37f0928d694ad280dda0088177815f75fe86f3abd940a2e0682",
+          "features": [
+            "guest-ordering-assistant"
+          ]
+        },
+        "components/AIOrderSelection.tsx": {
+          "sha256": "6a73a246187eb981e1fa72650dd5a879a7cd56316f5f9506e9f38f67ccb1e196",
+          "features": [
+            "guest-ordering-assistant"
           ]
         },
         "components/AvailabilityBanner.tsx": {
@@ -14722,7 +14751,7 @@
           ]
         },
         "components/ComboDetailsModal.tsx": {
-          "sha256": "e53b79f34b29358e97590b8fe0e6825979b1595187287e2e06900e1f8b7ffbe2",
+          "sha256": "ccd3e2e407368a17eef11bcadfdd0925c15e4055898a5cbaa1731a3cb550f266",
           "features": [
             "combos"
           ]
@@ -14911,7 +14940,7 @@
           ]
         },
         "components/ItemModal.tsx": {
-          "sha256": "4c8666260f5c4fc203734dcaa956cd256a24e76a951007824b3aa1cd55de8a11",
+          "sha256": "06e860cdbddbfee80fa03a1c74fda43f79280768944719a56dec2313be82ca57",
           "features": [
             "menu-categories-and-items",
             "menu-creating-a-menu-item",
@@ -15021,7 +15050,7 @@
           ]
         },
         "components/OrderExperience.tsx": {
-          "sha256": "64e1c1bbb71ba25bd1d752da21c5cacb0d551c474adb76b431c44c5bfec396ce",
+          "sha256": "9960dce56e597e2619b5f8d60095b4c0b309d726f532cbb7e37507df27971bd4",
           "features": [
             "combos",
             "website-navigation",
@@ -15794,6 +15823,27 @@
             "shared-runtime"
           ]
         },
+        "lib/assistant-cart.ts": {
+          "sha256": "3800d6108d56ccfdd66bbe51e79274f2b6834c060bf1c1a3cf752780881b810f",
+          "features": [
+            "guest-ordering-assistant",
+            "shared-runtime"
+          ]
+        },
+        "lib/assistant-favorites.ts": {
+          "sha256": "94646549fbe3d2c52ca947b7779076ac705cdf041e85d4fff3b1f42acdc197e8",
+          "features": [
+            "guest-ordering-assistant",
+            "shared-runtime"
+          ]
+        },
+        "lib/assistant-metrics.ts": {
+          "sha256": "985527bc265661dc390b1df1f9cde423c77c137c164918df07f6e468f288df6f",
+          "features": [
+            "guest-ordering-assistant",
+            "shared-runtime"
+          ]
+        },
         "lib/availability.ts": {
           "sha256": "383a24ad5edf9e223e614476ca1bf01c7bdff2ddc1255862e0ed8d82c63eb6c5",
           "features": [
@@ -15967,7 +16017,7 @@
           ]
         },
         "lib/customer-api-proxy.ts": {
-          "sha256": "790d4e79f82dd398968c1bd6e0c01007a64940125feb366ab4943eb980be2fc8",
+          "sha256": "f0cbb16350171e126756ff872f8cdf57ada59800a34fff00ff76ebb21a902414",
           "features": [
             "guest-ordering",
             "guest-account-tracking",
@@ -16173,6 +16223,19 @@
             "shared-runtime"
           ]
         },
+        "lib/order-assistant-copy.ts": {
+          "sha256": "3c674776e6eb4af0ad7e27a2fe4343b89999cf174e0f0caf32752065adfaa5ba",
+          "features": [
+            "guest-ordering-assistant",
+            "shared-runtime"
+          ]
+        },
+        "lib/order-assistant-stream.ts": {
+          "sha256": "fc03cf3175f628326e9bceab157985d56aad34390440f4ca2667a2d5210d6a1f",
+          "features": [
+            "guest-ordering-assistant"
+          ]
+        },
         "lib/order-lifecycle-v2-presentation.ts": {
           "sha256": "697573e3dc95bda4db96456006eb9ed874bd4ad9736c320914d242a284a5495d",
           "features": [
@@ -16361,7 +16424,7 @@
           ]
         },
         "lib/runtime-fetch.ts": {
-          "sha256": "83f985f4c14914c8d51c6df377094ecfe3f65f307fb4ed3b122c92824075447c",
+          "sha256": "a89ab76ad0cca69f712db6a4b0a4c47c69689607385103bb63a9dd07e6b2a53a",
           "features": [
             "shared-runtime"
           ]
@@ -16379,13 +16442,13 @@
           ]
         },
         "lib/sentry.ts": {
-          "sha256": "eb33d515233364f2bf0be478b834ac9124efaa6f17a317307701a0d06e14e50d",
+          "sha256": "a477cae27589e5fd1527e108142841bfbb11aec441ee4299db897ade17496bd8",
           "features": [
             "shared-runtime"
           ]
         },
         "lib/server/customer-session.ts": {
-          "sha256": "7c36aeeae355cc449e139587a1ca92f1ad195d8132ed47e02e5fe153c425bbbc",
+          "sha256": "ffd9c3c1c0b854263eef4e50182f98c990effacfc9ea657f01b59de8612c20bb",
           "features": [
             "shared-runtime"
           ]
@@ -16546,7 +16609,7 @@
           ]
         },
         "lib/types.ts": {
-          "sha256": "61e0dc754804909f5b758b18bf56ad61b1d2fabaa2137ef50715942c8495eb80",
+          "sha256": "2f545fef40bb8e33c20aeacf4d08ba73599d0467f3e8d3f83dc6529da06e0ee2",
           "features": [
             "menu-variants-and-sizes",
             "combos",
@@ -16752,10 +16815,11 @@
           ]
         },
         "services/api.ts": {
-          "sha256": "bf4e175d99259579a59cc4c6ab254995516e3fe397f0b0a951300ebc171ae11f",
+          "sha256": "972f5d6113e72ad62b94b5a2bef7a062515bf0b1c3a319c43acaa19031d20aad",
           "features": [
             "combos",
             "guest-ordering",
+            "guest-ordering-assistant",
             "guest-catering",
             "menu-product-photos",
             "orders-internal-sumit-checkout",
@@ -16766,7 +16830,7 @@
           ]
         },
         "store/useCartStore.ts": {
-          "sha256": "13c14d5e5a768984c6a9474081056db51f9aaabbd858fdddeb737aea2f794f48",
+          "sha256": "c6a75a0139d56b8fe62543e56eb183d1c529695e71809c3118b5b96d45eb30ec",
           "features": [
             "delivery-dispatch",
             "guest-ordering",
@@ -48624,7 +48688,9 @@
       },
       "selectors": {
         "foodyadmin": [
-          "src/app/[restaurantId]/settings/ai-assistant/**"
+          "src/app/[restaurantId]/settings/ai-assistant/**",
+          "src/lib/order-assistant-stream.ts",
+          "src/lib/api.ts"
         ],
         "foodyserver": [
           "internal/assistant/**",
@@ -48647,9 +48713,9 @@
             "he": "הפעלה ובחירת טריגר"
           },
           "instructions": {
-            "en": "Enable the assistant and choose manual, immediate or delayed opening. Enable complementary suggestions to show pairings. Enable ordering to let guests add from the assistant. Guests still use the usual product selectors, cart and checkout. Save and verify the saved status.",
-            "fr": "Activez l’assistant et choisissez une ouverture manuelle, immédiate ou différée. Autorisez les suggestions complémentaires pour afficher les accords. Autorisez la prise de commande pour permettre l’ajout depuis l’assistant. Les clients utilisent les sélecteurs habituels, le panier et le passage en caisse. Enregistrez puis vérifiez l’état enregistré.",
-            "he": "הפעילו את העוזר ובחרו פתיחה ידנית, מיידית או מושהית. אפשרו הצעות משלימות להצגת שילובים. אפשרו קבלת הזמנות כדי שהלקוחות יוכלו להוסיף מהעוזר. הבחירות, הסל והתשלום נעשים במסכים הרגילים. שמרו ובדקו את המצב שנשמר."
+            "en": "In Service, choose when guests see the invitation. Manual leaves the assistant button available. Immediate shows an invitation on arrival. Delay waits the number of seconds shown while the cart is empty. A saved delay of zero is shown as its effective value of 45 seconds. You can test the draft before enabling the assistant. Save to publish.",
+            "fr": "Dans Service, choisissez quand inviter le client. En mode manuel, il ouvre lui-même l’assistant. L’invitation peut aussi apparaître à son arrivée ou après le délai indiqué si son panier est vide. Un ancien délai nul s’affiche à sa valeur effective de 45 secondes. Vous pouvez tester le brouillon avant d’activer l’assistant. Enregistrez pour publier.",
+            "he": "בלשונית השירות בחרו מתי להציג הזמנה. במצב ידני האורח פותח את העוזר בעצמו. אפשר להציג הזמנה עם הכניסה או אחרי מספר השניות שנבחר כל עוד הסל ריק. ערך ישן של אפס מוצג כזמן ההמתנה בפועל, 45 שניות. אפשר לבדוק טיוטה לפני הפעלת העוזר. שמרו כדי לפרסם."
           }
         },
         {
@@ -48660,9 +48726,9 @@
             "he": "תחזוקת הנחיות ושאלות נפוצות"
           },
           "instructions": {
-            "en": "Keep guidance, aliases, pairing context and FAQs current. Use verified menu facts and leave personal customer data out of these fields. The Chef’s choice label is used for pairings you configure in House pairings.",
-            "fr": "Tenez à jour les consignes, les alias, le contexte des accords et les questions fréquentes. Utilisez les faits vérifiés de la carte et laissez les données personnelles en dehors de ces champs. La mention Le choix du chef est réservée aux accords que vous configurez dans Les accords de la maison.",
-            "he": "עדכנו את ההנחיות, הכינויים, ההקשר לשילובים והשאלות הנפוצות. השתמשו בפרטי תפריט מאומתים והשאירו מידע אישי מחוץ לשדות האלה. התווית בחירת השף מופיעה בשילובים שתגדירו בשילובים של הבית."
+            "en": "Describe how your team speaks to guests in the service guidance. In More about your menu, enter nicknames guests use for actual products and answers to frequently asked questions. A guest’s saved dishes and the restaurant’s frequently ordered dishes can guide relevant recommendations.",
+            "fr": "Dans les consignes de Service, décrivez comment votre équipe s’adresse aux clients. Dans Précisions sur votre carte, indiquez les surnoms que les clients donnent aux produits et les réponses aux questions fréquentes. Les favoris enregistrés par le client et les plats souvent commandés au restaurant peuvent orienter une suggestion adaptée à sa demande.",
+            "he": "בהנחיות השירות ציינו איך הצוות שלכם פונה לאורחים. בפרטים נוספים על התפריט הזינו כינויים שהאורחים נותנים למוצרים ותשובות לשאלות נפוצות. מנות שהאורח שמר ומנות שמרבים להזמין במסעדה עשויות להשפיע על המלצה שמתאימה לבקשתו."
           }
         },
         {
@@ -48673,9 +48739,9 @@
             "he": "בחירת מוצרים ושילובים של הבית"
           },
           "instructions": {
-            "en": "In Products to highlight, choose dishes from your catalog. In House pairings, add a starting product and optionally select a variant or customization that triggers the pairing. Choose a catalog product or a customization for that dish. Enter the reason and optional serving format. You can add a verified alcohol-free alternative with its own reason. Only products available on the guest’s current menu can be offered.",
-            "fr": "Dans Produits à faire découvrir, choisissez des plats du catalogue. Dans Les accords de la maison, ajoutez un produit de départ et, si besoin, la variante ou la personnalisation qui déclenche l’accord. Sélectionnez un produit du catalogue ou une personnalisation du plat. Renseignez la raison et, si utile, le format. Vous pouvez préciser une alternative sans alcool et expliquer son intérêt. L’assistant propose les produits disponibles sur la carte du client.",
-            "he": "במוצרים שכדאי להכיר בחרו מנות מהקטלוג. בשילובים של הבית בחרו מוצר התחלתי, ואם צריך בחרו גודל או התאמה להפעלת השילוב. בחרו מוצר מהקטלוג או אפשרות התאמה למנה. הזינו סיבה ואפשר להוסיף צורת הגשה וחלופה מאומתת ללא אלכוהול עם סיבה משלה. יוצעו רק מוצרים שזמינים בתפריט של הלקוח."
+            "en": "In Suggestions, select products for discovery. Under Enjoy with, add an accompaniment, choose the dish and product and give a reason. Options include a variant, serving format and an alcohol-free alternative. The assistant gives the configured match priority when available. Earlier pairing notes remain accessible to restaurants that had them. Enable accompaniments in Service to show these suggestions to guests.",
+            "fr": "Dans Suggestions, désignez les produits à faire découvrir. Sous À déguster avec, choisissez Ajouter un accompagnement, le plat, le produit à proposer et la raison. Les options permettent de préciser la variante, le format ou une alternative sans alcool. Le conseil privilégie cette association lorsqu’elle est disponible. Les anciennes notes restent accessibles aux restaurants qui en avaient. Activez Proposer un accompagnement dans Service pour montrer ces suggestions aux clients.",
+            "he": "בלשונית ההמלצות בחרו מוצרים שכדאי להכיר. תחת מומלץ לצד הוסיפו שילוב, בחרו מנה ומוצר והוסיפו סיבה. באפשרויות אפשר לבחור גרסה, צורת הגשה או חלופה ללא אלכוהול. העוזר מעדיף את השילוב המוגדר כשהוא זמין. הערות שילוב קודמות זמינות למסעדות שהזינו אותן בעבר. הפעילו הצעת שילובים בשירות כדי להציג אותם לאורחים."
           }
         },
         {
@@ -48699,15 +48765,16 @@
             "he": "בדיקת הטיוטה בתפריט שלכם"
           },
           "instructions": {
-            "en": "In Preview with your menu, select a published web menu and a service mode. Enter a request or use the suggested question. Test this request shows recommendations on your published menu using the draft settings. Add a pairing to the preview and check the image and price. When the result is ready, save the settings.",
-            "fr": "Dans Aperçu sur votre carte, sélectionnez une carte web publiée et un mode de commande. Saisissez une demande ou utilisez la question proposée. Tester la demande utilise votre carte publiée et le brouillon. Ajoutez un accord à l’aperçu et vérifiez l’image et le prix. Lorsque le résultat vous convient, enregistrez les réglages.",
-            "he": "בתצוגה מקדימה עם התפריט שלכם בחרו תפריט אינטרנט מפורסם ואופן הזמנה. הזינו בקשה או השתמשו בשאלה המוצעת. בדיקת הבקשה משתמשת בתפריט המפורסם ובטיוטת ההגדרות. הוסיפו שילוב לתצוגה ובדקו את התמונה והמחיר. שמרו כשהתוצאה מתאימה."
+            "en": "In Try it, choose a menu and order mode, then use a group, family budget, healthy or discovery example or enter your own question. Continue below the cards and check the food subtotal. Try the available product views and accompaniments. Adding to the preview follows the Add dishes from the chat setting. Compare two drafts with the same question before saving. The preview does not place orders.",
+            "fr": "Dans Tester, choisissez la carte et le mode de commande, puis touchez Une tablée, Famille et budget, Healthy ou Découverte, ou saisissez votre question. Poursuivez sous les fiches et vérifiez le total des plats. Essayez les vues du produit et les accompagnements disponibles. L’ajout à l’aperçu suit le réglage Ajouter des plats depuis le chat. Comparez deux brouillons avec la même demande avant d’enregistrer. L’aperçu ne passe aucune commande.",
+            "he": "בלשונית הבדיקה בחרו תפריט ואופן הזמנה, ובחרו דוגמת קבוצה, משפחה עם תקציב, מנה קלילה או מנת בית חדשה, או הקלידו שאלה. המשיכו מתחת לכרטיסי המנות ובדקו את סכום המנות. נסו את התמונות והשילובים הזמינים. ההוספה לתצוגה תלויה בהגדרה להוספה מהשיחה. השוו שתי טיוטות בעזרת אותה שאלה לפני השמירה. התצוגה אינה יוצרת הזמנה."
           }
         }
       ],
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
+      "procedureUpdatedAt": "2026-12-09",
       "evidence": [
         {
           "service": "foodyadmin",
@@ -48724,6 +48791,46 @@
         {
           "service": "foodyadmin",
           "file": "src/app/[restaurantId]/settings/ai-assistant/page.tsx"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/lib/api.ts"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/lib/order-assistant-stream.ts"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiorder/advice.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiorder/cart_prompt.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiorder/handler.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiorder/models.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiorder/needs.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiorder/preview.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiorder/service.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiorder/tools.go"
         },
         {
           "service": "foodyserver",
@@ -54590,7 +54697,9 @@
           "lib/order-assistant-copy.ts",
           "lib/assistant-cart.ts",
           "lib/assistant-metrics.ts",
-          "components/AIOrderAssistant.tsx"
+          "components/AIOrderAssistant.tsx",
+          "lib/assistant-favorites.ts",
+          "services/api.ts"
         ],
         "foodyserver": [
           "internal/aiorder/**"
@@ -54605,9 +54714,9 @@
             "he": "בקשת המלצה או הרכבת ארוחה"
           },
           "instructions": {
-            "en": "If the restaurant has enabled the order assistant, open it from the order page. Ask for a specific dish and quantity, choose a craving or describe a meal to share and give a budget. Add a simple product directly or use the standard selector for a format, customization or combo. Food subtotal includes the items in the plan and eligible items already in the cart. Checkout shows service fees. If there is a budgeted selection, Swap this dish requests one replacement while keeping the other dishes.",
-            "fr": "Si le restaurant a activé l’assistant de commande, ouvrez-le depuis la page de commande. Indiquez un plat et une quantité, choisissez une envie ou décrivez un repas à partager et son budget. Ajoutez un produit simple directement. Pour un format, une personnalisation ou un combo, utilisez le sélecteur habituel. Le total des plats tient compte de la sélection et des articles éligibles déjà au panier. Les frais de service apparaissent lors du passage en caisse. Pour une sélection sous budget, Changer ce plat remplace une proposition et conserve les autres.",
-            "he": "אם המסעדה הפעילה את עוזר ההזמנות, פתחו אותו מדף ההזמנה. בקשו מנה וכמות, בחרו מה מתחשק לכם או תארו ארוחה לחלוקה ותקציב. הוסיפו מוצר פשוט ישירות. לגודל, התאמות או קומבו השתמשו בבורר הרגיל. סכום המנות כולל את ההצעות ואת המוצרים המתאימים שכבר בסל. דמי השירות מופיעים בתשלום. בהצעה עם תקציב, החלפת המנה מבקשת חלופה אחת ושומרת את שאר המנות."
+            "en": "Open the assistant from the order page. For a group meal, give the numbers of adults and children and your total budget. Check the quantities on the cards. Where shown, the subtotal includes the suggested dishes and eligible items already in the cart. Checkout shows service fees. Ask your next question below the photos. Swap this dish replaces one item of a budgeted selection. Add each dish or customize it in the usual picker. General recommendations can use your tastes and frequently ordered dishes. Discovery gives priority to the restaurant’s picks. Choose Healthy · light and fresh for a lighter suggestion.",
+            "fr": "Depuis la page de commande, ouvrez l’assistant. Pour un repas en groupe, indiquez le nombre d’adultes et d’enfants et votre budget total. Lisez les quantités proposées sur les fiches. Si un total est affiché, il inclut les plats proposés et les articles éligibles déjà au panier. Les frais de service apparaissent au passage en caisse. Posez votre prochaine question sous les photos. Changer ce plat permet de remplacer un élément d’une sélection sous budget. Ajoutez chaque plat ou personnalisez-le avec le sélecteur habituel. « Que me conseilles-tu ? » tient compte de vos goûts et des plats souvent commandés. « Fais-moi découvrir » privilégie les produits à découvrir choisis par le restaurant. « Healthy · léger et frais » demande une suggestion légère.",
+            "he": "פתחו את העוזר מדף ההזמנה. לארוחה קבוצתית ציינו כמה מבוגרים וילדים אתם ומה התקציב הכולל. בדקו את הכמויות בכרטיסים. אם מופיע סכום, הוא כולל את המנות המוצעות ואת הפריטים המתאימים שכבר בסל. דמי השירות מופיעים בתשלום. המשיכו בשאלה מתחת לתמונות. החלפת המנה מחליפה פריט אחד בהצעה עם תקציב. הוסיפו כל מנה או התאימו אותה בבורר הרגיל. המלצה כללית יכולה להתחשב בטעם שלכם ובמנות שמרבים להזמין. גילוי מנות חדשות נותן עדיפות לבחירות המסעדה. בחרו בריא, קליל ורענן להצעה קלילה."
           }
         },
         {
@@ -54622,11 +54731,25 @@
             "fr": "Ouvrez la coupe, la vue de service ou la vidéo sans son si le restaurant l’a fournie. Dépliez Allergènes déclarés pour consulter les ingrédients, les allergènes déclarés et les traces possibles. Confirmez les informations manquantes avec le restaurant. Un autre accord et Sans alcool affinent la proposition. Ajoutez l’accord pour mettre à jour le panier et la photo ensemble. En le retirant du panier, vous le retirez aussi de la photo. La carte et le panier restent accessibles si l’assistant est indisponible.",
             "he": "אם המסעדה הוסיפה מדיה, פתחו את תמונת החתך או ההגשה, או הפעילו את הסרטון המושתק. פתחו אלרגנים מוצהרים למרכיבים, אלרגנים מוצהרים ועקבות אפשריות. אמתו מידע חסר עם המסעדה. שילוב אחר וללא אלכוהול מאפשרים לדייק את ההצעה. הוספת שילוב מעדכנת את הסל ואת התמונה יחד. הסרתו מהסל מסירה אותו גם מהתמונה. התפריט והסל זמינים אם העוזר לא יכול לענות."
           }
+        },
+        {
+          "id": "remember-a-dish",
+          "title": {
+            "en": "Remember favorite dishes",
+            "fr": "Retrouver ses plats favoris",
+            "he": "שמירת מנות במועדפים"
+          },
+          "instructions": {
+            "en": "Under a dish, choose Save dish to favorites. On a later visit to this restaurant from the same browser, the assistant can use it when it suits your request. Up to twelve dishes are kept with the kind of request they were saved for. Remove a single favorite or choose Clear my favorites on this device at the bottom of the conversation.",
+            "fr": "Sous une fiche, touchez Garder ce plat en favori. L’assistant peut s’en inspirer lors d’une prochaine visite dans ce restaurant depuis le même navigateur. Il conserve jusqu’à douze plats avec le type de demande associé. Vous pouvez en retirer un ou toucher Effacer mes favoris sur cet appareil dans le bas de la conversation.",
+            "he": "מתחת למנה בחרו שמירת המנה במועדפים. בביקור הבא במסעדה מאותו דפדפן העוזר יכול להיעזר בה אם היא מתאימה לבקשה. אפשר לשמור עד שתים־עשרה מנות עם סוג הבקשה שבה נשמרו. אפשר להסיר מנה אחת או לבחור מחיקת המועדפים שלי במכשיר הזה בתחתית השיחה."
+          }
         }
       ],
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
+      "procedureUpdatedAt": "2026-12-09",
       "evidence": [
         {
           "service": "foodyserver",
@@ -54667,6 +54790,42 @@
         {
           "service": "foodyserver",
           "file": "internal/aiorder/tools.go"
+        },
+        {
+          "service": "foodyweb",
+          "file": "components/AIOrderAssistant.tsx"
+        },
+        {
+          "service": "foodyweb",
+          "file": "components/AIOrderCard.tsx"
+        },
+        {
+          "service": "foodyweb",
+          "file": "components/AIOrderSelection.tsx"
+        },
+        {
+          "service": "foodyweb",
+          "file": "lib/assistant-cart.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "lib/assistant-favorites.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "lib/assistant-metrics.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "lib/order-assistant-copy.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "lib/order-assistant-stream.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "services/api.ts"
         }
       ]
     },
@@ -62099,6 +62258,10 @@
         },
         {
           "service": "foodyadmin",
+          "file": "src/lib/order-assistant-stream.ts"
+        },
+        {
+          "service": "foodyadmin",
           "file": "src/lib/ordering-test-access.ts"
         },
         {
@@ -62939,6 +63102,18 @@
         },
         {
           "service": "foodyweb",
+          "file": "lib/assistant-cart.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "lib/assistant-favorites.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "lib/assistant-metrics.ts"
+        },
+        {
+          "service": "foodyweb",
           "file": "lib/availability.ts"
         },
         {
@@ -63152,6 +63327,10 @@
         {
           "service": "foodyweb",
           "file": "lib/option-selection.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "lib/order-assistant-copy.ts"
         },
         {
           "service": "foodyweb",
@@ -73669,8 +73848,10 @@
       ],
       "kind": "ui-controls",
       "labels": [
+        "confirm",
         "loadFailed",
-        "loading"
+        "loading",
+        "retry"
       ],
       "actions": [],
       "line": 1
@@ -73696,21 +73877,14 @@
       "kind": "ui-controls",
       "labels": [
         "aiAssistantDesc",
-        "aiBehavior",
-        "aiBehaviorDesc",
-        "aiDisabledDraftHint",
-        "aiKnowledge",
-        "aiKnowledgeDesc",
+        "aiEnable",
+        "aiEnableDesc",
         "aiOrderAssistant",
-        "aiTrigger",
         "aiTriggerDelay",
         "aiTriggerDelayHint",
         "aiTriggerDelaySeconds",
-        "aiTriggerDesc",
         "aiTriggerImmediate",
         "aiTriggerManual",
-        "aiTriggerMode",
-        "aiZeroDelayHint",
         "cancel",
         "discardChanges",
         "discardUnsavedChanges",
@@ -85575,17 +85749,6 @@
       "line": 1
     },
     {
-      "id": "foodyadmin:src/components/website-v3/field-contracts.ts:configuration-field:147",
-      "service": "foodyadmin",
-      "source": "src/components/website-v3/field-contracts.ts",
-      "features": [
-        "website-qr-customize-your-site"
-      ],
-      "kind": "configuration-field",
-      "field": "section.is_visible",
-      "line": 147
-    },
-    {
       "id": "foodyadmin:src/components/website-v3/field-contracts.ts:configuration-field:694",
       "service": "foodyadmin",
       "source": "src/components/website-v3/field-contracts.ts",
@@ -88116,6 +88279,17 @@
       "line": 1086
     },
     {
+      "id": "foodyadmin:src/components/website-v3/field-contracts.ts:configuration-field:147",
+      "service": "foodyadmin",
+      "source": "src/components/website-v3/field-contracts.ts",
+      "features": [
+        "website-qr-customize-your-site"
+      ],
+      "kind": "configuration-field",
+      "field": "section.is_visible",
+      "line": 147
+    },
+    {
       "id": "foodyadmin:src/components/website/CheckoutEditor.tsx:ui-controls:1",
       "service": "foodyadmin",
       "source": "src/components/website/CheckoutEditor.tsx",
@@ -88221,6 +88395,7 @@
         "delivery-zones",
         "delivery-dispatch",
         "device-kds",
+        "guest-ai-settings",
         "pos-payments",
         "shared-runtime",
         "menu-product-photos",
@@ -117545,6 +117720,30 @@
       "line": 1
     },
     {
+      "id": "foodyweb:app/order/checkout/CheckoutIframe.tsx:ui-controls:1",
+      "service": "foodyweb",
+      "source": "app/order/checkout/CheckoutIframe.tsx",
+      "features": [
+        "payments-how-payments-work",
+        "guest-ordering"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "asSoonAsPossible",
+        "checkout",
+        "commercePayment",
+        "contactDetails",
+        "deliverySlotPending",
+        "items",
+        "orderSummary",
+        "total",
+        "unableToLoadOrder",
+        "viewOrder"
+      ],
+      "actions": [],
+      "line": 1
+    },
+    {
       "id": "foodyweb:app/order/checkout/CheckoutScheduleCalendar.tsx:ui-controls:1",
       "service": "foodyweb",
       "source": "app/order/checkout/CheckoutScheduleCalendar.tsx",
@@ -118081,42 +118280,37 @@
       "service": "foodyweb",
       "source": "components/AIOrderAssistant.tsx",
       "features": [
-        "guest-ordering"
+        "guest-ordering",
+        "guest-ordering-assistant"
       ],
       "kind": "ui-controls",
       "labels": [
-        "aiAssistantTitle",
-        "aiComboCancel",
-        "aiComboConfirmPick",
-        "aiComboNext",
-        "aiComboPickN",
-        "aiComboPickOne",
-        "aiComboSummaryLead",
-        "aiConfirmSelection",
-        "aiDisclaimer",
-        "aiError",
         "aiGreeting",
-        "aiInputPlaceholder",
         "aiNoPreviousOrders",
         "aiNoThanks",
-        "aiOrderNumber",
-        "aiOrderPlaced",
-        "aiPayNow",
         "aiReorderSeed",
-        "aiSend",
         "aiSignInToReorder",
-        "aiStartKnow",
-        "aiStartPopular",
         "aiStartReorder",
-        "aiStartSurprise",
         "aiYesHelp",
-        "close",
-        "soldOut"
+        "close"
       ],
       "actions": [
-        "handleReorder",
-        "onQuickReply",
+        "refresh",
         "send"
+      ],
+      "line": 1
+    },
+    {
+      "id": "foodyweb:components/AIOrderSelection.tsx:ui-controls:1",
+      "service": "foodyweb",
+      "source": "components/AIOrderSelection.tsx",
+      "features": [
+        "guest-ordering-assistant"
+      ],
+      "kind": "ui-controls",
+      "labels": [],
+      "actions": [
+        "accept"
       ],
       "line": 1
     },
@@ -119658,7 +119852,6 @@
       ],
       "kind": "ui-controls",
       "labels": [
-        "aiAssistant",
         "backToMenu",
         "cancel",
         "chooseVariant",
@@ -120209,6 +120402,30 @@
         "creditCard"
       ],
       "actions": [],
+      "line": 1
+    },
+    {
+      "id": "foodyweb:components/VerifoneIframePayment.tsx:ui-controls:1",
+      "service": "foodyweb",
+      "source": "components/VerifoneIframePayment.tsx",
+      "features": [
+        "payments-how-payments-work",
+        "guest-ordering"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "embeddedPaymentCheck",
+        "embeddedPaymentCheckStatus",
+        "embeddedPaymentOpenTab",
+        "embeddedPaymentTitle"
+      ],
+      "actions": [
+        "loadFailed",
+        "loaded",
+        "loaderHost",
+        "loaderURL",
+        "onMessage"
+      ],
       "line": 1
     },
     {
@@ -120881,6 +121098,36 @@
       "line": 1
     },
     {
+      "id": "foodyweb:lib/assistant-favorites.ts:ui-controls:1",
+      "service": "foodyweb",
+      "source": "lib/assistant-favorites.ts",
+      "features": [
+        "guest-ordering-assistant",
+        "shared-runtime"
+      ],
+      "kind": "ui-controls",
+      "labels": [],
+      "actions": [
+        "updateAssistantFavorites"
+      ],
+      "line": 1
+    },
+    {
+      "id": "foodyweb:lib/assistant-metrics.ts:ui-controls:1",
+      "service": "foodyweb",
+      "source": "lib/assistant-metrics.ts",
+      "features": [
+        "guest-ordering-assistant",
+        "shared-runtime"
+      ],
+      "kind": "ui-controls",
+      "labels": [],
+      "actions": [
+        "updateJourney"
+      ],
+      "line": 1
+    },
+    {
       "id": "foodyweb:lib/availability.ts:ui-controls:1",
       "service": "foodyweb",
       "source": "lib/availability.ts",
@@ -121401,6 +121648,7 @@
       "features": [
         "combos",
         "guest-ordering",
+        "guest-ordering-assistant",
         "guest-catering",
         "menu-product-photos",
         "orders-internal-sumit-checkout",
@@ -121443,54 +121691,6 @@
       "labels": [],
       "actions": [
         "createLineId"
-      ],
-      "line": 1
-    },
-    {
-      "id": "foodyweb:app/order/checkout/CheckoutIframe.tsx:ui-controls:1",
-      "service": "foodyweb",
-      "source": "app/order/checkout/CheckoutIframe.tsx",
-      "features": [
-        "payments-how-payments-work",
-        "guest-ordering"
-      ],
-      "kind": "ui-controls",
-      "labels": [
-        "asSoonAsPossible",
-        "checkout",
-        "commercePayment",
-        "contactDetails",
-        "deliverySlotPending",
-        "items",
-        "orderSummary",
-        "total",
-        "unableToLoadOrder",
-        "viewOrder"
-      ],
-      "actions": [],
-      "line": 1
-    },
-    {
-      "id": "foodyweb:components/VerifoneIframePayment.tsx:ui-controls:1",
-      "service": "foodyweb",
-      "source": "components/VerifoneIframePayment.tsx",
-      "features": [
-        "payments-how-payments-work",
-        "guest-ordering"
-      ],
-      "kind": "ui-controls",
-      "labels": [
-        "embeddedPaymentCheck",
-        "embeddedPaymentCheckStatus",
-        "embeddedPaymentOpenTab",
-        "embeddedPaymentTitle"
-      ],
-      "actions": [
-        "loadFailed",
-        "loaded",
-        "loaderHost",
-        "loaderURL",
-        "onMessage"
       ],
       "line": 1
     },
@@ -126432,9 +126632,9 @@
   "coverage": {
     "sharedRuntimeFiles": 431,
     "features": 123,
-    "operations": 1189,
-    "sourceFiles": 2900,
-    "surfaces": 2487,
+    "operations": 1190,
+    "sourceFiles": 2908,
+    "surfaces": 2490,
     "unclassifiedRoutes": []
   }
 }

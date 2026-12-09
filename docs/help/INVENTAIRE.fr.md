@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-123 fiches de fonctionnalités, 1189 procédures/sous-fonctionnalités, dont 110 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2900 fichiers applicatifs et 2487 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+123 fiches de fonctionnalités, 1190 procédures/sous-fonctionnalités, dont 110 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2908 fichiers applicatifs et 2490 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,10 +10,10 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 875 | 874 | 45ce11ac67fb ; versioned |
+| foodyadmin | 876 | 874 | d49845cb5106 ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 957 | 1128 | ec4535f30b95 ; versioned |
-| foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
+| foodyserver | 957 | 1128 | f0249343e972 ; versioned |
+| foodyweb | 405 | 212 | 7f182c9b9fbb ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
 | foodylanding | 158 | 31 | 07f2cb77acf0 ; versioned |
 
@@ -1637,10 +1637,11 @@ Identifiant : `guest-ordering`. Public : public. Disponibilité : available. Ser
 
 ### [Utiliser l’assistant de commande](../../src/content/help/fr/guest/ordering-assistant.mdx)
 
-Identifiant : `guest-ordering-assistant`. Public : public. Disponibilité : available. Services : foodyserver.
+Identifiant : `guest-ordering-assistant`. Public : public. Disponibilité : available. Services : foodyserver, foodyweb.
 
 - [Demander conseil ou composer un repas](../../src/content/help/fr/guest/ordering-assistant.mdx#ask-order-assistant)
 - [Examiner un plat et ajouter un accord](../../src/content/help/fr/guest/ordering-assistant.mdx#review-product-and-pairing)
+- [Retrouver ses plats favoris](../../src/content/help/fr/guest/ordering-assistant.mdx#remember-a-dish)
 
 ### [Suivi, reçus et moyens enregistrés](../../src/content/help/fr/guest/tracking-and-account.mdx)
 
