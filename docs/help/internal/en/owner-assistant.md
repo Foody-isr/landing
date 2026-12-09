@@ -7,7 +7,7 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-10'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
@@ -38,3 +38,9 @@ For a restaurant using fulfillment series, choose Mark an item sold out, enter i
 ## Resume a conversation
 
 Reopen the app or tap Conversations to find your dated results for this restaurant. New conversation starts a separate thread. After a network interruption, Retry reuses the same request. The three-line menu at the top right opens the restaurant dashboard. You can still open this menu if the server reports that chat is unavailable.
+
+<span id="appearance" />
+
+## Choose the app appearance
+
+In the chat, open Restaurant dashboard at the top right, then tap the gear to open Settings. Under Appearance, choose Dark or Light to keep that appearance when you reopen the app. System follows the iPhone setting. The chat and onscreen reports use your choice. Exported PDFs have a white background.
