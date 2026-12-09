@@ -38,3 +38,9 @@ Pour un restaurant qui travaille par séries, choisissez Mettre un article en ru
 ## Retrouver une conversation
 
 Rouvrez l’app ou touchez Conversations pour retrouver les résultats datés de votre compte dans ce restaurant. Nouvelle conversation ouvre un fil vide. Après une coupure, Réessayer reprend la même demande. Le menu à trois traits en haut à droite ouvre le tableau de bord. Si le serveur indique que le chat est indisponible, ce menu reste accessible.
+
+<span id="restaurant-model-account" />
+
+## Choisir le fournisseur des demandes libres
+
+Le propriétaire règle le compte dans Foody Admin → Paramètres → Compte → Compte IA et facturation. Dans le pilote iPhone, posez une question sur les ventes avec vos propres mots. OpenAI ou Claude interprète la demande avec la clé du restaurant ou celle de sa démo Foody autorisée. Le rapport provient des ventes du restaurant connecté. Les raccourcis prévus restent disponibles sans appel au modèle.

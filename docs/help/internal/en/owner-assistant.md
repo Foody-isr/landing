@@ -38,3 +38,9 @@ For a restaurant using fulfillment series, choose Mark an item sold out, enter i
 ## Resume a conversation
 
 Reopen the app or tap Conversations to find your dated results for this restaurant. New conversation starts a separate thread. After a network interruption, Retry reuses the same request. The three-line menu at the top right opens the restaurant dashboard. You can still open this menu if the server reports that chat is unavailable.
+
+<span id="restaurant-model-account" />
+
+## Choose the provider for free-form requests
+
+The owner manages the account under Foody Admin → Settings → Account → AI account and billing. In the iPhone pilot, ask about today’s sales in your own words. OpenAI or Claude interprets the request using the restaurant’s key or its authorized Foody demo account. The report uses the signed-in restaurant’s sales. Built-in shortcuts remain available without a model call.
