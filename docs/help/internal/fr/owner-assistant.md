@@ -1,0 +1,40 @@
+---
+title: Utiliser Foody Assistant sur iPhone
+description: >-
+  Ce guide accompagne le pilote iPhone du chat pour les propriétaires et gérants. Le nom du restaurant apparaît en haut
+  de la conversation.
+apps: both
+tags:
+  - analytics
+  - owner-assistant
+updatedAt: '2026-12-09'
+featureId: owner-assistant
+audience: internal
+releaseStatus: local-release-unverified
+---
+Ce guide accompagne le pilote iPhone du chat pour les propriétaires et gérants. Le nom du restaurant apparaît en haut de la conversation.
+
+> **Disponibilité à confirmer**
+> Cette application existe dans les sources. Ce guide ne confirme ni sa distribution publique ni sa disponibilité dans votre version installée.
+
+## Disponibilité et accès
+
+Connectez-vous avec votre compte Foody et choisissez le restaurant. L’option Assistant IA doit y être active. Le rapport utilise le droit de consultation des statistiques. La rupture utilise le droit de modification des articles.
+
+<span id="sales-report" />
+
+## Consulter et exporter les ventes du jour
+
+Touchez la suggestion sur le chiffre d’affaires du jour. Ouvrez Rapport de ventes pour voir le total, les commandes et le panier moyen. La date, le fuseau et la base de calcul accompagnent le rapport. Le graphique rapproche les deux journées indiquées. Exporter en PDF ouvre le partage iOS avec ces chiffres enregistrés.
+
+<span id="current-series-stock" />
+
+## Signaler la rupture d’un article
+
+Pour un restaurant qui travaille par séries, choisissez Mettre un article en rupture, saisissez son nom et envoyez le message préparé. Un nom exact et unique permet d’enregistrer la rupture immédiatement. Si plusieurs articles correspondent ou si la formulation demande une vérification, touchez le bon article en tenant compte de la catégorie et de la série. Le résultat indique le produit et la série enregistrés.
+
+<span id="resume" />
+
+## Retrouver une conversation
+
+Rouvrez l’app ou touchez Conversations pour retrouver les résultats datés de votre compte dans ce restaurant. Nouvelle conversation ouvre un fil vide. Après une coupure, Réessayer reprend la même demande. Le menu à trois traits en haut à droite ouvre le tableau de bord. Si le serveur indique que le chat est indisponible, ce menu reste accessible.

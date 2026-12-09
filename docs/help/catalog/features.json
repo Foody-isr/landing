@@ -41,6 +41,9 @@
         "lib/core/routing/app_router.dart",
         "lib/shared/widgets/foody_spinner.dart",
         "lib/core/l10n/app_*.arb"
+      ],
+      "foodyowner": [
+        "lib/features/auth/**"
       ]
     },
     "operations": [
@@ -1537,6 +1540,9 @@
       ],
       "foodypos": [
         "lib/features/analytics/**"
+      ],
+      "foodyowner": [
+        "lib/features/home/**"
       ]
     },
     "operations": [
@@ -3017,6 +3023,10 @@
       ],
       "foodypos": [
         "lib/features/kitchen/**"
+      ],
+      "foodyowner": [
+        "lib/features/stock/**",
+        "lib/features/scan_delivery/**"
       ]
     },
     "operations": [
@@ -3303,6 +3313,9 @@
       ],
       "foodyweb": [
         "components/ItemModal*"
+      ],
+      "foodyowner": [
+        "lib/features/items/**"
       ]
     },
     "operations": [
@@ -4721,6 +4734,9 @@
         "internal/orders/**"
       ],
       "foodypos": [
+        "lib/features/orders/**"
+      ],
+      "foodyowner": [
         "lib/features/orders/**"
       ]
     },
@@ -13160,6 +13176,10 @@
       ],
       "foodypos": [
         "lib/features/notifications/**"
+      ],
+      "foodyowner": [
+        "lib/features/settings/**",
+        "lib/services/notifications/**"
       ]
     },
     "operations": [
@@ -21262,6 +21282,92 @@
     "audience": "public",
     "status": "local-release-unverified",
     "preserveExisting": false,
+    "procedureUpdatedAt": "2026-12-09"
+  },
+  {
+    "id": "owner-assistant",
+    "module": "analytics",
+    "article": "internal/owner-assistant",
+    "title": {
+      "fr": "Utiliser Foody Assistant sur iPhone",
+      "en": "Use Foody Assistant on iPhone",
+      "he": "שימוש ב-Foody Assistant ב-iPhone"
+    },
+    "entry": {
+      "fr": "Ce guide accompagne le pilote iPhone du chat pour les propriétaires et gérants. Le nom du restaurant apparaît en haut de la conversation.",
+      "en": "This guide accompanies the iPhone chat pilot for restaurant owners and managers. The restaurant name appears at the top of the conversation.",
+      "he": "מדריך זה מלווה את פיילוט הצ׳אט ל-iPhone לבעלי מסעדות ומנהלים. שם המסעדה מופיע בראש השיחה."
+    },
+    "access": {
+      "fr": "Connectez-vous avec votre compte Foody et choisissez le restaurant. L’option Assistant IA doit y être active. Le rapport utilise le droit de consultation des statistiques. La rupture utilise le droit de modification des articles.",
+      "en": "Sign in with your Foody account and choose the restaurant. Its AI Assistant feature must be enabled. Reports require analytics access. Marking an item sold out requires menu editing access.",
+      "he": "יש להתחבר באמצעות חשבון Foody ולבחור מסעדה שבה העוזר מופעל. לצפייה בדוח נדרשת הרשאת נתוני מכירות. סימון חוסר במלאי דורש הרשאת עריכת תפריט."
+    },
+    "selectors": {
+      "foodyserver": [
+        "internal/ai/owner*.go",
+        "internal/ai/service.go",
+        "internal/common/owner_assistant.go",
+        "migrations/381_owner_assistant_turns.sql",
+        "cmd/server/main.go",
+        "cmd/server/boot_models.go",
+        "internal/menu/series_activation.go"
+      ],
+      "foodyowner": [
+        "lib/features/assistant/**",
+        "lib/core/routing/app_router.dart",
+        "lib/main.dart",
+        "ios/Runner/AppDelegate.swift",
+        "lib/core/branding/**",
+        "lib/core/theme/**",
+        "lib/core/ui/pos_navigation_icon.dart",
+        "lib/core/ui/pos_surface_colors.dart",
+        "lib/core/config/app_config.dart"
+      ]
+    },
+    "operations": [
+      {
+        "id": "sales-report",
+        "title": {
+          "fr": "Consulter et exporter les ventes du jour",
+          "en": "View and export today’s sales",
+          "he": "צפייה במכירות היום וייצוא דוח"
+        },
+        "instructions": {
+          "fr": "Touchez la suggestion sur le chiffre d’affaires du jour. Ouvrez Rapport de ventes pour voir le total, les commandes et le panier moyen. La date, le fuseau et la base de calcul accompagnent le rapport. Le graphique rapproche les deux journées indiquées. Exporter en PDF ouvre le partage iOS avec ces chiffres enregistrés.",
+          "en": "Tap the sales suggestion and open Sales report for revenue, order count and average ticket. The report shows the date, time zone and date basis. The chart compares the two displayed days. Export PDF opens the iOS share sheet with the saved figures.",
+          "he": "לחצו על הצעת המכירות ופתחו את דוח המכירות להצגת ההכנסות, מספר ההזמנות והממוצע להזמנה. בדוח מוצגים התאריך, אזור הזמן ובסיס התאריך. התרשים משווה בין שני הימים המוצגים. ייצוא ל-PDF פותח את אפשרויות השיתוף של iOS עם הנתונים השמורים."
+        }
+      },
+      {
+        "id": "current-series-stock",
+        "title": {
+          "fr": "Signaler la rupture d’un article",
+          "en": "Mark an item sold out",
+          "he": "סימון פריט כחסר במלאי"
+        },
+        "instructions": {
+          "fr": "Pour un restaurant qui travaille par séries, choisissez Mettre un article en rupture, saisissez son nom et envoyez le message préparé. Un nom exact et unique permet d’enregistrer la rupture immédiatement. Si plusieurs articles correspondent ou si la formulation demande une vérification, touchez le bon article en tenant compte de la catégorie et de la série. Le résultat indique le produit et la série enregistrés.",
+          "en": "For a restaurant using fulfillment series, choose Mark an item sold out, enter its name and send the prepared message. An exact, unique name applies the change immediately. When a name or a free-form request needs clarification, choose the item using its category and series. The result identifies the item and series changed.",
+          "he": "במסעדה שעובדת בסדרות בחרו בסימון פריט כחסר במלאי, הזינו שם ושלחו את ההודעה. שם מדויק וייחודי מעדכן את המלאי מיד. אם נדרש בירור של שם או בקשה חופשית, בחרו בפריט לפי הקטגוריה והסדרה. התוצאה מציגה את הפריט והסדרה שעודכנו."
+        }
+      },
+      {
+        "id": "resume",
+        "title": {
+          "fr": "Retrouver une conversation",
+          "en": "Resume a conversation",
+          "he": "חזרה לשיחה"
+        },
+        "instructions": {
+          "fr": "Rouvrez l’app ou touchez Conversations pour retrouver les résultats datés de votre compte dans ce restaurant. Nouvelle conversation ouvre un fil vide. Après une coupure, Réessayer reprend la même demande. Le menu à trois traits en haut à droite ouvre le tableau de bord. Si le serveur indique que le chat est indisponible, ce menu reste accessible.",
+          "en": "Reopen the app or tap Conversations to find your dated results for this restaurant. New conversation starts a separate thread. After a network interruption, Retry reuses the same request. The three-line menu at the top right opens the restaurant dashboard. You can still open this menu if the server reports that chat is unavailable.",
+          "he": "פתחו מחדש את האפליקציה או בחרו בשיחות כדי לראות תוצאות שמורות של החשבון במסעדה. שיחה חדשה פותחת שרשור נפרד. לאחר ניתוק מהרשת, ניסיון נוסף משתמש באותה בקשה. התפריט בעל שלושת הקווים בראש המסך פותח את לוח הבקרה של המסעדה. הוא זמין גם כשמופיעה הודעה שהצ׳אט אינו זמין בשרת."
+        }
+      }
+    ],
+    "audience": "internal",
+    "status": "local-release-unverified",
     "procedureUpdatedAt": "2026-12-09"
   }
 ]
