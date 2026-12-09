@@ -4,9 +4,9 @@
   "services": {
     "foodyadmin": {
       "repository": "https://github.com/Foody-isr/admin",
-      "sourceCommit": "a8c11ed8a2e9a2509ac2c527934ab416d4167267",
+      "sourceCommit": "871ce06ec5f3d7ceab9fc4cf834c11bcbe8be6f6",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "2768658aad6968dd6745c66d090416d571d331b907db009d089b6597c4bfd627",
+      "sourceSnapshot": "5c055413982b1510c552c988464149c7a67ec57dd7b13b4719495d4ff976cf95",
       "workingTreeHasChanges": false,
       "sourceFiles": {
         "src/app/[restaurantId]/analytics/customers/CustomerDetailPanel.tsx": {
@@ -1171,6 +1171,12 @@
             "guest-ai-settings"
           ]
         },
+        "src/app/[restaurantId]/settings/ai-assistant/ProviderAccount.tsx": {
+          "sha256": "5e0fbb7c50bda20b2cfc9d3796497eb8bba3bc2b587ef7d1410fb82d139bd8ca",
+          "features": [
+            "guest-ai-settings"
+          ]
+        },
         "src/app/[restaurantId]/settings/ai-assistant/copy.ts": {
           "sha256": "3ed62ca9ab0aa7367d876c67fd12b4f87484c649fb46adf60bbd7fa2258f2d67",
           "features": [
@@ -1178,7 +1184,7 @@
           ]
         },
         "src/app/[restaurantId]/settings/ai-assistant/page.tsx": {
-          "sha256": "14a72fc6ceaa390238f77ab125ead28b4eaaee380efd85ba8273b5595d6089c6",
+          "sha256": "042f28de6a81e3087f2b751a5623b549d4c8ede280c987ff2d0174eb14af4173",
           "features": [
             "guest-ai-settings"
           ]
@@ -4811,7 +4817,7 @@
           ]
         },
         "src/lib/api.ts": {
-          "sha256": "4582dc884f781b9661e00b451a75a17b36fd18c78d2ccb9c4a2fb69bf3295b7b",
+          "sha256": "537f1dda7ca055e48c9db583a832311c9ce8d1a9f988b021fc72eb245ef9b5d5",
           "features": [
             "customers-profiles",
             "menu-subgroups",
@@ -6300,13 +6306,19 @@
     },
     "foodybackoffice": {
       "repository": "https://github.com/Foody-isr/backoffice",
-      "sourceCommit": "2b123a54443ff3c1e4fa1f1545cbdd5c3c752d5e",
+      "sourceCommit": "4bc95c7e465328e398cc76dc0c700cefe0ea5896",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "acf65ef727cbc881f5b7b4cd6cd6a1ca3346de87eb980ea960a401a349219462",
-      "workingTreeHasChanges": true,
+      "sourceSnapshot": "3f1714d31bfd52323196e0e7472b2e98ebb3db1b12b857016454fd58f1553aec",
+      "workingTreeHasChanges": false,
       "sourceFiles": {
         "src/app/api/operations/status/route.ts": {
           "sha256": "fdc2921e2c97a4271e461aa265dc26e61a8726c88b534025a558a15957420118",
+          "features": [
+            "backoffice-operations"
+          ]
+        },
+        "src/app/dashboard/ai-providers/page.tsx": {
+          "sha256": "cd46fff95afb2b8b73742a02d789b6a25bf181aaeb3fc8bceeb0f28fcf2deab5",
           "features": [
             "backoffice-operations"
           ]
@@ -6408,10 +6420,11 @@
           ]
         },
         "src/app/dashboard/restaurants/[id]/page.tsx": {
-          "sha256": "71d2e7840d6ed7912ca1f211dfbc7b6967ee99abd630d5d64249a6dafa805fad",
+          "sha256": "344ddead1814f317203f9b550f3f0e4870f62815795b87505601a2f21dfec14c",
           "features": [
             "backoffice-onboarding",
-            "backoffice-entitlements"
+            "backoffice-entitlements",
+            "backoffice-operations"
           ]
         },
         "src/app/dashboard/restaurants/page.tsx": {
@@ -6487,6 +6500,13 @@
             "shared-runtime"
           ]
         },
+        "src/components/AIProviderSettings.tsx": {
+          "sha256": "4ebda653e52f8a2f9285a2ff3cf8853051cb212370c2b47650ddad37685ae1f4",
+          "features": [
+            "backoffice-access",
+            "backoffice-operations"
+          ]
+        },
         "src/components/CommercialDocuments.tsx": {
           "sha256": "18c2dc4c9418900fcb8a32c21bdf3fb3f78c15972c00593155f31427440281d8",
           "features": [
@@ -6550,7 +6570,7 @@
           ]
         },
         "src/components/Sidebar.tsx": {
-          "sha256": "3d208937156f52039af1ea7654fd4f47ebce7af4d393712f7b563fd610475bff",
+          "sha256": "a793b46eb29654bd8a07dd304617dfde669a85eeb69a3c77f8394c2ad6ad18c5",
           "features": [
             "backoffice-access",
             "backoffice-entitlements",
@@ -6576,7 +6596,7 @@
           ]
         },
         "src/lib/api.ts": {
-          "sha256": "311f23058df78bf8ec068f1a8fa9734f3534eb3b93a91dcd89c0479a26c9b29c",
+          "sha256": "959029e3aae62231860d16fa72028dcddbf0b201ccd6a0cbb6302b9421d0d11a",
           "features": [
             "backoffice-entitlements",
             "platform-api",
@@ -6661,9 +6681,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "0bdfd8aa448a06130f1a2de060a525b6bfe6875e",
+      "sourceCommit": "b052b6e03cce6283d033faf21d01e383ff9330e9",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "7b5ac49e191e97be3d77d666963b2c27e1eefd8c535504f5df3664146f2406d8",
+      "sourceSnapshot": "8faa59f047b38ee56fb9c2bcd0a0b7920cb4a345eda3ecbbe3680920b30d4233",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -6697,7 +6717,7 @@
           ]
         },
         "cmd/server/boot_models.go": {
-          "sha256": "d5cf42e82a0a5bacd4b2a292aaded180672b6e635d0b9056117a2af9e54bed4d",
+          "sha256": "4ba19731f3d9e8cc2161407dd10ee495c8f769b82a232a4e63ed7648ea8466b8",
           "features": [
             "staff-invitations",
             "customers-profiles",
@@ -6745,7 +6765,7 @@
           ]
         },
         "cmd/server/main.go": {
-          "sha256": "ab067eba8756f4cb8ea8898d26734d6e9defbee1a450ab46c9e47f608697fe84",
+          "sha256": "b69bfe894227228d98271b63131ca56d539b61355faad9c540334f5469c17ee2",
           "features": [
             "staff-invitations",
             "customers-profiles",
@@ -7024,7 +7044,7 @@
           ]
         },
         "internal/aiorder/handler.go": {
-          "sha256": "65cb9c48afb820765f9ef960f58aa553948f8e31cfafceb7690926712c4186cd",
+          "sha256": "901ee6a38bdef9e16d9f01b1fd3c95bc8d6631e71e5044654b9507797a3e69d8",
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
@@ -7047,6 +7067,14 @@
             "platform-api"
           ]
         },
+        "internal/aiorder/openai.go": {
+          "sha256": "a68fbbbb10dadfaa922035d5eff9b2cb9508bf05ff952995fde171fed3e62d61",
+          "features": [
+            "guest-ai-settings",
+            "guest-ordering-assistant",
+            "platform-api"
+          ]
+        },
         "internal/aiorder/preview.go": {
           "sha256": "b5ffb70112310072ee3798f735b76860186fc3b50139c82ce41c86463c599dfe",
           "features": [
@@ -7056,7 +7084,7 @@
           ]
         },
         "internal/aiorder/service.go": {
-          "sha256": "814bbe24c88c1022fc85045edf8ffb0c1eeffb08a24757d28017178e0e47b05a",
+          "sha256": "2e8a46ed8dc3476845bd59ef4bc83d6a6295e4f3f21f78790001ccd6e25436c2",
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
@@ -7445,6 +7473,14 @@
           "sha256": "af6ebe57f5a48ab6c7f3f028530d122eaf56ef6f9d19c212a751493b6c00cae0",
           "features": [
             "backoffice-commercial-documents"
+          ]
+        },
+        "internal/common/ai_provider_profile.go": {
+          "sha256": "2d228e259b71a9731b133a14287c2b87c373ea082ccb19336a759affeaad065d",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations",
+            "platform-api"
           ]
         },
         "internal/common/ashrait_adjustment.go": {
@@ -8655,8 +8691,9 @@
           ]
         },
         "internal/envclone/registry.go": {
-          "sha256": "0d3d61f345a09fff35b4e48e5b24d8538f035fa7da2506a8e6e91b116f1564bf",
+          "sha256": "87f1cb8d74718a82a33e9c7c7b099c5a3284a3e1bdace45d5d4d7693093bfce0",
           "features": [
+            "backoffice-operations",
             "platform-api"
           ]
         },
@@ -9157,6 +9194,22 @@
           "sha256": "72428bbf7045384e5d5937b79adf3efa0bb54becaed5eab214f15b17bb4f8356",
           "features": [
             "recipe-lab",
+            "platform-api"
+          ]
+        },
+        "internal/llmconfig/handler.go": {
+          "sha256": "ee8aaf94d80049d2b429f4bc340e66c5dde071cfaf1b5eb0bca3392641f10feb",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations",
+            "platform-api"
+          ]
+        },
+        "internal/llmconfig/store.go": {
+          "sha256": "f4533039e4eb9d88a98e9c325828e47c547fe2c59c1c44e27875af664929ebfb",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations",
             "platform-api"
           ]
         },
@@ -13350,7 +13403,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "d9dc566f2056af2ba96b5fa60c98045354afee04ccb8972b37f15e02c1afef6b",
+          "sha256": "9c50e4392f164f3ec0aeffa1a12ad4238652914f1f7e52167beb8e740fca3ea3",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -14264,6 +14317,12 @@
           "sha256": "6920cdc10dc2fc7873028685e57d7e89e3d88b8b82eea9c59997b3ec5bbb3edc",
           "features": [
             "owner-assistant"
+          ]
+        },
+        "migrations/382_ai_provider_profiles.sql": {
+          "sha256": "fe7f05e646aa40a5e56d47d2b2fdbac09048c39d56011ba8a972f04a14cefb2a",
+          "features": [
+            "guest-ai-settings"
           ]
         }
       }
@@ -49237,7 +49296,10 @@
           "internal/aiorder/**",
           "internal/common/assistant_catalog.go",
           "internal/restaurants/assistant_catalog.go",
-          "migrations/378_guest_ordering_assistant_catalog.sql"
+          "migrations/378_guest_ordering_assistant_catalog.sql",
+          "internal/llmconfig/**",
+          "internal/common/ai_provider_profile.go",
+          "migrations/382_ai_provider_profiles.sql"
         ],
         "foodyweb": [
           "components/ai-assistant/**",
@@ -49309,6 +49371,19 @@
             "fr": "Dans Tester, choisissez la carte et le mode de commande, puis touchez Une tablée, Famille et budget, Healthy ou Découverte, ou saisissez votre question. Poursuivez sous les fiches et vérifiez le total des plats. Dans Famille et budget, comparez les quantités de plats principaux au nombre d’adultes et d’enfants. Essayez les vues du produit et les accompagnements disponibles. L’ajout à l’aperçu suit le réglage Ajouter des plats depuis le chat. Comparez deux brouillons avec la même demande avant d’enregistrer. L’aperçu ne passe aucune commande. Demandez ensuite un dessert avec deux options et comparez le prix sur chaque fiche.",
             "he": "בלשונית הבדיקה בחרו תפריט ואופן הזמנה, ובחרו דוגמת קבוצה, משפחה עם תקציב, מנה קלילה או מנת בית חדשה, או הקלידו שאלה. המשיכו מתחת לכרטיסי המנות ובדקו את סכום המנות. בדוגמת התקציב המשפחתי השוו את כמות המנות העיקריות למספר המבוגרים והילדים. נסו את התמונות והשילובים הזמינים. ההוספה לתצוגה תלויה בהגדרה להוספה מהשיחה. השוו שתי טיוטות בעזרת אותה שאלה לפני השמירה. התצוגה אינה יוצרת הזמנה. לאחר מכן בקשו שתי אפשרויות לקינוח אחד והשוו את המחירים בכרטיסים."
           }
+        },
+        {
+          "id": "billing-account",
+          "title": {
+            "en": "Choose who pays for the ordering assistant",
+            "fr": "Choisir qui paie l’assistant de commande",
+            "he": "בחירת החשבון שמשלם על עוזר ההזמנות"
+          },
+          "instructions": {
+            "en": "In Service, open AI account and billing. The restaurant owner chooses OpenAI or Claude (Anthropic), enters an API key from the restaurant’s provider account and selects Save AI account. The provider bills that account for guest conversations and admin previews. A saved key stays hidden. Leave the field empty to keep it when switching back to that provider. Saving No restaurant key removes the restaurant’s keys. A restaurant approved for a Foody-funded demo can then use the provider selected by Foody. Check the billing status before testing.",
+            "fr": "Dans Service, ouvrez Compte IA et facturation. Le propriétaire choisit OpenAI ou Claude (Anthropic), saisit une clé API du restaurant et clique sur Enregistrer le compte IA. Le fournisseur facture les conversations des clients et les tests de l’aperçu admin au compte du restaurant. Une clé enregistrée reste masquée. Laissez le champ vide pour la conserver si vous revenez à ce fournisseur. Enregistrer Aucune clé du restaurant supprime les clés du restaurant. Un établissement autorisé à utiliser la démo Foody peut alors utiliser le fournisseur choisi par Foody. Vérifiez le compte facturé avant de tester.",
+            "he": "בלשונית השירות פתחו חשבון AI וחיוב. בעלי המסעדה בוחרים OpenAI או Claude (Anthropic), מזינים מפתח API מחשבון המסעדה אצל הספק ולוחצים על שמירת חשבון AI. הספק מחייב את חשבון המסעדה על שיחות עם אורחים ועל בדיקות בתצוגה המקדימה בניהול. מפתח שנשמר נשאר מוסתר. כשחוזרים לספק שכבר הוגדר, אפשר להשאיר את השדה ריק כדי לשמור את המפתח הקיים. שמירת האפשרות ללא מפתח של המסעדה מסירה את המפתחות שלה. מסעדה שאושרה לה הדגמה במימון Foody יכולה אז להשתמש בספק שנבחר ב־Foody. בדקו את החשבון שמחויב לפני הבדיקה."
+          }
         }
       ],
       "audience": "public",
@@ -49323,6 +49398,10 @@
         {
           "service": "foodyadmin",
           "file": "src/app/[restaurantId]/settings/ai-assistant/AssistantPreview.tsx"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/app/[restaurantId]/settings/ai-assistant/ProviderAccount.tsx"
         },
         {
           "service": "foodyadmin",
@@ -49362,6 +49441,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/aiorder/openai.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/aiorder/preview.go"
         },
         {
@@ -49382,7 +49465,19 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/common/ai_provider_profile.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/common/assistant_catalog.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/llmconfig/handler.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/llmconfig/store.go"
         },
         {
           "service": "foodyserver",
@@ -49391,6 +49486,10 @@
         {
           "service": "foodyserver",
           "file": "migrations/378_guest_ordering_assistant_catalog.sql"
+        },
+        {
+          "service": "foodyserver",
+          "file": "migrations/382_ai_provider_profiles.sql"
         }
       ]
     },
@@ -55299,9 +55398,9 @@
             "he": "בקשת המלצה או הרכבת ארוחה"
           },
           "instructions": {
-            "en": "Open the assistant from the order page. Its header shows Pickup, Delivery or Dine-in, with the table name when known. If you opened the menu before choosing a service, confirm your pickup or delivery choice to continue. Tap a menu photo to ask about that dish, choose a suggestion for your service, or type your request. More ideas includes your previous order. For a group meal, give the numbers of adults and children and your total budget. For a whole-table meal with a budget, the assistant checks the proposed number of mains against your party size. You can also ask for just a dessert or a dish to share. Check the quantities on the cards. For dishes ordered together, the subtotal includes the selection and eligible items already in the cart. When choosing one of several alternatives, compare the price on each card. Checkout shows service fees. Ask your next question below the photos. Swap this dish replaces one item of a budgeted selection. Add each dish or customize it in the usual picker. General recommendations can use your tastes and frequently ordered dishes. Discovery gives priority to the restaurant’s picks. Choose Healthy · light and fresh for a lighter suggestion.",
-            "fr": "Depuis la page de commande, ouvrez l’assistant. Son en-tête indique À emporter, En livraison ou Sur place, avec le nom de la table s’il est connu. Si vous parcourez la carte avant de choisir le service, confirmez le retrait ou la livraison pour continuer. Touchez la photo pour poser une question sur ce plat, choisissez la suggestion du service ou écrivez votre demande. Autres envies donne aussi accès à votre dernière commande. Pour un repas en groupe, indiquez le nombre d’adultes et d’enfants et votre budget total. Pour un repas complet avec un budget, l’assistant vérifie que le nombre de plats principaux correspond à votre tablée. Vous pouvez aussi demander simplement un dessert ou une assiette à partager. Lisez les quantités proposées sur les fiches. Pour les plats à commander ensemble, le total inclut la sélection et les articles éligibles déjà au panier. Pour des plats proposés au choix, comparez le prix de chaque fiche. Les frais de service apparaissent au passage en caisse. Posez votre prochaine question sous les photos. Changer ce plat permet de remplacer un élément d’une sélection sous budget. Ajoutez chaque plat ou personnalisez-le avec le sélecteur habituel. « Que me conseilles-tu ? » tient compte de vos goûts et des plats souvent commandés. « Fais-moi découvrir » privilégie les produits à découvrir choisis par le restaurant. « Healthy · léger et frais » demande une suggestion légère.",
-            "he": "פתחו את העוזר מדף ההזמנה. בראש החלון מופיע איסוף עצמי, משלוח או ישיבה במקום, עם שם השולחן אם הוא ידוע. אם פתחתם את התפריט לפני בחירת סוג ההזמנה, אשרו איסוף או משלוח כדי להמשיך. געו בתמונה כדי לשאול על המנה, בחרו הצעה לסוג ההזמנה או כתבו שאלה. תחת עוד רעיונות אפשר למצוא גם את ההזמנה הקודמת. לארוחה קבוצתית ציינו כמה מבוגרים וילדים אתם ומה התקציב הכולל. בבקשה לארוחה מלאה בתקציב מוגדר העוזר בודק שמספר המנות העיקריות מתאים למספר הסועדים. אפשר גם לבקש רק קינוח או מנה לחלוקה. בדקו את הכמויות בכרטיסים. למנות שמזמינים יחד מוצג סכום הכולל את המנות והפריטים המתאימים שכבר בסל. כשבוחרים בין כמה אפשרויות, השוו את המחיר שמופיע בכל כרטיס. דמי השירות מופיעים בתשלום. המשיכו בשאלה מתחת לתמונות. החלפת המנה מחליפה פריט אחד בהצעה עם תקציב. הוסיפו כל מנה או התאימו אותה בבורר הרגיל. המלצה כללית יכולה להתחשב בטעם שלכם ובמנות שמרבים להזמין. גילוי מנות חדשות נותן עדיפות לבחירות המסעדה. בחרו בריא, קליל ורענן להצעה קלילה."
+            "en": "Open the assistant from the order page. Its header shows Pickup, Delivery or Dine-in, with the table name when known. If you opened the menu before choosing a service, confirm your pickup or delivery choice to continue. Tap a menu photo to ask about that dish, choose a suggestion for your service, or type your request. More ideas includes your previous order. For a group meal, give the numbers of adults and children and your total budget. For a whole-table meal with a budget, the assistant checks the proposed number of mains against your party size. You can also ask for just a dessert or a dish to share. Check the quantities on the cards. For dishes ordered together, the subtotal includes the selection and eligible items already in the cart. When choosing one of several alternatives, compare the price on each card. Checkout shows service fees. Ask your next question below the photos. Swap this dish replaces one item of a budgeted selection. Add each dish or customize it in the usual picker. General recommendations can use your tastes and frequently ordered dishes. Discovery gives priority to the restaurant’s picks. Choose Healthy · light and fresh for a lighter suggestion. The restaurant supplies the AI account. You can ask for advice without a personal OpenAI or Claude key. If the assistant is unavailable, open the restaurant menu to continue your order.",
+            "fr": "Depuis la page de commande, ouvrez l’assistant. Son en-tête indique À emporter, En livraison ou Sur place, avec le nom de la table s’il est connu. Si vous parcourez la carte avant de choisir le service, confirmez le retrait ou la livraison pour continuer. Touchez la photo pour poser une question sur ce plat, choisissez la suggestion du service ou écrivez votre demande. Autres envies donne aussi accès à votre dernière commande. Pour un repas en groupe, indiquez le nombre d’adultes et d’enfants et votre budget total. Pour un repas complet avec un budget, l’assistant vérifie que le nombre de plats principaux correspond à votre tablée. Vous pouvez aussi demander simplement un dessert ou une assiette à partager. Lisez les quantités proposées sur les fiches. Pour les plats à commander ensemble, le total inclut la sélection et les articles éligibles déjà au panier. Pour des plats proposés au choix, comparez le prix de chaque fiche. Les frais de service apparaissent au passage en caisse. Posez votre prochaine question sous les photos. Changer ce plat permet de remplacer un élément d’une sélection sous budget. Ajoutez chaque plat ou personnalisez-le avec le sélecteur habituel. « Que me conseilles-tu ? » tient compte de vos goûts et des plats souvent commandés. « Fais-moi découvrir » privilégie les produits à découvrir choisis par le restaurant. « Healthy · léger et frais » demande une suggestion légère. Le restaurant fournit le compte IA. Vous pouvez demander conseil sans saisir de clé OpenAI ou Claude. Si l’assistant est indisponible, ouvrez la carte du restaurant pour poursuivre votre commande.",
+            "he": "פתחו את העוזר מדף ההזמנה. בראש החלון מופיע איסוף עצמי, משלוח או ישיבה במקום, עם שם השולחן אם הוא ידוע. אם פתחתם את התפריט לפני בחירת סוג ההזמנה, אשרו איסוף או משלוח כדי להמשיך. געו בתמונה כדי לשאול על המנה, בחרו הצעה לסוג ההזמנה או כתבו שאלה. תחת עוד רעיונות אפשר למצוא גם את ההזמנה הקודמת. לארוחה קבוצתית ציינו כמה מבוגרים וילדים אתם ומה התקציב הכולל. בבקשה לארוחה מלאה בתקציב מוגדר העוזר בודק שמספר המנות העיקריות מתאים למספר הסועדים. אפשר גם לבקש רק קינוח או מנה לחלוקה. בדקו את הכמויות בכרטיסים. למנות שמזמינים יחד מוצג סכום הכולל את המנות והפריטים המתאימים שכבר בסל. כשבוחרים בין כמה אפשרויות, השוו את המחיר שמופיע בכל כרטיס. דמי השירות מופיעים בתשלום. המשיכו בשאלה מתחת לתמונות. החלפת המנה מחליפה פריט אחד בהצעה עם תקציב. הוסיפו כל מנה או התאימו אותה בבורר הרגיל. המלצה כללית יכולה להתחשב בטעם שלכם ובמנות שמרבים להזמין. גילוי מנות חדשות נותן עדיפות לבחירות המסעדה. בחרו בריא, קליל ורענן להצעה קלילה. המסעדה מספקת את חשבון ה־AI. אפשר לבקש המלצה בלי להזין מפתח אישי של OpenAI או Claude. אם העוזר אינו זמין, אפשר להמשיך להזמין מתפריט המסעדה."
           }
         },
         {
@@ -55355,6 +55454,10 @@
         {
           "service": "foodyserver",
           "file": "internal/aiorder/needs.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiorder/openai.go"
         },
         {
           "service": "foodyserver",
@@ -56640,9 +56743,9 @@
             "he": "מציאת כלי ב־Backoffice"
           },
           "instructions": {
-            "en": "Check the API label below Foody Backoffice, then use **Management** for restaurants and users, **Payments & devices** for billing tests, terminal fleet and Cibus, **POS content** for ingredient icons and the POS sign-in screen, or **Platform** for usage, operations, servers and cloning. On smaller screens, choose **Open navigation**. Wide tables scroll horizontally.",
-            "fr": "Vérifiez le libellé de l’API sous Foody Backoffice. Ouvrez **Management** pour les restaurants et utilisateurs, **Payments & devices** pour les tests de facturation, le parc de terminaux et Cibus, **POS content** pour les icônes d’ingrédients et l’écran de connexion POS, ou **Platform** pour les quotas, les opérations, les serveurs et la copie de données. Sur petit écran, choisissez **Open navigation**. Les tableaux larges défilent horizontalement.",
-            "he": "בדקו את שם ה־API מתחת ל־Foody Backoffice. בחרו **Management** למסעדות ולמשתמשים, **Payments & devices** לבדיקות חיוב, לצי המסופים ול־Cibus, **POS content** לאייקוני מרכיבים ולמסך כניסת הקופה, או **Platform** למכסות, לתפעול, לשרתים ולהעתקת נתונים. במסך קטן בחרו **Open navigation**. אפשר לגלול טבלאות רחבות בציר האופקי."
+            "en": "Check the API label below Foody Backoffice, then use **Management** for restaurants and users, **Payments & devices** for billing tests, terminal fleet and Cibus, **POS content** for ingredient icons and the POS sign-in screen, or **Platform** for usage, operations, servers and cloning. On smaller screens, choose **Open navigation**. Wide tables scroll horizontally. For a Foody-funded ordering demo, open Platform → AI providers to select the platform account. Then open Restaurants → the restaurant → AI account to grant access and check who pays.",
+            "fr": "Vérifiez le libellé de l’API sous Foody Backoffice. Ouvrez **Management** pour les restaurants et utilisateurs, **Payments & devices** pour les tests de facturation, le parc de terminaux et Cibus, **POS content** pour les icônes d’ingrédients et l’écran de connexion POS, ou **Platform** pour les quotas, les opérations, les serveurs et la copie de données. Sur petit écran, choisissez **Open navigation**. Les tableaux larges défilent horizontalement. Pour une démonstration de commande financée par Foody, ouvrez Platform → AI providers et choisissez le compte de la plateforme. Dans Restaurants → établissement → AI account, autorisez la démo et vérifiez qui paie.",
+            "he": "בדקו את שם ה־API מתחת ל־Foody Backoffice. בחרו **Management** למסעדות ולמשתמשים, **Payments & devices** לבדיקות חיוב, לצי המסופים ול־Cibus, **POS content** לאייקוני מרכיבים ולמסך כניסת הקופה, או **Platform** למכסות, לתפעול, לשרתים ולהעתקת נתונים. במסך קטן בחרו **Open navigation**. אפשר לגלול טבלאות רחבות בציר האופקי. להדגמת הזמנות במימון Foody פתחו Platform → AI providers ובחרו את חשבון הפלטפורמה. לאחר מכן פתחו Restaurants, בחרו במסעדה וב־AI account, אשרו גישה ובדקו מי משלם."
           }
         },
         {
@@ -56675,7 +56778,7 @@
       "audience": "internal",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-11-29",
+      "procedureUpdatedAt": "2026-12-09",
       "evidence": [
         {
           "service": "foodybackoffice",
@@ -56700,6 +56803,10 @@
         {
           "service": "foodybackoffice",
           "file": "src/app/login/page.tsx"
+        },
+        {
+          "service": "foodybackoffice",
+          "file": "src/components/AIProviderSettings.tsx"
         },
         {
           "service": "foodybackoffice",
@@ -57587,12 +57694,18 @@
           "src/app/dashboard/operations/**",
           "src/app/dashboard/servers/**",
           "src/app/dashboard/clone/**",
-          "src/app/api/operations/**"
+          "src/app/api/operations/**",
+          "src/app/dashboard/ai-providers/**",
+          "src/components/AIProviderSettings.tsx",
+          "src/app/dashboard/restaurants/[id]/page.tsx"
         ],
         "foodyserver": [
           "internal/infra/**",
           "internal/clone/**",
-          "internal/envclone/refresh.go"
+          "internal/envclone/refresh.go",
+          "internal/llmconfig/**",
+          "internal/common/ai_provider_profile.go",
+          "internal/envclone/registry.go"
         ]
       },
       "operations": [
@@ -57660,6 +57773,19 @@
             "fr": "Après l’activation de la configuration Google du serveur dev, utilisez une adresse fictive dans un restaurant de test. Vérifiez les suggestions, la sélection d’une adresse complète, un trajet court et la carte de livraison. Pour le parcours client, publiez l’autocomplétion d’adresse sur le site dev et vérifiez une suggestion avant toute commande de test. Si les suggestions ou la carte sont indisponibles, faites vérifier les restrictions d’API et les quotas associés aux identifiants dev.",
             "he": "לאחר שצוות התפעול מפעיל את הגדרות Google בשרת הפיתוח, השתמשו בכתובת לדוגמה במסעדת בדיקה. בדקו הצעות, בחירה של כתובת מלאה, מסלול קצר ומפת משלוחים. בקופה ללקוחות פרסמו את ההשלמה האוטומטית של כתובות באתר הפיתוח ובדקו הצעה לפני יצירת הזמנת בדיקה. אם ההצעות או המפה אינן זמינות, בקשו מצוות התפעול לבדוק את מגבלות ה־API ואת המכסות של מזהי הפיתוח."
           }
+        },
+        {
+          "id": "ordering-ai-demo",
+          "title": {
+            "en": "Manage Foody’s AI account and authorize a restaurant demo",
+            "fr": "Choisir le fournisseur IA de Foody et autoriser une démo",
+            "he": "הגדרת ספק ה־AI של Foody ואישור הדגמה למסעדה"
+          },
+          "instructions": {
+            "en": "In Platform → AI providers, choose OpenAI or Claude (Anthropic) for the ordering assistant. Enter each provider’s API key or select Use existing Foody server keys for empty slots. Enable Foody funding and select Save AI account. In Restaurants, open the restaurant and select AI account. Enable its Foody demo access and save. The billing status shows the effective provider and payer. A restaurant with its own selected key pays for its guest chats and admin previews, even when demo access is enabled. A provider rejection keeps the bill with the same account. Keys stay hidden after saving. Restaurant cloning excludes the accounts and demo grants.",
+            "fr": "Dans Platform → AI providers, choisissez OpenAI ou Claude (Anthropic) pour l’assistant de commande. Saisissez les clés ou cochez Use existing Foody server keys for empty slots pour importer les clés déjà présentes sur le serveur de cet environnement. Autorisez le financement des démos et cliquez sur Save AI account. Dans Restaurants, ouvrez l’établissement puis AI account, autorisez sa démo Foody et enregistrez. Le statut indique le fournisseur actif et le compte facturé. Les conversations et l’aperçu d’un restaurant qui utilise sa propre clé restent à sa charge, y compris si sa démo Foody est autorisée. Un refus du fournisseur conserve le même payeur. Les clés restent masquées après enregistrement. Le clonage exclut les comptes IA et les autorisations de démo.",
+            "he": "ב־Platform → AI providers בחרו OpenAI או Claude (Anthropic) לעוזר ההזמנות. הזינו מפתח לכל ספק או סמנו Use existing Foody server keys for empty slots כדי לייבא מפתחות שכבר קיימים בשרת הסביבה. הפעילו מימון הדגמות ולחצו על Save AI account. ב־Restaurants פתחו את המסעדה ואז את AI account, אשרו לה הדגמה במימון Foody ושמרו. הסטטוס מציג את הספק הפעיל ואת החשבון שמחויב. מסעדה שבחרה מפתח משלה משלמת על שיחות האורחים ועל התצוגה המקדימה, גם אם אושרה לה הדגמה. סירוב של הספק משאיר את החיוב באותו חשבון. המפתחות מוסתרים אחרי השמירה. שכפול מסעדה אינו מעביר את חשבונות ה־AI או את הרשאות ההדגמה."
+          }
         }
       ],
       "audience": "internal",
@@ -57670,11 +57796,15 @@
         "fr": "Backoffice → Platform → Operations, Servers ou Clone data. Consultez l’état des services avant toute intervention.",
         "he": "ב־Backoffice, פתחו Platform ואז Operations, Servers או Clone data. בדקו את מצב השירותים לפני פעולה."
       },
-      "procedureUpdatedAt": "2026-11-24",
+      "procedureUpdatedAt": "2026-12-09",
       "evidence": [
         {
           "service": "foodybackoffice",
           "file": "src/app/api/operations/status/route.ts"
+        },
+        {
+          "service": "foodybackoffice",
+          "file": "src/app/dashboard/ai-providers/page.tsx"
         },
         {
           "service": "foodybackoffice",
@@ -57694,11 +57824,27 @@
         },
         {
           "service": "foodybackoffice",
+          "file": "src/app/dashboard/restaurants/[id]/page.tsx"
+        },
+        {
+          "service": "foodybackoffice",
           "file": "src/app/dashboard/servers/page.tsx"
+        },
+        {
+          "service": "foodybackoffice",
+          "file": "src/components/AIProviderSettings.tsx"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/common/ai_provider_profile.go"
         },
         {
           "service": "foodyserver",
           "file": "internal/envclone/refresh.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/envclone/registry.go"
         },
         {
           "service": "foodyserver",
@@ -57707,6 +57853,14 @@
         {
           "service": "foodyserver",
           "file": "internal/infra/service.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/llmconfig/handler.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/llmconfig/store.go"
         }
       ]
     },
@@ -58778,6 +58932,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/aiorder/openai.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/aiorder/preview.go"
         },
         {
@@ -58959,6 +59117,10 @@
         {
           "service": "foodyserver",
           "file": "internal/combo/resolver.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/common/ai_provider_profile.go"
         },
         {
           "service": "foodyserver",
@@ -59887,6 +60049,14 @@
         {
           "service": "foodyserver",
           "file": "internal/lab/ws_events.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/llmconfig/handler.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/llmconfig/store.go"
         },
         {
           "service": "foodyserver",
@@ -74980,6 +75150,26 @@
       "line": 1
     },
     {
+      "id": "foodyadmin:src/app/[restaurantId]/settings/ai-assistant/ProviderAccount.tsx:ui-controls:1",
+      "service": "foodyadmin",
+      "source": "src/app/[restaurantId]/settings/ai-assistant/ProviderAccount.tsx",
+      "features": [
+        "guest-ai-settings"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "loadFailed",
+        "loading",
+        "retry",
+        "saving"
+      ],
+      "actions": [
+        "save",
+        "saved"
+      ],
+      "line": 1
+    },
+    {
       "id": "foodyadmin:src/app/[restaurantId]/settings/ai-assistant/page.tsx:next-page:1",
       "service": "foodyadmin",
       "source": "src/app/[restaurantId]/settings/ai-assistant/page.tsx",
@@ -89653,6 +89843,7 @@
         "removeOrderItem",
         "removeStaff",
         "removeTrustedCustomer",
+        "saveAIProvider",
         "saveCarteDraft",
         "saveCatalogSize",
         "saveFloorPlanLayout",
@@ -90740,6 +90931,17 @@
       "line": 1
     },
     {
+      "id": "foodybackoffice:src/app/dashboard/ai-providers/page.tsx:next-page:1",
+      "service": "foodybackoffice",
+      "source": "src/app/dashboard/ai-providers/page.tsx",
+      "features": [
+        "backoffice-operations"
+      ],
+      "kind": "next-page",
+      "route": "/dashboard/ai-providers",
+      "line": 1
+    },
+    {
       "id": "foodybackoffice:src/app/dashboard/clone/DevelopmentRefresh.tsx:ui-controls:1",
       "service": "foodybackoffice",
       "source": "src/app/dashboard/clone/DevelopmentRefresh.tsx",
@@ -91046,7 +91248,8 @@
       "source": "src/app/dashboard/restaurants/[id]/page.tsx",
       "features": [
         "backoffice-onboarding",
-        "backoffice-entitlements"
+        "backoffice-entitlements",
+        "backoffice-operations"
       ],
       "kind": "next-page",
       "route": "/dashboard/restaurants/[id]",
@@ -91058,7 +91261,8 @@
       "source": "src/app/dashboard/restaurants/[id]/page.tsx",
       "features": [
         "backoffice-onboarding",
-        "backoffice-entitlements"
+        "backoffice-entitlements",
+        "backoffice-operations"
       ],
       "kind": "ui-controls",
       "labels": [],
@@ -91184,6 +91388,7 @@
       "labels": [],
       "actions": [
         "closedChangeStates",
+        "remove",
         "save",
         "saved",
         "submit"
@@ -91256,6 +91461,22 @@
       "labels": [],
       "actions": [
         "handleSubmit"
+      ],
+      "line": 1
+    },
+    {
+      "id": "foodybackoffice:src/components/AIProviderSettings.tsx:ui-controls:1",
+      "service": "foodybackoffice",
+      "source": "src/components/AIProviderSettings.tsx",
+      "features": [
+        "backoffice-access",
+        "backoffice-operations"
+      ],
+      "kind": "ui-controls",
+      "labels": [],
+      "actions": [
+        "saved",
+        "submit"
       ],
       "line": 1
     },
@@ -91376,6 +91597,22 @@
       "line": 1
     },
     {
+      "id": "foodybackoffice:src/components/OwnerEmailActions.tsx:ui-controls:1",
+      "service": "foodybackoffice",
+      "source": "src/components/OwnerEmailActions.tsx",
+      "features": [
+        "backoffice-access",
+        "backoffice-onboarding"
+      ],
+      "kind": "ui-controls",
+      "labels": [],
+      "actions": [
+        "save",
+        "send"
+      ],
+      "line": 1
+    },
+    {
       "id": "foodybackoffice:src/components/VerifoneDiagnostics.tsx:ui-controls:1",
       "service": "foodybackoffice",
       "source": "src/components/VerifoneDiagnostics.tsx",
@@ -91438,6 +91675,8 @@
         "onboardRestaurant",
         "publishFoodyCatalog",
         "refreshPortalSession",
+        "removeForgottenHardware",
+        "saveAIProvider",
         "saveFoodyMerchant",
         "saveFoodyOffer",
         "sendInviteEmail",
@@ -91487,23 +91726,7 @@
       "line": 1
     },
     {
-      "id": "foodybackoffice:src/components/OwnerEmailActions.tsx:ui-controls:1",
-      "service": "foodybackoffice",
-      "source": "src/components/OwnerEmailActions.tsx",
-      "features": [
-        "backoffice-access",
-        "backoffice-onboarding"
-      ],
-      "kind": "ui-controls",
-      "labels": [],
-      "actions": [
-        "save",
-        "send"
-      ],
-      "line": 1
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1238",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1237",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -91526,11 +91749,11 @@
       "receiver": "router",
       "routeFragment": "/health",
       "handler": "",
-      "line": 1238,
+      "line": 1237,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1241",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1240",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -91553,11 +91776,11 @@
       "receiver": "api",
       "routeFragment": "/webhooks/meta/whatsapp",
       "handler": "metaWhatsAppHandler.VerifyWebhook",
-      "line": 1241,
+      "line": 1240,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1242",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1241",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -91580,7 +91803,34 @@
       "receiver": "api",
       "routeFragment": "/webhooks/meta/whatsapp",
       "handler": "metaWhatsAppHandler.Webhook",
-      "line": 1242,
+      "line": 1241,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:1243",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "api",
+      "routeFragment": "/auth/register",
+      "handler": "authHandler.Register",
+      "line": 1243,
       "resolution": "router-group-relative"
     },
     {
@@ -91605,8 +91855,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "api",
-      "routeFragment": "/auth/register",
-      "handler": "authHandler.Register",
+      "routeFragment": "/auth/login",
+      "handler": "authHandler.Login",
       "line": 1244,
       "resolution": "router-group-relative"
     },
@@ -91630,10 +91880,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "GET",
       "receiver": "api",
-      "routeFragment": "/auth/login",
-      "handler": "authHandler.Login",
+      "routeFragment": "/auth/policy",
+      "handler": "authHandler.StaffAuthPolicy",
       "line": 1245,
       "resolution": "router-group-relative"
     },
@@ -91657,42 +91907,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "api",
-      "routeFragment": "/auth/policy",
-      "handler": "authHandler.StaffAuthPolicy",
+      "routeFragment": "/auth/mfa/verify",
+      "handler": "authHandler.CompleteMFA",
       "line": 1246,
       "resolution": "router-group-relative"
     },
     {
       "id": "foodyserver:cmd/server/main.go:api-registration:1247",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
-      "method": "POST",
-      "receiver": "api",
-      "routeFragment": "/auth/mfa/verify",
-      "handler": "authHandler.CompleteMFA",
-      "line": 1247,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1248",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -91704,11 +91927,11 @@
       "receiver": "api",
       "routeFragment": "/auth/mfa/email/resend",
       "handler": "authHandler.ResendEmailMFA",
-      "line": 1248,
+      "line": 1247,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1253",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1252",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -91731,11 +91954,11 @@
       "receiver": "posAuth",
       "routeFragment": "/pin-login",
       "handler": "shiftHandler.PINLogin",
-      "line": 1253,
+      "line": 1252,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1254",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1253",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -91747,6 +91970,33 @@
       "receiver": "posAuth",
       "routeFragment": "/pin-login/four-digit",
       "handler": "shiftHandler.FourDigitPINLogin",
+      "line": 1253,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:1254",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "posAuth",
+      "routeFragment": "/timeclock",
+      "handler": "shiftHandler.Timeclock",
       "line": 1254,
       "resolution": "router-group-relative"
     },
@@ -91770,10 +92020,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
-      "receiver": "posAuth",
-      "routeFragment": "/timeclock",
-      "handler": "shiftHandler.Timeclock",
+      "method": "DELETE",
+      "receiver": "api",
+      "routeFragment": "/auth/portal-session",
+      "handler": "authHandler.EndPortalSession",
       "line": 1255,
       "resolution": "router-group-relative"
     },
@@ -91797,10 +92047,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
+      "method": "POST",
       "receiver": "api",
-      "routeFragment": "/auth/portal-session",
-      "handler": "authHandler.EndPortalSession",
+      "routeFragment": "/auth/refresh",
+      "handler": "authHandler.RefreshToken",
       "line": 1256,
       "resolution": "router-group-relative"
     },
@@ -91826,8 +92076,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "api",
-      "routeFragment": "/auth/refresh",
-      "handler": "authHandler.RefreshToken",
+      "routeFragment": "/auth/setup-account",
+      "handler": "authHandler.SetupAccount",
       "line": 1257,
       "resolution": "router-group-relative"
     },
@@ -91851,10 +92101,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "GET",
       "receiver": "api",
-      "routeFragment": "/auth/setup-account",
-      "handler": "authHandler.SetupAccount",
+      "routeFragment": "/auth/validate-invite",
+      "handler": "authHandler.ValidateInviteToken",
       "line": 1258,
       "resolution": "router-group-relative"
     },
@@ -91878,10 +92128,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "api",
-      "routeFragment": "/auth/validate-invite",
-      "handler": "authHandler.ValidateInviteToken",
+      "routeFragment": "/auth/forgot-password",
+      "handler": "authHandler.RequestStaffPasswordReset",
       "line": 1259,
       "resolution": "router-group-relative"
     },
@@ -91907,8 +92157,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "api",
-      "routeFragment": "/auth/forgot-password",
-      "handler": "authHandler.RequestStaffPasswordReset",
+      "routeFragment": "/auth/reset-password",
+      "handler": "authHandler.ResetPassword",
       "line": 1260,
       "resolution": "router-group-relative"
     },
@@ -91932,15 +92182,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "GET",
       "receiver": "api",
-      "routeFragment": "/auth/reset-password",
-      "handler": "authHandler.ResetPassword",
+      "routeFragment": "/auth/validate-reset-token",
+      "handler": "authHandler.ValidateResetToken",
       "line": 1261,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1262",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1263",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -91959,11 +92209,11 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "api",
-      "routeFragment": "/auth/validate-reset-token",
-      "handler": "authHandler.ValidateResetToken",
-      "line": 1262,
+      "routeFragment": "/auth/webauthn/login/begin",
+      "handler": "authHandler.BeginPasskeyLogin",
+      "line": 1263,
       "resolution": "router-group-relative"
     },
     {
@@ -91988,40 +92238,13 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "api",
-      "routeFragment": "/auth/webauthn/login/begin",
-      "handler": "authHandler.BeginPasskeyLogin",
+      "routeFragment": "/auth/webauthn/login/finish",
+      "handler": "authHandler.FinishPasskeyLogin",
       "line": 1264,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1265",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
-      "method": "POST",
-      "receiver": "api",
-      "routeFragment": "/auth/webauthn/login/finish",
-      "handler": "authHandler.FinishPasskeyLogin",
-      "line": 1265,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1320",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1319",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -92044,11 +92267,11 @@
       "receiver": "api",
       "routeFragment": "/public/foody-catalog",
       "handler": "",
-      "line": 1320,
+      "line": 1319,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1329",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1328",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -92071,11 +92294,11 @@
       "receiver": "api",
       "routeFragment": "/public/support/status",
       "handler": "supportHandler.Status",
-      "line": 1329,
+      "line": 1328,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1330",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1329",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -92098,11 +92321,11 @@
       "receiver": "api",
       "routeFragment": "/public/support/chat",
       "handler": "supportHandler.Chat",
-      "line": 1330,
+      "line": 1329,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1340",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1339",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -92125,6 +92348,33 @@
       "receiver": "public",
       "routeFragment": "/auth/google",
       "handler": "guestAuthHandler.GoogleLogin",
+      "line": 1339,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:1340",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "public",
+      "routeFragment": "/auth/providers",
+      "handler": "guestAuthHandler.SocialProviders",
       "line": 1340,
       "resolution": "router-group-relative"
     },
@@ -92148,10 +92398,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/providers",
-      "handler": "guestAuthHandler.SocialProviders",
+      "routeFragment": "/auth/facebook",
+      "handler": "guestAuthHandler.FacebookLogin",
       "line": 1341,
       "resolution": "router-group-relative"
     },
@@ -92177,8 +92427,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/facebook",
-      "handler": "guestAuthHandler.FacebookLogin",
+      "routeFragment": "/auth/apple",
+      "handler": "guestAuthHandler.AppleLogin",
       "line": 1342,
       "resolution": "router-group-relative"
     },
@@ -92204,8 +92454,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/apple",
-      "handler": "guestAuthHandler.AppleLogin",
+      "routeFragment": "/auth/email/register",
+      "handler": "guestAuthHandler.RegisterEmail",
       "line": 1343,
       "resolution": "router-group-relative"
     },
@@ -92231,8 +92481,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/email/register",
-      "handler": "guestAuthHandler.RegisterEmail",
+      "routeFragment": "/auth/checkout",
+      "handler": "guestAuthHandler.RegisterCheckout",
       "line": 1344,
       "resolution": "router-group-relative"
     },
@@ -92258,8 +92508,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/checkout",
-      "handler": "guestAuthHandler.RegisterCheckout",
+      "routeFragment": "/auth/email/resend",
+      "handler": "guestAuthHandler.ResendRegistrationCode",
       "line": 1345,
       "resolution": "router-group-relative"
     },
@@ -92285,8 +92535,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/email/resend",
-      "handler": "guestAuthHandler.ResendRegistrationCode",
+      "routeFragment": "/auth/email/verify",
+      "handler": "guestAuthHandler.VerifyEmail",
       "line": 1346,
       "resolution": "router-group-relative"
     },
@@ -92312,8 +92562,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/email/verify",
-      "handler": "guestAuthHandler.VerifyEmail",
+      "routeFragment": "/auth/email/login",
+      "handler": "guestAuthHandler.EmailLogin",
       "line": 1347,
       "resolution": "router-group-relative"
     },
@@ -92339,8 +92589,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/email/login",
-      "handler": "guestAuthHandler.EmailLogin",
+      "routeFragment": "/auth/email/code",
+      "handler": "guestAuthHandler.RequestEmailCode",
       "line": 1348,
       "resolution": "router-group-relative"
     },
@@ -92366,8 +92616,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/email/code",
-      "handler": "guestAuthHandler.RequestEmailCode",
+      "routeFragment": "/auth/email/code/verify",
+      "handler": "guestAuthHandler.VerifyEmailCode",
       "line": 1349,
       "resolution": "router-group-relative"
     },
@@ -92393,8 +92643,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/email/code/verify",
-      "handler": "guestAuthHandler.VerifyEmailCode",
+      "routeFragment": "/auth/email/password/forgot",
+      "handler": "guestAuthHandler.ForgotPassword",
       "line": 1350,
       "resolution": "router-group-relative"
     },
@@ -92420,8 +92670,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/email/password/forgot",
-      "handler": "guestAuthHandler.ForgotPassword",
+      "routeFragment": "/auth/email/password/reset",
+      "handler": "guestAuthHandler.ResetPassword",
       "line": 1351,
       "resolution": "router-group-relative"
     },
@@ -92447,8 +92697,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/auth/email/password/reset",
-      "handler": "guestAuthHandler.ResetPassword",
+      "routeFragment": "/auth/logout",
+      "handler": "guestAuthHandler.Logout",
       "line": 1352,
       "resolution": "router-group-relative"
     },
@@ -92472,10 +92722,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "GET",
       "receiver": "public",
-      "routeFragment": "/auth/logout",
-      "handler": "guestAuthHandler.Logout",
+      "routeFragment": "/me",
+      "handler": "guestAuthHandler.Me",
       "line": 1353,
       "resolution": "router-group-relative"
     },
@@ -92501,8 +92751,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/me",
-      "handler": "guestAuthHandler.Me",
+      "routeFragment": "/me/orders",
+      "handler": "guestAuthHandler.MyOrders",
       "line": 1354,
       "resolution": "router-group-relative"
     },
@@ -92528,40 +92778,13 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/me/orders",
-      "handler": "guestAuthHandler.MyOrders",
+      "routeFragment": "/menu",
+      "handler": "menuHandler.GetMenuPublic",
       "line": 1355,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1356",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
-      "method": "GET",
-      "receiver": "public",
-      "routeFragment": "/menu",
-      "handler": "menuHandler.GetMenuPublic",
-      "line": 1356,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1359",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1358",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -92584,11 +92807,11 @@
       "receiver": "public",
       "routeFragment": "/orders",
       "handler": "orderHandler.CreateGuestOrder",
-      "line": 1359,
+      "line": 1358,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1360",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1359",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -92611,7 +92834,34 @@
       "receiver": "public",
       "routeFragment": "/orders/:id",
       "handler": "orderHandler.GetGuestOrder",
-      "line": 1360,
+      "line": 1359,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:1367",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "public",
+      "routeFragment": "/restaurants",
+      "handler": "restaurantHandler.ListPublic",
+      "line": 1367,
       "resolution": "router-group-relative"
     },
     {
@@ -92636,8 +92886,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants",
-      "handler": "restaurantHandler.ListPublic",
+      "routeFragment": "/restaurants/by-domain/:domain",
+      "handler": "restaurantHandler.GetByDomain",
       "line": 1368,
       "resolution": "router-group-relative"
     },
@@ -92663,8 +92913,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants/by-domain/:domain",
-      "handler": "restaurantHandler.GetByDomain",
+      "routeFragment": "/restaurants/:idOrSlug",
+      "handler": "restaurantHandler.GetPublic",
       "line": 1369,
       "resolution": "router-group-relative"
     },
@@ -92690,8 +92940,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants/:idOrSlug",
-      "handler": "restaurantHandler.GetPublic",
+      "routeFragment": "/restaurants/:idOrSlug/scheduling-config",
+      "handler": "restaurantHandler.GetSchedulingConfig",
       "line": 1370,
       "resolution": "router-group-relative"
     },
@@ -92717,8 +92967,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants/:idOrSlug/scheduling-config",
-      "handler": "restaurantHandler.GetSchedulingConfig",
+      "routeFragment": "/restaurants/:idOrSlug/batch-fulfillment-config",
+      "handler": "restaurantHandler.GetBatchFulfillmentConfig",
       "line": 1371,
       "resolution": "router-group-relative"
     },
@@ -92744,8 +92994,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants/:idOrSlug/batch-fulfillment-config",
-      "handler": "restaurantHandler.GetBatchFulfillmentConfig",
+      "routeFragment": "/restaurants/:idOrSlug/website-config",
+      "handler": "restaurantHandler.GetWebsiteConfigPublic",
       "line": 1372,
       "resolution": "router-group-relative"
     },
@@ -92771,8 +93021,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants/:idOrSlug/website-config",
-      "handler": "restaurantHandler.GetWebsiteConfigPublic",
+      "routeFragment": "/restaurants/:idOrSlug/website-sections",
+      "handler": "restaurantHandler.ListWebsiteSectionsPublic",
       "line": 1373,
       "resolution": "router-group-relative"
     },
@@ -92796,10 +93046,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "public",
-      "routeFragment": "/restaurants/:idOrSlug/website-sections",
-      "handler": "restaurantHandler.ListWebsiteSectionsPublic",
+      "routeFragment": "/restaurants/:idOrSlug/website-forms/:sectionId/submissions",
+      "handler": "restaurantHandler.SubmitWebsiteForm",
       "line": 1374,
       "resolution": "router-group-relative"
     },
@@ -92823,10 +93073,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants/:idOrSlug/website-forms/:sectionId/submissions",
-      "handler": "restaurantHandler.SubmitWebsiteForm",
+      "routeFragment": "/restaurants/:idOrSlug/website-pages",
+      "handler": "restaurantHandler.ListWebsitePagesPublic",
       "line": 1375,
       "resolution": "router-group-relative"
     },
@@ -92852,8 +93102,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants/:idOrSlug/website-pages",
-      "handler": "restaurantHandler.ListWebsitePagesPublic",
+      "routeFragment": "/restaurants/:idOrSlug/website-pages/default/:type",
+      "handler": "restaurantHandler.GetDefaultWebsitePagePublic",
       "line": 1376,
       "resolution": "router-group-relative"
     },
@@ -92879,8 +93129,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants/:idOrSlug/website-pages/default/:type",
-      "handler": "restaurantHandler.GetDefaultWebsitePagePublic",
+      "routeFragment": "/restaurants/:idOrSlug/website-pages/:slug",
+      "handler": "restaurantHandler.GetWebsitePagePublic",
       "line": 1377,
       "resolution": "router-group-relative"
     },
@@ -92906,8 +93156,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants/:idOrSlug/website-pages/:slug",
-      "handler": "restaurantHandler.GetWebsitePagePublic",
+      "routeFragment": "/restaurants/:idOrSlug/reels",
+      "handler": "socialHandler.PublicListReels",
       "line": 1378,
       "resolution": "router-group-relative"
     },
@@ -92933,8 +93183,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants/:idOrSlug/reels",
-      "handler": "socialHandler.PublicListReels",
+      "routeFragment": "/restaurants/:idOrSlug/reels/:reelId/stream",
+      "handler": "socialHandler.StreamReel",
       "line": 1379,
       "resolution": "router-group-relative"
     },
@@ -92960,8 +93210,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/restaurants/:idOrSlug/reels/:reelId/stream",
-      "handler": "socialHandler.StreamReel",
+      "routeFragment": "/site-styles",
+      "handler": "restaurantHandler.ListSiteStyles",
       "line": 1380,
       "resolution": "router-group-relative"
     },
@@ -92987,8 +93237,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/site-styles",
-      "handler": "restaurantHandler.ListSiteStyles",
+      "routeFragment": "/themes/catalog",
+      "handler": "themesHandler.GetCatalog",
       "line": 1381,
       "resolution": "router-group-relative"
     },
@@ -93014,8 +93264,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/themes/catalog",
-      "handler": "themesHandler.GetCatalog",
+      "routeFragment": "/sessions/:id",
+      "handler": "qrHandler.GetSessionPublic",
       "line": 1382,
       "resolution": "router-group-relative"
     },
@@ -93039,10 +93289,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "public",
-      "routeFragment": "/sessions/:id",
-      "handler": "qrHandler.GetSessionPublic",
+      "routeFragment": "/sessions/:id/join",
+      "handler": "qrHandler.JoinSession",
       "line": 1383,
       "resolution": "router-group-relative"
     },
@@ -93066,10 +93316,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "DELETE",
       "receiver": "public",
-      "routeFragment": "/sessions/:id/join",
-      "handler": "qrHandler.JoinSession",
+      "routeFragment": "/sessions/:id/guests/:guestId",
+      "handler": "qrHandler.LeaveSession",
       "line": 1384,
       "resolution": "router-group-relative"
     },
@@ -93093,10 +93343,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
+      "method": "GET",
       "receiver": "public",
-      "routeFragment": "/sessions/:id/guests/:guestId",
-      "handler": "qrHandler.LeaveSession",
+      "routeFragment": "/sessions/:id/orders",
+      "handler": "qrHandler.GetSessionOrders",
       "line": 1385,
       "resolution": "router-group-relative"
     },
@@ -93122,40 +93372,13 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "public",
-      "routeFragment": "/sessions/:id/orders",
-      "handler": "qrHandler.GetSessionOrders",
+      "routeFragment": "/sessions/:id/service-requests",
+      "handler": "tableAssistanceHandler.ListPublic",
       "line": 1386,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1387",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
-      "method": "GET",
-      "receiver": "public",
-      "routeFragment": "/sessions/:id/service-requests",
-      "handler": "tableAssistanceHandler.ListPublic",
-      "line": 1387,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1391",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1390",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93178,7 +93401,34 @@
       "receiver": "public",
       "routeFragment": "/customers/check-trusted",
       "handler": "customerHandler.CheckTrusted",
-      "line": 1391,
+      "line": 1390,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:1394",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "public",
+      "routeFragment": "/ai/order-chat",
+      "handler": "aiOrderHandler.OrderChat",
+      "line": 1394,
       "resolution": "router-group-relative"
     },
     {
@@ -93203,8 +93453,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/ai/order-chat",
-      "handler": "aiOrderHandler.OrderChat",
+      "routeFragment": "/ai/order-advice",
+      "handler": "aiOrderHandler.Advice",
       "line": 1395,
       "resolution": "router-group-relative"
     },
@@ -93228,10 +93478,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "GET",
       "receiver": "public",
-      "routeFragment": "/ai/order-advice",
-      "handler": "aiOrderHandler.Advice",
+      "routeFragment": "/sessions/:id/assistant-ideas",
+      "handler": "aiOrderHandler.TableIdeas",
       "line": 1396,
       "resolution": "router-group-relative"
     },
@@ -93255,42 +93505,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
-      "receiver": "public",
-      "routeFragment": "/sessions/:id/assistant-ideas",
-      "handler": "aiOrderHandler.TableIdeas",
-      "line": 1397,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1398",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
       "routeFragment": "/sessions/:id/assistant-ideas",
       "handler": "aiOrderHandler.ShareTableIdea",
-      "line": 1398,
+      "line": 1397,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1401",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1400",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93313,11 +93536,11 @@
       "receiver": "public",
       "routeFragment": "/pos-login-slides",
       "handler": "posLoginHandler.Public",
-      "line": 1401,
+      "line": 1400,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1405",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1404",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93340,6 +93563,33 @@
       "receiver": "public",
       "routeFragment": "/printing/star/cloudprnt-setting.json",
       "handler": "printingDeviceHandler.StarSettings",
+      "line": 1404,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:1405",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "public",
+      "routeFragment": "/printing/epson/server-direct-print",
+      "handler": "printingDeviceHandler.EpsonSDP",
       "line": 1405,
       "resolution": "router-group-relative"
     },
@@ -93365,40 +93615,13 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "public",
-      "routeFragment": "/printing/epson/server-direct-print",
-      "handler": "printingDeviceHandler.EpsonSDP",
+      "routeFragment": "/printing/epson/status",
+      "handler": "printingDeviceHandler.EpsonStatus",
       "line": 1406,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1407",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
-      "method": "POST",
-      "receiver": "public",
-      "routeFragment": "/printing/epson/status",
-      "handler": "printingDeviceHandler.EpsonStatus",
-      "line": 1407,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1410",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1409",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93421,11 +93644,11 @@
       "receiver": "public",
       "routeFragment": "/pos-downloads",
       "handler": "",
-      "line": 1410,
+      "line": 1409,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1429",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1428",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93448,11 +93671,11 @@
       "receiver": "public",
       "routeFragment": "/contact",
       "handler": "contactHandler.Submit",
-      "line": 1429,
+      "line": 1428,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1446",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1445",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93475,11 +93698,11 @@
       "receiver": "public",
       "routeFragment": "/discounts/validate",
       "handler": "discountHandler.PublicValidate",
-      "line": 1446,
+      "line": 1445,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1464",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1463",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93502,6 +93725,22 @@
       "receiver": "protected",
       "routeFragment": "/auth/portal-session",
       "handler": "authHandler.BeginPortalSession",
+      "line": 1463,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:1464",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "account-access",
+        "account-security"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "protected",
+      "routeFragment": "/auth/portal-session/activity",
+      "handler": "authHandler.AdminSessionActivity",
       "line": 1464,
       "resolution": "router-group-relative"
     },
@@ -93514,7 +93753,7 @@
         "account-security"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "protected",
       "routeFragment": "/auth/portal-session/activity",
       "handler": "authHandler.AdminSessionActivity",
@@ -93522,23 +93761,7 @@
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1466",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "account-access",
-        "account-security"
-      ],
-      "kind": "api-registration",
-      "method": "POST",
-      "receiver": "protected",
-      "routeFragment": "/auth/portal-session/activity",
-      "handler": "authHandler.AdminSessionActivity",
-      "line": 1466,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1572",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1571",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93561,11 +93784,11 @@
       "receiver": "protected",
       "routeFragment": "/auth/mfa/replace",
       "handler": "authHandler.ReplaceAuthenticator",
-      "line": 1572,
+      "line": 1571,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1573",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1572",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93577,6 +93800,33 @@
       "receiver": "protected",
       "routeFragment": "/auth/mfa/email/enroll",
       "handler": "authHandler.EnrollEmailMFA",
+      "line": 1572,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:1573",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "protected",
+      "routeFragment": "/auth/logout",
+      "handler": "authHandler.Logout",
       "line": 1573,
       "resolution": "router-group-relative"
     },
@@ -93602,13 +93852,13 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "protected",
-      "routeFragment": "/auth/logout",
-      "handler": "authHandler.Logout",
+      "routeFragment": "/auth/revoke-sessions",
+      "handler": "authHandler.RevokeSessions",
       "line": 1574,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1575",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1577",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93629,9 +93879,9 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "protected",
-      "routeFragment": "/auth/revoke-sessions",
-      "handler": "authHandler.RevokeSessions",
-      "line": 1575,
+      "routeFragment": "/auth/webauthn/register/begin",
+      "handler": "authHandler.BeginPasskeyRegistration",
+      "line": 1577,
       "resolution": "router-group-relative"
     },
     {
@@ -93656,8 +93906,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "protected",
-      "routeFragment": "/auth/webauthn/register/begin",
-      "handler": "authHandler.BeginPasskeyRegistration",
+      "routeFragment": "/auth/webauthn/register/finish",
+      "handler": "authHandler.FinishPasskeyRegistration",
       "line": 1578,
       "resolution": "router-group-relative"
     },
@@ -93681,10 +93931,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "GET",
       "receiver": "protected",
-      "routeFragment": "/auth/webauthn/register/finish",
-      "handler": "authHandler.FinishPasskeyRegistration",
+      "routeFragment": "/auth/webauthn/credentials",
+      "handler": "authHandler.ListPasskeys",
       "line": 1579,
       "resolution": "router-group-relative"
     },
@@ -93708,10 +93958,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "DELETE",
       "receiver": "protected",
-      "routeFragment": "/auth/webauthn/credentials",
-      "handler": "authHandler.ListPasskeys",
+      "routeFragment": "/auth/webauthn/credentials/:id",
+      "handler": "authHandler.DeletePasskey",
       "line": 1580,
       "resolution": "router-group-relative"
     },
@@ -93735,10 +93985,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
+      "method": "GET",
       "receiver": "protected",
-      "routeFragment": "/auth/webauthn/credentials/:id",
-      "handler": "authHandler.DeletePasskey",
+      "routeFragment": "/auth/security",
+      "handler": "authHandler.SecurityStatus",
       "line": 1581,
       "resolution": "router-group-relative"
     },
@@ -93764,13 +94014,13 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "protected",
-      "routeFragment": "/auth/security",
-      "handler": "authHandler.SecurityStatus",
+      "routeFragment": "/users/me",
+      "handler": "userHandler.Me",
       "line": 1582,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1583",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1584",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93791,9 +94041,9 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "protected",
-      "routeFragment": "/users/me",
-      "handler": "userHandler.Me",
-      "line": 1583,
+      "routeFragment": "/restaurants",
+      "handler": "restaurantHandler.List",
+      "line": 1584,
       "resolution": "router-group-relative"
     },
     {
@@ -93818,8 +94068,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "protected",
-      "routeFragment": "/restaurants",
-      "handler": "restaurantHandler.List",
+      "routeFragment": "/restaurants/:id",
+      "handler": "restaurantHandler.Get",
       "line": 1585,
       "resolution": "router-group-relative"
     },
@@ -93845,40 +94095,13 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "protected",
-      "routeFragment": "/restaurants/:id",
-      "handler": "restaurantHandler.Get",
+      "routeFragment": "/restaurants/:id/licences",
+      "handler": "",
       "line": 1586,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1587",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
-      "method": "GET",
-      "receiver": "protected",
-      "routeFragment": "/restaurants/:id/licences",
-      "handler": "",
-      "line": 1587,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1611",
+      "id": "foodyserver:cmd/server/main.go:api-registration:1610",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -93901,6 +94124,33 @@
       "receiver": "protected",
       "routeFragment": "/restaurants",
       "handler": "restaurantHandler.Create",
+      "line": 1610,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:1611",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "PUT",
+      "receiver": "protected",
+      "routeFragment": "/restaurants/:id",
+      "handler": "restaurantHandler.Update",
       "line": 1611,
       "resolution": "router-group-relative"
     },
@@ -93924,38 +94174,11 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
-      "receiver": "protected",
-      "routeFragment": "/restaurants/:id",
-      "handler": "restaurantHandler.Update",
-      "line": 1612,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:1613",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
       "method": "DELETE",
       "receiver": "protected",
       "routeFragment": "/restaurants/:id",
       "handler": "restaurantHandler.Delete",
-      "line": 1613,
+      "line": 1612,
       "resolution": "router-group-relative"
     },
     {
@@ -109862,7 +110085,7 @@
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2490",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2489",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -109885,6 +110108,33 @@
       "receiver": "suppliersGroup",
       "routeFragment": "",
       "handler": "suppliersHandler.ListSuppliers",
+      "line": 2489,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:2490",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "suppliersGroup",
+      "routeFragment": "/:id",
+      "handler": "suppliersHandler.GetSupplier",
       "line": 2490,
       "resolution": "router-group-relative"
     },
@@ -109908,10 +110158,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "suppliersGroup",
-      "routeFragment": "/:id",
-      "handler": "suppliersHandler.GetSupplier",
+      "routeFragment": "",
+      "handler": "suppliersHandler.CreateSupplier",
       "line": 2491,
       "resolution": "router-group-relative"
     },
@@ -109935,10 +110185,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "PUT",
       "receiver": "suppliersGroup",
-      "routeFragment": "",
-      "handler": "suppliersHandler.CreateSupplier",
+      "routeFragment": "/:id",
+      "handler": "suppliersHandler.UpdateSupplier",
       "line": 2492,
       "resolution": "router-group-relative"
     },
@@ -109962,15 +110212,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "DELETE",
       "receiver": "suppliersGroup",
       "routeFragment": "/:id",
-      "handler": "suppliersHandler.UpdateSupplier",
+      "handler": "suppliersHandler.DeleteSupplier",
       "line": 2493,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2494",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2496",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -109989,11 +110239,11 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
+      "method": "GET",
       "receiver": "suppliersGroup",
-      "routeFragment": "/:id",
-      "handler": "suppliersHandler.DeleteSupplier",
-      "line": 2494,
+      "routeFragment": "/:id/products",
+      "handler": "suppliersHandler.ListProducts",
+      "line": 2496,
       "resolution": "router-group-relative"
     },
     {
@@ -110018,8 +110268,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "suppliersGroup",
-      "routeFragment": "/:id/products",
-      "handler": "suppliersHandler.ListProducts",
+      "routeFragment": "/:id/order-unit-preferences",
+      "handler": "suppliersHandler.ListOrderUnitPreferences",
       "line": 2497,
       "resolution": "router-group-relative"
     },
@@ -110043,10 +110293,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "suppliersGroup",
-      "routeFragment": "/:id/order-unit-preferences",
-      "handler": "suppliersHandler.ListOrderUnitPreferences",
+      "routeFragment": "/:id/products",
+      "handler": "suppliersHandler.CreateProduct",
       "line": 2498,
       "resolution": "router-group-relative"
     },
@@ -110070,10 +110320,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "PUT",
       "receiver": "suppliersGroup",
-      "routeFragment": "/:id/products",
-      "handler": "suppliersHandler.CreateProduct",
+      "routeFragment": "/:id/products/:pid",
+      "handler": "suppliersHandler.UpdateProduct",
       "line": 2499,
       "resolution": "router-group-relative"
     },
@@ -110097,15 +110347,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "DELETE",
       "receiver": "suppliersGroup",
       "routeFragment": "/:id/products/:pid",
-      "handler": "suppliersHandler.UpdateProduct",
+      "handler": "suppliersHandler.DeleteProduct",
       "line": 2500,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2501",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2507",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -110124,11 +110374,11 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
-      "receiver": "suppliersGroup",
-      "routeFragment": "/:id/products/:pid",
-      "handler": "suppliersHandler.DeleteProduct",
-      "line": 2501,
+      "method": "GET",
+      "receiver": "purchaseOrderGroup",
+      "routeFragment": "",
+      "handler": "suppliersHandler.ListPurchaseOrders",
+      "line": 2507,
       "resolution": "router-group-relative"
     },
     {
@@ -110153,8 +110403,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "purchaseOrderGroup",
-      "routeFragment": "",
-      "handler": "suppliersHandler.ListPurchaseOrders",
+      "routeFragment": "/:id",
+      "handler": "suppliersHandler.GetPurchaseOrder",
       "line": 2508,
       "resolution": "router-group-relative"
     },
@@ -110178,10 +110428,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "purchaseOrderGroup",
-      "routeFragment": "/:id",
-      "handler": "suppliersHandler.GetPurchaseOrder",
+      "routeFragment": "",
+      "handler": "suppliersHandler.CreatePurchaseOrder",
       "line": 2509,
       "resolution": "router-group-relative"
     },
@@ -110205,10 +110455,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "PUT",
       "receiver": "purchaseOrderGroup",
-      "routeFragment": "",
-      "handler": "suppliersHandler.CreatePurchaseOrder",
+      "routeFragment": "/:id",
+      "handler": "suppliersHandler.UpdatePurchaseOrder",
       "line": 2510,
       "resolution": "router-group-relative"
     },
@@ -110232,10 +110482,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "POST",
       "receiver": "purchaseOrderGroup",
-      "routeFragment": "/:id",
-      "handler": "suppliersHandler.UpdatePurchaseOrder",
+      "routeFragment": "/:id/refresh-translations",
+      "handler": "suppliersHandler.RefreshPurchaseOrderTranslations",
       "line": 2511,
       "resolution": "router-group-relative"
     },
@@ -110259,10 +110509,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "DELETE",
       "receiver": "purchaseOrderGroup",
-      "routeFragment": "/:id/refresh-translations",
-      "handler": "suppliersHandler.RefreshPurchaseOrderTranslations",
+      "routeFragment": "/:id",
+      "handler": "suppliersHandler.DeletePurchaseOrder",
       "line": 2512,
       "resolution": "router-group-relative"
     },
@@ -110286,10 +110536,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
+      "method": "PUT",
       "receiver": "purchaseOrderGroup",
-      "routeFragment": "/:id",
-      "handler": "suppliersHandler.DeletePurchaseOrder",
+      "routeFragment": "/:id/status",
+      "handler": "suppliersHandler.UpdatePurchaseOrderStatus",
       "line": 2513,
       "resolution": "router-group-relative"
     },
@@ -110313,10 +110563,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "POST",
       "receiver": "purchaseOrderGroup",
-      "routeFragment": "/:id/status",
-      "handler": "suppliersHandler.UpdatePurchaseOrderStatus",
+      "routeFragment": "/:id/receive",
+      "handler": "suppliersHandler.ReceivePurchaseOrder",
       "line": 2514,
       "resolution": "router-group-relative"
     },
@@ -110342,13 +110592,13 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "purchaseOrderGroup",
-      "routeFragment": "/:id/receive",
-      "handler": "suppliersHandler.ReceivePurchaseOrder",
+      "routeFragment": "/:id/send-email",
+      "handler": "suppliersHandler.SendOrderEmail",
       "line": 2515,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2516",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2523",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -110368,10 +110618,10 @@
       ],
       "kind": "api-registration",
       "method": "POST",
-      "receiver": "purchaseOrderGroup",
-      "routeFragment": "/:id/send-email",
-      "handler": "suppliersHandler.SendOrderEmail",
-      "line": 2516,
+      "receiver": "labGroup",
+      "routeFragment": "/drafts/generate",
+      "handler": "labHandler.Generate",
+      "line": 2523,
       "resolution": "router-group-relative"
     },
     {
@@ -110396,8 +110646,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "labGroup",
-      "routeFragment": "/drafts/generate",
-      "handler": "labHandler.Generate",
+      "routeFragment": "/drafts/manual",
+      "handler": "labHandler.CreateManual",
       "line": 2524,
       "resolution": "router-group-relative"
     },
@@ -110423,8 +110673,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "labGroup",
-      "routeFragment": "/drafts/manual",
-      "handler": "labHandler.CreateManual",
+      "routeFragment": "/drafts/:id/import-text",
+      "handler": "labHandler.ImportManualText",
       "line": 2525,
       "resolution": "router-group-relative"
     },
@@ -110448,10 +110698,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "GET",
       "receiver": "labGroup",
-      "routeFragment": "/drafts/:id/import-text",
-      "handler": "labHandler.ImportManualText",
+      "routeFragment": "/drafts",
+      "handler": "labHandler.List",
       "line": 2526,
       "resolution": "router-group-relative"
     },
@@ -110477,8 +110727,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "labGroup",
-      "routeFragment": "/drafts",
-      "handler": "labHandler.List",
+      "routeFragment": "/drafts/:id",
+      "handler": "labHandler.Get",
       "line": 2527,
       "resolution": "router-group-relative"
     },
@@ -110502,10 +110752,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "PATCH",
       "receiver": "labGroup",
       "routeFragment": "/drafts/:id",
-      "handler": "labHandler.Get",
+      "handler": "labHandler.Patch",
       "line": 2528,
       "resolution": "router-group-relative"
     },
@@ -110529,10 +110779,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PATCH",
+      "method": "POST",
       "receiver": "labGroup",
-      "routeFragment": "/drafts/:id",
-      "handler": "labHandler.Patch",
+      "routeFragment": "/drafts/:id/simulate",
+      "handler": "labHandler.Simulate",
       "line": 2529,
       "resolution": "router-group-relative"
     },
@@ -110558,8 +110808,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "labGroup",
-      "routeFragment": "/drafts/:id/simulate",
-      "handler": "labHandler.Simulate",
+      "routeFragment": "/drafts/:id/refine",
+      "handler": "labHandler.Refine",
       "line": 2530,
       "resolution": "router-group-relative"
     },
@@ -110585,8 +110835,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "labGroup",
-      "routeFragment": "/drafts/:id/refine",
-      "handler": "labHandler.Refine",
+      "routeFragment": "/drafts/:id/images/generate",
+      "handler": "labHandler.GenerateImage",
       "line": 2531,
       "resolution": "router-group-relative"
     },
@@ -110612,8 +110862,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "labGroup",
-      "routeFragment": "/drafts/:id/images/generate",
-      "handler": "labHandler.GenerateImage",
+      "routeFragment": "/drafts/:id/images/confirm",
+      "handler": "labHandler.ConfirmImage",
       "line": 2532,
       "resolution": "router-group-relative"
     },
@@ -110639,8 +110889,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "labGroup",
-      "routeFragment": "/drafts/:id/images/confirm",
-      "handler": "labHandler.ConfirmImage",
+      "routeFragment": "/drafts/:id/commit",
+      "handler": "labHandler.Commit",
       "line": 2533,
       "resolution": "router-group-relative"
     },
@@ -110664,10 +110914,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "DELETE",
       "receiver": "labGroup",
-      "routeFragment": "/drafts/:id/commit",
-      "handler": "labHandler.Commit",
+      "routeFragment": "/drafts/:id",
+      "handler": "labHandler.Discard",
       "line": 2534,
       "resolution": "router-group-relative"
     },
@@ -110691,10 +110941,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
+      "method": "GET",
       "receiver": "labGroup",
-      "routeFragment": "/drafts/:id",
-      "handler": "labHandler.Discard",
+      "routeFragment": "/menu-items/:id/versions",
+      "handler": "labHandler.ListVersions",
       "line": 2535,
       "resolution": "router-group-relative"
     },
@@ -110718,42 +110968,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
-      "receiver": "labGroup",
-      "routeFragment": "/menu-items/:id/versions",
-      "handler": "labHandler.ListVersions",
-      "line": 2536,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2537",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
       "method": "POST",
       "receiver": "labGroup",
       "routeFragment": "/menu-items/:id/versions/:versionId/restore",
       "handler": "labHandler.RestoreVersion",
-      "line": 2537,
+      "line": 2536,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2545",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2544",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -110776,11 +110999,11 @@
       "receiver": "settingsGroup",
       "routeFragment": "/food-cost-target",
       "handler": "labHandler.GetTarget",
-      "line": 2545,
+      "line": 2544,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2546",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2545",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -110803,7 +111026,34 @@
       "receiver": "settingsGroup",
       "routeFragment": "/food-cost-target",
       "handler": "labHandler.SetTarget",
-      "line": 2546,
+      "line": 2545,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:2554",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "recipeGroup",
+      "routeFragment": "/items",
+      "handler": "recipeHandler.ListRecipeItems",
+      "line": 2554,
       "resolution": "router-group-relative"
     },
     {
@@ -110828,8 +111078,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "recipeGroup",
-      "routeFragment": "/items",
-      "handler": "recipeHandler.ListRecipeItems",
+      "routeFragment": "/items/:menuItemId",
+      "handler": "recipeHandler.GetRecipeDetail",
       "line": 2555,
       "resolution": "router-group-relative"
     },
@@ -110855,8 +111105,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "recipeGroup",
-      "routeFragment": "/items/:menuItemId",
-      "handler": "recipeHandler.GetRecipeDetail",
+      "routeFragment": "/items/:menuItemId/steps",
+      "handler": "recipeHandler.GetSteps",
       "line": 2556,
       "resolution": "router-group-relative"
     },
@@ -110880,10 +111130,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "PUT",
       "receiver": "recipeGroup",
       "routeFragment": "/items/:menuItemId/steps",
-      "handler": "recipeHandler.GetSteps",
+      "handler": "recipeHandler.SetSteps",
       "line": 2557,
       "resolution": "router-group-relative"
     },
@@ -110909,8 +111159,8 @@
       "kind": "api-registration",
       "method": "PUT",
       "receiver": "recipeGroup",
-      "routeFragment": "/items/:menuItemId/steps",
-      "handler": "recipeHandler.SetSteps",
+      "routeFragment": "/items/:menuItemId/meta",
+      "handler": "recipeHandler.UpdateMeta",
       "line": 2558,
       "resolution": "router-group-relative"
     },
@@ -110934,42 +111184,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
-      "receiver": "recipeGroup",
-      "routeFragment": "/items/:menuItemId/meta",
-      "handler": "recipeHandler.UpdateMeta",
-      "line": 2559,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2560",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
       "method": "POST",
       "receiver": "recipeGroup",
       "routeFragment": "/items/:menuItemId/steps/:stepId/image",
       "handler": "recipeHandler.UploadStepImage",
-      "line": 2560,
+      "line": 2559,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2569",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2568",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -110992,6 +111215,33 @@
       "receiver": "unitsGroup",
       "routeFragment": "",
       "handler": "unitsHandler.ListUnits",
+      "line": 2568,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:2569",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "unitsGroup",
+      "routeFragment": "",
+      "handler": "unitsHandler.CreateUnit",
       "line": 2569,
       "resolution": "router-group-relative"
     },
@@ -111015,10 +111265,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "PUT",
       "receiver": "unitsGroup",
-      "routeFragment": "",
-      "handler": "unitsHandler.CreateUnit",
+      "routeFragment": "/:id",
+      "handler": "unitsHandler.UpdateUnit",
       "line": 2570,
       "resolution": "router-group-relative"
     },
@@ -111042,15 +111292,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "DELETE",
       "receiver": "unitsGroup",
       "routeFragment": "/:id",
-      "handler": "unitsHandler.UpdateUnit",
+      "handler": "unitsHandler.DeleteUnit",
       "line": 2571,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2572",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2578",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111069,11 +111319,11 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
-      "receiver": "unitsGroup",
-      "routeFragment": "/:id",
-      "handler": "unitsHandler.DeleteUnit",
-      "line": 2572,
+      "method": "GET",
+      "receiver": "suggestionGroup",
+      "routeFragment": "",
+      "handler": "suggestionHandler.GetSuggestions",
+      "line": 2578,
       "resolution": "router-group-relative"
     },
     {
@@ -111098,8 +111348,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "suggestionGroup",
-      "routeFragment": "",
-      "handler": "suggestionHandler.GetSuggestions",
+      "routeFragment": "/rules",
+      "handler": "suggestionHandler.ListRules",
       "line": 2579,
       "resolution": "router-group-relative"
     },
@@ -111123,10 +111373,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "suggestionGroup",
       "routeFragment": "/rules",
-      "handler": "suggestionHandler.ListRules",
+      "handler": "suggestionHandler.CreateRule",
       "line": 2580,
       "resolution": "router-group-relative"
     },
@@ -111150,10 +111400,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "PUT",
       "receiver": "suggestionGroup",
-      "routeFragment": "/rules",
-      "handler": "suggestionHandler.CreateRule",
+      "routeFragment": "/rules/:id",
+      "handler": "suggestionHandler.UpdateRule",
       "line": 2581,
       "resolution": "router-group-relative"
     },
@@ -111177,10 +111427,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "DELETE",
       "receiver": "suggestionGroup",
       "routeFragment": "/rules/:id",
-      "handler": "suggestionHandler.UpdateRule",
+      "handler": "suggestionHandler.DeleteRule",
       "line": 2582,
       "resolution": "router-group-relative"
     },
@@ -111204,42 +111454,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
-      "receiver": "suggestionGroup",
-      "routeFragment": "/rules/:id",
-      "handler": "suggestionHandler.DeleteRule",
-      "line": 2583,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2584",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
       "method": "POST",
       "receiver": "suggestionGroup",
       "routeFragment": "/rules/seed",
       "handler": "suggestionHandler.SeedRules",
-      "line": 2584,
+      "line": 2583,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2592",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2591",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111262,11 +111485,11 @@
       "receiver": "deviceGroup",
       "routeFragment": "/register",
       "handler": "pushHandler.Register",
-      "line": 2592,
+      "line": 2591,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2593",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2592",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111289,11 +111512,11 @@
       "receiver": "deviceGroup",
       "routeFragment": "/register",
       "handler": "pushHandler.Unregister",
-      "line": 2593,
+      "line": 2592,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2600",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2599",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111316,11 +111539,11 @@
       "receiver": "prefGroup",
       "routeFragment": "",
       "handler": "pushHandler.GetPreferences",
-      "line": 2600,
+      "line": 2599,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2601",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2600",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111343,11 +111566,11 @@
       "receiver": "prefGroup",
       "routeFragment": "",
       "handler": "pushHandler.UpdatePreferences",
-      "line": 2601,
+      "line": 2600,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2608",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2607",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111370,6 +111593,33 @@
       "receiver": "assistanceGroup",
       "routeFragment": "",
       "handler": "tableAssistanceHandler.ListStaff",
+      "line": 2607,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:2608",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "assistanceGroup",
+      "routeFragment": "/:requestId/acknowledge",
+      "handler": "tableAssistanceHandler.Acknowledge",
       "line": 2608,
       "resolution": "router-group-relative"
     },
@@ -111395,40 +111645,13 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "assistanceGroup",
-      "routeFragment": "/:requestId/acknowledge",
-      "handler": "tableAssistanceHandler.Acknowledge",
+      "routeFragment": "/:requestId/resolve",
+      "handler": "tableAssistanceHandler.Resolve",
       "line": 2609,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2610",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
-      "method": "POST",
-      "receiver": "assistanceGroup",
-      "routeFragment": "/:requestId/resolve",
-      "handler": "tableAssistanceHandler.Resolve",
-      "line": 2610,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2615",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2614",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111451,6 +111674,33 @@
       "receiver": "guidanceGroup",
       "routeFragment": "",
       "handler": "serviceGuidanceHandler.ListTasks",
+      "line": 2614,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:2615",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "guidanceGroup",
+      "routeFragment": "/:taskId/complete",
+      "handler": "serviceGuidanceHandler.Complete",
       "line": 2615,
       "resolution": "router-group-relative"
     },
@@ -111476,8 +111726,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "guidanceGroup",
-      "routeFragment": "/:taskId/complete",
-      "handler": "serviceGuidanceHandler.Complete",
+      "routeFragment": "/:taskId/snooze",
+      "handler": "serviceGuidanceHandler.Snooze",
       "line": 2616,
       "resolution": "router-group-relative"
     },
@@ -111503,13 +111753,13 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "guidanceGroup",
-      "routeFragment": "/:taskId/snooze",
-      "handler": "serviceGuidanceHandler.Snooze",
+      "routeFragment": "/:taskId/skip",
+      "handler": "serviceGuidanceHandler.Skip",
       "line": 2617,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2618",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2625",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111528,11 +111778,11 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
-      "receiver": "guidanceGroup",
-      "routeFragment": "/:taskId/skip",
-      "handler": "serviceGuidanceHandler.Skip",
-      "line": 2618,
+      "method": "GET",
+      "receiver": "adminPushGroup",
+      "routeFragment": "/vapid-public-key",
+      "handler": "webPushHandler.VapidPublicKey",
+      "line": 2625,
       "resolution": "router-group-relative"
     },
     {
@@ -111557,8 +111807,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "adminPushGroup",
-      "routeFragment": "/vapid-public-key",
-      "handler": "webPushHandler.VapidPublicKey",
+      "routeFragment": "/status",
+      "handler": "webPushHandler.Status",
       "line": 2626,
       "resolution": "router-group-relative"
     },
@@ -111584,8 +111834,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "adminPushGroup",
-      "routeFragment": "/status",
-      "handler": "webPushHandler.Status",
+      "routeFragment": "/devices",
+      "handler": "webPushHandler.Devices",
       "line": 2627,
       "resolution": "router-group-relative"
     },
@@ -111609,10 +111859,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "adminPushGroup",
-      "routeFragment": "/devices",
-      "handler": "webPushHandler.Devices",
+      "routeFragment": "/subscribe",
+      "handler": "webPushHandler.Subscribe",
       "line": 2628,
       "resolution": "router-group-relative"
     },
@@ -111638,8 +111888,8 @@
       "kind": "api-registration",
       "method": "POST",
       "receiver": "adminPushGroup",
-      "routeFragment": "/subscribe",
-      "handler": "webPushHandler.Subscribe",
+      "routeFragment": "/unsubscribe",
+      "handler": "webPushHandler.Unsubscribe",
       "line": 2629,
       "resolution": "router-group-relative"
     },
@@ -111663,10 +111913,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "DELETE",
       "receiver": "adminPushGroup",
-      "routeFragment": "/unsubscribe",
-      "handler": "webPushHandler.Unsubscribe",
+      "routeFragment": "/devices/:id",
+      "handler": "webPushHandler.RemoveDevice",
       "line": 2630,
       "resolution": "router-group-relative"
     },
@@ -111690,42 +111940,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
-      "receiver": "adminPushGroup",
-      "routeFragment": "/devices/:id",
-      "handler": "webPushHandler.RemoveDevice",
-      "line": 2631,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2632",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
       "method": "POST",
       "receiver": "adminPushGroup",
       "routeFragment": "/test",
       "handler": "webPushHandler.Test",
-      "line": 2632,
+      "line": 2631,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2639",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2638",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111748,6 +111971,33 @@
       "receiver": "customerGroup",
       "routeFragment": "",
       "handler": "customerHandler.ListTrusted",
+      "line": 2638,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:2639",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "customerGroup",
+      "routeFragment": "",
+      "handler": "customerHandler.AddTrusted",
       "line": 2639,
       "resolution": "router-group-relative"
     },
@@ -111771,42 +112021,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
-      "receiver": "customerGroup",
-      "routeFragment": "",
-      "handler": "customerHandler.AddTrusted",
-      "line": 2640,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2641",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
       "method": "DELETE",
       "receiver": "customerGroup",
       "routeFragment": "/:customerId",
       "handler": "customerHandler.RemoveTrusted",
-      "line": 2641,
+      "line": 2640,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2648",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2647",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111829,11 +112052,11 @@
       "receiver": "profileGroup",
       "routeFragment": "",
       "handler": "customerHandler.GetProfile",
-      "line": 2648,
+      "line": 2647,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2649",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2648",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111856,11 +112079,11 @@
       "receiver": "profileGroup",
       "routeFragment": "",
       "handler": "customerHandler.UpdateProfile",
-      "line": 2649,
+      "line": 2648,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2654",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2653",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111883,11 +112106,11 @@
       "receiver": "customerPhonesGroup",
       "routeFragment": "",
       "handler": "customerHandler.CorrectPhones",
-      "line": 2654,
+      "line": 2653,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2660",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2659",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111910,11 +112133,11 @@
       "receiver": "customerSearchGroup",
       "routeFragment": "",
       "handler": "customerHandler.Search",
-      "line": 2660,
+      "line": 2659,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2667",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2666",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111937,11 +112160,11 @@
       "receiver": "customerMergeGroup",
       "routeFragment": "",
       "handler": "customerHandler.Merge",
-      "line": 2667,
+      "line": 2666,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2668",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2667",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111964,11 +112187,11 @@
       "receiver": "customerMergeGroup",
       "routeFragment": "/:phone",
       "handler": "customerHandler.Unmerge",
-      "line": 2668,
+      "line": 2667,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2675",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2674",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -111991,11 +112214,11 @@
       "receiver": "customerDupGroup",
       "routeFragment": "",
       "handler": "customerHandler.Duplicates",
-      "line": 2675,
+      "line": 2674,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2676",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2675",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -112018,11 +112241,11 @@
       "receiver": "customerDupGroup",
       "routeFragment": "/dismiss",
       "handler": "customerHandler.DismissDuplicate",
-      "line": 2676,
+      "line": 2675,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2683",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2682",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -112045,6 +112268,33 @@
       "receiver": "templateGroup",
       "routeFragment": "",
       "handler": "messageTemplateHandler.List",
+      "line": 2682,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:2683",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "PUT",
+      "receiver": "templateGroup",
+      "routeFragment": "/:key/:locale",
+      "handler": "messageTemplateHandler.Save",
       "line": 2683,
       "resolution": "router-group-relative"
     },
@@ -112068,15 +112318,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "DELETE",
       "receiver": "templateGroup",
       "routeFragment": "/:key/:locale",
-      "handler": "messageTemplateHandler.Save",
+      "handler": "messageTemplateHandler.Delete",
       "line": 2684,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2685",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2694",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -112095,11 +112345,11 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
-      "receiver": "templateGroup",
-      "routeFragment": "/:key/:locale",
-      "handler": "messageTemplateHandler.Delete",
-      "line": 2685,
+      "method": "GET",
+      "receiver": "staffGroup",
+      "routeFragment": "",
+      "handler": "staffHandler.ListStaff",
+      "line": 2694,
       "resolution": "router-group-relative"
     },
     {
@@ -112124,8 +112374,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "staffGroup",
-      "routeFragment": "",
-      "handler": "staffHandler.ListStaff",
+      "routeFragment": "/jobs",
+      "handler": "staffHandler.ListJobs",
       "line": 2695,
       "resolution": "router-group-relative"
     },
@@ -112149,10 +112399,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "staffGroup",
       "routeFragment": "/jobs",
-      "handler": "staffHandler.ListJobs",
+      "handler": "staffHandler.SaveJob",
       "line": 2696,
       "resolution": "router-group-relative"
     },
@@ -112176,9 +112426,9 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "PUT",
       "receiver": "staffGroup",
-      "routeFragment": "/jobs",
+      "routeFragment": "/jobs/:jobId",
       "handler": "staffHandler.SaveJob",
       "line": 2697,
       "resolution": "router-group-relative"
@@ -112203,10 +112453,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "POST",
       "receiver": "staffGroup",
-      "routeFragment": "/jobs/:jobId",
-      "handler": "staffHandler.SaveJob",
+      "routeFragment": "/invite",
+      "handler": "staffHandler.InviteStaff",
       "line": 2698,
       "resolution": "router-group-relative"
     },
@@ -112230,10 +112480,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "PUT",
       "receiver": "staffGroup",
-      "routeFragment": "/invite",
-      "handler": "staffHandler.InviteStaff",
+      "routeFragment": "/me/pos-pin",
+      "handler": "shiftHandler.SetOwnPIN",
       "line": 2699,
       "resolution": "router-group-relative"
     },
@@ -112257,10 +112507,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "GET",
       "receiver": "staffGroup",
-      "routeFragment": "/me/pos-pin",
-      "handler": "shiftHandler.SetOwnPIN",
+      "routeFragment": "/table-assignment-mode",
+      "handler": "staffHandler.GetTableAssignmentMode",
       "line": 2700,
       "resolution": "router-group-relative"
     },
@@ -112284,10 +112534,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "PUT",
       "receiver": "staffGroup",
       "routeFragment": "/table-assignment-mode",
-      "handler": "staffHandler.GetTableAssignmentMode",
+      "handler": "staffHandler.UpdateTableAssignmentMode",
       "line": 2701,
       "resolution": "router-group-relative"
     },
@@ -112311,10 +112561,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "POST",
       "receiver": "staffGroup",
-      "routeFragment": "/table-assignment-mode",
-      "handler": "staffHandler.UpdateTableAssignmentMode",
+      "routeFragment": "/:userId/resend-invite",
+      "handler": "staffHandler.ResendStaffInvite",
       "line": 2702,
       "resolution": "router-group-relative"
     },
@@ -112338,10 +112588,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "PUT",
       "receiver": "staffGroup",
-      "routeFragment": "/:userId/resend-invite",
-      "handler": "staffHandler.ResendStaffInvite",
+      "routeFragment": "/:userId/profile",
+      "handler": "staffHandler.UpdateStaffProfile",
       "line": 2703,
       "resolution": "router-group-relative"
     },
@@ -112367,8 +112617,8 @@
       "kind": "api-registration",
       "method": "PUT",
       "receiver": "staffGroup",
-      "routeFragment": "/:userId/profile",
-      "handler": "staffHandler.UpdateStaffProfile",
+      "routeFragment": "/:userId/role",
+      "handler": "staffHandler.UpdateStaffRole",
       "line": 2704,
       "resolution": "router-group-relative"
     },
@@ -112394,8 +112644,8 @@
       "kind": "api-registration",
       "method": "PUT",
       "receiver": "staffGroup",
-      "routeFragment": "/:userId/role",
-      "handler": "staffHandler.UpdateStaffRole",
+      "routeFragment": "/:userId/default-courier",
+      "handler": "staffHandler.SetDefaultCourier",
       "line": 2705,
       "resolution": "router-group-relative"
     },
@@ -112419,10 +112669,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "GET",
       "receiver": "staffGroup",
-      "routeFragment": "/:userId/default-courier",
-      "handler": "staffHandler.SetDefaultCourier",
+      "routeFragment": "/:userId/table-assignments",
+      "handler": "staffHandler.GetStaffTableAssignments",
       "line": 2706,
       "resolution": "router-group-relative"
     },
@@ -112446,10 +112696,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "PUT",
       "receiver": "staffGroup",
       "routeFragment": "/:userId/table-assignments",
-      "handler": "staffHandler.GetStaffTableAssignments",
+      "handler": "staffHandler.UpdateStaffTableAssignments",
       "line": 2707,
       "resolution": "router-group-relative"
     },
@@ -112473,42 +112723,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
-      "receiver": "staffGroup",
-      "routeFragment": "/:userId/table-assignments",
-      "handler": "staffHandler.UpdateStaffTableAssignments",
-      "line": 2708,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2709",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
       "method": "DELETE",
       "receiver": "staffGroup",
       "routeFragment": "/:userId",
       "handler": "staffHandler.RemoveStaff",
-      "line": 2709,
+      "line": 2708,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2716",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2715",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -112531,6 +112754,33 @@
       "receiver": "roleGroup",
       "routeFragment": "",
       "handler": "rbacHandler.ListRoles",
+      "line": 2715,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:2716",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "staff-invitations",
+        "customers-profiles",
+        "delivery-dispatch",
+        "combos",
+        "device-kds",
+        "whatsapp",
+        "platform-api",
+        "orders-internal-sumit-checkout",
+        "stancer-cash-guarantee",
+        "orders-events",
+        "customers-loyalty-program",
+        "pos-online-background-printing",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "roleGroup",
+      "routeFragment": "",
+      "handler": "rbacHandler.CreateRole",
       "line": 2716,
       "resolution": "router-group-relative"
     },
@@ -112554,10 +112804,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "PUT",
       "receiver": "roleGroup",
-      "routeFragment": "",
-      "handler": "rbacHandler.CreateRole",
+      "routeFragment": "/:roleId",
+      "handler": "rbacHandler.UpdateRole",
       "line": 2717,
       "resolution": "router-group-relative"
     },
@@ -112581,15 +112831,47 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "DELETE",
       "receiver": "roleGroup",
       "routeFragment": "/:roleId",
-      "handler": "rbacHandler.UpdateRole",
+      "handler": "rbacHandler.DeleteRole",
       "line": 2718,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2719",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2725",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "account-access",
+        "staff-devices-shifts"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "posDeviceGroup",
+      "routeFragment": "/current",
+      "handler": "shiftHandler.CurrentDeviceAccess",
+      "line": 2725,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:2726",
+      "service": "foodyserver",
+      "source": "cmd/server/main.go",
+      "features": [
+        "account-access",
+        "staff-devices-shifts"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "posDeviceGroup",
+      "routeFragment": "/current/confirm-pin",
+      "handler": "shiftHandler.ConfirmOwnPOSSignIn",
+      "line": 2726,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:cmd/server/main.go:api-registration:2727",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -112608,42 +112890,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
-      "receiver": "roleGroup",
-      "routeFragment": "/:roleId",
-      "handler": "rbacHandler.DeleteRole",
-      "line": 2719,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2726",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "account-access",
-        "staff-devices-shifts"
-      ],
-      "kind": "api-registration",
       "method": "GET",
       "receiver": "posDeviceGroup",
-      "routeFragment": "/current",
-      "handler": "shiftHandler.CurrentDeviceAccess",
-      "line": 2726,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2727",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "account-access",
-        "staff-devices-shifts"
-      ],
-      "kind": "api-registration",
-      "method": "POST",
-      "receiver": "posDeviceGroup",
-      "routeFragment": "/current/confirm-pin",
-      "handler": "shiftHandler.ConfirmOwnPOSSignIn",
+      "routeFragment": "",
+      "handler": "shiftHandler.ListDevices",
       "line": 2727,
       "resolution": "router-group-relative"
     },
@@ -112667,10 +112917,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "posDeviceGroup",
-      "routeFragment": "",
-      "handler": "shiftHandler.ListDevices",
+      "routeFragment": "/enroll",
+      "handler": "shiftHandler.EnrollDevice",
       "line": 2728,
       "resolution": "router-group-relative"
     },
@@ -112694,15 +112944,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "DELETE",
       "receiver": "posDeviceGroup",
-      "routeFragment": "/enroll",
-      "handler": "shiftHandler.EnrollDevice",
+      "routeFragment": "/:deviceId",
+      "handler": "shiftHandler.RevokeDevice",
       "line": 2729,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2730",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2734",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -112721,11 +112971,11 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
-      "receiver": "posDeviceGroup",
-      "routeFragment": "/:deviceId",
-      "handler": "shiftHandler.RevokeDevice",
-      "line": 2730,
+      "method": "GET",
+      "receiver": "shiftGroup",
+      "routeFragment": "",
+      "handler": "shiftHandler.ListShifts",
+      "line": 2734,
       "resolution": "router-group-relative"
     },
     {
@@ -112750,8 +113000,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "shiftGroup",
-      "routeFragment": "",
-      "handler": "shiftHandler.ListShifts",
+      "routeFragment": "/current",
+      "handler": "shiftHandler.CurrentShift",
       "line": 2735,
       "resolution": "router-group-relative"
     },
@@ -112777,8 +113027,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "shiftGroup",
-      "routeFragment": "/current",
-      "handler": "shiftHandler.CurrentShift",
+      "routeFragment": "/end-preflight",
+      "handler": "shiftHandler.EndPreflight",
       "line": 2736,
       "resolution": "router-group-relative"
     },
@@ -112802,15 +113052,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "shiftGroup",
-      "routeFragment": "/end-preflight",
-      "handler": "shiftHandler.EndPreflight",
+      "routeFragment": "/end",
+      "handler": "shiftHandler.EndShift",
       "line": 2737,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2738",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2744",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -112829,11 +113079,11 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
-      "receiver": "shiftGroup",
-      "routeFragment": "/end",
-      "handler": "shiftHandler.EndShift",
-      "line": 2738,
+      "method": "GET",
+      "receiver": "dg",
+      "routeFragment": "",
+      "handler": "discountHandler.List",
+      "line": 2744,
       "resolution": "router-group-relative"
     },
     {
@@ -112858,8 +113108,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "dg",
-      "routeFragment": "",
-      "handler": "discountHandler.List",
+      "routeFragment": "/:id",
+      "handler": "discountHandler.Get",
       "line": 2745,
       "resolution": "router-group-relative"
     },
@@ -112883,10 +113133,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "POST",
       "receiver": "dg",
-      "routeFragment": "/:id",
-      "handler": "discountHandler.Get",
+      "routeFragment": "",
+      "handler": "discountHandler.Create",
       "line": 2746,
       "resolution": "router-group-relative"
     },
@@ -112910,10 +113160,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "PUT",
       "receiver": "dg",
-      "routeFragment": "",
-      "handler": "discountHandler.Create",
+      "routeFragment": "/:id",
+      "handler": "discountHandler.Update",
       "line": 2747,
       "resolution": "router-group-relative"
     },
@@ -112937,10 +113187,10 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "DELETE",
       "receiver": "dg",
       "routeFragment": "/:id",
-      "handler": "discountHandler.Update",
+      "handler": "discountHandler.Delete",
       "line": 2748,
       "resolution": "router-group-relative"
     },
@@ -112964,42 +113214,15 @@
         "owner-assistant"
       ],
       "kind": "api-registration",
-      "method": "DELETE",
-      "receiver": "dg",
-      "routeFragment": "/:id",
-      "handler": "discountHandler.Delete",
-      "line": 2749,
-      "resolution": "router-group-relative"
-    },
-    {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2750",
-      "service": "foodyserver",
-      "source": "cmd/server/main.go",
-      "features": [
-        "staff-invitations",
-        "customers-profiles",
-        "delivery-dispatch",
-        "combos",
-        "device-kds",
-        "whatsapp",
-        "platform-api",
-        "orders-internal-sumit-checkout",
-        "stancer-cash-guarantee",
-        "orders-events",
-        "customers-loyalty-program",
-        "pos-online-background-printing",
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
       "method": "POST",
       "receiver": "dg",
       "routeFragment": "/validate",
       "handler": "discountHandler.Validate",
-      "line": 2750,
+      "line": 2749,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2754",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2753",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -113022,11 +113245,11 @@
       "receiver": "protected",
       "routeFragment": "/permissions",
       "handler": "rbacHandler.ListPermissions",
-      "line": 2754,
+      "line": 2753,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:cmd/server/main.go:api-registration:2757",
+      "id": "foodyserver:cmd/server/main.go:api-registration:2756",
       "service": "foodyserver",
       "source": "cmd/server/main.go",
       "features": [
@@ -113049,7 +113272,7 @@
       "receiver": "protected",
       "routeFragment": "/restaurants/:id/features",
       "handler": "adminHandler.GetRestaurantFeatures",
-      "line": 2757,
+      "line": 2756,
       "resolution": "router-group-relative"
     },
     {
@@ -119471,6 +119694,108 @@
       "routeFragment": "/status",
       "handler": "h.StatusCallbackHandler",
       "line": 50,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:17",
+      "service": "foodyserver",
+      "source": "internal/llmconfig/handler.go",
+      "features": [
+        "guest-ai-settings",
+        "backoffice-operations",
+        "platform-api"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "admin",
+      "routeFragment": "/ai-provider",
+      "handler": "",
+      "line": 17,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:18",
+      "service": "foodyserver",
+      "source": "internal/llmconfig/handler.go",
+      "features": [
+        "guest-ai-settings",
+        "backoffice-operations",
+        "platform-api"
+      ],
+      "kind": "api-registration",
+      "method": "PUT",
+      "receiver": "admin",
+      "routeFragment": "/ai-provider",
+      "handler": "",
+      "line": 18,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:19",
+      "service": "foodyserver",
+      "source": "internal/llmconfig/handler.go",
+      "features": [
+        "guest-ai-settings",
+        "backoffice-operations",
+        "platform-api"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "admin",
+      "routeFragment": "/restaurants/:id/ai-provider",
+      "handler": "",
+      "line": 19,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:20",
+      "service": "foodyserver",
+      "source": "internal/llmconfig/handler.go",
+      "features": [
+        "guest-ai-settings",
+        "backoffice-operations",
+        "platform-api"
+      ],
+      "kind": "api-registration",
+      "method": "PUT",
+      "receiver": "admin",
+      "routeFragment": "/restaurants/:id/ai-provider",
+      "handler": "",
+      "line": 20,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:25",
+      "service": "foodyserver",
+      "source": "internal/llmconfig/handler.go",
+      "features": [
+        "guest-ai-settings",
+        "backoffice-operations",
+        "platform-api"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "group",
+      "routeFragment": "/ai-provider",
+      "handler": "",
+      "line": 25,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:26",
+      "service": "foodyserver",
+      "source": "internal/llmconfig/handler.go",
+      "features": [
+        "guest-ai-settings",
+        "backoffice-operations",
+        "platform-api"
+      ],
+      "kind": "api-registration",
+      "method": "PUT",
+      "receiver": "group",
+      "routeFragment": "/ai-provider",
+      "handler": "",
+      "line": 26,
       "resolution": "router-group-relative"
     },
     {
@@ -129073,9 +129398,9 @@
   "coverage": {
     "sharedRuntimeFiles": 437,
     "features": 125,
-    "operations": 1199,
-    "sourceFiles": 2968,
-    "surfaces": 2524,
+    "operations": 1201,
+    "sourceFiles": 2976,
+    "surfaces": 2533,
     "unclassifiedRoutes": []
   }
 }

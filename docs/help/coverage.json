@@ -1764,7 +1764,10 @@
           "internal/aiorder/**",
           "internal/common/assistant_catalog.go",
           "internal/restaurants/assistant_catalog.go",
-          "migrations/378_guest_ordering_assistant_catalog.sql"
+          "migrations/378_guest_ordering_assistant_catalog.sql",
+          "internal/llmconfig/**",
+          "internal/common/ai_provider_profile.go",
+          "migrations/382_ai_provider_profiles.sql"
         ],
         "foodyweb": [
           "components/ai-assistant/**",
@@ -2524,12 +2527,18 @@
           "src/app/dashboard/operations/**",
           "src/app/dashboard/servers/**",
           "src/app/dashboard/clone/**",
-          "src/app/api/operations/**"
+          "src/app/api/operations/**",
+          "src/app/dashboard/ai-providers/**",
+          "src/components/AIProviderSettings.tsx",
+          "src/app/dashboard/restaurants/[id]/page.tsx"
         ],
         "foodyserver": [
           "internal/infra/**",
           "internal/clone/**",
-          "internal/envclone/refresh.go"
+          "internal/envclone/refresh.go",
+          "internal/llmconfig/**",
+          "internal/common/ai_provider_profile.go",
+          "internal/envclone/registry.go"
         ]
       }
     },
