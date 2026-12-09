@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-ashrait-terminal-inspection
-updatedAt: '2026-11-30'
+updatedAt: '2026-12-07'
 featureId: pos-ashrait-terminal-inspection
 audience: public
 releaseStatus: available
@@ -34,19 +34,17 @@ Pour une nouvelle opération sur un Mini relié par IP, FoodyPOS vérifie le num
 
 ## Reprendre un paiement Ashrait interrompu
 
-Si la réponse du terminal est perdue, ouvrez l’addition sur la caisse d’origine avec le même terminal connecté. Choisissez Payer, Carte puis Vérifier le paiement carte. Cette action reprend la tentative existante sans débiter à nouveau. Si Foody confirme que la tentative s’est arrêtée avant l’encaissement, qu’elle a été refusée ou annulée, vous pouvez recommencer. Une autorisation correspondante est enregistrée sur l’addition d’origine. Si le terminal renvoie une réponse vide ou différente, communiquez la référence affichée à un responsable pour consulter le journal Verifone. Le résultat reste à confirmer avant un nouvel encaissement de cette addition. Une autre caisse équipée d’un autre terminal peut encaisser une autre addition.
+Si la réponse du Mini est perdue, rallumez-le puis ouvrez l’addition sur l’iPad d’origine. Choisissez Payer, Carte puis **Vérifier le paiement carte**. Foody relit la tentative sur le Mini. Une autorisation correspondante est enregistrée sur l’addition. Un refus, une annulation ou un arrêt avant encaissement confirmé par Foody permet de recommencer.
 
 Si la tentative d’origine propose **Vérifier et annuler si débité**, choisissez cette action pour annuler le débit. Foody vérifie la vente d’origine et demande son annulation si une autorisation correspond. Attendez la confirmation avant de reprendre l’encaissement. **Vérifier le paiement carte** enregistre une autorisation correspondante sur l’addition d’origine.
 
-Si la passerelle bloque la demande avant l’envoi à la banque, consultez **Vérifier la passerelle Ashrait** sur la fiche du terminal actif. Après une coupure survenue pendant un paiement, utilisez **Vérifier le paiement carte** sur l’addition d’origine. Le statut de la passerelle indique si elle accepte une nouvelle demande. Le résultat de la tentative précédente se vérifie sur l’addition.
+Avec les versions compatibles de FoodyPOS et de l’API, une tentative au résultat incertain reste attachée à son addition. Quand le Mini est prêt à accepter des paiements, ouvrez une autre addition et choisissez **Payer → Carte** sur ce même Mini. Foody conserve la tentative d’origine pour sa vérification. Reprenez-la depuis son addition et attendez un résultat confirmé avant tout nouvel encaissement sur celle-ci.
 
-Ashrait conserve la dernière transaction enregistrée après un redémarrage du terminal. Reprenez le paiement de l’addition avant toute nouvelle vente ou clôture EOD sur ce terminal. Une nouvelle vente peut devenir la dernière transaction et la clôture efface les transactions enregistrées sur le terminal. Foody compare les identifiants portés par le paiement d’origine, le type, le montant et la devise. Une réponse vide ou un identifiant contradictoire laisse la tentative à vérifier.
+Sur l’iPad d’origine, ouvrez la fiche du Mini et touchez **Vérifier la passerelle Ashrait**. Quand la passerelle affiche qu’elle est prête, vous pouvez encaisser une autre addition sur le même Mini.
 
-Sur la version iPad compatible, si le Mini a été éteint, rallumez-le et ouvrez Plus → Paramètres → Matériel → Terminaux de paiement → le Mini enregistré. Touchez Vérifier la passerelle Ashrait. FoodyPOS se reconnecte au Mini identifié et lit son état. Quand la passerelle est prête, rouvrez l’addition. Si une carte avait déjà été présentée pour cette addition, choisissez Vérifier le paiement carte pour reprendre la tentative d’origine. Si la caisse ne joint pas le Mini, vérifiez que les deux appareils sont sur le même réseau local et que l’adresse IP enregistrée correspond à celle du terminal.
+Laissez le lot bancaire ouvert tant qu’un paiement du lot reste à vérifier. La clôture efface les transactions consultables sur le Mini. Si l’iPad ne retrouve pas le Mini après redémarrage, vérifiez le réseau local et l’adresse IP enregistrée du terminal.
 
-Si la connexion échoue, ouvrez la fiche du Mini dans Matériel et suivez les [vérifications du Victa Mini](/fr/help/payments/victa-mini#connection). Une fois la connexion rétablie, revenez à l’addition d’origine pour vérifier le paiement.
-
-À partir de FoodyPOS 1.1.6, si le diagnostic indique que le numéro SHVA est indisponible, vérifiez Internet et demandez à un responsable de vérifier la fiche du terminal dans Foody Backoffice. Si le restaurant actif a changé, revenez dans Matériel pour relancer le test.
+Si le Mini a besoin d’une clôture alors qu’une addition est en vérification, suivez [la procédure de clôture du lot bancaire](/fr/help/payments/end-of-day#independent-terminal-and-cash-closing). La clôture efface l’historique de recherche du Mini. Suivez l’état de vérification sur l’addition d’origine dans Foody.
 
 <span id="ashrait-portable-card-copy" />
 
