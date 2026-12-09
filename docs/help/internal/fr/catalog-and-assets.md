@@ -24,7 +24,7 @@ Connectez-vous à Foody Admin avec un compte autorisé pour le restaurant. Ouvre
 
 ## Générer et vérifier les icônes
 
-Cherchez les icônes existantes avant génération. Vérifiez image, libellés et pertinence avant sauvegarde. Retirez uniquement la ressource inutilisée voulue. Une image IA n’est pas une photo réelle de client/produit. Dans Platform → AI providers, enregistrez la clé OpenAI de Foody pour générer les icônes partagées.
+Cherchez les icônes existantes avant génération. Vérifiez image, libellés et pertinence avant sauvegarde. Retirez uniquement la ressource inutilisée voulue. Une image IA n’est pas une photo réelle de client/produit. Dans Platform → AI providers, enregistrez la clé OpenAI de Foody pour générer les icônes partagées. Le fournisseur facture chaque génération au tarif applicable au compte Foody. Vérifiez le coût réel dans le suivi d’usage OpenAI.
 
 <span id="login-slides" />
 
