@@ -21391,10 +21391,10 @@
     },
     "foodyowner": {
       "repository": "",
-      "sourceCommit": "7dd129dc6eef58f342f0e8b8fc3f998d5ffa3a2b",
+      "sourceCommit": "09fcaddf82a5ca4592e2c6afdce695ad1c0a6512",
       "releaseStatus": "local-release-unverified",
-      "sourceSnapshot": "5759c08571ede22bf01fb1a904772251620d406a38bf31a87a64e9f7ef02622a",
-      "workingTreeHasChanges": true,
+      "sourceSnapshot": "e2d4ce06a36bfc3300a1888bf1918b6395a3e971e8ad035472af33663eccf6ec",
+      "workingTreeHasChanges": false,
       "sourceFiles": {
         "ios/Runner/AppDelegate.swift": {
           "sha256": "5b149cc31b47f4cc73493b893d4913d6b0dfd3154f1d4c6612157a1e8d7c1601",
@@ -21464,6 +21464,12 @@
         },
         "lib/core/theme/foody_typography.dart": {
           "sha256": "dd62ef185e26e6e20be88989371da16381a2c9cd28448abf3950cb19e3e63559",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "lib/core/theme/theme_mode.dart": {
+          "sha256": "6a89b51222d499480c1ba860eed3592385416be4c570aac7a6ea7d114349d928",
           "features": [
             "owner-assistant"
           ]
@@ -21613,9 +21619,10 @@
           ]
         },
         "lib/features/settings/presentation/settings_page.dart": {
-          "sha256": "1c0a1268ca412a92055dbd5ede69ab85bc97e1f28c36103d4841abd3ea2b0c45",
+          "sha256": "6ac09a847634157725abdb260e825e243bfd10d0faa41a07dd66720b21c0d710",
           "features": [
-            "notifications-team"
+            "notifications-team",
+            "owner-assistant"
           ]
         },
         "lib/features/stock/presentation/stock_page.dart": {
@@ -21625,7 +21632,7 @@
           ]
         },
         "lib/main.dart": {
-          "sha256": "e857ab6e0214a7a7cd9b63f9ee9b79c92f338e35a2558f8626dd715d5dadaa34",
+          "sha256": "0954959b1534702cd5436b462a36c0c83776fd71a8ac050fbe648badfd2293f8",
           "features": [
             "owner-assistant"
           ]
@@ -69903,7 +69910,8 @@
           "lib/core/theme/**",
           "lib/core/ui/pos_navigation_icon.dart",
           "lib/core/ui/pos_surface_colors.dart",
-          "lib/core/config/app_config.dart"
+          "lib/core/config/app_config.dart",
+          "lib/features/settings/presentation/settings_page.dart"
         ]
       },
       "operations": [
@@ -69945,11 +69953,24 @@
             "en": "Reopen the app or tap Conversations to find your dated results for this restaurant. New conversation starts a separate thread. After a network interruption, Retry reuses the same request. The three-line menu at the top right opens the restaurant dashboard. You can still open this menu if the server reports that chat is unavailable.",
             "he": "פתחו מחדש את האפליקציה או בחרו בשיחות כדי לראות תוצאות שמורות של החשבון במסעדה. שיחה חדשה פותחת שרשור נפרד. לאחר ניתוק מהרשת, ניסיון נוסף משתמש באותה בקשה. התפריט בעל שלושת הקווים בראש המסך פותח את לוח הבקרה של המסעדה. הוא זמין גם כשמופיעה הודעה שהצ׳אט אינו זמין בשרת."
           }
+        },
+        {
+          "id": "appearance",
+          "title": {
+            "fr": "Choisir le thème de l’app",
+            "en": "Choose the app appearance",
+            "he": "בחירת מראה האפליקציה"
+          },
+          "instructions": {
+            "fr": "Dans le chat, ouvrez Espace restaurant en haut à droite, puis touchez la roue dentée pour ouvrir Réglages. Sous Apparence, Sombre ou Clair applique ce thème à l’app et le conserve après sa fermeture. Système suit le réglage de l’iPhone. Le chat et les rapports à l’écran utilisent le thème choisi. Le PDF exporté garde un fond blanc.",
+            "en": "In the chat, open Restaurant dashboard at the top right, then tap the gear to open Settings. Under Appearance, choose Dark or Light to keep that appearance when you reopen the app. System follows the iPhone setting. The chat and onscreen reports use your choice. Exported PDFs have a white background.",
+            "he": "בצ׳אט פתחו את ניהול המסעדה ובחרו בסמל גלגל השיניים כדי לפתוח את ההגדרות. תחת מראה, בחרו כהה או בהיר כדי לשמור על אותו מראה גם לאחר פתיחת האפליקציה מחדש. האפשרות מערכת עוקבת אחר המראה של ה-iPhone. המראה שנבחר חל על הצ׳אט ועל דוחות במסך. לדוח PDF שמייצאים יש רקע לבן."
+          }
         }
       ],
       "audience": "internal",
       "status": "local-release-unverified",
-      "procedureUpdatedAt": "2026-12-09",
+      "procedureUpdatedAt": "2026-12-10",
       "evidence": [
         {
           "service": "foodyserver",
@@ -70021,6 +70042,10 @@
         },
         {
           "service": "foodyowner",
+          "file": "lib/core/theme/theme_mode.dart"
+        },
+        {
+          "service": "foodyowner",
           "file": "lib/core/ui/pos_navigation_icon.dart"
         },
         {
@@ -70042,6 +70067,10 @@
         {
           "service": "foodyowner",
           "file": "lib/features/assistant/presentation/assistant_reply.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/settings/presentation/settings_page.dart"
         },
         {
           "service": "foodyowner",
@@ -129369,7 +129398,8 @@
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
-        "notifications-team"
+        "notifications-team",
+        "owner-assistant"
       ],
       "kind": "flutter-route",
       "route": "/settings",
@@ -129496,14 +129526,31 @@
         "reject"
       ],
       "line": 1
+    },
+    {
+      "id": "foodyowner:lib/features/settings/presentation/settings_page.dart:ui-controls:1",
+      "service": "foodyowner",
+      "source": "lib/features/settings/presentation/settings_page.dart",
+      "features": [
+        "notifications-team",
+        "owner-assistant"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "Apparence",
+        "Clair",
+        "Sombre"
+      ],
+      "actions": [],
+      "line": 1
     }
   ],
   "coverage": {
     "sharedRuntimeFiles": 437,
     "features": 125,
-    "operations": 1201,
-    "sourceFiles": 2979,
-    "surfaces": 2534,
+    "operations": 1202,
+    "sourceFiles": 2980,
+    "surfaces": 2535,
     "unclassifiedRoutes": []
   }
 }

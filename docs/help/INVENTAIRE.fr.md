@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-125 fiches de fonctionnalités, 1201 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2976 fichiers applicatifs et 2533 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+125 fiches de fonctionnalités, 1202 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2980 fichiers applicatifs et 2535 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,13 +10,13 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 882 | 880 | 871ce06ec5f3 ; versioned |
-| foodybackoffice | 59 | 55 | 4bc95c7e4653 ; versioned |
-| foodyserver | 975 | 1142 | b052b6e03cce ; versioned |
+| foodyadmin | 882 | 881 | 68c9c2db570e ; versioned |
+| foodybackoffice | 59 | 55 | 081d07603415 ; versioned |
+| foodyserver | 978 | 1142 | 4098844c1c6e ; versioned |
 | foodyweb | 406 | 213 | c98c49decd29 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
 | foodylanding | 158 | 31 | c55bed935964 ; versioned |
-| foodyowner | 41 | 20 | 7dd129dc6eef ; local-release-unverified |
+| foodyowner | 42 | 21 | 09fcaddf82a5 ; local-release-unverified |
 
 ## getting-started
 
@@ -290,6 +290,7 @@ Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-relea
 - [Consulter et exporter les ventes du jour](internal/fr/owner-assistant.md#sales-report)
 - [Signaler la rupture d’un article](internal/fr/owner-assistant.md#current-series-stock)
 - [Retrouver une conversation](internal/fr/owner-assistant.md#resume)
+- [Choisir le thème de l’app](internal/fr/owner-assistant.md#appearance)
 
 ## kitchen
 
@@ -1373,7 +1374,7 @@ Identifiant : `guest-ai-settings`. Public : public. Disponibilité : available. 
 - [Choisir les produits et les accords de la maison](../../src/content/help/fr/settings/guest-order-assistant.mdx#configure-house-pairings)
 - [Préparer les médias du produit](../../src/content/help/fr/settings/guest-order-assistant.mdx#prepare-advice-media)
 - [Tester le brouillon sur votre carte](../../src/content/help/fr/settings/guest-order-assistant.mdx#preview-guest-advice)
-- [Choisir qui paie l’assistant de commande](../../src/content/help/fr/settings/guest-order-assistant.mdx#billing-account)
+- [Choisir le compte IA du restaurant](../../src/content/help/fr/settings/guest-order-assistant.mdx#billing-account)
 
 ### [Notifications et préférences d’équipe](../../src/content/help/fr/settings/notifications-and-team.mdx)
 
