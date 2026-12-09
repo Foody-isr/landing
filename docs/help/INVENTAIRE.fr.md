@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-123 fiches de fonctionnalités, 1190 procédures/sous-fonctionnalités, dont 110 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2908 fichiers applicatifs et 2490 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+124 fiches de fonctionnalités, 1196 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2921 fichiers applicatifs et 2501 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 876 | 874 | c45037563707 ; versioned |
+| foodyadmin | 881 | 879 | b0b06930c339 ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 957 | 1128 | 640618c2986d ; versioned |
-| foodyweb | 405 | 212 | 5c377c52ac0c ; versioned |
+| foodyserver | 964 | 1133 | 5d0c94dd58f1 ; versioned |
+| foodyweb | 406 | 213 | c98c49decd29 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 158 | 31 | 07f2cb77acf0 ; versioned |
+| foodylanding | 158 | 31 | f25d492fd94f ; versioned |
 
 ## getting-started
 
@@ -369,6 +369,7 @@ Identifiant : `kitchen-stock-management`. Public : public. Disponibilité : avai
 - [Contrôler après une modification](../../src/content/help/fr/kitchen/stock-management.mdx#section-37)
 - [Vérifier le stock prédéfini des articles](../../src/content/help/fr/kitchen/stock-management.mdx#carte-series-stock)
 - [Identifier les variantes à préparer](../../src/content/help/fr/kitchen/stock-management.mdx#variant-position-preparation)
+- [Consulter la traçabilité d’un ingrédient](../../src/content/help/fr/kitchen/stock-management.mdx#open-lot-register)
 
 ### [Fournisseurs et commandes d’achat](../../src/content/help/fr/kitchen/suppliers-and-purchases.mdx)
 
@@ -387,6 +388,7 @@ Identifiant : `delivery-import`. Public : public. Disponibilité : available. Se
 - [Associer produits et unités](../../src/content/help/fr/kitchen/delivery-note-import.mdx#mapping)
 - [Reprendre un brouillon](../../src/content/help/fr/kitchen/delivery-note-import.mdx#draft)
 - [Confirmer une fois et vérifier le stock](../../src/content/help/fr/kitchen/delivery-note-import.mdx#confirm)
+- [Identifier les lots après réception](../../src/content/help/fr/kitchen/delivery-note-import.mdx#open-lot-register)
 
 ### [Laboratoire de recettes et versions](../../src/content/help/fr/kitchen/recipe-lab.mdx)
 
@@ -420,6 +422,14 @@ Identifiant : `stock-units-policy`. Public : public. Disponibilité : available.
 - [Gérer les unités de mesure](../../src/content/help/fr/kitchen/units-and-stock-settings.mdx#units)
 - [Régler stock et disponibilité](../../src/content/help/fr/kitchen/units-and-stock-settings.mdx#policy)
 - [Lire les quantités du bon compteur](../../src/content/help/fr/kitchen/units-and-stock-settings.mdx#carte-series-stock)
+
+### [Tracer un lot de fabrication](../../src/content/help/fr/kitchen/lot-traceability.mdx)
+
+Identifiant : `kitchen-lot-traceability`. Public : public. Disponibilité : local-release-unverified. Services : foodyadmin, foodyserver.
+
+- [Enregistrer un lot reçu](../../src/content/help/fr/kitchen/lot-traceability.mdx#record-receipt)
+- [Peser et enregistrer une fabrication](../../src/content/help/fr/kitchen/lot-traceability.mdx#record-run)
+- [Retrouver un destinataire et imprimer le registre](../../src/content/help/fr/kitchen/lot-traceability.mdx#dispatch-report)
 
 ## menu
 
@@ -759,6 +769,7 @@ Identifiant : `production`. Public : public. Disponibilité : available. Service
 - [Commandes événement depuis le parcours habituel](../../src/content/help/fr/orders/production-planning.mdx#event-orders)
 - [Choisir la production lors d’une commande manuelle](../../src/content/help/fr/orders/production-planning.mdx#manual-order-production-choice)
 - [Ouvrir la production d’un jour de remise](../../src/content/help/fr/orders/production-planning.mdx#production-handover-day)
+- [Ouvrir le registre de traçabilité](../../src/content/help/fr/orders/production-planning.mdx#open-lot-register)
 
 ### [Partager et regrouper les additions](../../src/content/help/fr/orders/split-bills.mdx)
 
