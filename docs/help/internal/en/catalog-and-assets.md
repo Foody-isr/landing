@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-assets
-updatedAt: '2026-11-15'
+updatedAt: '2026-12-09'
 featureId: backoffice-assets
 audience: internal
 releaseStatus: available
@@ -22,7 +22,7 @@ Sign in to Foody Admin with access to the restaurant. Open **Items & menus → I
 
 ## Generate and review ingredient icons
 
-Search existing icons before generation. Review the generated asset, labels and suitability before saving or editing. Remove only the intended unused resource. Do not describe an AI image as a real customer/product photograph.
+Search existing icons before generation. Review the generated asset, labels and suitability before saving or editing. Remove only the intended unused resource. Do not describe an AI image as a real customer/product photograph. Save Foody’s OpenAI key in Platform → AI providers to generate shared icons.
 
 <span id="login-slides" />
 

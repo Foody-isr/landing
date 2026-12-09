@@ -1160,7 +1160,9 @@
         ],
         "foodyserver": [
           "internal/menu/import*",
-          "internal/menuimages/**"
+          "internal/menuimages/**",
+          "internal/menu/anthropic.go",
+          "internal/menu/importer_website.go"
         ]
       }
     },
@@ -1253,7 +1255,9 @@
         ],
         "foodyserver": [
           "internal/stock/import*",
-          "internal/stock/voice*"
+          "internal/stock/voice*",
+          "internal/stock/anthropic.go",
+          "internal/stock/openai_transcribe.go"
         ],
         "foodypos": [
           "lib/features/kitchen/presentation/stock_import_page.dart",
@@ -1757,7 +1761,8 @@
         "foodyadmin": [
           "src/app/[restaurantId]/settings/ai-assistant/**",
           "src/lib/order-assistant-stream.ts",
-          "src/lib/api.ts"
+          "src/lib/api.ts",
+          "src/app/[restaurantId]/settings/ai-account/**"
         ],
         "foodyserver": [
           "internal/assistant/**",
@@ -1767,7 +1772,9 @@
           "migrations/378_guest_ordering_assistant_catalog.sql",
           "internal/llmconfig/**",
           "internal/common/ai_provider_profile.go",
-          "migrations/382_ai_provider_profiles.sql"
+          "migrations/382_ai_provider_profiles.sql",
+          "internal/llmwire/**",
+          "internal/common/restaurant_context.go"
         ],
         "foodyweb": [
           "components/ai-assistant/**",
@@ -2514,7 +2521,8 @@
         ],
         "foodyserver": [
           "internal/ingredienticons/**",
-          "internal/posloginscreen/**"
+          "internal/posloginscreen/**",
+          "internal/iconlibrary/**"
         ]
       }
     },
@@ -2538,7 +2546,8 @@
           "internal/envclone/refresh.go",
           "internal/llmconfig/**",
           "internal/common/ai_provider_profile.go",
-          "internal/envclone/registry.go"
+          "internal/envclone/registry.go",
+          "internal/llmwire/**"
         ]
       }
     },
