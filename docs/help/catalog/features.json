@@ -2733,16 +2733,16 @@
           "he": "פתיחת יום המטבח"
         },
         "instructions": {
-          "fr": "Choisissez le jour à préparer. Aujourd’hui suit le fuseau du restaurant. Pour une série sur plusieurs jours, vérifiez le jour indiqué sur chaque commande à préparer.",
-          "en": "Select the day you are preparing. Today follows the restaurant’s timezone. For a series spanning several days, check the date of each order to prepare.",
-          "he": "בחרו את היום שעבורו מכינים. ״היום״ נקבע לפי אזור הזמן של המסעדה. לסדרה שנמשכת כמה ימים, בדקו את התאריך של כל הזמנה להכנה."
+          "fr": "Choisissez le jour à préparer. Aujourd’hui suit le fuseau du restaurant. Pour une série sur plusieurs jours, vérifiez le jour indiqué sur chaque commande à préparer. Dans **Cuisine → Aujourd’hui**, choisissez une date et ouvrez **Rapport de traçabilité**. Vous pouvez l’éditer pendant le service, puis le régénérer après chaque opération. Les réceptions et préparations déjà saisies dans Cuisine qui attendent leurs lots figurent dans la liste à compléter. Le produit, la quantité et l’heure proviennent de Cuisine. Utilisez **Renseigner les lots** pour y associer les étiquettes ou les lots réellement utilisés.",
+          "en": "Select the day you are preparing. Today follows the restaurant’s timezone. For a series spanning several days, check the date of each order to prepare. In **Kitchen → Today**, select the date and open **Traceability report**. Generate it during service and reopen it after each operation. Existing kitchen receipts and prepared batches awaiting lot details appear on the sheet with their item, quantity and time. Use **Enter lot details** to link the actual supplier labels or input lots.",
+          "he": "בחרו את היום שעבורו מכינים. ״היום״ נקבע לפי אזור הזמן של המסעדה. לסדרה שנמשכת כמה ימים, בדקו את התאריך של כל הזמנה להכנה. במסך **מטבח ← היום** בחרו תאריך ופתחו **דוח עקיבות**. אפשר להפיק אותו במהלך השירות ולהפיק אותו שוב אחרי כל פעולה. קבלות מלאי וייצור הכנות שכבר נרשמו במטבח וממתינים לפרטי אצווה מוצגים בדוח עם הפריט, הכמות והשעה. בחרו **השלמת פרטי אצווה** כדי לשייך את תוויות הספק או את אצוות המקור ששימשו בפועל."
         }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": true,
-    "procedureUpdatedAt": "2026-10-21",
+    "procedureUpdatedAt": "2026-12-09",
     "description": {
       "fr": "Préparer le service, contrôler ventes et stock, clôturer/réouvrir une journée et générer puis envoyer manuellement les brouillons fournisseur.",
       "en": "Prepare service, review sales and stock, close/reopen a day, and explicitly generate and send supplier drafts.",
@@ -3252,12 +3252,25 @@
           "en": "For an item with position choices, check the characters and their order on the order and ticket. Kitchen counters distinguish choice combinations so two products with the same format are not confused. Availability and stock movements continue to use the item and its priced format; a descriptive character creates no surcharge or second stock debit.",
           "he": "בפריט עם בחירות לפי מיקום בדקו את התווים וסדרם בהזמנה ובכרטיס. מוני המטבח מבחינים בין צירופי הבחירות כדי לא לבלבל בין שני מוצרים באותו גודל. הזמינות ותנועות המלאי ממשיכות להשתמש בפריט ובגודל המתומחר שלו. תו תיאורי אינו יוצר תוספת מחיר או חיוב מלאי שני."
         }
+      },
+      {
+        "id": "open-lot-register",
+        "title": {
+          "fr": "Consulter la traçabilité d’un ingrédient",
+          "en": "Look up an ingredient lot",
+          "he": "איתור אצוות חומר גלם"
+        },
+        "instructions": {
+          "fr": "Dans **Cuisine → Traçabilité**, cherchez le lot inscrit sur l’étiquette fournisseur. Ouvrez sa fiche pour retrouver ses fabrications et les destinations enregistrées.",
+          "en": "In **Kitchen → Traceability**, search for the lot printed on the supplier label. Open its report to find the production runs and recorded destinations.",
+          "he": "במסך **מטבח ← עקיבות** חפשו את האצווה מתווית הספק. פתחו את הדוח לאיתור הייצור והיעדים המתועדים."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": true,
-    "procedureUpdatedAt": "2026-10-21",
+    "procedureUpdatedAt": "2026-12-09",
     "updatedAt": "2026-10-20"
   },
   {
@@ -8152,12 +8165,25 @@
           "en": "From a series on **Home**, open **Production plan**. The plan applies the linked day and series. Check the displayed day before preparing or printing quantities. To find orders still promised for an earlier day after a change, review that date in **Orders**.",
           "he": "מתוך סדרה במסך **בית**, פתחו את **תוכנית ההכנות**. התוכנית משתמשת ביום ובסדרה שהועברו בקישור. בדקו את היום המוצג לפני ההכנה או הדפסת הכמויות. להזמנות שעדיין הובטחו ליום הקודם לאחר שינוי, עיינו באותו יום במסך **הזמנות**."
         }
+      },
+      {
+        "id": "open-lot-register",
+        "title": {
+          "fr": "Ouvrir le registre de traçabilité",
+          "en": "Open the lot register",
+          "he": "פתיחת יומן העקיבות"
+        },
+        "instructions": {
+          "fr": "Dans **Actions**, choisissez **Traçabilité** pour enregistrer les lots réellement utilisés ou consulter leur fiche. Cette entrée est visible avec un accès Cuisine.",
+          "en": "Under **Actions**, choose **Traceability** to record the lots actually used or open their reports. This entry requires kitchen access.",
+          "he": "בתפריט הפעולות בחרו **עקיבות** כדי לתעד את האצוות ששימשו בפועל או לפתוח דוח. אפשרות זו זמינה לבעלי הרשאת מטבח."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-24"
+    "procedureUpdatedAt": "2026-12-09"
   },
   {
     "id": "delivery-zones",
@@ -9822,11 +9848,25 @@
           "fr": "Confirmez une fois la livraison vérifiée puis consultez sa fiche et l’historique du stock. Signalez les écarts plutôt que de réimporter le même document.",
           "he": "אשרו פעם אחת את קבלת הסחורה ובדקו את הרשומה והיסטוריית תנועות המלאי. דווחו על פערים במקום לייבא שוב את אותו מסמך."
         }
+      },
+      {
+        "id": "open-lot-register",
+        "title": {
+          "fr": "Identifier les lots après réception",
+          "en": "Identify lots after receipt",
+          "he": "זיהוי אצוות לאחר קבלה"
+        },
+        "instructions": {
+          "fr": "Dans le détail de la réception, choisissez **Tracer les lots reçus** sur la ligne. Vérifiez le fournisseur, la quantité, le code lot et la date limite sur l’étiquette.",
+          "en": "In the delivery detail, select **Trace received lots** on the line. Check the supplier, quantity, lot code and expiry against the label.",
+          "he": "בפרטי הקבלה בחרו **תיעוד אצוות שהתקבלו** בשורה. בדקו מול התווית את הספק, הכמות, קוד האצווה ותאריך התפוגה."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
-    "preserveExisting": false
+    "preserveExisting": false,
+    "procedureUpdatedAt": "2026-12-09"
   },
   {
     "id": "recipe-lab",
@@ -16303,9 +16343,9 @@
           "he": "בקשת המלצה או הרכבת ארוחה"
         },
         "instructions": {
-          "en": "Open the assistant from the order page. Its header shows Pickup, Delivery or Dine-in, with the table name when known. Tap a menu photo to ask about that dish, choose a suggestion for your service, or type your request. More ideas includes your previous order. For a group meal, give the numbers of adults and children and your total budget. For a whole-table meal with a budget, the assistant checks the proposed number of mains against your party size. You can also ask for just a dessert or a dish to share. Check the quantities on the cards. For dishes ordered together, the subtotal includes the selection and eligible items already in the cart. When choosing one of several alternatives, compare the price on each card. Checkout shows service fees. Ask your next question below the photos. Swap this dish replaces one item of a budgeted selection. Add each dish or customize it in the usual picker. General recommendations can use your tastes and frequently ordered dishes. Discovery gives priority to the restaurant’s picks. Choose Healthy · light and fresh for a lighter suggestion.",
-          "fr": "Depuis la page de commande, ouvrez l’assistant. Son en-tête indique À emporter, En livraison ou Sur place, avec le nom de la table s’il est connu. Touchez la photo pour poser une question sur ce plat, choisissez la suggestion du service ou écrivez votre demande. Autres envies donne aussi accès à votre dernière commande. Pour un repas en groupe, indiquez le nombre d’adultes et d’enfants et votre budget total. Pour un repas complet avec un budget, l’assistant vérifie que le nombre de plats principaux correspond à votre tablée. Vous pouvez aussi demander simplement un dessert ou une assiette à partager. Lisez les quantités proposées sur les fiches. Pour les plats à commander ensemble, le total inclut la sélection et les articles éligibles déjà au panier. Pour des plats proposés au choix, comparez le prix de chaque fiche. Les frais de service apparaissent au passage en caisse. Posez votre prochaine question sous les photos. Changer ce plat permet de remplacer un élément d’une sélection sous budget. Ajoutez chaque plat ou personnalisez-le avec le sélecteur habituel. « Que me conseilles-tu ? » tient compte de vos goûts et des plats souvent commandés. « Fais-moi découvrir » privilégie les produits à découvrir choisis par le restaurant. « Healthy · léger et frais » demande une suggestion légère.",
-          "he": "פתחו את העוזר מדף ההזמנה. בראש החלון מופיע איסוף עצמי, משלוח או ישיבה במקום, עם שם השולחן אם הוא ידוע. געו בתמונה כדי לשאול על המנה, בחרו הצעה לסוג ההזמנה או כתבו שאלה. תחת עוד רעיונות אפשר למצוא גם את ההזמנה הקודמת. לארוחה קבוצתית ציינו כמה מבוגרים וילדים אתם ומה התקציב הכולל. בבקשה לארוחה מלאה בתקציב מוגדר העוזר בודק שמספר המנות העיקריות מתאים למספר הסועדים. אפשר גם לבקש רק קינוח או מנה לחלוקה. בדקו את הכמויות בכרטיסים. למנות שמזמינים יחד מוצג סכום הכולל את המנות והפריטים המתאימים שכבר בסל. כשבוחרים בין כמה אפשרויות, השוו את המחיר שמופיע בכל כרטיס. דמי השירות מופיעים בתשלום. המשיכו בשאלה מתחת לתמונות. החלפת המנה מחליפה פריט אחד בהצעה עם תקציב. הוסיפו כל מנה או התאימו אותה בבורר הרגיל. המלצה כללית יכולה להתחשב בטעם שלכם ובמנות שמרבים להזמין. גילוי מנות חדשות נותן עדיפות לבחירות המסעדה. בחרו בריא, קליל ורענן להצעה קלילה."
+          "en": "Open the assistant from the order page. Its header shows Pickup, Delivery or Dine-in, with the table name when known. If you opened the menu before choosing a service, confirm your pickup or delivery choice to continue. Tap a menu photo to ask about that dish, choose a suggestion for your service, or type your request. More ideas includes your previous order. For a group meal, give the numbers of adults and children and your total budget. For a whole-table meal with a budget, the assistant checks the proposed number of mains against your party size. You can also ask for just a dessert or a dish to share. Check the quantities on the cards. For dishes ordered together, the subtotal includes the selection and eligible items already in the cart. When choosing one of several alternatives, compare the price on each card. Checkout shows service fees. Ask your next question below the photos. Swap this dish replaces one item of a budgeted selection. Add each dish or customize it in the usual picker. General recommendations can use your tastes and frequently ordered dishes. Discovery gives priority to the restaurant’s picks. Choose Healthy · light and fresh for a lighter suggestion.",
+          "fr": "Depuis la page de commande, ouvrez l’assistant. Son en-tête indique À emporter, En livraison ou Sur place, avec le nom de la table s’il est connu. Si vous parcourez la carte avant de choisir le service, confirmez le retrait ou la livraison pour continuer. Touchez la photo pour poser une question sur ce plat, choisissez la suggestion du service ou écrivez votre demande. Autres envies donne aussi accès à votre dernière commande. Pour un repas en groupe, indiquez le nombre d’adultes et d’enfants et votre budget total. Pour un repas complet avec un budget, l’assistant vérifie que le nombre de plats principaux correspond à votre tablée. Vous pouvez aussi demander simplement un dessert ou une assiette à partager. Lisez les quantités proposées sur les fiches. Pour les plats à commander ensemble, le total inclut la sélection et les articles éligibles déjà au panier. Pour des plats proposés au choix, comparez le prix de chaque fiche. Les frais de service apparaissent au passage en caisse. Posez votre prochaine question sous les photos. Changer ce plat permet de remplacer un élément d’une sélection sous budget. Ajoutez chaque plat ou personnalisez-le avec le sélecteur habituel. « Que me conseilles-tu ? » tient compte de vos goûts et des plats souvent commandés. « Fais-moi découvrir » privilégie les produits à découvrir choisis par le restaurant. « Healthy · léger et frais » demande une suggestion légère.",
+          "he": "פתחו את העוזר מדף ההזמנה. בראש החלון מופיע איסוף עצמי, משלוח או ישיבה במקום, עם שם השולחן אם הוא ידוע. אם פתחתם את התפריט לפני בחירת סוג ההזמנה, אשרו איסוף או משלוח כדי להמשיך. געו בתמונה כדי לשאול על המנה, בחרו הצעה לסוג ההזמנה או כתבו שאלה. תחת עוד רעיונות אפשר למצוא גם את ההזמנה הקודמת. לארוחה קבוצתית ציינו כמה מבוגרים וילדים אתם ומה התקציב הכולל. בבקשה לארוחה מלאה בתקציב מוגדר העוזר בודק שמספר המנות העיקריות מתאים למספר הסועדים. אפשר גם לבקש רק קינוח או מנה לחלוקה. בדקו את הכמויות בכרטיסים. למנות שמזמינים יחד מוצג סכום הכולל את המנות והפריטים המתאימים שכבר בסל. כשבוחרים בין כמה אפשרויות, השוו את המחיר שמופיע בכל כרטיס. דמי השירות מופיעים בתשלום. המשיכו בשאלה מתחת לתמונות. החלפת המנה מחליפה פריט אחד בהצעה עם תקציב. הוסיפו כל מנה או התאימו אותה בבורר הרגיל. המלצה כללית יכולה להתחשב בטעם שלכם ובמנות שמרבים להזמין. גילוי מנות חדשות נותן עדיפות לבחירות המסעדה. בחרו בריא, קליל ורענן להצעה קלילה."
         }
       },
       {
@@ -21141,5 +21181,87 @@
     "status": "local-release-unverified",
     "preserveExisting": false,
     "procedureUpdatedAt": "2026-12-02"
+  },
+  {
+    "id": "kitchen-lot-traceability",
+    "module": "kitchen",
+    "article": "kitchen/lot-traceability",
+    "title": {
+      "en": "Trace a food production lot",
+      "fr": "Tracer un lot de fabrication",
+      "he": "מעקב אחר אצוות ייצור"
+    },
+    "entry": {
+      "en": "Admin → Kitchen → Traceability",
+      "fr": "Admin → Cuisine → Traçabilité",
+      "he": "ניהול ← מטבח ← עקיבות"
+    },
+    "selectors": {
+      "foodyadmin": [
+        "src/app/[restaurantId]/kitchen/traceability/**",
+        "src/lib/traceability-i18n.ts",
+        "src/app/[restaurantId]/kitchen/supplies/page.tsx",
+        "src/app/[restaurantId]/orders/production/page.tsx",
+        "src/components/Sidebar.tsx",
+        "src/lib/api.ts",
+        "src/lib/i18n.tsx",
+        "src/app/[restaurantId]/kitchen/daily-operations/page.tsx"
+      ],
+      "foodyserver": [
+        "internal/traceability/**",
+        "cmd/server/boot_models.go",
+        "migrations/380_food_traceability.sql"
+      ]
+    },
+    "access": {
+      "en": "Kitchen viewers can browse reports for the selected restaurant. Recording requires kitchen management access. Each saved entry records the signed-in operator and time.",
+      "fr": "Le droit de consultation Cuisine donne accès aux rapports de l’établissement sélectionné. Le droit de gestion Cuisine permet la saisie. Chaque enregistrement conserve le compte de l’opérateur et son horodatage.",
+      "he": "הרשאת צפייה במטבח מאפשרת לעיין בדוחות האתר שנבחר. להזנה נדרשת הרשאת ניהול מטבח. בכל רשומה נשמרים המשתמש המחובר ומועד הרישום."
+    },
+    "operations": [
+      {
+        "id": "record-receipt",
+        "title": {
+          "en": "Record a delivery lot",
+          "fr": "Enregistrer un lot reçu",
+          "he": "רישום אצווה שהתקבלה"
+        },
+        "instructions": {
+          "en": "Choose **Record a receipt**. Select the stock ingredient, enter the supplier, printed lot, label expiry, site time and quantity. Record your receiving decision and any checks you performed. A held or rejected lot needs a reason. For an existing delivery, open its detail in Supplies and select **Trace received lots** on the line. Split the line across records if more than one lot arrived. The register tracks physical lots independently of stock movements.",
+          "fr": "Choisissez **Enregistrer une réception**. Sélectionnez la matière première du stock et saisissez le fournisseur, le lot imprimé, la date limite de l’étiquette, l’heure locale et la quantité. Renseignez la décision à réception et les contrôles effectués. Une mise en quarantaine ou un refus demande un motif. Pour une réception déjà saisie, ouvrez son détail dans les approvisionnements et choisissez **Tracer les lots reçus** sur la ligne. Si deux lots sont arrivés, enregistrez une ligne par lot. Les mouvements de stock se gèrent dans Stock et Préparations.",
+          "he": "בחרו **רישום קבלה**. בחרו חומר גלם מהמלאי והזינו ספק, אצווה מהתווית, תאריך תפוגה, מועד הקבלה וכמות. תעדו את החלטת הקבלה ואת הבדיקות שבוצעו. בהסגר או בדחייה יש לציין סיבה. לקבלה שכבר הוזנה פתחו את פרטי האספקה ובחרו **תיעוד אצוות שהתקבלו** בשורה. אם הגיעו מספר אצוות פצלו ביניהן את הכמות. תנועות המלאי מנוהלות במלאי ובמוצרים בתהליך."
+        }
+      },
+      {
+        "id": "record-run",
+        "title": {
+          "en": "Weigh and record a batch",
+          "fr": "Peser et enregistrer une fabrication",
+          "he": "שקילה ורישום ייצור"
+        },
+        "instructions": {
+          "en": "Choose **Record production** and select a preparation or finished product. Enter the output quantity and the site time. For every recipe component choose the physical lot and enter the quantity actually used, splitting across lots when needed. For a mille-feuille, record the batches of pastry and cream first, then select both plus the fondant at assembly. Enter the use-by date and time for the validated process. An existing preparation shelf life can supply the expiry. Save to obtain a distinct Foody lot for each run.",
+          "fr": "Choisissez **Enregistrer une fabrication**, puis une préparation ou un produit fini. Indiquez la quantité produite et l’heure du laboratoire. Pour chaque composant de la recette, sélectionnez le lot physique et saisissez la quantité réellement pesée, en la répartissant entre lots si nécessaire. Pour un mille-feuille, enregistrez la pâte et la crème, puis sélectionnez leurs lots et celui du fondant à l’assemblage. Saisissez la DLC prévue par votre procédé validé. La durée déjà configurée sur une préparation peut fournir son échéance. Chaque fabrication reçoit son propre numéro Foody.",
+          "he": "בחרו **רישום ייצור** ולאחר מכן מוצר בתהליך או מוצר מוגמר. הזינו את הכמות שיוצרה ואת שעת הייצור באתר. לכל רכיב בחרו את האצווה הפיזית והזינו את הכמות שנשקלה בפועל. אפשר לפצל בין אצוות. למילפיי יש לרשום תחילה את הבצק והקרם, ובהרכבה לבחור את שתי האצוות ואת אצוות הפונדנט. הזינו תוקף לפי התהליך המתוקף. למוצר בתהליך אפשר להחיל את חיי המדף שכבר הוגדרו לו. לכל ייצור מוקצה מספר אצווה משלו."
+        }
+      },
+      {
+        "id": "dispatch-report",
+        "title": {
+          "en": "Trace a dispatch and print evidence",
+          "fr": "Retrouver un destinataire et imprimer le registre",
+          "he": "איתור יעד משלוח והדפסת תיעוד"
+        },
+        "instructions": {
+          "en": "Use **Record a dispatch** to record the lot, quantity, recipient or shop, delivery note and actual time. Search for a supplier lot or a Foody lot and open its report. The report links earlier receipts and intermediate batches to affected outputs and registered destinations. Choose a site date and **Daily report** for all operations on that day and their sources. Use **Print / PDF** to print or save a copy. In **Kitchen → Today**, select the date and open **Traceability report**. Generate it during service and reopen it after each operation. Existing kitchen receipts and prepared batches awaiting lot details appear on the sheet with their item, quantity and time. Use **Enter lot details** to link the actual supplier labels or input lots.",
+          "fr": "Dans **Enregistrer une expédition**, indiquez le lot, la quantité, le client ou la boutique, la référence du bon et l’heure réelle. Recherchez un numéro de lot fournisseur ou Foody et ouvrez sa fiche pour voir les réceptions, les préparations, les fabrications et les destinations enregistrées. Pour un contrôle par date, sélectionnez la journée du laboratoire et **Rapport journalier**. Le rapport reprend aussi les lots d’origine reçus ou préparés auparavant. Utilisez **Imprimer / PDF** pour présenter ou conserver une copie. Dans **Cuisine → Aujourd’hui**, choisissez une date et ouvrez **Rapport de traçabilité**. Vous pouvez l’éditer pendant le service, puis le régénérer après chaque opération. Les réceptions et préparations déjà saisies dans Cuisine qui attendent leurs lots figurent dans la liste à compléter. Le produit, la quantité et l’heure proviennent de Cuisine. Utilisez **Renseigner les lots** pour y associer les étiquettes ou les lots réellement utilisés.",
+          "he": "בחרו **רישום משלוח** והזינו אצווה, כמות, לקוח או חנות, תעודת משלוח ומועד בפועל. חפשו לפי אצוות הספק או אצוות Foody ופתחו את הדוח לאיתור קבלות, מוצרים בתהליך, ייצור ויעדים מתועדים. לביקורת לפי תאריך בחרו **תאריך באתר** ואז **דוח יומי**. הדוח כולל גם את אצוות המקור מתאריכים קודמים. בחרו **הדפסה / PDF** כדי להדפיס או לשמור עותק. במסך **מטבח ← היום** בחרו תאריך ופתחו **דוח עקיבות**. אפשר להפיק אותו במהלך השירות ולהפיק אותו שוב אחרי כל פעולה. קבלות מלאי וייצור הכנות שכבר נרשמו במטבח וממתינים לפרטי אצווה מוצגים בדוח עם הפריט, הכמות והשעה. בחרו **השלמת פרטי אצווה** כדי לשייך את תוויות הספק או את אצוות המקור ששימשו בפועל."
+        }
+      }
+    ],
+    "audience": "public",
+    "status": "local-release-unverified",
+    "preserveExisting": false,
+    "procedureUpdatedAt": "2026-12-09"
   }
 ]

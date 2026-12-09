@@ -1,0 +1,38 @@
+---
+title: Tracer un lot de fabrication
+description: Admin → Cuisine → Traçabilité
+apps: foodyadmin
+tags:
+  - kitchen
+  - kitchen-lot-traceability
+updatedAt: '2026-12-09'
+featureId: kitchen-lot-traceability
+audience: public
+releaseStatus: local-release-unverified
+---
+Admin → Cuisine → Traçabilité
+
+> **Disponibilité à confirmer**
+> Cette application existe dans les sources. Ce guide ne confirme ni sa distribution publique ni sa disponibilité dans votre version installée.
+
+## Disponibilité et accès
+
+Le droit de consultation Cuisine donne accès aux rapports de l’établissement sélectionné. Le droit de gestion Cuisine permet la saisie. Chaque enregistrement conserve le compte de l’opérateur et son horodatage.
+
+<span id="record-receipt" />
+
+## Enregistrer un lot reçu
+
+Choisissez **Enregistrer une réception**. Sélectionnez la matière première du stock et saisissez le fournisseur, le lot imprimé, la date limite de l’étiquette, l’heure locale et la quantité. Renseignez la décision à réception et les contrôles effectués. Une mise en quarantaine ou un refus demande un motif. Pour une réception déjà saisie, ouvrez son détail dans les approvisionnements et choisissez **Tracer les lots reçus** sur la ligne. Si deux lots sont arrivés, enregistrez une ligne par lot. Les mouvements de stock se gèrent dans Stock et Préparations.
+
+<span id="record-run" />
+
+## Peser et enregistrer une fabrication
+
+Choisissez **Enregistrer une fabrication**, puis une préparation ou un produit fini. Indiquez la quantité produite et l’heure du laboratoire. Pour chaque composant de la recette, sélectionnez le lot physique et saisissez la quantité réellement pesée, en la répartissant entre lots si nécessaire. Pour un mille-feuille, enregistrez la pâte et la crème, puis sélectionnez leurs lots et celui du fondant à l’assemblage. Saisissez la DLC prévue par votre procédé validé. La durée déjà configurée sur une préparation peut fournir son échéance. Chaque fabrication reçoit son propre numéro Foody.
+
+<span id="dispatch-report" />
+
+## Retrouver un destinataire et imprimer le registre
+
+Dans **Enregistrer une expédition**, indiquez le lot, la quantité, le client ou la boutique, la référence du bon et l’heure réelle. Recherchez un numéro de lot fournisseur ou Foody et ouvrez sa fiche pour voir les réceptions, les préparations, les fabrications et les destinations enregistrées. Pour un contrôle par date, sélectionnez la journée du laboratoire et **Rapport journalier**. Le rapport reprend aussi les lots d’origine reçus ou préparés auparavant. Utilisez **Imprimer / PDF** pour présenter ou conserver une copie. Dans **Cuisine → Aujourd’hui**, choisissez une date et ouvrez **Rapport de traçabilité**. Vous pouvez l’éditer pendant le service, puis le régénérer après chaque opération. Les réceptions et préparations déjà saisies dans Cuisine qui attendent leurs lots figurent dans la liste à compléter. Le produit, la quantité et l’heure proviennent de Cuisine. Utilisez **Renseigner les lots** pour y associer les étiquettes ou les lots réellement utilisés.
