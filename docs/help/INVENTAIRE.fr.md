@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-122 fiches de fonctionnalités, 1180 procédures/sous-fonctionnalités, dont 109 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2881 fichiers applicatifs et 2480 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+123 fiches de fonctionnalités, 1189 procédures/sous-fonctionnalités, dont 110 guides publics en trois langues et 13 fiches opérateur internes. Le relevé machine contient 2900 fichiers applicatifs et 2487 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,11 +10,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 872 | 872 | afb67174bde3 ; versioned |
+| foodyadmin | 875 | 874 | 45ce11ac67fb ; versioned |
 | foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 942 | 1123 | 635749fa25ff ; versioned |
+| foodyserver | 957 | 1128 | ec4535f30b95 ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
-| foodypos | 454 | 192 | 466500114e22 ; versioned |
+| foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
 | foodylanding | 158 | 31 | 07f2cb77acf0 ; versioned |
 
 ## getting-started
@@ -1012,7 +1012,7 @@ Identifiant : `payments-transactions`. Public : public. Disponibilité : availab
 
 ### [Consulter la dernière transaction du terminal](../../src/content/help/fr/payments/ashrait-terminal-inspection.mdx)
 
-Identifiant : `pos-ashrait-terminal-inspection`. Public : public. Disponibilité : available. Services : foodypos.
+Identifiant : `pos-ashrait-terminal-inspection`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
 
 - [Consulter la dernière transaction du terminal](../../src/content/help/fr/payments/ashrait-terminal-inspection.mdx#ashrait-last-transaction-inspection)
 - [Capacités des rapports Ashrait en Israël](../../src/content/help/fr/payments/ashrait-terminal-inspection.mdx#terminal-reports-advanced)
@@ -1049,6 +1049,7 @@ Identifiant : `printers-epson-tm-u220iib`. Public : public. Disponibilité : ava
 Identifiant : `printer-profiles`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Trouver une imprimante Epson sur le réseau local](../../src/content/help/fr/printers/profiles-and-routing.mdx#discover-epson)
+- [Connecter une SNBC BTP-R880NPV en Ethernet](../../src/content/help/fr/printers/profiles-and-routing.mdx#connect-snbc)
 - [Créer ou modifier un profil partagé](../../src/content/help/fr/printers/profiles-and-routing.mdx#profile)
 - [Régler les options des tickets](../../src/content/help/fr/printers/profiles-and-routing.mdx#ticket-options)
 - [Affecter la bonne imprimante](../../src/content/help/fr/printers/profiles-and-routing.mdx#assign)
@@ -1066,6 +1067,7 @@ Identifiant : `printer-diagnostics`. Public : public. Disponibilité : available
 - [Vérifier les positions de variante imprimées](../../src/content/help/fr/printers/status-and-history.mdx#variant-position-labels)
 - [Consulter l’historique sur mobile](../../src/content/help/fr/printers/status-and-history.mdx#mobile-terminal-pages)
 - [Reprendre seulement l’imprimante en échec](../../src/content/help/fr/printers/status-and-history.mdx#independent-receipt-results)
+- [Vérifier un ticket SNBC après l’envoi](../../src/content/help/fr/printers/status-and-history.mdx#snbc-result)
 
 ## website-qr
 
@@ -1344,10 +1346,13 @@ Identifiant : `pos-hardware`. Public : public. Disponibilité : available. Servi
 
 ### [Configurer l’assistant de commande client](../../src/content/help/fr/settings/guest-order-assistant.mdx)
 
-Identifiant : `guest-ai-settings`. Public : public. Disponibilité : available. Services : foodyadmin.
+Identifiant : `guest-ai-settings`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver.
 
 - [Activer et choisir un déclencheur](../../src/content/help/fr/settings/guest-order-assistant.mdx#activation)
 - [Maintenir consignes et FAQ](../../src/content/help/fr/settings/guest-order-assistant.mdx#guidance)
+- [Choisir les produits et les accords de la maison](../../src/content/help/fr/settings/guest-order-assistant.mdx#configure-house-pairings)
+- [Préparer les médias du produit](../../src/content/help/fr/settings/guest-order-assistant.mdx#prepare-advice-media)
+- [Tester le brouillon sur votre carte](../../src/content/help/fr/settings/guest-order-assistant.mdx#preview-guest-advice)
 
 ### [Notifications et préférences d’équipe](../../src/content/help/fr/settings/notifications-and-team.mdx)
 
@@ -1628,6 +1633,14 @@ Identifiant : `guest-ordering`. Public : public. Disponibilité : available. Ser
 - [Accès commercial en développement](../../src/content/help/fr/guest/online-ordering.mdx#versioned-commercial-access)
 - [Vérifier le téléphone de contact](../../src/content/help/fr/guest/online-ordering.mdx#contact-phone-format)
 - [Choisir un jour servi](../../src/content/help/fr/guest/online-ordering.mdx#series-service-days)
+- [Assistant de commande](../../src/content/help/fr/guest/online-ordering.mdx#ordering-assistant-guide)
+
+### [Utiliser l’assistant de commande](../../src/content/help/fr/guest/ordering-assistant.mdx)
+
+Identifiant : `guest-ordering-assistant`. Public : public. Disponibilité : available. Services : foodyserver.
+
+- [Demander conseil ou composer un repas](../../src/content/help/fr/guest/ordering-assistant.mdx#ask-order-assistant)
+- [Examiner un plat et ajouter un accord](../../src/content/help/fr/guest/ordering-assistant.mdx#review-product-and-pairing)
 
 ### [Suivi, reçus et moyens enregistrés](../../src/content/help/fr/guest/tracking-and-account.mdx)
 
@@ -1655,6 +1668,7 @@ Identifiant : `guest-table`. Public : public. Disponibilité : available. Servic
 - [Commander et demander de l’aide](../../src/content/help/fr/guest/table-qr.mdx#ordering)
 - [Lorsque l’équipe ferme la table](../../src/content/help/fr/guest/table-qr.mdx#service-ended)
 - [Vérifier les confirmations indépendantes](../../src/content/help/fr/guest/table-qr.mdx#independent-lifecycle-confirmations)
+- [Partager des idées à table](../../src/content/help/fr/guest/table-qr.mdx#table-ordering-ideas)
 
 ### [Envoyer une demande catering](../../src/content/help/fr/guest/catering-request.mdx)
 
