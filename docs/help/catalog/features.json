@@ -21366,7 +21366,8 @@
         "internal/analytics/fulfillment_series_summary.go",
         "internal/analytics/sales_history.go",
         "internal/orders/staff_item_prices.go",
-        "internal/ai/stream.go"
+        "internal/ai/stream.go",
+        "internal/orders/order_lifecycle_v2_ready.go"
       ],
       "foodyowner": [
         "lib/features/assistant/**",
@@ -21461,6 +21462,19 @@
           "fr": "Demandez « Quelles sont les commandes en cours de cette série ? » pour afficher la file active de la série actuelle. « Montre-moi les commandes » ouvre un aperçu avec le numéro, le nom du client, la ville renseignée, le statut et le montant. Touchez une ligne ou demandez « Montre-moi le détail de la commande numéro 120 ». Vous pouvez aussi donner le nom du client. Si plusieurs commandes correspondent, choisissez un numéro dans la liste. Le détail présente les articles, les coordonnées enregistrées et le paiement. « Les suivantes » affiche la suite et « Et les livraisons ? » filtre la liste précédente. Chaque recherche utilise les droits de consultation des commandes du restaurant sélectionné.",
           "en": "Ask “Which orders are in progress for this series?” for the current series’ active queue. “Show me the orders” displays the order number, customer name, recorded city, status and total. Tap a row or ask “Show order #120”. You can also search by customer name. If several orders match, choose a number. Details include items, recorded contact details and payment status. Use Next orders to continue or “Only deliveries” to narrow the previous list. Searches use your order viewing permissions at the selected restaurant.",
           "he": "שאלו «אילו הזמנות פעילות בסדרה הנוכחית?» כדי להציג את ההזמנות הפעילות בסדרה. «הראה לי את ההזמנות» מציג מספר הזמנה, שם הלקוח, העיר אם הוזנה, מצב וסכום. לחצו על שורה או כתבו «הזמנה מספר 120». אפשר גם לחפש לפי שם הלקוח. אם נמצאו כמה הזמנות בחרו מספר מהרשימה. הפירוט כולל פריטים, פרטי קשר ומצב תשלום. לחצו על ההזמנות הבאות כדי להמשיך, או כתבו «רק משלוחים» כדי לסנן את הרשימה. ההרשאות הן הרשאות הצפייה בהזמנות במסעדה שנבחרה."
+        }
+      },
+      {
+        "id": "mark-owner-order-ready",
+        "title": {
+          "fr": "Marquer la commande ouverte comme prête",
+          "en": "Mark the open order ready",
+          "he": "סימון ההזמנה הפתוחה כמוכנה"
+        },
+        "instructions": {
+          "fr": "Dans le chat, demandez « Ouvre la commande numéro 120 », puis « Marque-la comme prête ». Vous pouvez aussi préciser le numéro dans la même demande. Le chat utilise le droit de gestion des commandes du restaurant et les règles de préparation de Foody Admin. Une livraison passe à Prête pour la livraison. La réponse présente le numéro et le statut enregistré. Si le statut a changé entre-temps, relisez la fiche actualisée. Quand plusieurs commandes sont affichées, ouvrez celle à modifier ou précisez son numéro.",
+          "en": "In chat, ask “Open order number 120”, then “Mark it as ready”. You can also give the number in the same request. The selected restaurant’s order management permission and Foody Admin preparation rules apply. A delivery becomes Ready for delivery. The reply shows the order number and saved status. If its status changed in the meantime, read the updated details. When several orders are listed, open one or give its number.",
+          "he": "בצ׳אט בקשו ״הצג הזמנה מספר 120״ ואז ״סמן אותה כמוכנה״. אפשר לציין את מספר ההזמנה גם בבקשה עצמה. הפעולה דורשת הרשאת ניהול הזמנות במסעדה שנבחרה וכפופה לכללי ההכנה של Foody Admin. הזמנת משלוח עוברת למצב מוכנה למשלוח. בתשובה מוצגים מספר ההזמנה והסטטוס שנשמר. אם הסטטוס השתנה בינתיים, קראו את הפרטים המעודכנים. כאשר מוצגות כמה הזמנות, פתחו אחת מהן או ציינו את מספרה."
         }
       },
       {

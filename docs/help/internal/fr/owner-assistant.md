@@ -57,6 +57,12 @@ Demandez « Combien de commandes sont en cours ? ». Le compteur reprend la file
 
 Demandez « Quelles sont les commandes en cours de cette série ? » pour afficher la file active de la série actuelle. « Montre-moi les commandes » ouvre un aperçu avec le numéro, le nom du client, la ville renseignée, le statut et le montant. Touchez une ligne ou demandez « Montre-moi le détail de la commande numéro 120 ». Vous pouvez aussi donner le nom du client. Si plusieurs commandes correspondent, choisissez un numéro dans la liste. Le détail présente les articles, les coordonnées enregistrées et le paiement. « Les suivantes » affiche la suite et « Et les livraisons ? » filtre la liste précédente. Chaque recherche utilise les droits de consultation des commandes du restaurant sélectionné.
 
+<span id="mark-owner-order-ready" />
+
+## Marquer la commande ouverte comme prête
+
+Dans le chat, demandez « Ouvre la commande numéro 120 », puis « Marque-la comme prête ». Vous pouvez aussi préciser le numéro dans la même demande. Le chat utilise le droit de gestion des commandes du restaurant et les règles de préparation de Foody Admin. Une livraison passe à Prête pour la livraison. La réponse présente le numéro et le statut enregistré. Si le statut a changé entre-temps, relisez la fiche actualisée. Quand plusieurs commandes sont affichées, ouvrez celle à modifier ou précisez son numéro.
+
 <span id="read-live-replies" />
 
 ## Lire et interrompre une réponse
