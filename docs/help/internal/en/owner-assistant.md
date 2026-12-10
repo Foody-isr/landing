@@ -12,7 +12,7 @@ featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
 ---
-This guide accompanies the iPhone chat pilot for restaurant owners and managers. The restaurant name appears at the top of the conversation.
+The iPhone chat shows reports for the selected restaurant according to the signed-in account’s Foody Admin permissions. Its name appears at the top of the conversation.
 
 > **Release availability must be confirmed**
 > This application exists in the source workspace. This guide does not confirm public distribution or availability in your installed release.
@@ -32,6 +32,18 @@ Tap the sales suggestion and open Sales report for revenue, order count and aver
 ## View current series sales
 
 Tap the current series sales suggestion or type “What are the sales for the current series?” The report uses the current Foody Admin series, its service dates and its orders, including rescheduled dates. Open Sales report to see revenue, order count and average ticket. Use Export PDF to share the report. Sales shortcuts work when the AI provider is unavailable. Tap Back to chat after a failed request to choose a shortcut.
+
+<span id="rank-sales-series" />
+
+## Rank series by sales
+
+In the restaurant chat, ask “Which series had the most sales?” The first result has the highest revenue over the available history. The report shows its period, currency, ties for first place and order counts. Orders assigned to a series keep their lot identity after rescheduling. Older orders with only a service date are grouped by that date. Open Sales report to see the ranking and export it as a PDF. An older single-series answer can offer Recalculate ranking.
+
+<span id="ask-sales-reports" />
+
+## Ask for sales reports
+
+Ask for sales on one date or over a range, a comparison with another period or series, sales by item or customer, or a breakdown by day, week, month, order type or payment method. Specify the dates and the item or customer name when needed. Reports use Foody Admin’s revenue rules, the restaurant timezone and the displayed date basis. Customer reports also enforce courier restrictions. The chat rechecks permission to view reports in history when staff access changes.
 
 <span id="current-series-stock" />
 

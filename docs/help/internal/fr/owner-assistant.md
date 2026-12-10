@@ -12,7 +12,7 @@ featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
 ---
-Ce guide accompagne le pilote iPhone du chat pour les propriétaires et gérants. Le nom du restaurant apparaît en haut de la conversation.
+Le chat iPhone présente les rapports du restaurant choisi selon les droits du compte Foody Admin. Le nom du restaurant apparaît en haut de la conversation.
 
 > **Disponibilité à confirmer**
 > Cette application existe dans les sources. Ce guide ne confirme ni sa distribution publique ni sa disponibilité dans votre version installée.
@@ -32,6 +32,18 @@ Touchez la suggestion sur le chiffre d’affaires du jour. Ouvrez Rapport de ven
 ## Consulter les ventes de la série en cours
 
 Dans le chat, touchez « Quelles sont les ventes de la série actuelle ? » ou saisissez cette question. Le rapport reprend la série en cours de Foody Admin, ses dates de service et les commandes rattachées à cette série, y compris les dates déplacées. Ouvrez Rapport de ventes pour voir le chiffre d’affaires, le nombre de commandes et le panier moyen, puis Exporter en PDF pour le partager. Les raccourcis de ventes fonctionnent même si le fournisseur IA est indisponible. Touchez Revenir au chat après une demande en échec pour choisir un raccourci.
+
+<span id="rank-sales-series" />
+
+## Classer les séries par ventes
+
+Dans le chat du restaurant, demandez « Quelle série a fait le plus de ventes ? ». Le premier résultat correspond au chiffre d’affaires le plus élevé sur tout l’historique disponible. Le rapport indique la période, la devise, les égalités en tête et les commandes de chaque série. Les commandes rattachées à une série gardent leur identifiant même après un report. Les anciennes commandes dont seul le jour de service est connu sont regroupées par ce jour. Ouvrez Rapport de ventes pour consulter le classement et l’exporter en PDF. Une ancienne réponse portant sur une seule série peut proposer Recalculer le classement.
+
+<span id="ask-sales-reports" />
+
+## Interroger les rapports de ventes
+
+Demandez les ventes d’une date ou d’une période, la comparaison avec une deuxième période ou série, les ventes par produit ou par client, ou une répartition par jour, semaine, mois, type de commande ou moyen de paiement. Précisez les dates, le produit ou le client si nécessaire. Le chat utilise les règles de chiffre d’affaires de Foody Admin, le fuseau du restaurant et la base de date affichée. Les rapports clients respectent aussi les restrictions de livraison. Après un changement de droits, le chat vérifie de nouveau l’accès aux rapports conservés dans l’historique.
 
 <span id="current-series-stock" />
 
