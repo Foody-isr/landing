@@ -21342,9 +21342,9 @@
       "he": "שימוש ב-Foody Assistant ב-iPhone"
     },
     "entry": {
-      "fr": "Ce guide accompagne le pilote iPhone du chat pour les propriétaires et gérants. Le nom du restaurant apparaît en haut de la conversation.",
-      "en": "This guide accompanies the iPhone chat pilot for restaurant owners and managers. The restaurant name appears at the top of the conversation.",
-      "he": "מדריך זה מלווה את פיילוט הצ׳אט ל-iPhone לבעלי מסעדות ומנהלים. שם המסעדה מופיע בראש השיחה."
+      "fr": "Le chat iPhone présente les rapports du restaurant choisi selon les droits du compte Foody Admin. Le nom du restaurant apparaît en haut de la conversation.",
+      "en": "The iPhone chat shows reports for the selected restaurant according to the signed-in account’s Foody Admin permissions. Its name appears at the top of the conversation.",
+      "he": "הצ׳אט באייפון מציג דוחות למסעדה שנבחרה בהתאם להרשאות החשבון ב־Foody Admin. שם המסעדה מוצג בראש השיחה."
     },
     "access": {
       "fr": "Connectez-vous avec votre compte Foody et choisissez le restaurant. L’option Assistant IA doit y être active. Le rapport utilise le droit de consultation des statistiques. La rupture utilise le droit de modification des articles.",
@@ -21360,7 +21360,8 @@
         "cmd/server/main.go",
         "cmd/server/boot_models.go",
         "internal/menu/series_activation.go",
-        "internal/analytics/fulfillment_series_summary.go"
+        "internal/analytics/fulfillment_series_summary.go",
+        "internal/analytics/sales_history.go"
       ],
       "foodyowner": [
         "lib/features/assistant/**",
@@ -21400,6 +21401,32 @@
           "fr": "Dans le chat, touchez « Quelles sont les ventes de la série actuelle ? » ou saisissez cette question. Le rapport reprend la série en cours de Foody Admin, ses dates de service et les commandes rattachées à cette série, y compris les dates déplacées. Ouvrez Rapport de ventes pour voir le chiffre d’affaires, le nombre de commandes et le panier moyen, puis Exporter en PDF pour le partager. Les raccourcis de ventes fonctionnent même si le fournisseur IA est indisponible. Touchez Revenir au chat après une demande en échec pour choisir un raccourci.",
           "en": "Tap the current series sales suggestion or type “What are the sales for the current series?” The report uses the current Foody Admin series, its service dates and its orders, including rescheduled dates. Open Sales report to see revenue, order count and average ticket. Use Export PDF to share the report. Sales shortcuts work when the AI provider is unavailable. Tap Back to chat after a failed request to choose a shortcut.",
           "he": "לחצו על הצעת המכירות לסדרה הנוכחית או הקלידו ״מה המכירות של הסדרה הנוכחית?״. הדוח כולל את מועדי השירות ואת ההזמנות המשויכות לסדרה הנוכחית ב־Foody Admin, כולל מועדים שהשתנו. פתחו את דוח המכירות להצגת ההכנסות, מספר ההזמנות והממוצע להזמנה. אפשר לשתף את הדוח כ־PDF. קיצורי המכירות זמינים גם כאשר ספק הבינה המלאכותית אינו זמין. לאחר בקשה שנכשלה חזרו לצ׳אט ובחרו בקיצור הרצוי."
+        }
+      },
+      {
+        "id": "rank-sales-series",
+        "title": {
+          "fr": "Classer les séries par ventes",
+          "en": "Rank series by sales",
+          "he": "דירוג סדרות לפי מכירות"
+        },
+        "instructions": {
+          "fr": "Dans le chat du restaurant, demandez « Quelle série a fait le plus de ventes ? ». Le premier résultat correspond au chiffre d’affaires le plus élevé sur tout l’historique disponible. Le rapport indique la période, la devise, les égalités en tête et les commandes de chaque série. Les commandes rattachées à une série gardent leur identifiant même après un report. Les anciennes commandes dont seul le jour de service est connu sont regroupées par ce jour. Ouvrez Rapport de ventes pour consulter le classement et l’exporter en PDF. Une ancienne réponse portant sur une seule série peut proposer Recalculer le classement.",
+          "en": "In the restaurant chat, ask “Which series had the most sales?” The first result has the highest revenue over the available history. The report shows its period, currency, ties for first place and order counts. Orders assigned to a series keep their lot identity after rescheduling. Older orders with only a service date are grouped by that date. Open Sales report to see the ranking and export it as a PDF. An older single-series answer can offer Recalculate ranking.",
+          "he": "בצ׳אט של המסעדה שאלו ״איזו סדרה הכניסה הכי הרבה?״. התוצאה הראשונה היא הסדרה בעלת ההכנסה הגבוהה ביותר בהיסטוריה הזמינה. הדוח מציג תקופה, מטבע, מספר הזמנות וסדרות שחולקות את המקום הראשון. הזמנות המשויכות לסדרה שומרות על השיוך גם לאחר שינוי מועד. הזמנות היסטוריות שלהן רק תאריך אספקה מקובצות לפי אותו תאריך. פתחו את דוח המכירות להצגת הדירוג ולייצוא ל־PDF. מתוך תשובה ישנה שהתייחסה לסדרה אחת אפשר לבקש חישוב מחדש."
+        }
+      },
+      {
+        "id": "ask-sales-reports",
+        "title": {
+          "fr": "Interroger les rapports de ventes",
+          "en": "Ask for sales reports",
+          "he": "בקשת דוחות מכירות"
+        },
+        "instructions": {
+          "fr": "Demandez les ventes d’une date ou d’une période, la comparaison avec une deuxième période ou série, les ventes par produit ou par client, ou une répartition par jour, semaine, mois, type de commande ou moyen de paiement. Précisez les dates, le produit ou le client si nécessaire. Le chat utilise les règles de chiffre d’affaires de Foody Admin, le fuseau du restaurant et la base de date affichée. Les rapports clients respectent aussi les restrictions de livraison. Après un changement de droits, le chat vérifie de nouveau l’accès aux rapports conservés dans l’historique.",
+          "en": "Ask for sales on one date or over a range, a comparison with another period or series, sales by item or customer, or a breakdown by day, week, month, order type or payment method. Specify the dates and the item or customer name when needed. Reports use Foody Admin’s revenue rules, the restaurant timezone and the displayed date basis. Customer reports also enforce courier restrictions. The chat rechecks permission to view reports in history when staff access changes.",
+          "he": "אפשר לבקש מכירות בתאריך או בתקופה, השוואה לתקופה או לסדרה אחרת, מכירות לפי מוצר או לקוח ופילוח לפי יום, שבוע, חודש, סוג הזמנה או אמצעי תשלום. ציינו תאריכים ושם מוצר או לקוח לפי הצורך. הדוחות משתמשים בכללי ההכנסות של Foody Admin, באזור הזמן של המסעדה ובבסיס התאריך שמוצג. דוחות לקוחות מכבדים גם את הגבלות השליחים. הרשאות קריאה נבדקות מחדש בעת פתיחת דוחות מההיסטוריה."
         }
       },
       {
