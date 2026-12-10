@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-125 fiches de fonctionnalités, 1206 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2985 fichiers applicatifs et 2536 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+125 fiches de fonctionnalités, 1209 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2991 fichiers applicatifs et 2538 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,11 +12,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 882 | 881 | f6776231c367 ; versioned |
 | foodybackoffice | 59 | 55 | 92c2e3418a7c ; versioned |
-| foodyserver | 982 | 1142 | dbc30d0006da ; versioned |
+| foodyserver | 984 | 1143 | d67740a99638 ; versioned |
 | foodyweb | 406 | 213 | c98c49decd29 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
 | foodylanding | 158 | 31 | c55bed935964 ; versioned |
-| foodyowner | 43 | 22 | 2f0df39d17c7 ; local-release-unverified |
+| foodyowner | 47 | 23 | 4b7675e10604 ; local-release-unverified |
 
 ## getting-started
 
@@ -291,6 +291,9 @@ Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-relea
 - [Consulter les ventes de la série en cours](internal/fr/owner-assistant.md#current-series-sales)
 - [Classer les séries par ventes](internal/fr/owner-assistant.md#rank-sales-series)
 - [Interroger les rapports de ventes](internal/fr/owner-assistant.md#ask-sales-reports)
+- [Compter les commandes en cours](internal/fr/owner-assistant.md#active-orders)
+- [Passer une commande interne](internal/fr/owner-assistant.md#create-internal-order)
+- [Choisir les langues de l’application et de l’assistant](internal/fr/owner-assistant.md#choose-languages)
 - [Signaler la rupture d’un article](internal/fr/owner-assistant.md#current-series-stock)
 - [Retrouver une conversation](internal/fr/owner-assistant.md#resume)
 - [Choisir le thème de l’app](internal/fr/owner-assistant.md#appearance)
