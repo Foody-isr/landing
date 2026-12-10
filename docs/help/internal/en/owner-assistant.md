@@ -51,6 +51,18 @@ Ask for sales on one date or over a range, a comparison with another period or s
 
 Ask “How many orders are in progress?” The count uses the selected restaurant’s In progress queue in Foody Admin across all dates. It includes orders ready for pickup or delivery. Tap Refresh for a new count. Your account needs permission to view or manage orders.
 
+<span id="browse-owner-orders" />
+
+## Browse orders and find an order
+
+Ask “Which orders are in progress for this series?” for the current series’ active queue. “Show me the orders” displays the order number, customer name, recorded city, status and total. Tap a row or ask “Show order #120”. You can also search by customer name. If several orders match, choose a number. Details include items, recorded contact details and payment status. Use Next orders to continue or “Only deliveries” to narrow the previous list. Searches use your order viewing permissions at the selected restaurant.
+
+<span id="read-live-replies" />
+
+## Read or stop a live answer
+
+Type a request and tap the send arrow. Order results appear as they arrive. When the restaurant’s AI account responds, summaries of free-form searches appear as text is generated. Tap the square to stop the response. After scrolling up, use the down arrow to return to the latest message. History keeps the answer recorded by Foody. A confirmed order keeps its number.
+
 <span id="create-internal-order" />
 
 ## Place an internal order

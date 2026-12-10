@@ -51,6 +51,18 @@ Demandez les ventes d’une date ou d’une période, la comparaison avec une de
 
 Demandez « Combien de commandes sont en cours ? ». Le compteur reprend la file En cours de Foody Admin pour le restaurant choisi, toutes dates confondues. Les commandes prêtes au retrait ou à la livraison sont incluses. Touchez Actualiser pour obtenir le nouveau total. Le compte doit pouvoir consulter ou gérer les commandes.
 
+<span id="browse-owner-orders" />
+
+## Afficher les commandes et retrouver une fiche
+
+Demandez « Quelles sont les commandes en cours de cette série ? » pour afficher la file active de la série actuelle. « Montre-moi les commandes » ouvre un aperçu avec le numéro, le nom du client, la ville renseignée, le statut et le montant. Touchez une ligne ou demandez « Montre-moi le détail de la commande numéro 120 ». Vous pouvez aussi donner le nom du client. Si plusieurs commandes correspondent, choisissez un numéro dans la liste. Le détail présente les articles, les coordonnées enregistrées et le paiement. « Les suivantes » affiche la suite et « Et les livraisons ? » filtre la liste précédente. Chaque recherche utilise les droits de consultation des commandes du restaurant sélectionné.
+
+<span id="read-live-replies" />
+
+## Lire et interrompre une réponse
+
+Saisissez votre demande et touchez la flèche d’envoi. Les résultats arrivent au fil de la lecture des commandes et les synthèses des recherches libres apparaissent au fil du texte quand le compte IA du restaurant répond. Le carré interrompt la réponse. Utilisez le bouton vers le bas pour revenir au dernier message après avoir remonté le fil. L’historique conserve la réponse enregistrée par Foody. Une commande déjà confirmée garde son numéro.
+
 <span id="create-internal-order" />
 
 ## Passer une commande interne

@@ -21362,7 +21362,8 @@
         "internal/menu/series_activation.go",
         "internal/analytics/fulfillment_series_summary.go",
         "internal/analytics/sales_history.go",
-        "internal/orders/staff_item_prices.go"
+        "internal/orders/staff_item_prices.go",
+        "internal/ai/stream.go"
       ],
       "foodyowner": [
         "lib/features/assistant/**",
@@ -21376,7 +21377,8 @@
         "lib/core/config/app_config.dart",
         "lib/features/settings/presentation/settings_page.dart",
         "lib/core/language/**",
-        "lib/features/settings/presentation/language_settings.dart"
+        "lib/features/settings/presentation/language_settings.dart",
+        "lib/services/network/api_service.dart"
       ]
     },
     "operations": [
@@ -21443,6 +21445,32 @@
           "fr": "Demandez « Combien de commandes sont en cours ? ». Le compteur reprend la file En cours de Foody Admin pour le restaurant choisi, toutes dates confondues. Les commandes prêtes au retrait ou à la livraison sont incluses. Touchez Actualiser pour obtenir le nouveau total. Le compte doit pouvoir consulter ou gérer les commandes.",
           "en": "Ask “How many orders are in progress?” The count uses the selected restaurant’s In progress queue in Foody Admin across all dates. It includes orders ready for pickup or delivery. Tap Refresh for a new count. Your account needs permission to view or manage orders.",
           "he": "שאלו ״כמה הזמנות פעילות יש כרגע?״. הספירה כוללת את תור ההזמנות הפעילות של המסעדה ב־Foody Admin מכל התאריכים, כולל הזמנות המוכנות לאיסוף או למשלוח. לחצו על רענון לקבלת מספר עדכני. דרושה הרשאה לצפייה בהזמנות או לניהולן."
+        }
+      },
+      {
+        "id": "browse-owner-orders",
+        "title": {
+          "fr": "Afficher les commandes et retrouver une fiche",
+          "en": "Browse orders and find an order",
+          "he": "הצגת הזמנות ואיתור הזמנה"
+        },
+        "instructions": {
+          "fr": "Demandez « Quelles sont les commandes en cours de cette série ? » pour afficher la file active de la série actuelle. « Montre-moi les commandes » ouvre un aperçu avec le numéro, le nom du client, la ville renseignée, le statut et le montant. Touchez une ligne ou demandez « Montre-moi le détail de la commande numéro 120 ». Vous pouvez aussi donner le nom du client. Si plusieurs commandes correspondent, choisissez un numéro dans la liste. Le détail présente les articles, les coordonnées enregistrées et le paiement. « Les suivantes » affiche la suite et « Et les livraisons ? » filtre la liste précédente. Chaque recherche utilise les droits de consultation des commandes du restaurant sélectionné.",
+          "en": "Ask “Which orders are in progress for this series?” for the current series’ active queue. “Show me the orders” displays the order number, customer name, recorded city, status and total. Tap a row or ask “Show order #120”. You can also search by customer name. If several orders match, choose a number. Details include items, recorded contact details and payment status. Use Next orders to continue or “Only deliveries” to narrow the previous list. Searches use your order viewing permissions at the selected restaurant.",
+          "he": "שאלו «אילו הזמנות פעילות בסדרה הנוכחית?» כדי להציג את ההזמנות הפעילות בסדרה. «הראה לי את ההזמנות» מציג מספר הזמנה, שם הלקוח, העיר אם הוזנה, מצב וסכום. לחצו על שורה או כתבו «הזמנה מספר 120». אפשר גם לחפש לפי שם הלקוח. אם נמצאו כמה הזמנות בחרו מספר מהרשימה. הפירוט כולל פריטים, פרטי קשר ומצב תשלום. לחצו על ההזמנות הבאות כדי להמשיך, או כתבו «רק משלוחים» כדי לסנן את הרשימה. ההרשאות הן הרשאות הצפייה בהזמנות במסעדה שנבחרה."
+        }
+      },
+      {
+        "id": "read-live-replies",
+        "title": {
+          "fr": "Lire et interrompre une réponse",
+          "en": "Read or stop a live answer",
+          "he": "קריאת תשובה בזמן אמת ועצירתה"
+        },
+        "instructions": {
+          "fr": "Saisissez votre demande et touchez la flèche d’envoi. Les résultats arrivent au fil de la lecture des commandes et les synthèses des recherches libres apparaissent au fil du texte quand le compte IA du restaurant répond. Le carré interrompt la réponse. Utilisez le bouton vers le bas pour revenir au dernier message après avoir remonté le fil. L’historique conserve la réponse enregistrée par Foody. Une commande déjà confirmée garde son numéro.",
+          "en": "Type a request and tap the send arrow. Order results appear as they arrive. When the restaurant’s AI account responds, summaries of free-form searches appear as text is generated. Tap the square to stop the response. After scrolling up, use the down arrow to return to the latest message. History keeps the answer recorded by Foody. A confirmed order keeps its number.",
+          "he": "כתבו בקשה ולחצו על חץ השליחה. תוצאות ההזמנות מוצגות עם הגעתן. כשחשבון הבינה המלאכותית של המסעדה זמין, הסיכום של חיפוש בניסוח חופשי מוצג תוך כדי כתיבה. לחצו על הריבוע לעצירת התשובה. אחרי גלילה כלפי מעלה אפשר לחזור להודעה האחרונה בעזרת החץ למטה. ההיסטוריה שומרת את התשובה שנרשמה, והזמנה שאושרה שומרת על המספר שלה."
         }
       },
       {

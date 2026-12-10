@@ -6681,9 +6681,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "337cbeda8012e58155f2dcc95a1274c8a213ca6f",
+      "sourceCommit": "ed4cd0f75a7b03ce8ff60ff115ad0b4385c54c81",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "9ee590f0e32fd572e63344a6c437ffb207caaf834ae1fff2e795540b897272a6",
+      "sourceSnapshot": "95663d73211d26b9e52a5d9fc2a509a094703d83e07f9bb116293c0e0d07b06c",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -6975,19 +6975,25 @@
           ]
         },
         "internal/ai/owner_assistant.go": {
-          "sha256": "7f6cdfbbbad552fd8e909ebc7ab4df18cf6f7c2e4b1dd49395d873ad0f40bbcb",
+          "sha256": "2ecd9089604fc70949f7865fb969351d8390a958458ae5f847af67bae271a0ba",
           "features": [
             "owner-assistant"
           ]
         },
         "internal/ai/owner_handler.go": {
-          "sha256": "80194fd9e8f8a5e728ef1961aef0a9679f6771d2fcfc9e04ae308383073b61b9",
+          "sha256": "f7e71a9b3b0590a5183c19e022a84305c72eb6b79d48007a330c6e4a15c5de73",
           "features": [
             "owner-assistant"
           ]
         },
         "internal/ai/owner_intent.go": {
-          "sha256": "3836d5dd214dea245899cf25b211e1b15a3e8fc92b2f71f1455d8e032c0393ab",
+          "sha256": "d46035c17780609d951fefaa4b39835ee6a9061095fddcbb8dc9aefa76a50bbe",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "internal/ai/owner_lookup.go": {
+          "sha256": "61090fd91e73a63a67dccab004dfa8b0c31dca8c0cf24037e9582fa5b7e2d187",
           "features": [
             "owner-assistant"
           ]
@@ -6999,7 +7005,7 @@
           ]
         },
         "internal/ai/owner_report_intent.go": {
-          "sha256": "94a6a2cae4606572a92ce6c6ae0fdc5fc56162ffd7fe336c1b3e2337dbe70b0f",
+          "sha256": "e87c782b3c5065cc93fc55a9f10c0d42314bfaef7633ab06d4349e00d8976cd6",
           "features": [
             "owner-assistant"
           ]
@@ -7012,6 +7018,12 @@
         },
         "internal/ai/owner_stock.go": {
           "sha256": "df8c2b2366c4cbac42b51231afb8fa901aeb13afa0ba0313362a840b91726165",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "internal/ai/owner_stream.go": {
+          "sha256": "5754c5fde07bc02c6fe8747b1293e89c17255ee411c7d92079087801b26ae6a0",
           "features": [
             "owner-assistant"
           ]
@@ -7032,10 +7044,11 @@
           ]
         },
         "internal/ai/stream.go": {
-          "sha256": "59081a1f3c85d1160c1ee8660213eed66835425329cc11f03bf240822364393f",
+          "sha256": "a5cd3e96a327305407be9431073e4260b375332f6f4c082f0d616859b8698398",
           "features": [
             "platform-api",
-            "business-ai"
+            "business-ai",
+            "owner-assistant"
           ]
         },
         "internal/ai/tools.go": {
@@ -11642,7 +11655,7 @@
           ]
         },
         "internal/orders/service.go": {
-          "sha256": "079608073293c1d164263e8105edb20a4b56afea4e1c1b58c7ba491cd735e79b",
+          "sha256": "bb42033d1b969e95da32b213a4801640a81ba84264250dd4c27e25c4b0d1967d",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -13468,7 +13481,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "d1c5c2a358b682c4698f6e71dcab702d755843cbd44aa76d0101e903c4cac4f4",
+          "sha256": "57fa6df04cafff1df77c0fb7c876134a9378f52937603f88ff658094b3863ed0",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -21428,9 +21441,9 @@
     },
     "foodyowner": {
       "repository": "",
-      "sourceCommit": "706b01528d78c26e750ad92a86a4ef509fe8e954",
+      "sourceCommit": "7f903205cc69d8101ebc417640a38aacc2bd732f",
       "releaseStatus": "local-release-unverified",
-      "sourceSnapshot": "53451fa7b1bd735a8b0f528347a2879d421035b89d70fdca07a85a4b98889436",
+      "sourceSnapshot": "88d5ea923006947bde8981fac0c167a45d85235674710d446422b71587f83037",
       "workingTreeHasChanges": false,
       "sourceFiles": {
         "ios/Runner/AppDelegate.swift": {
@@ -21536,31 +21549,37 @@
           ]
         },
         "lib/features/assistant/data/assistant_repository.dart": {
-          "sha256": "a416866cca593b7bcc4b332b3e0dafa62c5e456358e51f504a27857918b8daf6",
+          "sha256": "ec3faff56c7f6304b1f6ef908af3aa36af3b7a91c8c688d69fd67d7a35a6c2e5",
           "features": [
             "owner-assistant"
           ]
         },
         "lib/features/assistant/presentation/assistant_copy.dart": {
-          "sha256": "e7225693f1ae87f27ad0ac1625d7364ffbcb3d3e70a5dc1b2bbf9326194c4189",
+          "sha256": "a678f419e1d9c420ed501553bb6a7bb02fd324ed59b4964e1a808b278d2e5d94",
           "features": [
             "owner-assistant"
           ]
         },
         "lib/features/assistant/presentation/assistant_page.dart": {
-          "sha256": "6c6774fe7dc286b9b1982cd936c2cc77fa7add1d435ee208b4d742152c85a4d5",
+          "sha256": "4895315903133f1c2c1d0063b9279a5f9552f8f173d0fb85d961236bf42697fc",
           "features": [
             "owner-assistant"
           ]
         },
         "lib/features/assistant/presentation/assistant_reply.dart": {
-          "sha256": "7ca89d78631ba408a6ce76162de6a755690f32764bdcaad220f8c0951608cb41",
+          "sha256": "8c09ec731697db13862b10c7d958f82709f8e7c4f98da4be6fde2ae622fd47f1",
           "features": [
             "owner-assistant"
           ]
         },
         "lib/features/assistant/presentation/order_checkout.dart": {
           "sha256": "2f151e2f8f2dde0e12f1b11e33d597c55fc631ec9396441a78da0fc220b62e84",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "lib/features/assistant/presentation/order_overview.dart": {
+          "sha256": "f79135a98842dcc995c1a9b077350e9e93b9a0cf37ac8b7a93df3f3ccfaf7f7d",
           "features": [
             "owner-assistant"
           ]
@@ -21705,9 +21724,9 @@
           ]
         },
         "lib/services/network/api_service.dart": {
-          "sha256": "3d04cd6648aba1a9bc2e451f33d04a7d1bce9cc489d4723d22c8a15051bf46cb",
+          "sha256": "fc88c199a48e7b2f6f949b291ac37211e207290e692e71ef489fc719e0839947",
           "features": [
-            "shared-runtime"
+            "owner-assistant"
           ]
         },
         "lib/services/notifications/push_service.dart": {
@@ -65368,10 +65387,6 @@
         {
           "service": "foodyowner",
           "file": "ios/Runner/SceneDelegate.swift"
-        },
-        {
-          "service": "foodyowner",
-          "file": "lib/services/network/api_service.dart"
         }
       ]
     },
@@ -69975,7 +69990,8 @@
           "internal/menu/series_activation.go",
           "internal/analytics/fulfillment_series_summary.go",
           "internal/analytics/sales_history.go",
-          "internal/orders/staff_item_prices.go"
+          "internal/orders/staff_item_prices.go",
+          "internal/ai/stream.go"
         ],
         "foodyowner": [
           "lib/features/assistant/**",
@@ -69989,7 +70005,8 @@
           "lib/core/config/app_config.dart",
           "lib/features/settings/presentation/settings_page.dart",
           "lib/core/language/**",
-          "lib/features/settings/presentation/language_settings.dart"
+          "lib/features/settings/presentation/language_settings.dart",
+          "lib/services/network/api_service.dart"
         ]
       },
       "operations": [
@@ -70056,6 +70073,32 @@
             "fr": "Demandez « Combien de commandes sont en cours ? ». Le compteur reprend la file En cours de Foody Admin pour le restaurant choisi, toutes dates confondues. Les commandes prêtes au retrait ou à la livraison sont incluses. Touchez Actualiser pour obtenir le nouveau total. Le compte doit pouvoir consulter ou gérer les commandes.",
             "en": "Ask “How many orders are in progress?” The count uses the selected restaurant’s In progress queue in Foody Admin across all dates. It includes orders ready for pickup or delivery. Tap Refresh for a new count. Your account needs permission to view or manage orders.",
             "he": "שאלו ״כמה הזמנות פעילות יש כרגע?״. הספירה כוללת את תור ההזמנות הפעילות של המסעדה ב־Foody Admin מכל התאריכים, כולל הזמנות המוכנות לאיסוף או למשלוח. לחצו על רענון לקבלת מספר עדכני. דרושה הרשאה לצפייה בהזמנות או לניהולן."
+          }
+        },
+        {
+          "id": "browse-owner-orders",
+          "title": {
+            "fr": "Afficher les commandes et retrouver une fiche",
+            "en": "Browse orders and find an order",
+            "he": "הצגת הזמנות ואיתור הזמנה"
+          },
+          "instructions": {
+            "fr": "Demandez « Quelles sont les commandes en cours de cette série ? » pour afficher la file active de la série actuelle. « Montre-moi les commandes » ouvre un aperçu avec le numéro, le nom du client, la ville renseignée, le statut et le montant. Touchez une ligne ou demandez « Montre-moi le détail de la commande numéro 120 ». Vous pouvez aussi donner le nom du client. Si plusieurs commandes correspondent, choisissez un numéro dans la liste. Le détail présente les articles, les coordonnées enregistrées et le paiement. « Les suivantes » affiche la suite et « Et les livraisons ? » filtre la liste précédente. Chaque recherche utilise les droits de consultation des commandes du restaurant sélectionné.",
+            "en": "Ask “Which orders are in progress for this series?” for the current series’ active queue. “Show me the orders” displays the order number, customer name, recorded city, status and total. Tap a row or ask “Show order #120”. You can also search by customer name. If several orders match, choose a number. Details include items, recorded contact details and payment status. Use Next orders to continue or “Only deliveries” to narrow the previous list. Searches use your order viewing permissions at the selected restaurant.",
+            "he": "שאלו «אילו הזמנות פעילות בסדרה הנוכחית?» כדי להציג את ההזמנות הפעילות בסדרה. «הראה לי את ההזמנות» מציג מספר הזמנה, שם הלקוח, העיר אם הוזנה, מצב וסכום. לחצו על שורה או כתבו «הזמנה מספר 120». אפשר גם לחפש לפי שם הלקוח. אם נמצאו כמה הזמנות בחרו מספר מהרשימה. הפירוט כולל פריטים, פרטי קשר ומצב תשלום. לחצו על ההזמנות הבאות כדי להמשיך, או כתבו «רק משלוחים» כדי לסנן את הרשימה. ההרשאות הן הרשאות הצפייה בהזמנות במסעדה שנבחרה."
+          }
+        },
+        {
+          "id": "read-live-replies",
+          "title": {
+            "fr": "Lire et interrompre une réponse",
+            "en": "Read or stop a live answer",
+            "he": "קריאת תשובה בזמן אמת ועצירתה"
+          },
+          "instructions": {
+            "fr": "Saisissez votre demande et touchez la flèche d’envoi. Les résultats arrivent au fil de la lecture des commandes et les synthèses des recherches libres apparaissent au fil du texte quand le compte IA du restaurant répond. Le carré interrompt la réponse. Utilisez le bouton vers le bas pour revenir au dernier message après avoir remonté le fil. L’historique conserve la réponse enregistrée par Foody. Une commande déjà confirmée garde son numéro.",
+            "en": "Type a request and tap the send arrow. Order results appear as they arrive. When the restaurant’s AI account responds, summaries of free-form searches appear as text is generated. Tap the square to stop the response. After scrolling up, use the down arrow to return to the latest message. History keeps the answer recorded by Foody. A confirmed order keeps its number.",
+            "he": "כתבו בקשה ולחצו על חץ השליחה. תוצאות ההזמנות מוצגות עם הגעתן. כשחשבון הבינה המלאכותית של המסעדה זמין, הסיכום של חיפוש בניסוח חופשי מוצג תוך כדי כתיבה. לחצו על הריבוע לעצירת התשובה. אחרי גלילה כלפי מעלה אפשר לחזור להודעה האחרונה בעזרת החץ למטה. ההיסטוריה שומרת את התשובה שנרשמה, והזמנה שאושרה שומרת על המספר שלה."
           }
         },
         {
@@ -70163,6 +70206,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/ai/owner_lookup.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/ai/owner_orders.go"
         },
         {
@@ -70179,7 +70226,15 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/ai/owner_stream.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/ai/service.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/ai/stream.go"
         },
         {
           "service": "foodyserver",
@@ -70275,6 +70330,10 @@
         },
         {
           "service": "foodyowner",
+          "file": "lib/features/assistant/presentation/order_overview.dart"
+        },
+        {
+          "service": "foodyowner",
           "file": "lib/features/assistant/presentation/sales_rows_card.dart"
         },
         {
@@ -70288,6 +70347,10 @@
         {
           "service": "foodyowner",
           "file": "lib/main.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/services/network/api_service.dart"
         }
       ]
     }
@@ -129677,8 +129740,7 @@
       "kind": "ui-controls",
       "labels": [],
       "actions": [
-        "savePending",
-        "send"
+        "savePending"
       ],
       "line": 1
     },
@@ -129691,7 +129753,10 @@
       ],
       "kind": "ui-controls",
       "labels": [
-        "Conversations"
+        "Conversations",
+        "Livraison",
+        "Retrait",
+        "Servie"
       ],
       "actions": [],
       "line": 1
@@ -129750,6 +129815,24 @@
       "actions": [
         "confirm"
       ],
+      "line": 1
+    },
+    {
+      "id": "foodyowner:lib/features/assistant/presentation/order_overview.dart:ui-controls:1",
+      "service": "foodyowner",
+      "source": "lib/features/assistant/presentation/order_overview.dart",
+      "features": [
+        "owner-assistant"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "Commande",
+        "Livraison",
+        "Paiement",
+        "Remise",
+        "Service"
+      ],
+      "actions": [],
       "line": 1
     },
     {
@@ -129817,11 +129900,11 @@
     }
   ],
   "coverage": {
-    "sharedRuntimeFiles": 437,
+    "sharedRuntimeFiles": 436,
     "features": 125,
-    "operations": 1209,
-    "sourceFiles": 2991,
-    "surfaces": 2538,
+    "operations": 1211,
+    "sourceFiles": 2994,
+    "surfaces": 2539,
     "unclassifiedRoutes": []
   }
 }

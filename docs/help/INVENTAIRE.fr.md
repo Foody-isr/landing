@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-125 fiches de fonctionnalités, 1209 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2991 fichiers applicatifs et 2538 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+125 fiches de fonctionnalités, 1211 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2994 fichiers applicatifs et 2539 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,11 +12,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 882 | 881 | f6776231c367 ; versioned |
 | foodybackoffice | 59 | 55 | 92c2e3418a7c ; versioned |
-| foodyserver | 984 | 1143 | 337cbeda8012 ; versioned |
+| foodyserver | 986 | 1143 | ed4cd0f75a7b ; versioned |
 | foodyweb | 406 | 213 | c98c49decd29 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
 | foodylanding | 158 | 31 | c55bed935964 ; versioned |
-| foodyowner | 47 | 23 | 706b01528d78 ; local-release-unverified |
+| foodyowner | 48 | 24 | 7f903205cc69 ; local-release-unverified |
 
 ## getting-started
 
@@ -292,6 +292,8 @@ Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-relea
 - [Classer les séries par ventes](internal/fr/owner-assistant.md#rank-sales-series)
 - [Interroger les rapports de ventes](internal/fr/owner-assistant.md#ask-sales-reports)
 - [Compter les commandes en cours](internal/fr/owner-assistant.md#active-orders)
+- [Afficher les commandes et retrouver une fiche](internal/fr/owner-assistant.md#browse-owner-orders)
+- [Lire et interrompre une réponse](internal/fr/owner-assistant.md#read-live-replies)
 - [Passer une commande interne](internal/fr/owner-assistant.md#create-internal-order)
 - [Choisir les langues de l’application et de l’assistant](internal/fr/owner-assistant.md#choose-languages)
 - [Signaler la rupture d’un article](internal/fr/owner-assistant.md#current-series-stock)
