@@ -39,6 +39,12 @@ Pour un restaurant qui travaille par séries, choisissez Mettre un article en ru
 
 Rouvrez l’app ou touchez Conversations pour retrouver les résultats datés de votre compte dans ce restaurant. Nouvelle conversation ouvre un fil vide. Après une coupure, Réessayer reprend la même demande. Le menu à trois traits en haut à droite ouvre le tableau de bord. Si le serveur indique que le chat est indisponible, ce menu reste accessible.
 
+<span id="appearance" />
+
+## Choisir le thème de l’app
+
+Dans le chat, ouvrez Espace restaurant en haut à droite, puis touchez la roue dentée pour ouvrir Réglages. Sous Apparence, Sombre ou Clair applique ce thème à l’app et le conserve après sa fermeture. Système suit le réglage de l’iPhone. Le chat et les rapports à l’écran utilisent le thème choisi. Le PDF exporté garde un fond blanc.
+
 <span id="restaurant-model-account" />
 
 ## Choisir le fournisseur des demandes libres
