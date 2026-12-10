@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-124 fiches de fonctionnalités, 1192 procédures/sous-fonctionnalités, dont 110 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2947 fichiers applicatifs et 2510 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+124 fiches de fonctionnalités, 1197 procédures/sous-fonctionnalités, dont 110 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2960 fichiers applicatifs et 2521 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,13 +10,13 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 875 | 874 | 45ce11ac67fb ; versioned |
-| foodybackoffice | 57 | 53 | 2b123a54443f ; versioned |
-| foodyserver | 963 | 1131 | d5487ad3ad59 ; versioned |
+| foodyadmin | 876 | 876 | 9224c907851f ; versioned |
+| foodybackoffice | 59 | 55 | 92c2e3418a7c ; versioned |
+| foodyserver | 972 | 1137 | dcd6ce57e06c ; versioned |
 | foodyweb | 398 | 209 | 3740f05bcd17 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
 | foodylanding | 158 | 31 | 476e387fbcbd ; versioned |
-| foodyowner | 41 | 20 | 7dd129dc6eef ; local-release-unverified |
+| foodyowner | 42 | 21 | d8dee907b613 ; local-release-unverified |
 
 ## getting-started
 
@@ -288,8 +288,11 @@ Identifiant : `business-ai`. Public : public. Disponibilité : available. Servic
 Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-release-unverified. Services : foodyserver, foodyowner.
 
 - [Consulter et exporter les ventes du jour](internal/fr/owner-assistant.md#sales-report)
+- [Consulter les ventes de la série en cours](internal/fr/owner-assistant.md#current-series-sales)
 - [Signaler la rupture d’un article](internal/fr/owner-assistant.md#current-series-stock)
 - [Retrouver une conversation](internal/fr/owner-assistant.md#resume)
+- [Choisir le thème de l’app](internal/fr/owner-assistant.md#appearance)
+- [Choisir le fournisseur des demandes libres](internal/fr/owner-assistant.md#restaurant-model-account)
 
 ## kitchen
 
@@ -1362,6 +1365,7 @@ Identifiant : `guest-ai-settings`. Public : public. Disponibilité : available. 
 - [Choisir les produits et les accords de la maison](../../src/content/help/fr/settings/guest-order-assistant.mdx#configure-house-pairings)
 - [Préparer les médias du produit](../../src/content/help/fr/settings/guest-order-assistant.mdx#prepare-advice-media)
 - [Tester le brouillon sur votre carte](../../src/content/help/fr/settings/guest-order-assistant.mdx#preview-guest-advice)
+- [Choisir le compte IA du restaurant](../../src/content/help/fr/settings/guest-order-assistant.mdx#billing-account)
 
 ### [Notifications et préférences d’équipe](../../src/content/help/fr/settings/notifications-and-team.mdx)
 
@@ -1754,6 +1758,7 @@ Identifiant : `backoffice-operations`. Public : internal. Disponibilité : avail
 - [Prévisualiser un clonage avant import](internal/fr/operations-and-cloning.md#clone)
 - [Restaurer un instantané de production validé en développement](internal/fr/operations-and-cloning.md#refresh-development-data)
 - [Vérifier Google Maps pour la livraison en développement](internal/fr/operations-and-cloning.md#check-development-google-delivery)
+- [Choisir le fournisseur IA de Foody et autoriser une démo](internal/fr/operations-and-cloning.md#ordering-ai-demo)
 
 ### [Contrats API et opérations de livraison](internal/fr/api-and-release.md)
 

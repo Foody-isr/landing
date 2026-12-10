@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-operations
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-09'
 featureId: backoffice-operations
 audience: internal
 releaseStatus: available
@@ -41,3 +41,9 @@ Faites préparer un instantané anonymisé de production compatible avec le sch�
 ## Vérifier Google Maps pour la livraison en développement
 
 Après l’activation de la configuration Google du serveur dev, utilisez une adresse fictive dans un restaurant de test. Vérifiez les suggestions, la sélection d’une adresse complète, un trajet court et la carte de livraison. Pour le parcours client, publiez l’autocomplétion d’adresse sur le site dev et vérifiez une suggestion avant toute commande de test. Si les suggestions ou la carte sont indisponibles, faites vérifier les restrictions d’API et les quotas associés aux identifiants dev.
+
+<span id="ordering-ai-demo" />
+
+## Choisir le fournisseur IA de Foody et autoriser une démo
+
+Dans Platform → AI providers, choisissez OpenAI ou Claude (Anthropic) pour le compte Foody. Saisissez les deux clés ou cochez Use existing Foody server keys for empty slots pour importer les clés déjà présentes dans cet environnement. Cliquez sur Save AI account. Le fournisseur choisi traite le texte et les documents, y compris les questions posées à l’aide publique. Les icônes du catalogue global utilisent la clé OpenAI de Foody. Pour financer une démonstration, cochez Allow Foody to fund approved restaurant demos. Dans Restaurants → établissement → AI account, autorisez la démo du restaurant puis enregistrez. Vérifiez le payeur et le fournisseur affichés. La clé choisie par un restaurant reste prioritaire. Si son fournisseur refuse une requête, le restaurant conserve la charge de ses appels. Les photos et l’audio nécessitent une clé OpenAI du compte payeur. Le clonage et le rafraîchissement de la base de développement excluent les clés et les autorisations de démo.

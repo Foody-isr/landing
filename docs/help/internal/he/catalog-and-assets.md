@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-assets
-updatedAt: '2026-11-15'
+updatedAt: '2026-12-09'
 featureId: backoffice-assets
 audience: internal
 releaseStatus: available
@@ -22,7 +22,7 @@ releaseStatus: available
 
 ## יצירה ובדיקת אייקונים
 
-חפשו קיים לפני יצירה. בדקו תמונה, תוויות והתאמה לפני שמירה. הסירו רק משאב רצוי לא בשימוש. תמונת AI אינה צילום לקוח או מוצר אמיתי.
+חפשו קיים לפני יצירה. בדקו תמונה, תוויות והתאמה לפני שמירה. הסירו רק משאב רצוי לא בשימוש. תמונת AI אינה צילום לקוח או מוצר אמיתי. ליצירת סמלים משותפים שמרו את מפתח OpenAI של Foody תחת Platform → AI providers. הספק מחייב על כל סמל שנוצר לפי התעריף החל על חשבון Foody. אפשר לבדוק את העלות בפועל בפירוט השימוש ב־OpenAI.
 
 <span id="login-slides" />
 

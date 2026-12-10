@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-operations
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-09'
 featureId: backoffice-operations
 audience: internal
 releaseStatus: available
@@ -41,3 +41,9 @@ releaseStatus: available
 ## בדיקת Google Maps במשלוחים בסביבת הפיתוח
 
 לאחר שצוות התפעול מפעיל את הגדרות Google בשרת הפיתוח, השתמשו בכתובת לדוגמה במסעדת בדיקה. בדקו הצעות, בחירה של כתובת מלאה, מסלול קצר ומפת משלוחים. בקופה ללקוחות פרסמו את ההשלמה האוטומטית של כתובות באתר הפיתוח ובדקו הצעה לפני יצירת הזמנת בדיקה. אם ההצעות או המפה אינן זמינות, בקשו מצוות התפעול לבדוק את מגבלות ה־API ואת המכסות של מזהי הפיתוח.
+
+<span id="ordering-ai-demo" />
+
+## הגדרת ספק ה־AI של Foody ואישור הדגמה למסעדה
+
+ב־Platform → AI providers בחרו OpenAI או Claude (Anthropic) לחשבון Foody. הזינו את שני המפתחות או סמנו Use existing Foody server keys for empty slots כדי לייבא מפתחות שכבר קיימים בסביבה. לחצו על Save AI account. הספק שנבחר מעבד טקסט ומסמכים, כולל השאלות בעזרה הציבורית. ספריית הסמלים הכללית משתמשת במפתח OpenAI של Foody. למימון הדגמה סמנו Allow Foody to fund approved restaurant demos. ב־Restaurants ← המסעדה ← AI account אשרו למסעדה גישה להדגמה ושמרו. בדקו את החשבון המשלם ואת הספק המוצגים. מפתח שהמסעדה בחרה מקבל עדיפות. אם הספק דוחה בקשה, החשבון המשלם נשאר חשבון המסעדה. תמונות ותמלול קולי דורשים מפתח OpenAI של החשבון המשלם. שכפול ורענון מסד הפיתוח אינם מעתיקים מפתחות והרשאות הדגמה.

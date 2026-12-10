@@ -1160,7 +1160,9 @@
         ],
         "foodyserver": [
           "internal/menu/import*",
-          "internal/menuimages/**"
+          "internal/menuimages/**",
+          "internal/menu/anthropic.go",
+          "internal/menu/importer_website.go"
         ]
       }
     },
@@ -1253,7 +1255,9 @@
         ],
         "foodyserver": [
           "internal/stock/import*",
-          "internal/stock/voice*"
+          "internal/stock/voice*",
+          "internal/stock/anthropic.go",
+          "internal/stock/openai_transcribe.go"
         ],
         "foodypos": [
           "lib/features/kitchen/presentation/stock_import_page.dart",
@@ -1755,14 +1759,21 @@
       "audience": "public",
       "selectors": {
         "foodyadmin": [
-          "src/app/[restaurantId]/settings/ai-assistant/**"
+          "src/app/[restaurantId]/settings/ai-assistant/**",
+          "src/app/[restaurantId]/settings/ai-account/**"
         ],
         "foodyserver": [
           "internal/assistant/**",
           "internal/aiorder/**",
           "internal/common/assistant_catalog.go",
           "internal/restaurants/assistant_catalog.go",
-          "migrations/378_guest_ordering_assistant_catalog.sql"
+          "migrations/378_guest_ordering_assistant_catalog.sql",
+          "internal/llmconfig/**",
+          "internal/common/ai_provider_profile.go",
+          "migrations/382_ai_provider_profiles.sql",
+          "internal/llmwire/**",
+          "internal/common/restaurant_context.go",
+          "internal/auth/modular_access.go"
         ],
         "foodyweb": [
           "components/ai-assistant/**",
@@ -2506,7 +2517,8 @@
         ],
         "foodyserver": [
           "internal/ingredienticons/**",
-          "internal/posloginscreen/**"
+          "internal/posloginscreen/**",
+          "internal/iconlibrary/**"
         ]
       }
     },
@@ -2519,12 +2531,19 @@
           "src/app/dashboard/operations/**",
           "src/app/dashboard/servers/**",
           "src/app/dashboard/clone/**",
-          "src/app/api/operations/**"
+          "src/app/api/operations/**",
+          "src/app/dashboard/ai-providers/**",
+          "src/components/AIProviderSettings.tsx",
+          "src/app/dashboard/restaurants/[id]/page.tsx"
         ],
         "foodyserver": [
           "internal/infra/**",
           "internal/clone/**",
-          "internal/envclone/refresh.go"
+          "internal/envclone/refresh.go",
+          "internal/llmconfig/**",
+          "internal/common/ai_provider_profile.go",
+          "internal/envclone/registry.go",
+          "internal/llmwire/**"
         ]
       }
     },
@@ -3246,7 +3265,8 @@
           "migrations/381_owner_assistant_turns.sql",
           "cmd/server/main.go",
           "cmd/server/boot_models.go",
-          "internal/menu/series_activation.go"
+          "internal/menu/series_activation.go",
+          "internal/analytics/fulfillment_series_summary.go"
         ],
         "foodyowner": [
           "lib/features/assistant/**",
@@ -3257,7 +3277,8 @@
           "lib/core/theme/**",
           "lib/core/ui/pos_navigation_icon.dart",
           "lib/core/ui/pos_surface_colors.dart",
-          "lib/core/config/app_config.dart"
+          "lib/core/config/app_config.dart",
+          "lib/features/settings/presentation/settings_page.dart"
         ]
       }
     }

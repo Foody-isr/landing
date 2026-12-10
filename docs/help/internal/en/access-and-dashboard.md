@@ -7,7 +7,7 @@ apps: both
 tags:
   - internal
   - backoffice-access
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-09'
 featureId: backoffice-access
 audience: internal
 releaseStatus: available
@@ -40,7 +40,7 @@ For subscription support, open **Plans & modules** in the sidebar for the public
 
 ## Find a Backoffice tool
 
-Check the API label below Foody Backoffice, then use **Management** for restaurants and users, **Payments & devices** for billing tests, terminal fleet and Cibus, **POS content** for ingredient icons and the POS sign-in screen, or **Platform** for usage, operations, servers and cloning. On smaller screens, choose **Open navigation**. Wide tables scroll horizontally.
+Check the API label below Foody Backoffice, then use **Management** for restaurants and users, **Payments & devices** for billing tests, terminal fleet and Cibus, **POS content** for ingredient icons and the POS sign-in screen, or **Platform** for usage, operations, servers and cloning. On smaller screens, choose **Open navigation**. Wide tables scroll horizontally. For a Foody-funded ordering demo, open Platform → AI providers to select the platform account. Then open Restaurants → the restaurant → AI account to grant access and check who pays. The same AI providers page manages the Foody account for public help and the icon library.
 
 <span id="connection-security" />
 

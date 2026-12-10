@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-access
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-09'
 featureId: backoffice-access
 audience: internal
 releaseStatus: available
@@ -38,7 +38,7 @@ Pour une question d’abonnement, ouvrez **Plans & modules** dans le menu pour c
 
 ## Retrouver un outil du Backoffice
 
-Vérifiez le libellé de l’API sous Foody Backoffice. Ouvrez **Management** pour les restaurants et utilisateurs, **Payments & devices** pour les tests de facturation, le parc de terminaux et Cibus, **POS content** pour les icônes d’ingrédients et l’écran de connexion POS, ou **Platform** pour les quotas, les opérations, les serveurs et la copie de données. Sur petit écran, choisissez **Open navigation**. Les tableaux larges défilent horizontalement.
+Vérifiez le libellé de l’API sous Foody Backoffice. Ouvrez **Management** pour les restaurants et utilisateurs, **Payments & devices** pour les tests de facturation, le parc de terminaux et Cibus, **POS content** pour les icônes d’ingrédients et l’écran de connexion POS, ou **Platform** pour les quotas, les opérations, les serveurs et la copie de données. Sur petit écran, choisissez **Open navigation**. Les tableaux larges défilent horizontalement. Pour une démonstration de commande financée par Foody, ouvrez Platform → AI providers et choisissez le compte de la plateforme. Dans Restaurants → établissement → AI account, autorisez la démo et vérifiez qui paie. La même page AI providers sélectionne aussi le compte Foody pour l’aide publique et la bibliothèque d’icônes.
 
 <span id="connection-security" />
 
