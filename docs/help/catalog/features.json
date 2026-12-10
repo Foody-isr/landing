@@ -13152,9 +13152,9 @@
           "he": "בדיקת הטיוטה בתפריט שלכם"
         },
         "instructions": {
-          "en": "In Try it, choose a menu and order mode, then use a group, family budget, healthy or discovery example or enter your own question. Continue below the cards and check the food subtotal. In the family budget example, compare the quantities of mains with the number of adults and children. Try the available product views and accompaniments. Adding to the preview follows the Add dishes from the chat setting. Compare two drafts with the same question before saving. The preview does not place orders. Then ask for two options for a single dessert and compare their individual prices.",
-          "fr": "Dans Tester, choisissez la carte et le mode de commande, puis touchez Une tablée, Famille et budget, Healthy ou Découverte, ou saisissez votre question. Poursuivez sous les fiches et vérifiez le total des plats. Dans Famille et budget, comparez les quantités de plats principaux au nombre d’adultes et d’enfants. Essayez les vues du produit et les accompagnements disponibles. L’ajout à l’aperçu suit le réglage Ajouter des plats depuis le chat. Comparez deux brouillons avec la même demande avant d’enregistrer. L’aperçu ne passe aucune commande. Demandez ensuite un dessert avec deux options et comparez le prix sur chaque fiche.",
-          "he": "בלשונית הבדיקה בחרו תפריט ואופן הזמנה, ובחרו דוגמת קבוצה, משפחה עם תקציב, מנה קלילה או מנת בית חדשה, או הקלידו שאלה. המשיכו מתחת לכרטיסי המנות ובדקו את סכום המנות. בדוגמת התקציב המשפחתי השוו את כמות המנות העיקריות למספר המבוגרים והילדים. נסו את התמונות והשילובים הזמינים. ההוספה לתצוגה תלויה בהגדרה להוספה מהשיחה. השוו שתי טיוטות בעזרת אותה שאלה לפני השמירה. התצוגה אינה יוצרת הזמנה. לאחר מכן בקשו שתי אפשרויות לקינוח אחד והשוו את המחירים בכרטיסים."
+          "en": "In Try it, choose a menu and order mode, then use a group, family budget, healthy or discovery example or enter your own question. Continue below the cards and check the food subtotal. In the family budget example, compare the quantities of mains with the number of adults and children. Try the available product views and accompaniments. Adding to the preview follows the Add dishes from the chat setting. Compare two drafts with the same question before saving. The preview does not place orders. Then ask for two options for a single dessert and compare their individual prices. To test customization, ask for two of a dish with a particular topping and a drink for just one diner. Then check the guest flow on the published menu. Guests can edit the prepared choices and confirm the meal with its selected pairings in one action.",
+          "fr": "Dans Tester, choisissez la carte et le mode de commande, puis touchez Une tablée, Famille et budget, Healthy ou Découverte, ou saisissez votre question. Poursuivez sous les fiches et vérifiez le total des plats. Dans Famille et budget, comparez les quantités de plats principaux au nombre d’adultes et d’enfants. Essayez les vues du produit et les accompagnements disponibles. L’ajout à l’aperçu suit le réglage Ajouter des plats depuis le chat. Comparez deux brouillons avec la même demande avant d’enregistrer. L’aperçu ne passe aucune commande. Demandez ensuite un dessert avec deux options et comparez le prix sur chaque fiche. Pour tester les personnalisations, demandez deux exemplaires d’un plat avec une garniture précise et une boisson pour une seule personne. Vérifiez ensuite le parcours client sur la carte publiée. Les clients peuvent modifier les choix préparés et confirmer le repas avec les accompagnements sélectionnés en une fois.",
+          "he": "בלשונית הבדיקה בחרו תפריט ואופן הזמנה, ובחרו דוגמת קבוצה, משפחה עם תקציב, מנה קלילה או מנת בית חדשה, או הקלידו שאלה. המשיכו מתחת לכרטיסי המנות ובדקו את סכום המנות. בדוגמת התקציב המשפחתי השוו את כמות המנות העיקריות למספר המבוגרים והילדים. נסו את התמונות והשילובים הזמינים. ההוספה לתצוגה תלויה בהגדרה להוספה מהשיחה. השוו שתי טיוטות בעזרת אותה שאלה לפני השמירה. התצוגה אינה יוצרת הזמנה. לאחר מכן בקשו שתי אפשרויות לקינוח אחד והשוו את המחירים בכרטיסים. לבדיקת ההתאמה האישית בקשו שתי מנות עם תוספת מסוימת ומשקה לסועד אחד. לאחר מכן בדקו את חוויית הלקוח בתפריט שפורסם. הלקוחות יכולים לערוך את הבחירות שהוכנו ולאשר את הארוחה ואת השילובים שנבחרו בפעולה אחת."
         }
       },
       {
@@ -13174,7 +13174,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-12-09"
+    "procedureUpdatedAt": "2026-12-10"
   },
   {
     "id": "notifications-team",
@@ -21365,7 +21365,8 @@
         "internal/menu/series_activation.go",
         "internal/analytics/fulfillment_series_summary.go",
         "internal/analytics/sales_history.go",
-        "internal/orders/staff_item_prices.go"
+        "internal/orders/staff_item_prices.go",
+        "internal/ai/stream.go"
       ],
       "foodyowner": [
         "lib/features/assistant/**",
@@ -21379,7 +21380,8 @@
         "lib/core/config/app_config.dart",
         "lib/features/settings/presentation/settings_page.dart",
         "lib/core/language/**",
-        "lib/features/settings/presentation/language_settings.dart"
+        "lib/features/settings/presentation/language_settings.dart",
+        "lib/services/network/api_service.dart"
       ]
     },
     "operations": [
@@ -21446,6 +21448,32 @@
           "fr": "Demandez « Combien de commandes sont en cours ? ». Le compteur reprend la file En cours de Foody Admin pour le restaurant choisi, toutes dates confondues. Les commandes prêtes au retrait ou à la livraison sont incluses. Touchez Actualiser pour obtenir le nouveau total. Le compte doit pouvoir consulter ou gérer les commandes.",
           "en": "Ask “How many orders are in progress?” The count uses the selected restaurant’s In progress queue in Foody Admin across all dates. It includes orders ready for pickup or delivery. Tap Refresh for a new count. Your account needs permission to view or manage orders.",
           "he": "שאלו ״כמה הזמנות פעילות יש כרגע?״. הספירה כוללת את תור ההזמנות הפעילות של המסעדה ב־Foody Admin מכל התאריכים, כולל הזמנות המוכנות לאיסוף או למשלוח. לחצו על רענון לקבלת מספר עדכני. דרושה הרשאה לצפייה בהזמנות או לניהולן."
+        }
+      },
+      {
+        "id": "browse-owner-orders",
+        "title": {
+          "fr": "Afficher les commandes et retrouver une fiche",
+          "en": "Browse orders and find an order",
+          "he": "הצגת הזמנות ואיתור הזמנה"
+        },
+        "instructions": {
+          "fr": "Demandez « Quelles sont les commandes en cours de cette série ? » pour afficher la file active de la série actuelle. « Montre-moi les commandes » ouvre un aperçu avec le numéro, le nom du client, la ville renseignée, le statut et le montant. Touchez une ligne ou demandez « Montre-moi le détail de la commande numéro 120 ». Vous pouvez aussi donner le nom du client. Si plusieurs commandes correspondent, choisissez un numéro dans la liste. Le détail présente les articles, les coordonnées enregistrées et le paiement. « Les suivantes » affiche la suite et « Et les livraisons ? » filtre la liste précédente. Chaque recherche utilise les droits de consultation des commandes du restaurant sélectionné.",
+          "en": "Ask “Which orders are in progress for this series?” for the current series’ active queue. “Show me the orders” displays the order number, customer name, recorded city, status and total. Tap a row or ask “Show order #120”. You can also search by customer name. If several orders match, choose a number. Details include items, recorded contact details and payment status. Use Next orders to continue or “Only deliveries” to narrow the previous list. Searches use your order viewing permissions at the selected restaurant.",
+          "he": "שאלו «אילו הזמנות פעילות בסדרה הנוכחית?» כדי להציג את ההזמנות הפעילות בסדרה. «הראה לי את ההזמנות» מציג מספר הזמנה, שם הלקוח, העיר אם הוזנה, מצב וסכום. לחצו על שורה או כתבו «הזמנה מספר 120». אפשר גם לחפש לפי שם הלקוח. אם נמצאו כמה הזמנות בחרו מספר מהרשימה. הפירוט כולל פריטים, פרטי קשר ומצב תשלום. לחצו על ההזמנות הבאות כדי להמשיך, או כתבו «רק משלוחים» כדי לסנן את הרשימה. ההרשאות הן הרשאות הצפייה בהזמנות במסעדה שנבחרה."
+        }
+      },
+      {
+        "id": "read-live-replies",
+        "title": {
+          "fr": "Lire et interrompre une réponse",
+          "en": "Read or stop a live answer",
+          "he": "קריאת תשובה בזמן אמת ועצירתה"
+        },
+        "instructions": {
+          "fr": "Saisissez votre demande et touchez la flèche d’envoi. Les résultats arrivent au fil de la lecture des commandes et les synthèses des recherches libres apparaissent au fil du texte quand le compte IA du restaurant répond. Le carré interrompt la réponse. Utilisez le bouton vers le bas pour revenir au dernier message après avoir remonté le fil. L’historique conserve la réponse enregistrée par Foody. Une commande déjà confirmée garde son numéro.",
+          "en": "Type a request and tap the send arrow. Order results appear as they arrive. When the restaurant’s AI account responds, summaries of free-form searches appear as text is generated. Tap the square to stop the response. After scrolling up, use the down arrow to return to the latest message. History keeps the answer recorded by Foody. A confirmed order keeps its number.",
+          "he": "כתבו בקשה ולחצו על חץ השליחה. תוצאות ההזמנות מוצגות עם הגעתן. כשחשבון הבינה המלאכותית של המסעדה זמין, הסיכום של חיפוש בניסוח חופשי מוצג תוך כדי כתיבה. לחצו על הריבוע לעצירת התשובה. אחרי גלילה כלפי מעלה אפשר לחזור להודעה האחרונה בעזרת החץ למטה. ההיסטוריה שומרת את התשובה שנרשמה, והזמנה שאושרה שומרת על המספר שלה."
         }
       },
       {
