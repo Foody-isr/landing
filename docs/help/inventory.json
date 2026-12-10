@@ -6681,10 +6681,10 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "4a9e0458fac528f9205bf932d31c1b529860b3ba",
+      "sourceCommit": "2be0ad3eca32db552cc5f0fa15058fcb00bc57e7",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "0a96335a86f6fa33011faf2faa10201ef10e61fd6c4026eca4dfc615b2157bd4",
-      "workingTreeHasChanges": true,
+      "sourceSnapshot": "aa1c8dbfd85ede79c371c69c0b22df9c86ec21ff6275fe2e99a4d6887f3fd2f9",
+      "workingTreeHasChanges": false,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
           "sha256": "33cf30b683837b76977ed47c14d5d91ccb1b34bd60e9f62d124b8cc1079231aa",
@@ -7204,9 +7204,10 @@
           ]
         },
         "internal/auth/modular_access.go": {
-          "sha256": "4379fe8bafe7990f937790df52ce6a028a35bbada14feb900b37f9167ad4e42b",
+          "sha256": "2e9d5146d28f85dba2c91cf9426a20c7e4f5f4a994ed679883ec07d95380ff65",
           "features": [
-            "foody-billing-sandbox"
+            "foody-billing-sandbox",
+            "guest-ai-settings"
           ]
         },
         "internal/auth/password_recovery.go": {
@@ -13431,7 +13432,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "ad32e2af626fc46ca3aae9ae070cea60ed3592728153d4d8818ab7d5c28fb841",
+          "sha256": "6640886892709e3c1552610640acf24109cefb8a3256d10319d1f73a686c5182",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -49355,7 +49356,8 @@
           "internal/common/ai_provider_profile.go",
           "migrations/382_ai_provider_profiles.sql",
           "internal/llmwire/**",
-          "internal/common/restaurant_context.go"
+          "internal/common/restaurant_context.go",
+          "internal/auth/modular_access.go"
         ],
         "foodyweb": [
           "components/ai-assistant/**",
@@ -49436,9 +49438,9 @@
             "he": "בחירת חשבון ה־AI של המסעדה"
           },
           "instructions": {
-            "en": "In Settings → Account, open AI account and billing. The ordering assistant’s Service tab also links here. The restaurant owner chooses OpenAI or Claude (Anthropic), enters their provider API key and selects Save AI account. The provider bills this account for guest chats, admin previews, menu and stock imports, and Recipe Lab. With Claude, add a restaurant OpenAI key for photos and voice transcription if needed. Saved keys stay hidden. An empty field keeps the saved key. To remove the restaurant’s keys, select No restaurant key and save. An approved restaurant can then see “Demo paid for by Foody” and Foody’s selected provider.",
-            "fr": "Dans Paramètres → Compte, ouvrez Compte IA et facturation. Le même lien est accessible depuis l’onglet Service de l’assistant de commande. Le propriétaire choisit OpenAI ou Claude (Anthropic), saisit sa clé API puis clique sur Enregistrer le compte IA. Le fournisseur facture ce compte pour les conversations des clients, l’aperçu admin, les imports de cartes et de stock et Recipe Lab. Avec Claude, ajoutez si besoin une clé OpenAI du restaurant pour les photos et la transcription vocale. Les clés enregistrées restent masquées et un champ vide conserve sa valeur. Pour supprimer les clés, choisissez Aucune clé du restaurant et enregistrez. Un restaurant autorisé à utiliser une démo peut alors voir « Démo prise en charge par Foody » et le fournisseur choisi par Foody.",
-            "he": "בהגדרות ← חשבון פתחו חשבון AI וחיוב. גם לשונית השירות של עוזר ההזמנות מקשרת למסך זה. בעלי המסעדה בוחרים OpenAI או Claude (Anthropic), מזינים מפתח API מחשבונם אצל הספק ולוחצים על שמירת חשבון AI. הספק מחייב חשבון זה על שיחות האורחים, התצוגה המקדימה בניהול, ייבוא תפריטים ומלאי ומעבדת המתכונים. בשימוש ב־Claude אפשר להוסיף מפתח OpenAI של המסעדה לתמונות ולתמלול קולי. המפתחות נשארים מוסתרים ושדה ריק משאיר את המפתח השמור. כדי להסיר את מפתחות המסעדה בחרו ללא מפתח של המסעדה ושמרו. במסעדה שאושרה לה הדגמה יופיעו לאחר מכן הדגמה במימון Foody והספק שנבחר ב־Foody."
+            "en": "In Settings → Account, open AI account and billing. The owner can configure this account with any active module, including for a restaurant that only uses the kitchen module. The ordering assistant’s Service tab also links here. The restaurant owner chooses OpenAI or Claude (Anthropic), enters their provider API key and selects Save AI account. The provider bills this account for guest chats, admin previews, menu and stock imports, and Recipe Lab. With Claude, add a restaurant OpenAI key for photos and voice transcription if needed. Saved keys stay hidden. An empty field keeps the saved key. To remove the restaurant’s keys, select No restaurant key and save. An approved restaurant can then see “Demo paid for by Foody” and Foody’s selected provider.",
+            "fr": "Dans Paramètres → Compte, ouvrez Compte IA et facturation. Le propriétaire peut configurer ce compte avec tout module actif, y compris si le restaurant utilise uniquement la cuisine. Le même lien est accessible depuis l’onglet Service de l’assistant de commande. Le propriétaire choisit OpenAI ou Claude (Anthropic), saisit sa clé API puis clique sur Enregistrer le compte IA. Le fournisseur facture ce compte pour les conversations des clients, l’aperçu admin, les imports de cartes et de stock et Recipe Lab. Avec Claude, ajoutez si besoin une clé OpenAI du restaurant pour les photos et la transcription vocale. Les clés enregistrées restent masquées et un champ vide conserve sa valeur. Pour supprimer les clés, choisissez Aucune clé du restaurant et enregistrez. Un restaurant autorisé à utiliser une démo peut alors voir « Démo prise en charge par Foody » et le fournisseur choisi par Foody.",
+            "he": "בהגדרות ← חשבון פתחו חשבון AI וחיוב. בעל המסעדה יכול להגדיר את החשבון בכל מודול פעיל, גם כשהמסעדה משתמשת רק במודול המטבח. גם לשונית השירות של עוזר ההזמנות מקשרת למסך זה. בעלי המסעדה בוחרים OpenAI או Claude (Anthropic), מזינים מפתח API מחשבונם אצל הספק ולוחצים על שמירת חשבון AI. הספק מחייב חשבון זה על שיחות האורחים, התצוגה המקדימה בניהול, ייבוא תפריטים ומלאי ומעבדת המתכונים. בשימוש ב־Claude אפשר להוסיף מפתח OpenAI של המסעדה לתמונות ולתמלול קולי. המפתחות נשארים מוסתרים ושדה ריק משאיר את המפתח השמור. כדי להסיר את מפתחות המסעדה בחרו ללא מפתח של המסעדה ושמרו. במסעדה שאושרה לה הדגמה יופיעו לאחר מכן הדגמה במימון Foody והספק שנבחר ב־Foody."
           }
         }
       ],
@@ -49518,6 +49520,10 @@
         {
           "service": "foodyserver",
           "file": "internal/aiorder/tools.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/auth/modular_access.go"
         },
         {
           "service": "foodyserver",
