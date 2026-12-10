@@ -7,7 +7,7 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-10'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
@@ -26,6 +26,12 @@ Connectez-vous avec votre compte Foody et choisissez le restaurant. L’option A
 ## Consulter et exporter les ventes du jour
 
 Touchez la suggestion sur le chiffre d’affaires du jour. Ouvrez Rapport de ventes pour voir le total, les commandes et le panier moyen. La date, le fuseau et la base de calcul accompagnent le rapport. Le graphique rapproche les deux journées indiquées. Exporter en PDF ouvre le partage iOS avec ces chiffres enregistrés.
+
+<span id="current-series-sales" />
+
+## Consulter les ventes de la série en cours
+
+Dans le chat, touchez « Quelles sont les ventes de la série actuelle ? » ou saisissez cette question. Le rapport reprend la série en cours de Foody Admin, ses dates de service et les commandes rattachées à cette série, y compris les dates déplacées. Ouvrez Rapport de ventes pour voir le chiffre d’affaires, le nombre de commandes et le panier moyen, puis Exporter en PDF pour le partager. Les raccourcis de ventes fonctionnent même si le fournisseur IA est indisponible. Touchez Revenir au chat après une demande en échec pour choisir un raccourci.
 
 <span id="current-series-stock" />
 

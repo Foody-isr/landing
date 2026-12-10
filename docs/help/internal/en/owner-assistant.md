@@ -7,7 +7,7 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-10'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
@@ -26,6 +26,12 @@ Sign in with your Foody account and choose the restaurant. Its AI Assistant feat
 ## View and export today’s sales
 
 Tap the sales suggestion and open Sales report for revenue, order count and average ticket. The report shows the date, time zone and date basis. The chart compares the two displayed days. Export PDF opens the iOS share sheet with the saved figures.
+
+<span id="current-series-sales" />
+
+## View current series sales
+
+Tap the current series sales suggestion or type “What are the sales for the current series?” The report uses the current Foody Admin series, its service dates and its orders, including rescheduled dates. Open Sales report to see revenue, order count and average ticket. Use Export PDF to share the report. Sales shortcuts work when the AI provider is unavailable. Tap Back to chat after a failed request to choose a shortcut.
 
 <span id="current-series-stock" />
 

@@ -6681,10 +6681,10 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "2be0ad3eca32db552cc5f0fa15058fcb00bc57e7",
+      "sourceCommit": "97cae6b7ae68ba75ff452071eced52692286d3bd",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "aa1c8dbfd85ede79c371c69c0b22df9c86ec21ff6275fe2e99a4d6887f3fd2f9",
-      "workingTreeHasChanges": false,
+      "sourceSnapshot": "86a4dae4b840cae60adc74a42bb3a51866299a1922cf720248d3c30c6f46d505",
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
           "sha256": "33cf30b683837b76977ed47c14d5d91ccb1b34bd60e9f62d124b8cc1079231aa",
@@ -6975,7 +6975,7 @@
           ]
         },
         "internal/ai/owner_assistant.go": {
-          "sha256": "65ee02aeea403feeb0bb3b7e1d9004bdc53bef41b50ef6635972ca0b4aedc629",
+          "sha256": "affefeefe0cd8b06b740b45beda363441b751853086911c1d457d0ceb652d639",
           "features": [
             "owner-assistant"
           ]
@@ -6987,7 +6987,7 @@
           ]
         },
         "internal/ai/owner_intent.go": {
-          "sha256": "a68d44a7ade1577ba50da38d76b714a98f82f18164898356ba328794dd7fcc3e",
+          "sha256": "044d2e8538143b0c263ea0078ab5716f7c7325d2e41232722d8067bc1943b8cb",
           "features": [
             "owner-assistant"
           ]
@@ -7130,6 +7130,12 @@
             "platform-api"
           ]
         },
+        "internal/analytics/fulfillment_series_summary.go": {
+          "sha256": "fcfd0ae72dec88b1fbe0b6aec56bb9b83307063867238448da241245f765fb44",
+          "features": [
+            "owner-assistant"
+          ]
+        },
         "internal/analytics/handler.go": {
           "sha256": "e665b20b270aae7047ddebc5e343f579dcff363cca17198a2af9410d40bfd013",
           "features": [
@@ -7206,8 +7212,7 @@
         "internal/auth/modular_access.go": {
           "sha256": "2e9d5146d28f85dba2c91cf9426a20c7e4f5f4a994ed679883ec07d95380ff65",
           "features": [
-            "foody-billing-sandbox",
-            "guest-ai-settings"
+            "foody-billing-sandbox"
           ]
         },
         "internal/auth/password_recovery.go": {
@@ -9028,6 +9033,7 @@
         "internal/iconlibrary/service.go": {
           "sha256": "598fe1cd04e7c826f0153ffde89dc1c2aca7962583daaf075ae91d1d89df1cba",
           "features": [
+            "backoffice-assets",
             "platform-api"
           ]
         },
@@ -13432,7 +13438,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "6640886892709e3c1552610640acf24109cefb8a3256d10319d1f73a686c5182",
+          "sha256": "52c16b83946be671905d97dd1bbd2c584e8cfab6a8520cb72a4c25c008be6801",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -21392,10 +21398,10 @@
     },
     "foodyowner": {
       "repository": "",
-      "sourceCommit": "09fcaddf82a5ca4592e2c6afdce695ad1c0a6512",
+      "sourceCommit": "d8dee907b61331540ce299d837871ad2015c2833",
       "releaseStatus": "local-release-unverified",
-      "sourceSnapshot": "e2d4ce06a36bfc3300a1888bf1918b6395a3e971e8ad035472af33663eccf6ec",
-      "workingTreeHasChanges": false,
+      "sourceSnapshot": "c90e337cb75f14b0f291953d30a03aedf9b83a3ae54c948738c1cc9f5ea7fc01",
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "ios/Runner/AppDelegate.swift": {
           "sha256": "5b149cc31b47f4cc73493b893d4913d6b0dfd3154f1d4c6612157a1e8d7c1601",
@@ -21494,19 +21500,19 @@
           ]
         },
         "lib/features/assistant/presentation/assistant_copy.dart": {
-          "sha256": "50f7a6d6f27d9e9dca9ab7dbd4ce03c640aed046cb7bdd3a8b3af47a616874b6",
+          "sha256": "ec95b27fec0aa3b6cc91021a8d2dd9515cea9970a12012d8251721304550dfe9",
           "features": [
             "owner-assistant"
           ]
         },
         "lib/features/assistant/presentation/assistant_page.dart": {
-          "sha256": "e037bc8b24810c478eaeb0aa688535dd6a203c048da675e70b39cb599e7239dc",
+          "sha256": "bb46cc2268ac137bad71f97d23a8e02f42352659ae3dd7fabe8392d15249b76b",
           "features": [
             "owner-assistant"
           ]
         },
         "lib/features/assistant/presentation/assistant_reply.dart": {
-          "sha256": "256d32986e0c703cf2773b18d88147f15928923e1a14978d65660b1de2a243c2",
+          "sha256": "2278ca7405750164da7d64cb891a692d6a980e99458f11834a234dd6687b412f",
           "features": [
             "owner-assistant"
           ]
@@ -49523,10 +49529,6 @@
         },
         {
           "service": "foodyserver",
-          "file": "internal/auth/modular_access.go"
-        },
-        {
-          "service": "foodyserver",
           "file": "internal/common/ai_provider_profile.go"
         },
         {
@@ -57747,6 +57749,10 @@
         {
           "service": "foodyserver",
           "file": "internal/iconlibrary/openai_image.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/iconlibrary/service.go"
         },
         {
           "service": "foodyserver",
@@ -69906,7 +69912,8 @@
           "migrations/381_owner_assistant_turns.sql",
           "cmd/server/main.go",
           "cmd/server/boot_models.go",
-          "internal/menu/series_activation.go"
+          "internal/menu/series_activation.go",
+          "internal/analytics/fulfillment_series_summary.go"
         ],
         "foodyowner": [
           "lib/features/assistant/**",
@@ -69933,6 +69940,19 @@
             "fr": "Touchez la suggestion sur le chiffre d’affaires du jour. Ouvrez Rapport de ventes pour voir le total, les commandes et le panier moyen. La date, le fuseau et la base de calcul accompagnent le rapport. Le graphique rapproche les deux journées indiquées. Exporter en PDF ouvre le partage iOS avec ces chiffres enregistrés.",
             "en": "Tap the sales suggestion and open Sales report for revenue, order count and average ticket. The report shows the date, time zone and date basis. The chart compares the two displayed days. Export PDF opens the iOS share sheet with the saved figures.",
             "he": "לחצו על הצעת המכירות ופתחו את דוח המכירות להצגת ההכנסות, מספר ההזמנות והממוצע להזמנה. בדוח מוצגים התאריך, אזור הזמן ובסיס התאריך. התרשים משווה בין שני הימים המוצגים. ייצוא ל-PDF פותח את אפשרויות השיתוף של iOS עם הנתונים השמורים."
+          }
+        },
+        {
+          "id": "current-series-sales",
+          "title": {
+            "fr": "Consulter les ventes de la série en cours",
+            "en": "View current series sales",
+            "he": "צפייה במכירות הסדרה הנוכחית"
+          },
+          "instructions": {
+            "fr": "Dans le chat, touchez « Quelles sont les ventes de la série actuelle ? » ou saisissez cette question. Le rapport reprend la série en cours de Foody Admin, ses dates de service et les commandes rattachées à cette série, y compris les dates déplacées. Ouvrez Rapport de ventes pour voir le chiffre d’affaires, le nombre de commandes et le panier moyen, puis Exporter en PDF pour le partager. Les raccourcis de ventes fonctionnent même si le fournisseur IA est indisponible. Touchez Revenir au chat après une demande en échec pour choisir un raccourci.",
+            "en": "Tap the current series sales suggestion or type “What are the sales for the current series?” The report uses the current Foody Admin series, its service dates and its orders, including rescheduled dates. Open Sales report to see revenue, order count and average ticket. Use Export PDF to share the report. Sales shortcuts work when the AI provider is unavailable. Tap Back to chat after a failed request to choose a shortcut.",
+            "he": "לחצו על הצעת המכירות לסדרה הנוכחית או הקלידו ״מה המכירות של הסדרה הנוכחית?״. הדוח כולל את מועדי השירות ואת ההזמנות המשויכות לסדרה הנוכחית ב־Foody Admin, כולל מועדים שהשתנו. פתחו את דוח המכירות להצגת ההכנסות, מספר ההזמנות והממוצע להזמנה. אפשר לשתף את הדוח כ־PDF. קיצורי המכירות זמינים גם כאשר ספק הבינה המלאכותית אינו זמין. לאחר בקשה שנכשלה חזרו לצ׳אט ובחרו בקיצור הרצוי."
           }
         },
         {
@@ -69990,7 +70010,7 @@
       ],
       "audience": "internal",
       "status": "local-release-unverified",
-      "procedureUpdatedAt": "2026-12-09",
+      "procedureUpdatedAt": "2026-12-10",
       "evidence": [
         {
           "service": "foodyserver",
@@ -70019,6 +70039,10 @@
         {
           "service": "foodyserver",
           "file": "internal/ai/service.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/analytics/fulfillment_series_summary.go"
         },
         {
           "service": "foodyserver",
@@ -129568,8 +129592,8 @@
   "coverage": {
     "sharedRuntimeFiles": 437,
     "features": 125,
-    "operations": 1203,
-    "sourceFiles": 2980,
+    "operations": 1204,
+    "sourceFiles": 2981,
     "surfaces": 2535,
     "unclassifiedRoutes": []
   }
