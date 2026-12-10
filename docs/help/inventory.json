@@ -6681,10 +6681,10 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "ed4cd0f75a7b03ce8ff60ff115ad0b4385c54c81",
+      "sourceCommit": "56a97b5f2a88e6da0e58fbf5f985ff59309d1b87",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "95663d73211d26b9e52a5d9fc2a509a094703d83e07f9bb116293c0e0d07b06c",
-      "workingTreeHasChanges": true,
+      "sourceSnapshot": "6723a8044b026beeeb566bb4d75d1d655a231c57a08575a5f9cc21dcdb4ba11c",
+      "workingTreeHasChanges": false,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
           "sha256": "33cf30b683837b76977ed47c14d5d91ccb1b34bd60e9f62d124b8cc1079231aa",
@@ -7059,7 +7059,7 @@
           ]
         },
         "internal/aiorder/advice.go": {
-          "sha256": "1de142065a4e61f350c2dcbd529983a3325e769746a1d723352734b4e15d2f34",
+          "sha256": "42d8df9ec3448d1229339a1479a4bfaf041a8be8b92eea9156c57d4d5528b622",
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
@@ -7067,7 +7067,7 @@
           ]
         },
         "internal/aiorder/cart_prompt.go": {
-          "sha256": "15263badd5c0de65389cec49489727460edfe7764ab4c7c88219e5ef8e64a25f",
+          "sha256": "5aadd3c665a68a23b3ca75a12a059602b318bb9f4c9ab3d52d9590b22d805d79",
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
@@ -7075,7 +7075,7 @@
           ]
         },
         "internal/aiorder/handler.go": {
-          "sha256": "901ee6a38bdef9e16d9f01b1fd3c95bc8d6631e71e5044654b9507797a3e69d8",
+          "sha256": "19331da685a0390ce064b17d6ccbc7c2731963c15e55135bed2626d82789d430",
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
@@ -7083,7 +7083,7 @@
           ]
         },
         "internal/aiorder/models.go": {
-          "sha256": "6e3125b0c0574ece8912cb588346223b73f3503e82ec517de76e0559e679ea91",
+          "sha256": "7f625937a4606dda10b104223feae769f3f8b6a50e9bb6f297fd71507fedae61",
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
@@ -7108,6 +7108,14 @@
         },
         "internal/aiorder/preview.go": {
           "sha256": "b5ffb70112310072ee3798f735b76860186fc3b50139c82ce41c86463c599dfe",
+          "features": [
+            "guest-ai-settings",
+            "guest-ordering-assistant",
+            "platform-api"
+          ]
+        },
+        "internal/aiorder/proposal.go": {
+          "sha256": "a6a8afa9c151c3d9a0bc720353af6e894a07a4e52f58d00cfb3465fb8ceb2e4b",
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
@@ -7140,7 +7148,7 @@
           ]
         },
         "internal/aiorder/tools.go": {
-          "sha256": "eeb4dc0dfa8b8116ed215b21e97364472f3797c96b722bf5cd192d36d483e1c3",
+          "sha256": "d4946f51e86757d82fa6a3c6d2347d381012cd82e68fef151ea8a24e00aab384",
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
@@ -13481,7 +13489,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "57fa6df04cafff1df77c0fb7c876134a9378f52937603f88ff658094b3863ed0",
+          "sha256": "637a9be2a9abecd5e86a10d5b82fd69298017eeb54c2b9941b7fab5482398a72",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -14407,10 +14415,10 @@
     },
     "foodyweb": {
       "repository": "https://github.com/Foody-isr/web",
-      "sourceCommit": "c98c49decd290e0db7ac453cf770d982f2fda9fa",
+      "sourceCommit": "fc4a9e6507f21790e37938808eec4f188effcf13",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "8d77798c8cd089d71e1e25baa5b199410ad16fcedcf497514313102e2118051e",
-      "workingTreeHasChanges": false,
+      "sourceSnapshot": "f9e90a9ad2091336955bde49822cd9e6f99d20b6c8dabe0399e65470fe551a57",
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "app/.well-known/apple-developer-merchantid-domain-association.txt/route.ts": {
           "sha256": "a264b51d4e4e5593d426cd88ad160277a886b1476b36796ed90b2120e585d439",
@@ -14874,20 +14882,26 @@
           ]
         },
         "components/AIOrderAssistant.tsx": {
-          "sha256": "e3ef322fdf4c1c7e1fcbbb2bd3e472e6e85d87fda05401b26325347ba2ce3013",
+          "sha256": "726bd599c94f086413f6058d31a84fdbdcaf207b71f8deda6dad0961e079c911",
           "features": [
             "guest-ordering",
             "guest-ordering-assistant"
           ]
         },
         "components/AIOrderCard.tsx": {
-          "sha256": "d944710e894ab750e08d747b38c40eee51d069d6218459798d4bcb39ace21063",
+          "sha256": "bfcb22ff9ce343876de7700d209f6937dbcedc830f3d2e04d02cb72820ce0aa6",
+          "features": [
+            "guest-ordering-assistant"
+          ]
+        },
+        "components/AIOrderMeal.tsx": {
+          "sha256": "4b32bdf8f52280a3570a719d7b88d30528f500be5c3a1109a696d4a82f14458c",
           "features": [
             "guest-ordering-assistant"
           ]
         },
         "components/AIOrderSelection.tsx": {
-          "sha256": "6a73a246187eb981e1fa72650dd5a879a7cd56316f5f9506e9f38f67ccb1e196",
+          "sha256": "5fc38a7cb9b74c2a93de5a04ca731c6bee56721839d2bb4b092d5effedfab2fb",
           "features": [
             "guest-ordering-assistant"
           ]
@@ -16102,7 +16116,7 @@
           ]
         },
         "lib/assistant-cart.ts": {
-          "sha256": "3800d6108d56ccfdd66bbe51e79274f2b6834c060bf1c1a3cf752780881b810f",
+          "sha256": "5f97ceb5f9bc90a40e84ea8b68f8f0b5f7bcd7d72f9a6e9685711b9d77e03327",
           "features": [
             "guest-ordering-assistant",
             "shared-runtime"
@@ -16117,6 +16131,13 @@
         },
         "lib/assistant-metrics.ts": {
           "sha256": "985527bc265661dc390b1df1f9cde423c77c137c164918df07f6e468f288df6f",
+          "features": [
+            "guest-ordering-assistant",
+            "shared-runtime"
+          ]
+        },
+        "lib/assistant-proposal.ts": {
+          "sha256": "4579bfa71091c4e759ad753c0a4a78d93b7a5a99121f2d628c83d2553022a434",
           "features": [
             "guest-ordering-assistant",
             "shared-runtime"
@@ -16502,7 +16523,7 @@
           ]
         },
         "lib/order-assistant-copy.ts": {
-          "sha256": "2c66d3d627074187c44fdf4810ad48f9cec7af14882089637203266035551e8a",
+          "sha256": "d1b8cca46de5a91a67f7e34b690825c175fcadfac5530111491973c95650df03",
           "features": [
             "guest-ordering-assistant",
             "shared-runtime"
@@ -17093,7 +17114,7 @@
           ]
         },
         "services/api.ts": {
-          "sha256": "972f5d6113e72ad62b94b5a2bef7a062515bf0b1c3a319c43acaa19031d20aad",
+          "sha256": "719a7e2f3b3620bf285e829f8a0edd4d87ad0d1a5f27034a23f0311f425f6ed7",
           "features": [
             "combos",
             "guest-ordering",
@@ -17108,10 +17129,11 @@
           ]
         },
         "store/useCartStore.ts": {
-          "sha256": "c6a75a0139d56b8fe62543e56eb183d1c529695e71809c3118b5b96d45eb30ec",
+          "sha256": "7056f544974f5c889a57ac70faa643ca97caadfe96a49aa56ac680c5e04b1b30",
           "features": [
             "delivery-dispatch",
             "guest-ordering",
+            "guest-ordering-assistant",
             "orders-events"
           ]
         },
@@ -49510,9 +49532,9 @@
             "he": "בדיקת הטיוטה בתפריט שלכם"
           },
           "instructions": {
-            "en": "In Try it, choose a menu and order mode, then use a group, family budget, healthy or discovery example or enter your own question. Continue below the cards and check the food subtotal. In the family budget example, compare the quantities of mains with the number of adults and children. Try the available product views and accompaniments. Adding to the preview follows the Add dishes from the chat setting. Compare two drafts with the same question before saving. The preview does not place orders. Then ask for two options for a single dessert and compare their individual prices.",
-            "fr": "Dans Tester, choisissez la carte et le mode de commande, puis touchez Une tablée, Famille et budget, Healthy ou Découverte, ou saisissez votre question. Poursuivez sous les fiches et vérifiez le total des plats. Dans Famille et budget, comparez les quantités de plats principaux au nombre d’adultes et d’enfants. Essayez les vues du produit et les accompagnements disponibles. L’ajout à l’aperçu suit le réglage Ajouter des plats depuis le chat. Comparez deux brouillons avec la même demande avant d’enregistrer. L’aperçu ne passe aucune commande. Demandez ensuite un dessert avec deux options et comparez le prix sur chaque fiche.",
-            "he": "בלשונית הבדיקה בחרו תפריט ואופן הזמנה, ובחרו דוגמת קבוצה, משפחה עם תקציב, מנה קלילה או מנת בית חדשה, או הקלידו שאלה. המשיכו מתחת לכרטיסי המנות ובדקו את סכום המנות. בדוגמת התקציב המשפחתי השוו את כמות המנות העיקריות למספר המבוגרים והילדים. נסו את התמונות והשילובים הזמינים. ההוספה לתצוגה תלויה בהגדרה להוספה מהשיחה. השוו שתי טיוטות בעזרת אותה שאלה לפני השמירה. התצוגה אינה יוצרת הזמנה. לאחר מכן בקשו שתי אפשרויות לקינוח אחד והשוו את המחירים בכרטיסים."
+            "en": "In Try it, choose a menu and order mode, then use a group, family budget, healthy or discovery example or enter your own question. Continue below the cards and check the food subtotal. In the family budget example, compare the quantities of mains with the number of adults and children. Try the available product views and accompaniments. Adding to the preview follows the Add dishes from the chat setting. Compare two drafts with the same question before saving. The preview does not place orders. Then ask for two options for a single dessert and compare their individual prices. To test customization, ask for two of a dish with a particular topping and a drink for just one diner. Then check the guest flow on the published menu. Guests can edit the prepared choices and confirm the meal with its selected pairings in one action.",
+            "fr": "Dans Tester, choisissez la carte et le mode de commande, puis touchez Une tablée, Famille et budget, Healthy ou Découverte, ou saisissez votre question. Poursuivez sous les fiches et vérifiez le total des plats. Dans Famille et budget, comparez les quantités de plats principaux au nombre d’adultes et d’enfants. Essayez les vues du produit et les accompagnements disponibles. L’ajout à l’aperçu suit le réglage Ajouter des plats depuis le chat. Comparez deux brouillons avec la même demande avant d’enregistrer. L’aperçu ne passe aucune commande. Demandez ensuite un dessert avec deux options et comparez le prix sur chaque fiche. Pour tester les personnalisations, demandez deux exemplaires d’un plat avec une garniture précise et une boisson pour une seule personne. Vérifiez ensuite le parcours client sur la carte publiée. Les clients peuvent modifier les choix préparés et confirmer le repas avec les accompagnements sélectionnés en une fois.",
+            "he": "בלשונית הבדיקה בחרו תפריט ואופן הזמנה, ובחרו דוגמת קבוצה, משפחה עם תקציב, מנה קלילה או מנת בית חדשה, או הקלידו שאלה. המשיכו מתחת לכרטיסי המנות ובדקו את סכום המנות. בדוגמת התקציב המשפחתי השוו את כמות המנות העיקריות למספר המבוגרים והילדים. נסו את התמונות והשילובים הזמינים. ההוספה לתצוגה תלויה בהגדרה להוספה מהשיחה. השוו שתי טיוטות בעזרת אותה שאלה לפני השמירה. התצוגה אינה יוצרת הזמנה. לאחר מכן בקשו שתי אפשרויות לקינוח אחד והשוו את המחירים בכרטיסים. לבדיקת ההתאמה האישית בקשו שתי מנות עם תוספת מסוימת ומשקה לסועד אחד. לאחר מכן בדקו את חוויית הלקוח בתפריט שפורסם. הלקוחות יכולים לערוך את הבחירות שהוכנו ולאשר את הארוחה ואת השילובים שנבחרו בפעולה אחת."
           }
         },
         {
@@ -49532,7 +49554,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-12-09",
+      "procedureUpdatedAt": "2026-12-10",
       "evidence": [
         {
           "service": "foodyadmin",
@@ -49589,6 +49611,10 @@
         {
           "service": "foodyserver",
           "file": "internal/aiorder/preview.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiorder/proposal.go"
         },
         {
           "service": "foodyserver",
@@ -55538,7 +55564,10 @@
           "lib/assistant-metrics.ts",
           "components/AIOrderAssistant.tsx",
           "lib/assistant-favorites.ts",
-          "services/api.ts"
+          "services/api.ts",
+          "components/AIOrderMeal.tsx",
+          "lib/assistant-proposal.ts",
+          "store/useCartStore.ts"
         ],
         "foodyserver": [
           "internal/aiorder/**"
@@ -55553,9 +55582,9 @@
             "he": "בקשת המלצה או הרכבת ארוחה"
           },
           "instructions": {
-            "en": "Open the assistant from the order page. Its header shows Pickup, Delivery or Dine-in, with the table name when known. If you opened the menu before choosing a service, confirm your pickup or delivery choice to continue. Tap a menu photo to ask about that dish, choose a suggestion for your service, or type your request. More ideas includes your previous order. For a group meal, give the numbers of adults and children and your total budget. For a whole-table meal with a budget, the assistant checks the proposed number of mains against your party size. You can also ask for just a dessert or a dish to share. Check the quantities on the cards. For dishes ordered together, the subtotal includes the selection and eligible items already in the cart. When choosing one of several alternatives, compare the price on each card. Checkout shows service fees. Ask your next question below the photos. Swap this dish replaces one item of a budgeted selection. Add each dish or customize it in the usual picker. General recommendations can use your tastes and frequently ordered dishes. Discovery gives priority to the restaurant’s picks. Choose Healthy · light and fresh for a lighter suggestion. The restaurant supplies the AI account. You can ask for advice without a personal OpenAI or Claude key. If the assistant is unavailable, open the restaurant menu to continue your order.",
-            "fr": "Depuis la page de commande, ouvrez l’assistant. Son en-tête indique À emporter, En livraison ou Sur place, avec le nom de la table s’il est connu. Si vous parcourez la carte avant de choisir le service, confirmez le retrait ou la livraison pour continuer. Touchez la photo pour poser une question sur ce plat, choisissez la suggestion du service ou écrivez votre demande. Autres envies donne aussi accès à votre dernière commande. Pour un repas en groupe, indiquez le nombre d’adultes et d’enfants et votre budget total. Pour un repas complet avec un budget, l’assistant vérifie que le nombre de plats principaux correspond à votre tablée. Vous pouvez aussi demander simplement un dessert ou une assiette à partager. Lisez les quantités proposées sur les fiches. Pour les plats à commander ensemble, le total inclut la sélection et les articles éligibles déjà au panier. Pour des plats proposés au choix, comparez le prix de chaque fiche. Les frais de service apparaissent au passage en caisse. Posez votre prochaine question sous les photos. Changer ce plat permet de remplacer un élément d’une sélection sous budget. Ajoutez chaque plat ou personnalisez-le avec le sélecteur habituel. « Que me conseilles-tu ? » tient compte de vos goûts et des plats souvent commandés. « Fais-moi découvrir » privilégie les produits à découvrir choisis par le restaurant. « Healthy · léger et frais » demande une suggestion légère. Le restaurant fournit le compte IA. Vous pouvez demander conseil sans saisir de clé OpenAI ou Claude. Si l’assistant est indisponible, ouvrez la carte du restaurant pour poursuivre votre commande.",
-            "he": "פתחו את העוזר מדף ההזמנה. בראש החלון מופיע איסוף עצמי, משלוח או ישיבה במקום, עם שם השולחן אם הוא ידוע. אם פתחתם את התפריט לפני בחירת סוג ההזמנה, אשרו איסוף או משלוח כדי להמשיך. געו בתמונה כדי לשאול על המנה, בחרו הצעה לסוג ההזמנה או כתבו שאלה. תחת עוד רעיונות אפשר למצוא גם את ההזמנה הקודמת. לארוחה קבוצתית ציינו כמה מבוגרים וילדים אתם ומה התקציב הכולל. בבקשה לארוחה מלאה בתקציב מוגדר העוזר בודק שמספר המנות העיקריות מתאים למספר הסועדים. אפשר גם לבקש רק קינוח או מנה לחלוקה. בדקו את הכמויות בכרטיסים. למנות שמזמינים יחד מוצג סכום הכולל את המנות והפריטים המתאימים שכבר בסל. כשבוחרים בין כמה אפשרויות, השוו את המחיר שמופיע בכל כרטיס. דמי השירות מופיעים בתשלום. המשיכו בשאלה מתחת לתמונות. החלפת המנה מחליפה פריט אחד בהצעה עם תקציב. הוסיפו כל מנה או התאימו אותה בבורר הרגיל. המלצה כללית יכולה להתחשב בטעם שלכם ובמנות שמרבים להזמין. גילוי מנות חדשות נותן עדיפות לבחירות המסעדה. בחרו בריא, קליל ורענן להצעה קלילה. המסעדה מספקת את חשבון ה־AI. אפשר לבקש המלצה בלי להזין מפתח אישי של OpenAI או Claude. אם העוזר אינו זמין, אפשר להמשיך להזמין מתפריט המסעדה."
+            "en": "Open the assistant from the order page. Its header shows Pickup, Delivery or Dine-in, with the table name when known. If you opened the menu before choosing a service, confirm your pickup or delivery choice to continue. Tap a menu photo to ask about that dish, choose a suggestion for your service, or type your request. More ideas includes your previous order. For a group meal, give the numbers of adults and children and your total budget. For a whole-table meal with a budget, the assistant checks the proposed number of mains against your party size. You can also ask for just a dessert or a dish to share. Review the quantities and prepared choices on each card. For dishes to order together, Add meal to cart shows the price of the new selection, including selected pairings. The budget check also counts eligible items already in the cart. For alternatives, confirm just the dish you want. You can use Swap this dish in a budgeted group selection. Continue the conversation below the photos. Checkout shows service fees. General recommendations can use your tastes and frequently ordered dishes. Discovery gives priority to the restaurant’s picks. Choose Healthy · light and fresh for a lighter suggestion. The restaurant supplies the AI account. You can ask for advice without a personal OpenAI or Claude key. If the assistant is unavailable, open the restaurant menu to continue your order.",
+            "fr": "Depuis la page de commande, ouvrez l’assistant. Son en-tête indique À emporter, En livraison ou Sur place, avec le nom de la table s’il est connu. Si vous parcourez la carte avant de choisir le service, confirmez le retrait ou la livraison pour continuer. Touchez la photo pour poser une question sur ce plat, choisissez la suggestion du service ou écrivez votre demande. Autres envies donne aussi accès à votre dernière commande. Pour un repas en groupe, indiquez le nombre d’adultes et d’enfants et votre budget total. Pour un repas complet avec un budget, l’assistant vérifie que le nombre de plats principaux correspond à votre tablée. Vous pouvez aussi demander simplement un dessert ou une assiette à partager. Vérifiez les quantités et les choix préparés sur chaque fiche. Pour les plats à commander ensemble, « Ajouter le repas au panier » affiche le prix de la nouvelle sélection, boissons choisies comprises. La vérification du budget tient aussi compte des articles éligibles déjà au panier. Si plusieurs plats sont proposés au choix, confirmez celui qui vous plaît. « Changer ce plat » remplace un élément d’une sélection sous budget. Poursuivez la conversation sous les photos. Les frais de service apparaissent en caisse. « Que me conseilles-tu ? » tient compte de vos goûts et des plats souvent commandés. « Fais-moi découvrir » privilégie les produits à découvrir choisis par le restaurant. « Healthy · léger et frais » demande une suggestion légère. Le restaurant fournit le compte IA. Vous pouvez demander conseil sans saisir de clé OpenAI ou Claude. Si l’assistant est indisponible, ouvrez la carte du restaurant pour poursuivre votre commande.",
+            "he": "פתחו את העוזר מדף ההזמנה. בראש החלון מופיע איסוף עצמי, משלוח או ישיבה במקום, עם שם השולחן אם הוא ידוע. אם פתחתם את התפריט לפני בחירת סוג ההזמנה, אשרו איסוף או משלוח כדי להמשיך. געו בתמונה כדי לשאול על המנה, בחרו הצעה לסוג ההזמנה או כתבו שאלה. תחת עוד רעיונות אפשר למצוא גם את ההזמנה הקודמת. לארוחה קבוצתית ציינו כמה מבוגרים וילדים אתם ומה התקציב הכולל. בבקשה לארוחה מלאה בתקציב מוגדר העוזר בודק שמספר המנות העיקריות מתאים למספר הסועדים. אפשר גם לבקש רק קינוח או מנה לחלוקה. בדקו את הכמויות ואת הבחירות שהוכנו בכל כרטיס. כשמזמינים כמה מנות יחד, כפתור הוספת הארוחה לסל מציג את מחיר הבחירה החדשה כולל המשקאות שנבחרו. בדיקת התקציב מתחשבת גם בפריטים המתאימים שכבר בסל. כשמוצעות חלופות, אשרו את המנה הרצויה. אפשר להחליף מנה אחת בהצעה קבוצתית עם תקציב. המשיכו את השיחה מתחת לתמונות. דמי השירות מופיעים בתשלום. המלצה כללית יכולה להתחשב בטעם שלכם ובמנות שמרבים להזמין. גילוי מנות חדשות נותן עדיפות לבחירות המסעדה. בחרו בריא, קליל ורענן להצעה קלילה. המסעדה מספקת את חשבון ה־AI. אפשר לבקש המלצה בלי להזין מפתח אישי של OpenAI או Claude. אם העוזר אינו זמין, אפשר להמשיך להזמין מתפריט המסעדה."
           }
         },
         {
@@ -55566,9 +55595,9 @@
             "he": "בדיקת מנה והוספת שילוב"
           },
           "instructions": {
-            "en": "When the restaurant supplies photos, pickup and delivery can show the packaging, and dine-in can show the plated portion. Tap the dish action above the pairing to add or customize it. You can also open the inside view or muted video. Expand Declared allergens for ingredients, declared allergens and possible traces. Confirm unknown information with the restaurant. Another pairing and Alcohol-free refine the offer. Add the pairing to update the cart and the image together. Removing it from the cart also removes it from the image. The standard menu and cart remain available if the assistant cannot answer.",
-            "fr": "Si le restaurant a fourni les photos, le retrait et la livraison montrent l’emballage et le service à table montre la portion sur l’assiette. Touchez le bouton du plat au-dessus de l’accompagnement pour l’ajouter ou le personnaliser. Vous pouvez aussi ouvrir la coupe ou la vidéo sans son. Dépliez Allergènes déclarés pour consulter les ingrédients, les allergènes déclarés et les traces possibles. Confirmez les informations manquantes avec le restaurant. Un autre accord et Sans alcool affinent la proposition. Ajoutez l’accord pour mettre à jour le panier et la photo ensemble. En le retirant du panier, vous le retirez aussi de la photo. La carte et le panier restent accessibles si l’assistant est indisponible.",
-            "he": "אם המסעדה סיפקה תמונות, באיסוף ובמשלוח אפשר לראות את האריזה ובישיבה במקום את המנה בצלחת. כדי להוסיף מנה או להתאים אותה בחרו בכפתור שמעל ההמלצה לתוספת. אפשר לפתוח גם את תמונת החתך או את הסרטון המושתק. פתחו אלרגנים מוצהרים למרכיבים, אלרגנים מוצהרים ועקבות אפשריות. אמתו מידע חסר עם המסעדה. שילוב אחר וללא אלכוהול מאפשרים לדייק את ההצעה. הוספת שילוב מעדכנת את הסל ואת התמונה יחד. הסרתו מהסל מסירה אותו גם מהתמונה. התפריט והסל זמינים אם העוזר לא יכול לענות."
+            "fr": "Sur la fiche, « Modifier » ouvre les quantités, formats et garnitures préparés par l’assistant. Validez avec « Garder mes choix » pour retrouver votre repas dans la conversation. Sous « À déguster avec », une boisson « En option » peut être incluse ou remplacée. « Dans votre sélection » indique que son prix est compris dans le total proposé. Vous pouvez encore la retirer. La photo du plat montre l’accompagnement choisi lorsque son image est disponible. Ouvrez les détails pour consulter la portion, la coupe ou la vidéo si le restaurant les a fournies, ainsi que les ingrédients, allergènes et traces déclarés. Confirmez les informations manquantes auprès du restaurant. Confirmez la sélection pour ajouter les plats et leurs accompagnements ensemble. Si le prix ou le stock a changé, vérifiez votre sélection avant de réessayer. Ouvrez ensuite le panier pour passer en caisse. Les formules à composer en plusieurs étapes utilisent leur sélecteur dédié.",
+            "en": "Choose Edit on a card to change the quantity, size or toppings prepared by the assistant. Save my choices returns to the meal in the conversation. A pairing marked Optional can be included or changed. In your selection means its price is included in the proposed total. You can still remove it. The dish photo shows the selected pairing when its image is available. Open the dish details for portion, inside view or video when provided, plus ingredients, declared allergens and possible traces. Confirm missing information with the restaurant. Confirm the selection to add the dishes and chosen pairings together. If price or availability changes, review the selection before trying again. Open the cart to check out. Multi-step set menus use their dedicated picker.",
+            "he": "בחרו עריכה בכרטיס כדי לשנות את הכמות, הגודל או התוספות שהעוזר הכין. שמירת הבחירות מחזירה אתכם לארוחה בשיחה. אפשר לצרף או להחליף משקה שמוצג כאפשרות. כאשר המשקה כלול בבחירה שלכם, המחיר שלו נכלל בסכום המוצע ועדיין אפשר להסיר אותו. אם יש לו תמונה, הוא יופיע ליד המנה. פתחו את פרטי המנה למידע על מרכיבים, אלרגנים מוצהרים ועקבות אפשריות, ולתמונות מנה, חתך או סרטון שהמסעדה סיפקה. בררו מידע חסר מול המסעדה. אשרו כדי להוסיף יחד את המנות ואת השילובים שבחרתם. אם המחיר או המלאי השתנו, בדקו את הבחירה ונסו שוב. לאחר מכן פתחו את הסל לתשלום. ארוחות מורכבות עם כמה שלבי בחירה נפתחות בבורר הייעודי שלהן."
           }
         },
         {
@@ -55579,16 +55608,16 @@
             "he": "שמירת מנות במועדפים"
           },
           "instructions": {
-            "en": "Under a dish, choose Save dish to favorites. On a later visit to this restaurant from the same browser, the assistant can use it when it suits your request. Up to twelve dishes are kept with the kind of request they were saved for. Remove a single favorite or choose Clear my favorites on this device at the bottom of the conversation.",
-            "fr": "Sous une fiche, touchez Garder ce plat en favori. L’assistant peut s’en inspirer lors d’une prochaine visite dans ce restaurant depuis le même navigateur. Il conserve jusqu’à douze plats avec le type de demande associé. Vous pouvez en retirer un ou toucher Effacer mes favoris sur cet appareil dans le bas de la conversation.",
-            "he": "מתחת למנה בחרו שמירת המנה במועדפים. בביקור הבא במסעדה מאותו דפדפן העוזר יכול להיעזר בה אם היא מתאימה לבקשה. אפשר לשמור עד שתים־עשרה מנות עם סוג הבקשה שבה נשמרו. אפשר להסיר מנה אחת או לבחור מחיקת המועדפים שלי במכשיר הזה בתחתית השיחה."
+            "en": "On the dish card, use the heart to save the dish to favorites. On a later visit to this restaurant from the same browser, the assistant can use it when it suits your request. Up to twelve dishes are kept with the kind of request they were saved for. Remove a single favorite or choose Clear my favorites on this device at the bottom of the conversation.",
+            "fr": "Sur la fiche, touchez le cœur pour garder ce plat en favori. L’assistant peut s’en inspirer lors d’une prochaine visite dans ce restaurant depuis le même navigateur. Il conserve jusqu’à douze plats avec le type de demande associé. Vous pouvez en retirer un ou toucher Effacer mes favoris sur cet appareil dans le bas de la conversation.",
+            "he": "לחצו על הלב בכרטיס המנה כדי לשמור אותה במועדפים. בביקור הבא במסעדה מאותו דפדפן העוזר יכול להיעזר בה אם היא מתאימה לבקשה. אפשר לשמור עד שתים־עשרה מנות עם סוג הבקשה שבה נשמרו. אפשר להסיר מנה אחת או לבחור מחיקת המועדפים שלי במכשיר הזה בתחתית השיחה."
           }
         }
       ],
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-12-09",
+      "procedureUpdatedAt": "2026-12-10",
       "evidence": [
         {
           "service": "foodyserver",
@@ -55620,6 +55649,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/aiorder/proposal.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/aiorder/service.go"
         },
         {
@@ -55644,6 +55677,10 @@
         },
         {
           "service": "foodyweb",
+          "file": "components/AIOrderMeal.tsx"
+        },
+        {
+          "service": "foodyweb",
           "file": "components/AIOrderSelection.tsx"
         },
         {
@@ -55664,6 +55701,10 @@
         },
         {
           "service": "foodyweb",
+          "file": "lib/assistant-proposal.ts"
+        },
+        {
+          "service": "foodyweb",
           "file": "lib/order-assistant-copy.ts"
         },
         {
@@ -55673,6 +55714,10 @@
         {
           "service": "foodyweb",
           "file": "services/api.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "store/useCartStore.ts"
         }
       ]
     },
@@ -59114,6 +59159,10 @@
         {
           "service": "foodyserver",
           "file": "internal/aiorder/preview.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiorder/proposal.go"
         },
         {
           "service": "foodyserver",
@@ -64095,6 +64144,10 @@
         {
           "service": "foodyweb",
           "file": "lib/assistant-metrics.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "lib/assistant-proposal.ts"
         },
         {
           "service": "foodyweb",
@@ -121172,8 +121225,27 @@
         "close"
       ],
       "actions": [
+        "acceptance",
+        "confirmMeal",
         "refresh",
+        "saved",
         "send"
+      ],
+      "line": 1
+    },
+    {
+      "id": "foodyweb:components/AIOrderMeal.tsx:ui-controls:1",
+      "service": "foodyweb",
+      "source": "components/AIOrderMeal.tsx",
+      "features": [
+        "guest-ordering-assistant"
+      ],
+      "kind": "ui-controls",
+      "labels": [],
+      "actions": [
+        "closeEditor",
+        "confirm",
+        "onShare"
       ],
       "line": 1
     },
@@ -124576,6 +124648,7 @@
       "features": [
         "delivery-dispatch",
         "guest-ordering",
+        "guest-ordering-assistant",
         "orders-events"
       ],
       "kind": "ui-controls",
@@ -129903,8 +129976,8 @@
     "sharedRuntimeFiles": 436,
     "features": 125,
     "operations": 1211,
-    "sourceFiles": 2994,
-    "surfaces": 2539,
+    "sourceFiles": 2997,
+    "surfaces": 2540,
     "unclassifiedRoutes": []
   }
 }
