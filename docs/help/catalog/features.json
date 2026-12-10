@@ -21359,7 +21359,8 @@
         "migrations/381_owner_assistant_turns.sql",
         "cmd/server/main.go",
         "cmd/server/boot_models.go",
-        "internal/menu/series_activation.go"
+        "internal/menu/series_activation.go",
+        "internal/analytics/fulfillment_series_summary.go"
       ],
       "foodyowner": [
         "lib/features/assistant/**",
@@ -21386,6 +21387,19 @@
           "fr": "Touchez la suggestion sur le chiffre d’affaires du jour. Ouvrez Rapport de ventes pour voir le total, les commandes et le panier moyen. La date, le fuseau et la base de calcul accompagnent le rapport. Le graphique rapproche les deux journées indiquées. Exporter en PDF ouvre le partage iOS avec ces chiffres enregistrés.",
           "en": "Tap the sales suggestion and open Sales report for revenue, order count and average ticket. The report shows the date, time zone and date basis. The chart compares the two displayed days. Export PDF opens the iOS share sheet with the saved figures.",
           "he": "לחצו על הצעת המכירות ופתחו את דוח המכירות להצגת ההכנסות, מספר ההזמנות והממוצע להזמנה. בדוח מוצגים התאריך, אזור הזמן ובסיס התאריך. התרשים משווה בין שני הימים המוצגים. ייצוא ל-PDF פותח את אפשרויות השיתוף של iOS עם הנתונים השמורים."
+        }
+      },
+      {
+        "id": "current-series-sales",
+        "title": {
+          "fr": "Consulter les ventes de la série en cours",
+          "en": "View current series sales",
+          "he": "צפייה במכירות הסדרה הנוכחית"
+        },
+        "instructions": {
+          "fr": "Dans le chat, touchez « Quelles sont les ventes de la série actuelle ? » ou saisissez cette question. Le rapport reprend la série en cours de Foody Admin, ses dates de service et les commandes rattachées à cette série, y compris les dates déplacées. Ouvrez Rapport de ventes pour voir le chiffre d’affaires, le nombre de commandes et le panier moyen, puis Exporter en PDF pour le partager. Les raccourcis de ventes fonctionnent même si le fournisseur IA est indisponible. Touchez Revenir au chat après une demande en échec pour choisir un raccourci.",
+          "en": "Tap the current series sales suggestion or type “What are the sales for the current series?” The report uses the current Foody Admin series, its service dates and its orders, including rescheduled dates. Open Sales report to see revenue, order count and average ticket. Use Export PDF to share the report. Sales shortcuts work when the AI provider is unavailable. Tap Back to chat after a failed request to choose a shortcut.",
+          "he": "לחצו על הצעת המכירות לסדרה הנוכחית או הקלידו ״מה המכירות של הסדרה הנוכחית?״. הדוח כולל את מועדי השירות ואת ההזמנות המשויכות לסדרה הנוכחית ב־Foody Admin, כולל מועדים שהשתנו. פתחו את דוח המכירות להצגת ההכנסות, מספר ההזמנות והממוצע להזמנה. אפשר לשתף את הדוח כ־PDF. קיצורי המכירות זמינים גם כאשר ספק הבינה המלאכותית אינו זמין. לאחר בקשה שנכשלה חזרו לצ׳אט ובחרו בקיצור הרצוי."
         }
       },
       {
@@ -21443,6 +21457,6 @@
     ],
     "audience": "internal",
     "status": "local-release-unverified",
-    "procedureUpdatedAt": "2026-12-09"
+    "procedureUpdatedAt": "2026-12-10"
   }
 ]

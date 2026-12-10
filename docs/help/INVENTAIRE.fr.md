@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-125 fiches de fonctionnalités, 1203 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2980 fichiers applicatifs et 2535 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+125 fiches de fonctionnalités, 1204 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2981 fichiers applicatifs et 2535 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,11 +12,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 882 | 881 | f6776231c367 ; versioned |
 | foodybackoffice | 59 | 55 | 92c2e3418a7c ; versioned |
-| foodyserver | 978 | 1142 | 2be0ad3eca32 ; versioned |
+| foodyserver | 979 | 1142 | d671d46ce3b5 ; versioned |
 | foodyweb | 406 | 213 | c98c49decd29 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
 | foodylanding | 158 | 31 | c55bed935964 ; versioned |
-| foodyowner | 42 | 21 | 09fcaddf82a5 ; local-release-unverified |
+| foodyowner | 42 | 21 | d8dee907b613 ; local-release-unverified |
 
 ## getting-started
 
@@ -288,6 +288,7 @@ Identifiant : `business-ai`. Public : public. Disponibilité : available. Servic
 Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-release-unverified. Services : foodyserver, foodyowner.
 
 - [Consulter et exporter les ventes du jour](internal/fr/owner-assistant.md#sales-report)
+- [Consulter les ventes de la série en cours](internal/fr/owner-assistant.md#current-series-sales)
 - [Signaler la rupture d’un article](internal/fr/owner-assistant.md#current-series-stock)
 - [Retrouver une conversation](internal/fr/owner-assistant.md#resume)
 - [Choisir le thème de l’app](internal/fr/owner-assistant.md#appearance)
