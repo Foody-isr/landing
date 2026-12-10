@@ -45,6 +45,24 @@ In the restaurant chat, ask “Which series had the most sales?” The first res
 
 Ask for sales on one date or over a range, a comparison with another period or series, sales by item or customer, or a breakdown by day, week, month, order type or payment method. Specify the dates and the item or customer name when needed. Reports use Foody Admin’s revenue rules, the restaurant timezone and the displayed date basis. Customer reports also enforce courier restrictions. The chat rechecks permission to view reports in history when staff access changes.
 
+<span id="active-orders" />
+
+## Count orders in progress
+
+Ask “How many orders are in progress?” The count uses the selected restaurant’s In progress queue in Foody Admin across all dates. It includes orders ready for pickup or delivery. Tap Refresh for a new count. Your account needs permission to view or manage orders.
+
+<span id="create-internal-order" />
+
+## Place an internal order
+
+Ask “Internal order: 2 x Tiramisu” or tap Create an internal order. Select Review order, choose items, sizes and quantities, and enter the customer’s contact details. Choose pickup or available delivery, enter the delivery fee when applicable, then choose whether to add the order to production. Check the total and confirm. Payment is due at handover. Tap the number on the receipt to open the Foody order. This action requires permission to manage orders. Retrying after a disconnect retrieves the order already created.
+
+<span id="choose-languages" />
+
+## Choose the app and assistant languages
+
+Open Settings in the restaurant dashboard. App language can follow the device or use Français, English or עברית. Assistant language controls chat replies, reports and amounts. It can follow the app or use another language. Choices are saved on this device. Your original messages keep their wording.
+
 <span id="current-series-stock" />
 
 ## Mark an item sold out

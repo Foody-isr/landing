@@ -153,7 +153,8 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
       : ashraitReceiptOwnership[`${service}:${file}`] ?? currentPOSProofOwnership[`${service}:${file}`]
         ?? focusedStockOwnership[`${service}:${file}`] ?? rescheduledDelivery ?? mobileHomeOwnership ?? ids;
     if (walletStudioModule) ids = ['customers-wallet-studio'];
-    if (service === 'foodyserver' && (file.startsWith('internal/ai/owner_') || file === 'internal/common/owner_assistant.go' || ['internal/analytics/fulfillment_series_summary.go','internal/analytics/sales_history.go'].includes(file))) ids = ['owner-assistant'];
+    if (service === 'foodyserver' && (file.startsWith('internal/ai/owner_') || file === 'internal/common/owner_assistant.go' || ['internal/analytics/fulfillment_series_summary.go','internal/analytics/sales_history.go','internal/orders/staff_item_prices.go'].includes(file))) ids = ['owner-assistant'];
+    if (service === 'foodyowner' && file === 'lib/features/settings/presentation/language_settings.dart') ids = ['owner-assistant'];
     if (service === 'foodyserver' && file === 'internal/printing/transaction_receipt.go') ids = ['payments-transactions', 'printer-profiles', 'pos-payments', 'platform-api'];
     // This confirmation only removes hardware from the device inventory.
     if (service === 'foodypos' && file === 'lib/features/settings/presentation/device_forget_confirmation.dart') ids = ['device-kds'];

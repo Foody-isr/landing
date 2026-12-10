@@ -45,6 +45,24 @@ Dans le chat du restaurant, demandez « Quelle série a fait le plus de ventes ?
 
 Demandez les ventes d’une date ou d’une période, la comparaison avec une deuxième période ou série, les ventes par produit ou par client, ou une répartition par jour, semaine, mois, type de commande ou moyen de paiement. Précisez les dates, le produit ou le client si nécessaire. Le chat utilise les règles de chiffre d’affaires de Foody Admin, le fuseau du restaurant et la base de date affichée. Les rapports clients respectent aussi les restrictions de livraison. Après un changement de droits, le chat vérifie de nouveau l’accès aux rapports conservés dans l’historique.
 
+<span id="active-orders" />
+
+## Compter les commandes en cours
+
+Demandez « Combien de commandes sont en cours ? ». Le compteur reprend la file En cours de Foody Admin pour le restaurant choisi, toutes dates confondues. Les commandes prêtes au retrait ou à la livraison sont incluses. Touchez Actualiser pour obtenir le nouveau total. Le compte doit pouvoir consulter ou gérer les commandes.
+
+<span id="create-internal-order" />
+
+## Passer une commande interne
+
+Demandez « Commande interne : 2 x Tiramisu » ou touchez Passer une commande interne. Dans Vérifier la commande, choisissez les articles, leur format et les quantités, puis indiquez les coordonnées du client. Choisissez le retrait ou la livraison disponible, saisissez les frais pour une livraison et précisez si la commande entre en production. Vérifiez le total et confirmez. Le paiement reste dû à la remise. Le numéro affiché ouvre la commande dans Foody. Cette action demande le droit de gestion des commandes. Un nouvel essai après une coupure retrouve la commande déjà créée.
+
+<span id="choose-languages" />
+
+## Choisir les langues de l’application et de l’assistant
+
+Dans l’espace restaurant, ouvrez Réglages. Langue de l’application permet de suivre la langue de l’appareil ou de choisir Français, English ou עברית. Langue de l’assistant règle la langue des réponses, des rapports et des montants du chat. Elle peut suivre celle de l’application ou utiliser un choix distinct. Les préférences se conservent sur cet appareil. Les messages que vous avez saisis gardent leur texte d’origine.
+
 <span id="current-series-stock" />
 
 ## Signaler la rupture d’un article

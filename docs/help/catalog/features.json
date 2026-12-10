@@ -21361,7 +21361,8 @@
         "cmd/server/boot_models.go",
         "internal/menu/series_activation.go",
         "internal/analytics/fulfillment_series_summary.go",
-        "internal/analytics/sales_history.go"
+        "internal/analytics/sales_history.go",
+        "internal/orders/staff_item_prices.go"
       ],
       "foodyowner": [
         "lib/features/assistant/**",
@@ -21373,7 +21374,9 @@
         "lib/core/ui/pos_navigation_icon.dart",
         "lib/core/ui/pos_surface_colors.dart",
         "lib/core/config/app_config.dart",
-        "lib/features/settings/presentation/settings_page.dart"
+        "lib/features/settings/presentation/settings_page.dart",
+        "lib/core/language/**",
+        "lib/features/settings/presentation/language_settings.dart"
       ]
     },
     "operations": [
@@ -21427,6 +21430,45 @@
           "fr": "Demandez les ventes d’une date ou d’une période, la comparaison avec une deuxième période ou série, les ventes par produit ou par client, ou une répartition par jour, semaine, mois, type de commande ou moyen de paiement. Précisez les dates, le produit ou le client si nécessaire. Le chat utilise les règles de chiffre d’affaires de Foody Admin, le fuseau du restaurant et la base de date affichée. Les rapports clients respectent aussi les restrictions de livraison. Après un changement de droits, le chat vérifie de nouveau l’accès aux rapports conservés dans l’historique.",
           "en": "Ask for sales on one date or over a range, a comparison with another period or series, sales by item or customer, or a breakdown by day, week, month, order type or payment method. Specify the dates and the item or customer name when needed. Reports use Foody Admin’s revenue rules, the restaurant timezone and the displayed date basis. Customer reports also enforce courier restrictions. The chat rechecks permission to view reports in history when staff access changes.",
           "he": "אפשר לבקש מכירות בתאריך או בתקופה, השוואה לתקופה או לסדרה אחרת, מכירות לפי מוצר או לקוח ופילוח לפי יום, שבוע, חודש, סוג הזמנה או אמצעי תשלום. ציינו תאריכים ושם מוצר או לקוח לפי הצורך. הדוחות משתמשים בכללי ההכנסות של Foody Admin, באזור הזמן של המסעדה ובבסיס התאריך שמוצג. דוחות לקוחות מכבדים גם את הגבלות השליחים. הרשאות קריאה נבדקות מחדש בעת פתיחת דוחות מההיסטוריה."
+        }
+      },
+      {
+        "id": "active-orders",
+        "title": {
+          "fr": "Compter les commandes en cours",
+          "en": "Count orders in progress",
+          "he": "ספירת הזמנות פעילות"
+        },
+        "instructions": {
+          "fr": "Demandez « Combien de commandes sont en cours ? ». Le compteur reprend la file En cours de Foody Admin pour le restaurant choisi, toutes dates confondues. Les commandes prêtes au retrait ou à la livraison sont incluses. Touchez Actualiser pour obtenir le nouveau total. Le compte doit pouvoir consulter ou gérer les commandes.",
+          "en": "Ask “How many orders are in progress?” The count uses the selected restaurant’s In progress queue in Foody Admin across all dates. It includes orders ready for pickup or delivery. Tap Refresh for a new count. Your account needs permission to view or manage orders.",
+          "he": "שאלו ״כמה הזמנות פעילות יש כרגע?״. הספירה כוללת את תור ההזמנות הפעילות של המסעדה ב־Foody Admin מכל התאריכים, כולל הזמנות המוכנות לאיסוף או למשלוח. לחצו על רענון לקבלת מספר עדכני. דרושה הרשאה לצפייה בהזמנות או לניהולן."
+        }
+      },
+      {
+        "id": "create-internal-order",
+        "title": {
+          "fr": "Passer une commande interne",
+          "en": "Place an internal order",
+          "he": "יצירת הזמנה פנימית"
+        },
+        "instructions": {
+          "fr": "Demandez « Commande interne : 2 x Tiramisu » ou touchez Passer une commande interne. Dans Vérifier la commande, choisissez les articles, leur format et les quantités, puis indiquez les coordonnées du client. Choisissez le retrait ou la livraison disponible, saisissez les frais pour une livraison et précisez si la commande entre en production. Vérifiez le total et confirmez. Le paiement reste dû à la remise. Le numéro affiché ouvre la commande dans Foody. Cette action demande le droit de gestion des commandes. Un nouvel essai après une coupure retrouve la commande déjà créée.",
+          "en": "Ask “Internal order: 2 x Tiramisu” or tap Create an internal order. Select Review order, choose items, sizes and quantities, and enter the customer’s contact details. Choose pickup or available delivery, enter the delivery fee when applicable, then choose whether to add the order to production. Check the total and confirm. Payment is due at handover. Tap the number on the receipt to open the Foody order. This action requires permission to manage orders. Retrying after a disconnect retrieves the order already created.",
+          "he": "כתבו ״הזמנה פנימית: 2 x טירמיסו״ או בחרו ביצירת הזמנה פנימית. בבדיקת ההזמנה בחרו פריטים, גדלים וכמויות והזינו את פרטי הלקוח. בחרו איסוף או משלוח זמין, הזינו דמי משלוח במידת הצורך וציינו אם להוסיף את ההזמנה לייצור. בדקו את הסכום ואשרו. התשלום מתבצע במסירה. לחיצה על פתיחת ההזמנה מציגה את הרשומה ב־Foody. דרושה הרשאה לניהול הזמנות. ניסיון חוזר אחרי ניתוק מחזיר את ההזמנה שכבר נוצרה."
+        }
+      },
+      {
+        "id": "choose-languages",
+        "title": {
+          "fr": "Choisir les langues de l’application et de l’assistant",
+          "en": "Choose the app and assistant languages",
+          "he": "בחירת שפת היישום ושפת העוזר"
+        },
+        "instructions": {
+          "fr": "Dans l’espace restaurant, ouvrez Réglages. Langue de l’application permet de suivre la langue de l’appareil ou de choisir Français, English ou עברית. Langue de l’assistant règle la langue des réponses, des rapports et des montants du chat. Elle peut suivre celle de l’application ou utiliser un choix distinct. Les préférences se conservent sur cet appareil. Les messages que vous avez saisis gardent leur texte d’origine.",
+          "en": "Open Settings in the restaurant dashboard. App language can follow the device or use Français, English or עברית. Assistant language controls chat replies, reports and amounts. It can follow the app or use another language. Choices are saved on this device. Your original messages keep their wording.",
+          "he": "פתחו הגדרות במסך ניהול המסעדה. בשפת היישום אפשר לבחור בשפת המכשיר, בעברית, בצרפתית או באנגלית. שפת העוזר קובעת את שפת התשובות, הדוחות והסכומים בצ׳אט. אפשר לבחור בשפת היישום או בשפה אחרת. הבחירות נשמרות במכשיר וההודעות שכתבתם נשמרות בנוסחן המקורי."
         }
       },
       {
