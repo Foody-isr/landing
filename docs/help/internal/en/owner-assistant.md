@@ -7,7 +7,7 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-10'
+updatedAt: '2026-12-09'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
@@ -44,3 +44,9 @@ Reopen the app or tap Conversations to find your dated results for this restaura
 ## Choose the app appearance
 
 In the chat, open Restaurant dashboard at the top right, then tap the gear to open Settings. Under Appearance, choose Dark or Light to keep that appearance when you reopen the app. System follows the iPhone setting. The chat and onscreen reports use your choice. Exported PDFs have a white background.
+
+<span id="restaurant-model-account" />
+
+## Choose the provider for free-form requests
+
+The owner manages the account under Foody Admin → Settings → Account → AI account and billing. In the iPhone pilot, ask about today’s sales in your own words. OpenAI or Claude interprets the request using the restaurant’s key or its authorized Foody demo account. The report uses the signed-in restaurant’s sales. Built-in shortcuts remain available without a model call.

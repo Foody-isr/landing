@@ -7,7 +7,7 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-10'
+updatedAt: '2026-12-09'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
@@ -44,3 +44,9 @@ Rouvrez l’app ou touchez Conversations pour retrouver les résultats datés de
 ## Choisir le thème de l’app
 
 Dans le chat, ouvrez Espace restaurant en haut à droite, puis touchez la roue dentée pour ouvrir Réglages. Sous Apparence, Sombre ou Clair applique ce thème à l’app et le conserve après sa fermeture. Système suit le réglage de l’iPhone. Le chat et les rapports à l’écran utilisent le thème choisi. Le PDF exporté garde un fond blanc.
+
+<span id="restaurant-model-account" />
+
+## Choisir le fournisseur des demandes libres
+
+Le propriétaire règle le compte dans Foody Admin → Paramètres → Compte → Compte IA et facturation. Dans le pilote iPhone, posez une question sur les ventes avec vos propres mots. OpenAI ou Claude interprète la demande avec la clé du restaurant ou celle de sa démo Foody autorisée. Le rapport provient des ventes du restaurant connecté. Les raccourcis prévus restent disponibles sans appel au modèle.
