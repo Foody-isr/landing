@@ -57,6 +57,12 @@ Ask “How many orders are in progress?” The count uses the selected restauran
 
 Ask “Which orders are in progress for this series?” for the current series’ active queue. “Show me the orders” displays the order number, customer name, recorded city, status and total. Tap a row or ask “Show order #120”. You can also search by customer name. If several orders match, choose a number. Details include items, recorded contact details and payment status. Use Next orders to continue or “Only deliveries” to narrow the previous list. Searches use your order viewing permissions at the selected restaurant.
 
+<span id="mark-owner-order-ready" />
+
+## Mark the open order ready
+
+In chat, ask “Open order number 120”, then “Mark it as ready”. You can also give the number in the same request. The selected restaurant’s order management permission and Foody Admin preparation rules apply. A delivery becomes Ready for delivery. The reply shows the order number and saved status. If its status changed in the meantime, read the updated details. When several orders are listed, open one or give its number.
+
 <span id="read-live-replies" />
 
 ## Read or stop a live answer
