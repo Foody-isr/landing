@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-125 fiches de fonctionnalités, 1212 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2998 fichiers applicatifs et 2540 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+125 fiches de fonctionnalités, 1214 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 3007 fichiers applicatifs et 2541 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,11 +12,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 882 | 881 | f6776231c367 ; versioned |
 | foodybackoffice | 59 | 55 | 92c2e3418a7c ; versioned |
-| foodyserver | 988 | 1143 | 55ef857039f0 ; versioned |
+| foodyserver | 993 | 1143 | f151ea3eec81 ; versioned |
 | foodyweb | 408 | 214 | 0281af01ae68 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
 | foodylanding | 158 | 31 | c55bed935964 ; versioned |
-| foodyowner | 48 | 24 | 6490598212d0 ; local-release-unverified |
+| foodyowner | 52 | 25 | 09f15d3ceb1a ; local-release-unverified |
 
 ## getting-started
 
@@ -301,6 +301,8 @@ Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-relea
 - [Retrouver une conversation](internal/fr/owner-assistant.md#resume)
 - [Choisir le thème de l’app](internal/fr/owner-assistant.md#appearance)
 - [Choisir le fournisseur des demandes libres](internal/fr/owner-assistant.md#restaurant-model-account)
+- [Travailler en cuisine depuis le chat](internal/fr/owner-assistant.md#kitchen-shift)
+- [Réceptionner, produire et suivre les lots](internal/fr/owner-assistant.md#kitchen-receiving-production)
 
 ## kitchen
 
