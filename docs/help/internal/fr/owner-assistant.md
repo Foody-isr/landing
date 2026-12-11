@@ -7,7 +7,7 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-10'
+updatedAt: '2026-12-11'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
@@ -104,3 +104,15 @@ Dans le chat, ouvrez Espace restaurant en haut à droite, puis touchez la roue d
 ## Choisir le fournisseur des demandes libres
 
 Le propriétaire règle le compte dans Foody Admin → Paramètres → Compte → Compte IA et facturation. Dans le pilote iPhone, posez une question sur les ventes avec vos propres mots. OpenAI ou Claude interprète la demande avec la clé du restaurant ou celle de sa démo Foody autorisée. Le rapport provient des ventes du restaurant connecté. Les raccourcis prévus restent disponibles sans appel au modèle.
+
+<span id="kitchen-shift" />
+
+## Travailler en cuisine depuis le chat
+
+Choisissez le restaurant puis « Service cuisine » pour afficher son briefing et parcourir les rubriques accessibles. Demandez « Stock à réapprovisionner », « Fiche recette de Tiramisu », « Commandes fournisseurs », « Rapports de service » ou « Food cost ». La consultation et les modifications utilisent les droits du compte et les modules du restaurant. Ouvrez la rubrique depuis la réponse pour les formulaires détaillés de Foody Admin.
+
+<span id="kitchen-receiving-production" />
+
+## Réceptionner, produire et suivre les lots
+
+Avec le droit de gestion cuisine, donnez la quantité, l’unité et le nom exact de l’ingrédient, par exemple « Reçois 5 kg de Farine ». « Prépare 2 kg de Pâte » enregistre la production et déduit les ingrédients de sa recette. Pour tracer une réception, fournissez les valeurs relevées sur place, le lot fournisseur, la date limite et la décision. Relisez la proposition avant de la confirmer. « Contrôles HACCP » affiche les contrôles à réception consignés pour ce restaurant.

@@ -7,7 +7,7 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-10'
+updatedAt: '2026-12-11'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
@@ -104,3 +104,15 @@ In the chat, open Restaurant dashboard at the top right, then tap the gear to op
 ## Choose the provider for free-form requests
 
 The owner manages the account under Foody Admin → Settings → Account → AI account and billing. In the iPhone pilot, ask about today’s sales in your own words. OpenAI or Claude interprets the request using the restaurant’s key or its authorized Foody demo account. The report uses the signed-in restaurant’s sales. Built-in shortcuts remain available without a model call.
+
+<span id="kitchen-shift" />
+
+## Run the kitchen from chat
+
+Select a restaurant and choose “Kitchen service” to see its briefing and browse the areas available to your account. Try “Low stock”, “Recipe for Tiramisu”, “Purchase orders”, “Service reports” or “Food cost”. Reads and changes use the account’s permissions and the restaurant’s modules. Open the workspace from a reply to use the detailed Foody Admin forms.
+
+<span id="kitchen-receiving-production" />
+
+## Receive ingredients, produce batches and follow lots
+
+With kitchen management permission, provide the quantity, unit and exact ingredient name, for example “Receive 5 kg of Flour”. “Produce 2 kg of Dough” records the batch and deducts its recipe ingredients. To trace a delivery supply the actual observations, supplier lot, label expiry and receiving decision. Review the proposal before confirming. “HACCP checks” shows the restaurant’s recorded receiving controls.
