@@ -21379,7 +21379,8 @@
         "lib/features/settings/presentation/settings_page.dart",
         "lib/core/language/**",
         "lib/features/settings/presentation/language_settings.dart",
-        "lib/services/network/api_service.dart"
+        "lib/services/network/api_service.dart",
+        "ios/Runner/KitchenWorkspace.swift"
       ]
     },
     "operations": [
@@ -21564,10 +21565,36 @@
           "en": "The owner manages the account under Foody Admin → Settings → Account → AI account and billing. In the iPhone pilot, ask about today’s sales in your own words. OpenAI or Claude interprets the request using the restaurant’s key or its authorized Foody demo account. The report uses the signed-in restaurant’s sales. Built-in shortcuts remain available without a model call.",
           "he": "בעל המסעדה מנהל את החשבון דרך Foody Admin ← הגדרות ← חשבון ← חשבון AI וחיוב. בפיילוט באייפון בקשו מידע על מכירות היום במילים שלכם. OpenAI או Claude מפרש את הבקשה באמצעות מפתח המסעדה או חשבון ההדגמה שאושר לה ב־Foody. הדוח מתבסס על המכירות של המסעדה המחוברת. קיצורי הדרך המובנים זמינים גם ללא פנייה למודל."
         }
+      },
+      {
+        "id": "kitchen-shift",
+        "title": {
+          "fr": "Travailler en cuisine depuis le chat",
+          "en": "Run the kitchen from chat",
+          "he": "ניהול המטבח מתוך הצ׳אט"
+        },
+        "instructions": {
+          "fr": "Choisissez le restaurant puis « Service cuisine » pour afficher son briefing et parcourir les rubriques accessibles. Demandez « Stock à réapprovisionner », « Fiche recette de Tiramisu », « Commandes fournisseurs », « Rapports de service » ou « Food cost ». La consultation et les modifications utilisent les droits du compte et les modules du restaurant. Ouvrez la rubrique depuis la réponse pour les formulaires détaillés de Foody Admin.",
+          "en": "Select a restaurant and choose “Kitchen service” to see its briefing and browse the areas available to your account. Try “Low stock”, “Recipe for Tiramisu”, “Purchase orders”, “Service reports” or “Food cost”. Reads and changes use the account’s permissions and the restaurant’s modules. Open the workspace from a reply to use the detailed Foody Admin forms.",
+          "he": "בחרו מסעדה ולחצו על ״שירות מטבח״ כדי להציג תדריך ואת התחומים הפתוחים לחשבון. נסו ״מלאי נמוך״, ״מתכון עבור טירמיסו״, ״הזמנות רכש״, ״דוחות שירות״ או ״עלות מזון״. ההרשאות והחבילות של המסעדה קובעות אילו נתונים ופעולות זמינים. מתוך התשובה אפשר לפתוח את הטפסים המלאים של Foody Admin."
+        }
+      },
+      {
+        "id": "kitchen-receiving-production",
+        "title": {
+          "fr": "Réceptionner, produire et suivre les lots",
+          "en": "Receive ingredients, produce batches and follow lots",
+          "he": "קליטת חומרי גלם, ייצור ומעקב אצוות"
+        },
+        "instructions": {
+          "fr": "Avec le droit de gestion cuisine, donnez la quantité, l’unité et le nom exact de l’ingrédient, par exemple « Reçois 5 kg de Farine ». « Prépare 2 kg de Pâte » enregistre la production et déduit les ingrédients de sa recette. Pour tracer une réception, fournissez les valeurs relevées sur place, le lot fournisseur, la date limite et la décision. Relisez la proposition avant de la confirmer. « Contrôles HACCP » affiche les contrôles à réception consignés pour ce restaurant.",
+          "en": "With kitchen management permission, provide the quantity, unit and exact ingredient name, for example “Receive 5 kg of Flour”. “Produce 2 kg of Dough” records the batch and deducts its recipe ingredients. To trace a delivery supply the actual observations, supplier lot, label expiry and receiving decision. Review the proposal before confirming. “HACCP checks” shows the restaurant’s recorded receiving controls.",
+          "he": "עם הרשאת ניהול מטבח, ציינו כמות, יחידה ושם מדויק של חומר הגלם, למשל ״קבל 5 ק\"ג של קמח״. ״הכן 2 ק\"ג של בצק״ רושם את הייצור ומפחית מהמלאי את מרכיבי המתכון. לקליטת אצווה ציינו את הממצאים שנמדדו בפועל, אצוות הספק, התפוגה והחלטת הקבלה. עברו על התצוגה המקדימה לפני האישור. ״בדיקות HACCP״ מציג את בקרות הקבלה שנרשמו במסעדה."
+        }
       }
     ],
     "audience": "internal",
     "status": "local-release-unverified",
-    "procedureUpdatedAt": "2026-12-10"
+    "procedureUpdatedAt": "2026-12-11"
   }
 ]
