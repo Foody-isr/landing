@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-125 fiches de fonctionnalités, 1214 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 3004 fichiers applicatifs et 2540 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+125 fiches de fonctionnalités, 1216 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 3015 fichiers applicatifs et 2540 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,11 +12,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 882 | 881 | f6776231c367 ; versioned |
 | foodybackoffice | 59 | 55 | 92c2e3418a7c ; versioned |
-| foodyserver | 992 | 1143 | 2df8f722c8af ; versioned |
+| foodyserver | 1003 | 1143 | 74af98ccf4fe ; versioned |
 | foodyweb | 406 | 213 | c98c49decd29 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
 | foodylanding | 158 | 31 | c55bed935964 ; versioned |
-| foodyowner | 52 | 25 | 09f15d3ceb1a ; local-release-unverified |
+| foodyowner | 52 | 25 | f85c7fb9f9be ; local-release-unverified |
 
 ## getting-started
 
@@ -303,6 +303,8 @@ Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-relea
 - [Choisir le fournisseur des demandes libres](internal/fr/owner-assistant.md#restaurant-model-account)
 - [Travailler en cuisine depuis le chat](internal/fr/owner-assistant.md#kitchen-shift)
 - [Réceptionner, produire et suivre les lots](internal/fr/owner-assistant.md#kitchen-receiving-production)
+- [Réceptionner une commande, saisir un bon et modifier une recette dans le chat](internal/fr/owner-assistant.md#kitchen-chat-documents)
+- [Consulter les coûts et préparer la carte suivante](internal/fr/owner-assistant.md#cost-and-series-carte)
 
 ## kitchen
 
