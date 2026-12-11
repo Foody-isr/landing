@@ -73,7 +73,7 @@ Type a request and tap the send arrow. Order results appear as they arrive. When
 
 ## Place an internal order
 
-Ask “Internal order: 2 x Tiramisu” or tap Create an internal order. Select Review order, choose items, sizes and quantities, and enter the customer’s contact details. Choose pickup or available delivery, enter the delivery fee when applicable, then choose whether to add the order to production. Check the total and confirm. Payment is due at handover. Tap the number on the receipt to open the Foody order. This action requires permission to manage orders. Retrying after a disconnect retrieves the order already created.
+Write “I want to place an order for a customer”. Give the name, phone, service date or “now”, and pickup or delivery. You can give several details together. Add items such as “2 Tiramisu, 1 Lunch combo”. The chat asks for missing quantities, sizes, options and each combo choice from your catalog. For delivery, give the address, city and fee. Specify cash or card at handover and whether to add it to the production plan. Check the summary and reply “Confirm”. Foody returns the order number. Creating an order requires order management permission.
 
 <span id="choose-languages" />
 
@@ -116,3 +116,15 @@ Select a restaurant and choose “Kitchen service” to see its briefing and bro
 ## Receive ingredients, produce batches and follow lots
 
 With kitchen management permission, provide the quantity, unit and exact ingredient name, for example “Receive 5 kg of Flour”. “Produce 2 kg of Dough” records the batch and deducts its recipe ingredients. To trace a delivery supply the actual observations, supplier lot, label expiry and receiving decision. Review the proposal before confirming. “HACCP checks” shows the restaurant’s recorded receiving controls. On iPhone, select dictation in the delivery voucher or recipe import form. Allow microphone access when prompted and review the extracted lines or transcribed text before saving.
+
+<span id="kitchen-chat-documents" />
+
+## Receive part of a purchase order, enter a delivery and edit a recipe in chat
+
+In Kitchen service, ask “Partial receipt for purchase order #42”. The chat shows the balance of each line. Reply with the delivered amounts, for example “2 kg of Flour; 3 l of Milk”, review the preview and select Confirm. The batch credits these quantities and the order remains open until fully received. When finishing the order in Foody Admin, enter the cumulative amounts received. For a separate delivery, enter “Delivery note from North Mill: 2 kg of Flour; 3 l of Milk”. You can add a unit price before tax to each line. For a recipe, open “Recipe for Tiramisu”, then enter “Set Flour to 250 g; prep time 18 min”. You can also edit a step or the recipe notes. Use the restaurant’s item names. All three actions are confirmed in chat and require management permission and the corresponding capability. If someone else changed the order or recipe, review the updated preview before confirming.
+
+<span id="cost-and-series-carte" />
+
+## Check recipe costs and prepare the next menu
+
+Ask “What are the food costs of my products: Salads?”. Each recipe or size shows theoretical ingredient cost per serving, its share of the ex-VAT selling price and the ingredient margin. Missing recipes or prices are identified. The service report separately gives actual cost for the period. “Show me the current series menu” displays its sections and items. With menu editing permission, ask “Prepare the next series menu”. Choose the rotating menu if prompted, then say “Add Tiramisu to Desserts” or “Remove Tiramisu from Desserts”. Changes are saved in the private draft for the next series. The menu on sale keeps its published version.
