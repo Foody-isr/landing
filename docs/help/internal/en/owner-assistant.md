@@ -115,4 +115,4 @@ Select a restaurant and choose “Kitchen service” to see its briefing and bro
 
 ## Receive ingredients, produce batches and follow lots
 
-With kitchen management permission, provide the quantity, unit and exact ingredient name, for example “Receive 5 kg of Flour”. “Produce 2 kg of Dough” records the batch and deducts its recipe ingredients. To trace a delivery supply the actual observations, supplier lot, label expiry and receiving decision. Review the proposal before confirming. “HACCP checks” shows the restaurant’s recorded receiving controls.
+With kitchen management permission, provide the quantity, unit and exact ingredient name, for example “Receive 5 kg of Flour”. “Produce 2 kg of Dough” records the batch and deducts its recipe ingredients. To trace a delivery supply the actual observations, supplier lot, label expiry and receiving decision. Review the proposal before confirming. “HACCP checks” shows the restaurant’s recorded receiving controls. On iPhone, select dictation in the delivery voucher or recipe import form. Allow microphone access when prompted and review the extracted lines or transcribed text before saving.
