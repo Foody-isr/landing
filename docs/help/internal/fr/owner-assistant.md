@@ -73,7 +73,7 @@ Saisissez votre demande et touchez la flèche d’envoi. Les résultats arrivent
 
 ## Passer une commande interne
 
-Demandez « Commande interne : 2 x Tiramisu » ou touchez Passer une commande interne. Dans Vérifier la commande, choisissez les articles, leur format et les quantités, puis indiquez les coordonnées du client. Choisissez le retrait ou la livraison disponible, saisissez les frais pour une livraison et précisez si la commande entre en production. Vérifiez le total et confirmez. Le paiement reste dû à la remise. Le numéro affiché ouvre la commande dans Foody. Cette action demande le droit de gestion des commandes. Un nouvel essai après une coupure retrouve la commande déjà créée.
+Écrivez « Je veux passer une commande pour un client ». Indiquez le nom, le téléphone, le jour de service ou « maintenant », puis le retrait ou la livraison. Vous pouvez donner plusieurs informations ensemble. Ajoutez par exemple « 2 Tiramisu, 1 Formule midi ». Le chat demande les quantités manquantes, le format, les options et les choix de chaque formule d’après votre catalogue. Pour une livraison, précisez l’adresse, la ville et les frais. Indiquez le mode de paiement à la remise et si la commande entre au plan de production. Vérifiez le récapitulatif puis répondez « Confirme ». Foody attribue un numéro de commande. La création demande la gestion des commandes.
 
 <span id="choose-languages" />
 
@@ -116,3 +116,15 @@ Choisissez le restaurant puis « Service cuisine » pour afficher son briefing e
 ## Réceptionner, produire et suivre les lots
 
 Avec le droit de gestion cuisine, donnez la quantité, l’unité et le nom exact de l’ingrédient, par exemple « Reçois 5 kg de Farine ». « Prépare 2 kg de Pâte » enregistre la production et déduit les ingrédients de sa recette. Pour tracer une réception, fournissez les valeurs relevées sur place, le lot fournisseur, la date limite et la décision. Relisez la proposition avant de la confirmer. « Contrôles HACCP » affiche les contrôles à réception consignés pour ce restaurant. Sur iPhone, choisissez la dictée dans le formulaire de bon de livraison ou d’import de recette. Autorisez le micro à la demande et relisez les lignes ou le texte transcrit avant d’enregistrer.
+
+<span id="kitchen-chat-documents" />
+
+## Réceptionner une commande, saisir un bon et modifier une recette dans le chat
+
+Dans Service cuisine, demandez « Réception partielle de la commande fournisseur n°42 ». Le chat indique le reliquat de chaque ligne. Répondez par exemple « 2 kg de Farine ; 3 l de Lait », vérifiez l’aperçu, puis choisissez Confirmer. Seules les quantités de cette livraison entrent en stock. La commande reste ouverte jusqu’au solde. Si vous la terminez depuis Foody Admin, indiquez les quantités totales reçues. Pour un bon indépendant, écrivez « Bon de livraison de Moulin du Nord : 2 kg de Farine ; 3 l de Lait ». Vous pouvez ajouter un prix unitaire hors taxes sur chaque ligne. Pour une recette, ouvrez « Fiche recette de Tiramisu », puis dites « Passe la Farine à 250 g ; temps de préparation 18 min ». Vous pouvez aussi modifier une étape ou les notes. Utilisez les noms du restaurant. Les trois opérations se confirment dans le chat avec le droit de gestion et la fonctionnalité correspondante. Si une autre personne a modifié la commande ou la recette, vérifiez le nouvel aperçu avant de confirmer.
+
+<span id="cost-and-series-carte" />
+
+## Consulter les coûts et préparer la carte suivante
+
+Demandez « Quels sont les food costs de mes produits : Salades ? ». Chaque recette ou format affiche son coût matière théorique par portion, le pourcentage du prix de vente HT et la marge matière. Une recette ou un prix manquant est signalé. Le rapport de service fournit séparément le coût réel de la période. « Montre-moi la carte actuelle de cette série » affiche les rubriques et les articles de la carte en vigueur. Avec le droit de modification des cartes, demandez « Je veux préparer la carte de la prochaine série ». Choisissez une carte si plusieurs tournent, puis indiquez par exemple « Ajoute Tiramisu dans Desserts » ou « Retire Tiramisu du groupe Desserts ». Les changements sont enregistrés dans le brouillon privé de la prochaine série. La carte en vente conserve sa publication.
