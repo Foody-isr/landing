@@ -7,7 +7,7 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-11'
+updatedAt: '2026-12-12'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
@@ -128,3 +128,9 @@ In Kitchen service, ask “Partial receipt for purchase order #42”. The chat s
 ## Check recipe costs and prepare the next menu
 
 Ask “What are the food costs of my products: Salads?”. Each recipe or size shows theoretical ingredient cost per serving, its share of the ex-VAT selling price and the ingredient margin. Missing recipes or prices are identified. The service report separately gives actual cost for the period. “Show me the current series menu” displays its sections and items. With menu editing permission, ask “Prepare the next series menu”. Choose the rotating menu if prompted, then say “Add Tiramisu to Desserts” or “Remove Tiramisu from Desserts”. Changes are saved in the private draft for the next series. The menu on sale keeps its published version.
+
+<span id="answers-guides-and-web" />
+
+## Ask questions, read guides and check the web
+
+Ask a general question such as “What is the difference between food cost and gross margin?”. Ask “How do I invite a team member in Foody?” to find the relevant Foody guides. Ask normally about recent public information. The assistant searches the web when it needs to verify an answer. Tap a citation in the answer or a title under Sources to open the page. You can return to the order draft in the same conversation.
