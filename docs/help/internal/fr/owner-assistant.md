@@ -7,7 +7,7 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-11'
+updatedAt: '2026-12-12'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
@@ -128,3 +128,9 @@ Dans Service cuisine, demandez « Réception partielle de la commande fournisseu
 ## Consulter les coûts et préparer la carte suivante
 
 Demandez « Quels sont les food costs de mes produits : Salades ? ». Chaque recette ou format affiche son coût matière théorique par portion, le pourcentage du prix de vente HT et la marge matière. Une recette ou un prix manquant est signalé. Le rapport de service fournit séparément le coût réel de la période. « Montre-moi la carte actuelle de cette série » affiche les rubriques et les articles de la carte en vigueur. Avec le droit de modification des cartes, demandez « Je veux préparer la carte de la prochaine série ». Choisissez une carte si plusieurs tournent, puis indiquez par exemple « Ajoute Tiramisu dans Desserts » ou « Retire Tiramisu du groupe Desserts ». Les changements sont enregistrés dans le brouillon privé de la prochaine série. La carte en vente conserve sa publication.
+
+<span id="answers-guides-and-web" />
+
+## Poser des questions, consulter les guides et vérifier sur le web
+
+Posez une question générale, par exemple « Quelle est la différence entre food cost et marge brute ? ». Demandez « Comment inviter un membre de mon équipe dans Foody ? » pour retrouver les guides Foody. Pour une information publique récente, posez votre question normalement. L’assistant lance la recherche web quand une vérification est utile. Touchez une référence dans la réponse ou un titre sous Sources pour ouvrir la page. Vous pouvez revenir au brouillon de commande dans la même conversation.
