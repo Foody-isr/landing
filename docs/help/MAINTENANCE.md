@@ -1,3 +1,13 @@
+## Premier paiement des abonnements Foody en CST (13 décembre 2026)
+
+Publier les procédures de facturation FR, EN et HE avec la version coordonnée
+de l’API et de Foody Admin après migration 383 et recette CST. Vérifier le
+prix TTC dès la première page, le jeton de la vente confirmée, la date de
+renouvellement et le premier débit sur jeton. Vérifier aussi la pièce,
+l’e-mail, l’arrêt du renouvellement et la reprise des anciens liens. Le
+paiement des commandes des clients du restaurant conserve son parcours.
+Le contrôle de la page seule ne valide ni le débit ni l’envoi de la facture.
+
 ## Reprise automatique de FoodyAdmin (4 décembre 2026)
 
 Appliquer la migration 373 avant la version FoodyAdmin correspondante.

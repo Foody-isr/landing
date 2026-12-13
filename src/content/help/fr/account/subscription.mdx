@@ -5,7 +5,7 @@ apps: both
 tags:
   - account
   - billing
-updatedAt: '2026-12-05'
+updatedAt: '2026-12-13'
 featureId: billing
 audience: public
 releaseStatus: available
@@ -56,10 +56,14 @@ Si l’offre provient d’un devis finalisé, vérifiez son numéro, la date lim
 
 Ouvrez **Facturation → Factures**. Chaque ligne affiche le paiement, le statut de la pièce et le montant TTC. Ouvrez **Détails du paiement** pour lire la période, le HT et la TVA. Utilisez **Filtres** pour rechercher par mois, numéro ou état du document. Sélectionnez un mois pour télécharger ses PDF disponibles en ZIP. Une facture **Disponible** peut être consultée ou téléchargée. Activez la boîte de test dans **Envoi par e-mail** pour recevoir les confirmations et les pièces. Lorsque **Renvoyer par e-mail** est proposé, il envoie le PDF archivé. Les paiements antérieurs à l’archive restent visibles. Ces documents du pilote ont uniquement valeur de test.
 
-Pour un abonnement de test avec renouvellement, cliquez sur **Valider le mandat avec Verifone**. Verifone prélève 0,01 ₪ pour valider le mandat. Foody affiche le montant TTC et la date du premier prélèvement dans **Abonnement**. Pour un nouveau mandat mensuel, le récapitulatif indique que le premier prélèvement est prévu le jour de la validation, puis chaque mois. La date acceptée pour un mandat en cours figure dans **Abonnement**. Pour l’annuel avec renouvellement, Foody prélève l’année d’avance après validation, puis tous les 12 mois. Pour empêcher un premier prélèvement encore prévu, choisissez **Annuler le mandat de test**. Après le premier paiement, arrêtez le renouvellement dans **Gérer le renouvellement** pour les échéances à venir. Dans le pilote Invoice4U, la facture est demandée au prélèvement du montant TTC. Son PDF devient disponible après vérification de l’original. Activez l’envoi par e-mail avant l’échéance pour transmettre la boîte de test autorisée.
-
 <span id="self-service-trial" />
 
 ## Choisir sa formule à la fin de l’essai
 
 En développement, ouvrez **Paramètres → Compte → Facturation → Abonnement** avec le compte propriétaire. Sans offre privée, les formules publiées et les modules individuels sont disponibles, y compris pour les restaurants partenaires. Si un essai est daté, sa date de fin apparaît. Choisissez la formule et les licences, puis **Vérifier mon abonnement** pour voir les montants mensuel et annuel. **Modifier mon choix** permet de revenir au catalogue avant le paiement. Sélectionnez la fréquence, vérifiez la TVA et le renouvellement, puis confirmez le paiement Verifone de test. Une offre privée publiée par Foody présente directement les conditions convenues. L’onglet **Factures** reste accessible avant de souscrire et après la réinitialisation d’un abonnement de test.
+
+Pour une nouvelle souscription de test, vérifiez **À payer maintenant** et le renouvellement proposé. En mensuel, autorisez le prélèvement mensuel. En annuel, laissez la case de renouvellement vide pour payer une seule année. Acceptez les conditions et choisissez **Continuer vers Verifone**. La page affiche le prix TTC du premier mois ou des douze mois. Réglez ce montant une seule fois avec la carte de test.
+
+Au retour, vérifiez le paiement et la prochaine échéance dans **Abonnement**. Avec le renouvellement actif, le même montant revient à la date anniversaire en heure d’Israël. Si le jour manque, le prélèvement tombe le dernier jour du mois, puis revient au jour initial dès que possible. Dans **Gérer le renouvellement**, choisissez **Arrêter le renouvellement automatique** pour garder l’accès jusqu’à la fin de la période payée. Si le paiement est confirmé sans renouvellement, attendez l’échéance avant de payer à nouveau. Un ancien mandat de test à 0,01 ₪ conserve sa date de premier prélèvement et peut encore être annulé avant celui-ci.
+
+Utilisez **Reprendre le paiement Verifone** pour rouvrir une page active. Quand Verifone confirme que la session a expiré avant la soumission d’un paiement, Foody crée une nouvelle page avec une nouvelle référence d’assistance. Un paiement soumis reste en vérification. Si un ancien lien de validation à 0,01 ₪ a expiré, vérifiez le statut, puis relisez et acceptez le montant à payer maintenant pour ouvrir la nouvelle page.
