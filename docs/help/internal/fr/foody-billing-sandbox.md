@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-13'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -40,6 +40,8 @@ Le tarif standard mensuel est sans engagement minimum. Le prépaiement annuel co
 En tant que propriétaire, ouvrez **Paramètres → Compte → Facturation**. Choisissez l’offre et vérifiez le total TTC. En mensuel, autorisez le débit mensuel affiché. En annuel, cochez l’autorisation séparée pour renouveler à ce montant tous les 12 mois, ou laissez-la vide pour payer une seule année. Acceptez les conditions, continuez vers Verifone avec une carte de test CST, puis vérifiez le paiement au retour. La facturation affiche la date et le montant du prochain débit pour un mandat confirmé. **Arrêter le renouvellement automatique** permet d’arrêter les prélèvements futurs.
 
 Le paiement hébergé utilise le marchand CST de Foody pour les tests d’abonnement. En production, ouvrez la facturation du restaurant de test sélectionné dans le Backoffice. Si la page de paiement ne s’ouvre pas, la tentative peut apparaître comme non aboutie. Vérifiez si un paiement est confirmé ou en attente de vérification avant de recommencer.
+
+Utilisez **Reprendre le paiement Verifone** pour rouvrir une page active. Quand Verifone confirme que la session a expiré avant la soumission d’un paiement, Foody crée une nouvelle page avec une nouvelle référence d’assistance. Un paiement soumis reste en vérification.
 
 <span id="registered-card" />
 
@@ -104,6 +106,12 @@ Pour tester l’émission via Verifone, sélectionnez le restaurant de développ
 ## Gérer l’essai et réinitialiser la facturation de test
 
 En Backoffice dev, ouvrez **Restaurants → le restaurant → Billing & modules → Trial management**. Pour démarrer un essai, indiquez au moins 14 jours et cliquez sur **Start a new trial**. Si demandé, choisissez les modules inclus. Pendant un essai, saisissez le nombre de jours à ajouter et cliquez sur **Extend trial**. **End trial now** demande confirmation et met fin immédiatement à l’accès d’essai. Le propriétaire garde accès à Facturation. Un abonnement payé ou un paiement en cours peut limiter ces actions. Après confirmation, **Reset sandbox billing** archive l’offre et arrête son renouvellement. Les dates d’essai restent celles enregistrées. Le propriétaire conserve son historique de paiements et de factures et peut choisir dans le catalogue publié. L’opérateur peut vérifier une tentative archivée avec l’identifiant de la transaction correspondante dans Verifone Central. Cette vérification met à jour le paiement historique indépendamment de l’abonnement en cours.
+
+<span id="checkout-request-diagnostics" />
+
+## Retrouver la requête Verifone d’un abonnement de test
+
+Dans le Backoffice de développement, ouvrez **Operations**, puis **Verifone JSON diagnostics** et cliquez sur **Enable JSON**. Reproduisez le checkout et copiez sa référence d’assistance depuis **Facturation**. Ouvrez **Open dev CloudWatch** et filtrez l’événement `verifone.http` par `foody_billing_reference`. Si la création échoue avant l’affichage d’une référence, utilisez comme `request_id` la valeur de l’en-tête `X-Request-ID` de la réponse de l’API Foody. Consultez la méthode, la route et le JSON filtré envoyé à Verifone. La réponse indique le statut HTTP et l’identifiant du checkout lorsqu’il est disponible. Les identifiants d’authentification, les données de paiement et les coordonnées du client sont masqués.
 
 ## En cas d’échec
 

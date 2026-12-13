@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-13'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -40,6 +40,8 @@ Standard monthly software has no minimum term. Annual prepayment covers 12 month
 As the restaurant owner open **Settings → Account → Billing**. Select the offer and review the total including VAT. Monthly billing requires authorizing the displayed monthly debit. For annual billing, select the separate authorization to pay that amount every 12 months, or leave it unchecked to prepay just one year. Accept the terms, continue to Verifone with a CST test card, and verify the payment on return. Billing shows the next debit amount and date for a confirmed mandate. Use **Stop automatic renewal** to end future debits.
 
 The hosted checkout uses the Foody CST merchant for subscription tests. In production, open the billing page for the test restaurant selected in Backoffice. A checkout that fails to open can appear as an incomplete payment. Check for a confirmed payment or a pending verification before starting again.
+
+Use **Resume Verifone checkout** to reopen an active checkout. When Verifone confirms that the session closed before a payment was submitted, Foody creates a new checkout with a new support reference. A submitted payment remains subject to verification.
 
 <span id="registered-card" />
 
@@ -104,6 +106,12 @@ For Verifone issuance, select the development restaurant and configure its autho
 ## Manage a restaurant trial and reset sandbox billing
 
 Open **Restaurants → the restaurant → Billing & modules → Trial management** in the development Backoffice. To start a trial, choose at least 14 days and click **Start a new trial**. If prompted, select the modules to include. During an active trial, enter the number of days to add and click **Extend trial**. **End trial now** asks for confirmation and ends access immediately. The owner can still open Billing. A paid subscription or a payment being processed can restrict these actions. **Reset sandbox billing** retires the offer and stops its renewals after confirmation. Trial dates stay as recorded. The owner keeps the payment and invoice history and can choose from the published catalogue. Operators can reconcile uncertain archived payments using the matching transaction ID in Verifone Central. Verification updates the archived payment independently of the current subscription.
+
+<span id="checkout-request-diagnostics" />
+
+## Find the Verifone request for a sandbox subscription
+
+In development Backoffice, open **Operations**, then **Verifone JSON diagnostics** and choose **Enable JSON**. Reproduce the checkout and copy its support reference from **Billing**. Choose **Open dev CloudWatch** and filter the event `verifone.http` by `foody_billing_reference`. If checkout creation fails before Billing displays a reference, filter by the `request_id` in the Foody API response’s `X-Request-ID` header. Inspect the outbound method, route and filtered request JSON. The response event contains the HTTP status and Checkout ID when available. The log hides authentication, payment credentials and customer details.
 
 ## If the operation fails
 
