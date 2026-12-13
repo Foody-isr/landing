@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-13'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -37,23 +37,25 @@ Le tarif standard mensuel est sans engagement minimum. Le prépaiement annuel co
 
 ## Payer et vérifier en sandbox
 
-En tant que propriétaire, ouvrez **Paramètres → Compte → Facturation**. Choisissez l’offre et vérifiez le total TTC. En mensuel, autorisez le débit mensuel affiché. En annuel, cochez l’autorisation séparée pour renouveler à ce montant tous les 12 mois, ou laissez-la vide pour payer une seule année. Acceptez les conditions, continuez vers Verifone avec une carte de test CST, puis vérifiez le paiement au retour. La facturation affiche la date et le montant du prochain débit pour un mandat confirmé. **Arrêter le renouvellement automatique** permet d’arrêter les prélèvements futurs.
+En tant que propriétaire, ouvrez **Paramètres → Compte → Facturation**. Choisissez l’offre et vérifiez le total TTC. En mensuel, autorisez le débit mensuel affiché. En annuel, cochez l’autorisation séparée pour renouveler à ce montant tous les 12 mois, ou laissez-la vide pour payer une seule année. Acceptez les conditions, continuez vers Verifone avec une carte de test CST, puis vérifiez le paiement au retour. La facturation affiche la date et le montant du prochain débit si le renouvellement est actif. **Arrêter le renouvellement automatique** permet d’arrêter les prélèvements futurs.
 
 Le paiement hébergé utilise le marchand CST de Foody pour les tests d’abonnement. En production, ouvrez la facturation du restaurant de test sélectionné dans le Backoffice. Si la page de paiement ne s’ouvre pas, la tentative peut apparaître comme non aboutie. Vérifiez si un paiement est confirmé ou en attente de vérification avant de recommencer.
+
+Utilisez **Reprendre le paiement Verifone** pour rouvrir une page active. Quand Verifone confirme que la session a expiré avant la soumission d’un paiement, Foody crée une nouvelle page avec une nouvelle référence d’assistance. Un paiement soumis reste en vérification. Si un ancien lien de validation à 0,01 ₪ a expiré, vérifiez le statut, puis relisez et acceptez le montant à payer maintenant pour ouvrir la nouvelle page.
 
 <span id="registered-card" />
 
 ## Vérifier le premier paiement récurrent
 
-Pour un abonnement renouvelable, retrouvez dans Verifone Central le `SIGNUP` à 0,01 ₪ et son mandat récurrent. Dans **Facturation → Abonnement**, vérifiez le montant TTC et la date sous **Mandat de test validé**. Une nouvelle souscription mensuelle dont le récapitulatif indique la première échéance à la validation déclenche la première `CHARGE` ce jour-là. Les échéances suivantes sont mensuelles. Pour un mandat en cours, vérifiez la date prévue dans **Abonnement**. Pour l’annuel renouvelable, Foody soumet le paiement de l’année d’avance après la validation, puis renouvelle tous les douze mois. La première vente au montant TTC utilise la référence du mandat suivie de `-P1`. Vérifiez le montant encaissé avant de contrôler la période payée ou la facture. Avant ce débit, le propriétaire peut annuler le mandat. Pour un ancien lien de vérification, **Carte de test vérifiée** peut encore proposer le règlement séparé à confirmer.
+Pour une nouvelle souscription renouvelable, contrôlez dans Verifone Central une seule vente hébergée au montant TTC du mois ou de l’année. La requête PAYMENT demande un jeton avec token_scope. Vérifiez la capture intégrale, la référence de la vente et l’échéance dans **Facturation → Abonnement**. Si le paiement est confirmé sans renouvellement, vérifiez la présence du jeton sur la transaction réussie avant toute autre action. Ne rejouez pas la vente.
 
-L’échéance mensuelle suit le jour d’origine en heure d’Israël. Si le mois suivant est plus court, elle tombe le dernier jour de ce mois. Si la vente est toujours en cours de vérification, recherchez d’abord sa référence `-P1` dans Verifone Central.
+Au renouvellement, vérifiez la première CHARGE de type RECURRING sur jeton, numérotée 1. Comparez le montant et la nouvelle période au contrat. Pour le 31 janvier, vérifiez le dernier jour de février, puis le 31 mars en heure d’Israël. Les anciens SIGNUP à 0,01 ₪ gardent leur premier débit séparé sous la référence suivie de -P1.
 
 <span id="renewal" />
 
 ## Tester le premier renouvellement mensuel
 
-Après confirmation du premier paiement et du mandat, ouvrez **Restaurants → restaurant choisi → Billing & modules**. Selon la formule acceptée, cliquez sur **Test first monthly renewal** ou **Tester le premier renouvellement annuel**. Vérifiez le montant CST et la date de début de la prochaine période, puis confirmez. Un renouvellement accepté ajoute un mois ou douze mois à partir de la fin de la période payée. Le test anticipé est disponible une fois par mandat. Si le résultat est en attente ou incertain, utilisez **Verify payment**.
+Après confirmation du premier paiement avec renouvellement actif, ouvrez **Restaurants → restaurant choisi → Billing & modules**. Selon la formule acceptée, cliquez sur **Test first monthly renewal** ou **Tester le premier renouvellement annuel**. Vérifiez le montant CST et la date de début de la prochaine période, puis confirmez. Un renouvellement accepté ajoute un mois ou douze mois à partir de la fin de la période payée. Le test anticipé est disponible une fois par mandat. Si le résultat est en attente ou incertain, utilisez **Verify payment**.
 
 <span id="measure" />
 
@@ -97,13 +99,19 @@ Le catalogue affiche aussi un aperçu annuel calculé sur 11 mois pour chaque mo
 
 Pour le pilote CST, configurez dans le service API le dossier QA Invoice4U de Foody, un client fictif de ce dossier et une boîte de test contrôlée. Dans l’Admin du restaurant test, le propriétaire active la remise par e-mail. Vérifiez une échéance mensuelle ou annuelle encaissée, son montant et son PDF dans **Factures d’abonnement**, puis le message dans la boîte de test. Une vérification de carte ou un refus ne crée aucune pièce. Si la réponse d’émission se perd, le serveur recherche la référence d’origine dans Invoice4U. Un état **À vérifier par Foody** demande une vérification comptable du document. En cas d’incertitude sur l’e-mail, vérifiez la boîte avant de demander un renvoi.
 
-Pour tester l’émission via Verifone, sélectionnez le restaurant de développement et configurez sa boîte de test autorisée. Vérifiez que l’organisation du marchand Foody possède un contrat de reçus Invoice4U. Foody demande une facture-reçu sur le premier prélèvement au prix TTC du mois ou de l’année. Le `SIGNUP` à 0,01 ₪ valide le mandat et apparaît séparément dans Central. Chaque renouvellement demande sa propre facture-reçu. L’Admin affiche la demande jusqu’au rapprochement avec l’original. Vérifiez le type fiscal, la référence de vente, le restaurant, le numéro, la TVA, le TTC et la réception dans la boîte autorisée. Si l’original manque, recherchez la vente existante avant toute intervention comptable.
+Pour l’émission via Verifone, sélectionnez le restaurant de développement et sa boîte de test autorisée. Vérifiez le contrat de reçus Invoice4U du marchand Foody. La vente hébergée demande la première facture-reçu au prix TTC sous sa propre référence. Chaque renouvellement a sa propre pièce. Contrôlez le restaurant, la référence, le numéro, la TVA et le total sur le PDF original téléchargé depuis Factures. Vérifiez séparément sa réception par e-mail. Si l’original manque, recherchez la vente existante sans refaire le paiement.
 
 <span id="manage-trial" />
 
 ## Gérer l’essai et réinitialiser la facturation de test
 
 En Backoffice dev, ouvrez **Restaurants → le restaurant → Billing & modules → Trial management**. Pour démarrer un essai, indiquez au moins 14 jours et cliquez sur **Start a new trial**. Si demandé, choisissez les modules inclus. Pendant un essai, saisissez le nombre de jours à ajouter et cliquez sur **Extend trial**. **End trial now** demande confirmation et met fin immédiatement à l’accès d’essai. Le propriétaire garde accès à Facturation. Un abonnement payé ou un paiement en cours peut limiter ces actions. Après confirmation, **Reset sandbox billing** archive l’offre et arrête son renouvellement. Les dates d’essai restent celles enregistrées. Le propriétaire conserve son historique de paiements et de factures et peut choisir dans le catalogue publié. L’opérateur peut vérifier une tentative archivée avec l’identifiant de la transaction correspondante dans Verifone Central. Cette vérification met à jour le paiement historique indépendamment de l’abonnement en cours.
+
+<span id="checkout-request-diagnostics" />
+
+## Retrouver la requête Verifone d’un abonnement de test
+
+Dans le Backoffice de développement, ouvrez **Operations**, puis **Verifone JSON diagnostics** et cliquez sur **Enable JSON**. Reproduisez le checkout et copiez sa référence d’assistance depuis **Facturation**. Ouvrez **Open dev CloudWatch** et filtrez l’événement `verifone.http` par `foody_billing_reference`. Si la création échoue avant l’affichage d’une référence, utilisez comme `request_id` la valeur de l’en-tête `X-Request-ID` de la réponse de l’API Foody. Consultez la méthode, la route et le JSON filtré envoyé à Verifone. La réponse indique le statut HTTP et l’identifiant du checkout lorsqu’il est disponible. Les identifiants d’authentification, les données de paiement et les coordonnées du client sont masqués.
 
 ## En cas d’échec
 

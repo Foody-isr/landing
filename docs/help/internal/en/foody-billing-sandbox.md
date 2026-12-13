@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-13'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -37,23 +37,25 @@ Standard monthly software has no minimum term. Annual prepayment covers 12 month
 
 ## Pay and verify in sandbox
 
-As the restaurant owner open **Settings → Account → Billing**. Select the offer and review the total including VAT. Monthly billing requires authorizing the displayed monthly debit. For annual billing, select the separate authorization to pay that amount every 12 months, or leave it unchecked to prepay just one year. Accept the terms, continue to Verifone with a CST test card, and verify the payment on return. Billing shows the next debit amount and date for a confirmed mandate. Use **Stop automatic renewal** to end future debits.
+As the restaurant owner open **Settings → Account → Billing**. Select the offer and review the total including VAT. Monthly billing requires authorizing the displayed monthly debit. For annual billing, select the separate authorization to pay that amount every 12 months, or leave it unchecked to prepay just one year. Accept the terms, continue to Verifone with a CST test card, and verify the payment on return. Billing shows the next debit amount and date when renewal is active. Use **Stop automatic renewal** to end future debits.
 
 The hosted checkout uses the Foody CST merchant for subscription tests. In production, open the billing page for the test restaurant selected in Backoffice. A checkout that fails to open can appear as an incomplete payment. Check for a confirmed payment or a pending verification before starting again.
+
+Use **Resume Verifone checkout** to reopen an active checkout. When Verifone confirms that the session closed before a payment was submitted, Foody creates a new checkout with a new support reference. A submitted payment remains subject to verification. If a previous ₪0.01 verification link has expired, check its status and accept the new amount due now before opening a new checkout.
 
 <span id="registered-card" />
 
 ## Verify the first recurring sale
 
-For a renewable subscription, find the ILS 0.01 `SIGNUP` and its recurring mandate in Verifone Central. In **Billing → Subscription**, check the amount including VAT and the date under **Test mandate confirmed**. For a new monthly subscription whose summary specifies a first charge on confirmation, Foody submits the first `CHARGE` on that day. Subsequent charges are monthly. For an existing mandate, follow the date shown under **Subscription**. With annual renewal, Foody submits the prepaid annual charge after confirmation and renews every 12 months. The first sale for the full price uses the mandate reference followed by `-P1`. Verify the captured amount before checking the paid period or invoice. The owner can cancel the test mandate while the first charge is scheduled. An older verification link can still show **Test card verified** with a separate owner confirmation.
+For a new renewable subscription, check Verifone Central for one hosted sale at the monthly or annual price including VAT. The PAYMENT request asks for a token using token_scope. Check the full capture, sale reference and due date under **Billing → Subscription**. If payment is confirmed without renewal, check whether the successful transaction returned a token before taking any further action. Never repeat the sale.
 
-The monthly due date follows the original day in Israel local time. If the next month is shorter, the date falls on its last day. If the sale is still pending verification, look up its `-P1` reference in Verifone Central first.
+At renewal, verify the first token CHARGE with the RECURRING model and payment number 1. Match the amount and new period to the agreement. For a January 31 purchase, check the last day of February followed by March 31 in Israel time. Existing ₪0.01 SIGNUP attempts retain a separate initial debit with the -P1 reference suffix.
 
 <span id="renewal" />
 
 ## Test the first monthly renewal
 
-After the initial payment and mandate are confirmed, open **Restaurants → selected restaurant → Billing & modules**. Choose **Test first monthly renewal** or **Tester le premier renouvellement annuel**, depending on the agreed cycle. Check the CST amount and period start, then confirm. A successful renewal adds one month or 12 months from the existing paid-through date. The early test is available once per mandate. If the result is pending or uncertain, use **Verify payment**.
+Once the initial payment is confirmed and renewal is active, open **Restaurants → selected restaurant → Billing & modules**. Choose **Test first monthly renewal** or **Tester le premier renouvellement annuel**, depending on the agreed cycle. Check the CST amount and period start, then confirm. A successful renewal adds one month or 12 months from the existing paid-through date. The early test is available once per mandate. If the result is pending or uncertain, use **Verify payment**.
 
 <span id="measure" />
 
@@ -97,13 +99,19 @@ The catalogue also previews an annual amount of 11 months for each module or pla
 
 For the CST pilot, configure the API with Foody’s Invoice4U QA organization, a synthetic customer in that organization and a controlled test inbox. The owner enables email delivery in the test restaurant’s Admin. Verify a collected monthly or annual installment, its amount and PDF under **Subscription invoices**, then check the message in the test inbox. Card registration and declines create no document. After an uncertain issue response, the server looks up the original reference in Invoice4U. **Foody review needed** requires checking the accounting record. If email delivery is uncertain, check the inbox before requesting a resend.
 
-For Verifone issuance, select the development restaurant and configure its authorized test inbox. Verify that the Foody merchant organization has an Invoice4U receipt contract. Foody requests an invoice-receipt on the first charge for the full monthly or annual price including VAT. Central shows the ILS 0.01 mandate signup separately. Each subsequent renewal requests its own invoice-receipt. Admin shows the request until the original is matched. Check the fiscal document type, sale reference, buyer, document number, VAT, total and delivery to the authorized inbox. If the original is missing, locate the existing sale before taking accounting action.
+For Verifone issuance, select the development restaurant and its authorized test inbox. Check the Foody merchant’s Invoice4U receipt contract. The hosted sale requests the first invoice-receipt for the full price including VAT under its own reference. Each renewal has its own document. Verify the restaurant, reference, number, VAT and total on the original PDF downloaded from Invoices. Check receipt by email separately. If the original is missing, look up the existing sale without repeating payment.
 
 <span id="manage-trial" />
 
 ## Manage a restaurant trial and reset sandbox billing
 
 Open **Restaurants → the restaurant → Billing & modules → Trial management** in the development Backoffice. To start a trial, choose at least 14 days and click **Start a new trial**. If prompted, select the modules to include. During an active trial, enter the number of days to add and click **Extend trial**. **End trial now** asks for confirmation and ends access immediately. The owner can still open Billing. A paid subscription or a payment being processed can restrict these actions. **Reset sandbox billing** retires the offer and stops its renewals after confirmation. Trial dates stay as recorded. The owner keeps the payment and invoice history and can choose from the published catalogue. Operators can reconcile uncertain archived payments using the matching transaction ID in Verifone Central. Verification updates the archived payment independently of the current subscription.
+
+<span id="checkout-request-diagnostics" />
+
+## Find the Verifone request for a sandbox subscription
+
+In development Backoffice, open **Operations**, then **Verifone JSON diagnostics** and choose **Enable JSON**. Reproduce the checkout and copy its support reference from **Billing**. Choose **Open dev CloudWatch** and filter the event `verifone.http` by `foody_billing_reference`. If checkout creation fails before Billing displays a reference, filter by the `request_id` in the Foody API response’s `X-Request-ID` header. Inspect the outbound method, route and filtered request JSON. The response event contains the HTTP status and Checkout ID when available. The log hides authentication, payment credentials and customer details.
 
 ## If the operation fails
 

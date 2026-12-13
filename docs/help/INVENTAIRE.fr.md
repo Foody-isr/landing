@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-125 fiches de fonctionnalités, 1217 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 3020 fichiers applicatifs et 2541 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+125 fiches de fonctionnalités, 1218 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 3021 fichiers applicatifs et 2541 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 882 | 881 | f6776231c367 ; versioned |
+| foodyadmin | 882 | 881 | db6efbb0e3b9 ; versioned |
 | foodybackoffice | 59 | 55 | 92c2e3418a7c ; versioned |
-| foodyserver | 1006 | 1143 | dc85e5b31bba ; versioned |
+| foodyserver | 1007 | 1143 | a9d24fb3e17b ; versioned |
 | foodyweb | 408 | 214 | 0281af01ae68 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 158 | 31 | c55bed935964 ; versioned |
+| foodylanding | 158 | 31 | 3453d21e0c92 ; versioned |
 | foodyowner | 52 | 25 | f85c7fb9f9be ; local-release-unverified |
 
 ## getting-started
@@ -143,6 +143,7 @@ Identifiant : `foody-billing-sandbox`. Public : internal. Disponibilité : local
 - [Configurer les deux quotas et les offres personnalisées](internal/fr/foody-billing-sandbox.md#commercial-licences)
 - [Vérifier l’émission Invoice4U et la remise](internal/fr/foody-billing-sandbox.md#invoice4u-qa)
 - [Gérer l’essai et réinitialiser la facturation de test](internal/fr/foody-billing-sandbox.md#manage-trial)
+- [Retrouver la requête Verifone d’un abonnement de test](internal/fr/foody-billing-sandbox.md#checkout-request-diagnostics)
 
 ## staff
 
