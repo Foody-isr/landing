@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-10-18",
+  "reviewedAt": "2026-12-14",
   "services": {
     "foodyadmin": {
       "repository": "https://github.com/Foody-isr/admin",
-      "sourceCommit": "f6776231c36790295fa444509cd9f0695b8e8847",
+      "sourceCommit": "721e13971476e5f7ff054e1cc17fa4012a7c790d",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "523c80743d66d9c125594aaad020591ba9b749f66dbe0bc5207aa8b05d869ae8",
-      "workingTreeHasChanges": false,
+      "sourceSnapshot": "b5e8880b7a045aaec6d890bda5c991779408e0a1a2cf072a0435e6854bed2de7",
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "src/app/[restaurantId]/analytics/customers/CustomerDetailPanel.tsx": {
           "sha256": "13c58bc11284d66c7fb9c4d79c1b3e92c6e05539164f2147a5e966d9c17ac275",
@@ -64,7 +64,7 @@
           ]
         },
         "src/app/[restaurantId]/billing/BillingPortal.tsx": {
-          "sha256": "6109ba477105a561d735049adc0d17683d72f450d7ae67d744193d8a40557011",
+          "sha256": "13453bb1d6ca763d6a21da34c9f9f0567639e6ac1d15421553f055ac313e09c0",
           "features": [
             "foody-billing-sandbox"
           ]
@@ -76,7 +76,7 @@
           ]
         },
         "src/app/[restaurantId]/billing/PrivateBilling.tsx": {
-          "sha256": "91b46bf537bcb85b9a210f6fad709b14e012857acd99d571a4029bc59a3d9933",
+          "sha256": "cda16e75a8c6288bb6c3aa22035ef432dc6b078084b2a81a0cb8c398cc7880b8",
           "features": [
             "foody-billing-sandbox"
           ]
@@ -184,9 +184,10 @@
           ]
         },
         "src/app/[restaurantId]/customers/page.tsx": {
-          "sha256": "fb277d0585962939c3abac331b626991cf35a51f9c4fb6b909517c375525a045",
+          "sha256": "822732c0937a55e0fe2ccb0a34f918f86973678e0ad793b6d125e2be566f89f0",
           "features": [
-            "customers-profiles"
+            "customers-profiles",
+            "customers-loyalty-program"
           ]
         },
         "src/app/[restaurantId]/dashboard/DashboardSidebar.tsx": {
@@ -2056,9 +2057,17 @@
           ]
         },
         "src/components/customers/CustomerForms.tsx": {
-          "sha256": "775c12800150f8c8e994ad7dac2466186de31555d11407adab8db9a073010903",
+          "sha256": "313f44e1f94a4111b6ca5c4c897d25129f7480edd8034ca2d96ec488ef598753",
           "features": [
-            "customers-profiles"
+            "customers-profiles",
+            "customers-loyalty-program"
+          ]
+        },
+        "src/components/customers/CustomerLoyalty.tsx": {
+          "sha256": "f7499dbd41daa4ff2a05c4c7a1194a095dc8d755ae4089f1aeb3df042a7cb468",
+          "features": [
+            "customers-profiles",
+            "customers-loyalty-program"
           ]
         },
         "src/components/customers/CustomerPhoneCorrectionModal.tsx": {
@@ -2071,6 +2080,13 @@
           "sha256": "c784b6f6fbe8f1c3d6a31e8ea76b6761716d0a7fe923bdcb239e9c7479a8f1fe",
           "features": [
             "customers-profiles"
+          ]
+        },
+        "src/components/customers/LoyaltyAdjustments.tsx": {
+          "sha256": "6a24277571725e017e87737712dafdc805230ef964b3ac685211b183fa84ec89",
+          "features": [
+            "customers-profiles",
+            "customers-loyalty-program"
           ]
         },
         "src/components/data-table/ColumnPicker.tsx": {
@@ -2593,7 +2609,7 @@
           ]
         },
         "src/components/loyalty/LoyaltyProgramWorkspace.tsx": {
-          "sha256": "01d95bd4c0c8f99915abaa4a30a606fe7998cb5a05e83a852b4561679592459c",
+          "sha256": "795e407c2c2b069522f7cd3fd1fba097c6ad9e4fb07fbe67396b7e1806915de5",
           "features": [
             "customers-loyalty-program",
             "customers-wallet-studio"
@@ -4817,7 +4833,7 @@
           ]
         },
         "src/lib/api.ts": {
-          "sha256": "7a6fe3a105339689a39f068c948aae3c354a4c77300061baada8ad3b4e476d15",
+          "sha256": "4154e66bd16457addf440f563f0eda0fa958e1bc590143311dd97fac55511c77",
           "features": [
             "customers-profiles",
             "menu-subgroups",
@@ -5055,7 +5071,7 @@
           ]
         },
         "src/lib/i18n.tsx": {
-          "sha256": "958bbcb0ed31197a92700e11d49e5a8816e120fa1d111ea538408a5f9270df87",
+          "sha256": "51c17fda1096a19a490e757f8df5d0bfc14506ff1f804a440196411cbde74851",
           "features": [
             "account-access",
             "customers-profiles",
@@ -6681,9 +6697,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "dc85e5b31bba7f7566376a4c2d231cd6849618b1",
+      "sourceCommit": "8a43308fe696a0c160546cd0c8dabe7913833999",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "3d6488e6bbec4ae0ae14b3d424ee61244a396c5bfa49a68e675eafe250430290",
+      "sourceSnapshot": "9b18479af29ec0bb7263774da7eef42509a1eaefc6529a5907e5b89506f387da",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -6717,7 +6733,7 @@
           ]
         },
         "cmd/server/boot_models.go": {
-          "sha256": "dd67029833aaa4f24c0b4fb27daa18de2c420f3a0b9ae5ecd5aa96049b57adcb",
+          "sha256": "b0e607113edf7753a77a4c0453cb72261e9032d246464cb78e46d1404596f1fb",
           "features": [
             "staff-invitations",
             "customers-profiles",
@@ -8108,7 +8124,7 @@
           ]
         },
         "internal/common/pos_card_collection.go": {
-          "sha256": "14bf26a586080000be568a168cc12f8444dea7548fa9ae9db8aadf5aa99082d6",
+          "sha256": "1f51d34e70e48c71d393f5f17dc990fb1586b3f2b2280c4bbaddf131e3e44ea8",
           "features": [
             "pos-payments",
             "platform-api"
@@ -9423,6 +9439,21 @@
             "platform-api"
           ]
         },
+        "internal/loyalty/customer_adjustments.go": {
+          "sha256": "cfe38dfa2991e1d92839aba3d307a5db27da5cfc39561ff6f4df7f10d56fec12",
+          "features": [
+            "platform-api",
+            "customers-loyalty-program"
+          ]
+        },
+        "internal/loyalty/customer_insights.go": {
+          "sha256": "f9eab3f186930d9bd4154ea706b461b4eb9689a36b05b4cc8b34b6ed159617a7",
+          "features": [
+            "customers-profiles",
+            "platform-api",
+            "customers-loyalty-program"
+          ]
+        },
         "internal/loyalty/customer_rewards.go": {
           "sha256": "917d7687dd0f78c57e1ecd4bff99ca11ab692a57d226f2b0e242af3945618ee4",
           "features": [
@@ -9490,14 +9521,14 @@
           ]
         },
         "internal/loyalty/handler.go": {
-          "sha256": "a9b42e1d51fafd883fa205aa8f5f85d67f15d22a25cd629272e24fca6c79034b",
+          "sha256": "4564a218a433b398967b11a860651f628bfe5c9980b7a44f3a9e2c52678a62dc",
           "features": [
             "platform-api",
             "customers-loyalty-program"
           ]
         },
         "internal/loyalty/ledger.go": {
-          "sha256": "9530764c0e9b04d56469c6dc38236b176d8d6efc77a7da2a0df51e5b1ca3f2e4",
+          "sha256": "b20f7cbd8c268d78d71f9b481bdf9a2edc36c98b43dc07a0bc749e710a52d5bb",
           "features": [
             "platform-api",
             "customers-loyalty-program"
@@ -9587,9 +9618,10 @@
           ]
         },
         "internal/loyalty/service.go": {
-          "sha256": "05c9f4c19090202de0532df19b6a526df20dcb188c97b1227176c4031b1f834c",
+          "sha256": "9089744cdcce64c85d375e49126c964f239f1871d414bceb1aaf2aa5d8f6736d",
           "features": [
-            "platform-api"
+            "platform-api",
+            "customers-loyalty-program"
           ]
         },
         "internal/loyalty/staff_access.go": {
@@ -10349,7 +10381,7 @@
           ]
         },
         "internal/observability/context.go": {
-          "sha256": "edf7cd1938c8cd619e70e1e088a43a7fe9d6552bbdd3d887176f4c5fb722e15a",
+          "sha256": "0559d7a2e2c8acf7401418e14a0698892068e033773d8b93c9265e9ed66d15cd",
           "features": [
             "platform-api"
           ]
@@ -11006,7 +11038,7 @@
           ]
         },
         "internal/orders/full_service_handler.go": {
-          "sha256": "6c2573501ab8d23871a7fae0b1c5926a20047c364a1de8c64f655ac815f68e7f",
+          "sha256": "ae38a0b54c15571ab70f1a35aaa6bae1b2ea1c2bc981ba36406c783e8180e505",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -11631,7 +11663,7 @@
           ]
         },
         "internal/orders/pos_card_collection.go": {
-          "sha256": "70b12378c3987ce9485abd0db4b2638c88402bb59ca00783498f871bc2db7ca8",
+          "sha256": "34e81935535aabe6f0bc15ae8c3c6f9cded50065138a90ea631713542d85f832",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -11653,7 +11685,7 @@
           ]
         },
         "internal/orders/pos_card_refund_evidence.go": {
-          "sha256": "1341177b62b8487de1ae9788f96615bfc3309658c6fd74778c734b2a833b2237",
+          "sha256": "031787fb0faaa8a37c42ec4136df75f46f4416d4a3e304450410052c3d98b1bb",
           "features": [
             "platform-api"
           ]
@@ -12071,7 +12103,7 @@
           ]
         },
         "internal/payment/provider.go": {
-          "sha256": "1a49743855be7f8e9c9a961f4baa33077aade99b643980db3cc3a72ec71f37db",
+          "sha256": "9d7712ad4975d1a0a741d23b81d927cd84e5b4a2940753eaeec2cce08e75d970",
           "features": [
             "payments-how-payments-work",
             "pos-payments",
@@ -12189,7 +12221,7 @@
           ]
         },
         "internal/payment/verifone.go": {
-          "sha256": "24fb5b03ed1fcbc67485ab5e193597fdbed0847dd42cec402dd8ad4790177e95",
+          "sha256": "69641d36653d6551d2b27b803d3d7aa44376dfe7107d840e4ec8a5f59c398418",
           "features": [
             "payments-how-payments-work",
             "pos-payments",
@@ -12234,7 +12266,7 @@
           ]
         },
         "internal/payment/verifone_foody_billing.go": {
-          "sha256": "f8dbe60db54eea06875faa7ff770db7d5e2dd5b6796e808b4aab8c1febe12133",
+          "sha256": "263a85f065ccb79b5d6f495e743baa5fd2c61b398e23944c5f5dfab5f6907b39",
           "features": [
             "foody-billing-sandbox"
           ]
@@ -12284,7 +12316,7 @@
           ]
         },
         "internal/payment/verifone_logging.go": {
-          "sha256": "03b3345bdeeab54e50d067b0c1855619a510dc7cef3dc15c618fe154d7b1bf75",
+          "sha256": "2941c2a07b8108a686c23bc58ce885d216846de84f0e3707e0b2ead92ab2f4e3",
           "features": [
             "payments-how-payments-work",
             "pos-payments",
@@ -12685,7 +12717,7 @@
           ]
         },
         "internal/rbac/licences.go": {
-          "sha256": "a4f79c5714aa4a114137409810de4eff883ab917378e03b9548de35861e439ab",
+          "sha256": "126c8398271dcbf9389faa8cf3b3fe79594d643255a2574298b05d6c931cfbeb",
           "features": [
             "staff-roles",
             "platform-api"
@@ -13460,13 +13492,13 @@
           ]
         },
         "internal/subscription/foody_billing.go": {
-          "sha256": "a29e4ca5200ec212542850c472458008a56b125a638f969fcabe99e935f9cd98",
+          "sha256": "5007eea6512769b3d6038e4e33b754f8d2d4de5a821313d597622b8f0fef7fb4",
           "features": [
             "foody-billing-sandbox"
           ]
         },
         "internal/subscription/foody_billing_card_signup.go": {
-          "sha256": "0b5f1cd9348d885ea1a6809b3d2d7d235aa94b65f4e710d856dcab38608feec8",
+          "sha256": "f6113f5e2beb32b1cfe8606ca500c29b34342cc63510d42b575f11b698b605e8",
           "features": [
             "foody-billing-sandbox"
           ]
@@ -13484,7 +13516,7 @@
           ]
         },
         "internal/subscription/foody_billing_documents.go": {
-          "sha256": "9ee88d666e1a32531fd9ecbcba08d570857cbb2b55cc04767baedada4f54d524",
+          "sha256": "251c99e9f039b4068dc6a4b3c2f87fd838e6afa6bf943bf1c3a079bafa22ccf0",
           "features": [
             "foody-billing-sandbox"
           ]
@@ -13496,7 +13528,7 @@
           ]
         },
         "internal/subscription/foody_billing_payment.go": {
-          "sha256": "13cd7f98d547f7bcc64fc96dc1ae0c829f4c29b1d718ec8926efb24e85070bbd",
+          "sha256": "a909604b1a22ca71f7eacf85d5d41f9d06a27afa6cbe983d84a2bf24944949ea",
           "features": [
             "foody-billing-sandbox"
           ]
@@ -13604,7 +13636,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "12b1f634bb72f47a3c862a8ce0868ec9dbd81b744a286974aaa6b23734edfa92",
+          "sha256": "65d664d9d076da002a26edb41cbb5d06ba8d346869f79f565bb99f7147d3ad9f",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -14530,10 +14562,10 @@
     },
     "foodyweb": {
       "repository": "https://github.com/Foody-isr/web",
-      "sourceCommit": "0281af01ae688b03789bef8df3895d4a42df2c45",
+      "sourceCommit": "59270ba6131c27ca45348572a4c0d9af078e7cf4",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "ae245dbf31220c934f2833c66f7e023da179b7e3e6e995eab2c7ec1f205c7699",
-      "workingTreeHasChanges": false,
+      "sourceSnapshot": "1e63e596685706aad84744ca85c65fdd546f9c082c031ada51397e81a7266202",
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "app/.well-known/apple-developer-merchantid-domain-association.txt/route.ts": {
           "sha256": "a264b51d4e4e5593d426cd88ad160277a886b1476b36796ed90b2120e585d439",
@@ -14566,9 +14598,10 @@
           ]
         },
         "app/api/customer-api/[...path]/route.ts": {
-          "sha256": "43f5a0cb54921cc184530343d72944c86f23fb4334fc94ebef778c3bfc33fc02",
+          "sha256": "4155373b039159f268f14da1d5fdd6671bf4f3625bebca828028633381db8186",
           "features": [
-            "platform-api"
+            "platform-api",
+            "customers-loyalty-program"
           ]
         },
         "app/api/customer-auth/[...path]/route.ts": {
@@ -14685,12 +14718,13 @@
           ]
         },
         "app/order/checkout/CheckoutFlow.tsx": {
-          "sha256": "eb73a22753c85c55abb1d3f73cfa5a2bb49aa8de9c6f4301785fc4164f2f2538",
+          "sha256": "e7511837bd6d0e9acae18cc4ac4a1ab15be9f9403d99d87d9d7ca6ff621e25bf",
           "features": [
             "guest-ordering",
             "orders-internal-sumit-checkout",
             "stancer-cash-guarantee",
-            "orders-events"
+            "orders-events",
+            "customers-loyalty-program"
           ]
         },
         "app/order/checkout/CheckoutHeader.tsx": {
@@ -15139,6 +15173,13 @@
             "guest-ordering"
           ]
         },
+        "components/CheckoutLoyaltyEarning.tsx": {
+          "sha256": "4bebf5752258c7d2f40548b75b4470e3774fccc6e5b9f88697a1454281a6a46f",
+          "features": [
+            "guest-ordering",
+            "customers-loyalty-program"
+          ]
+        },
         "components/CheckoutPaymentCard.tsx": {
           "sha256": "e3f5904772e681f71e9be73b8ee45f7bb127deecebece146b00518a4a4869e70",
           "features": [
@@ -15214,7 +15255,7 @@
           ]
         },
         "components/ConfirmationPageClient.tsx": {
-          "sha256": "881cf3a95faf03353e27cf1c4f8fa5d23092b20482416402d21c6ec3b8ddc339",
+          "sha256": "f93fa3fba2fa88dabcf3d6e1138bc156c81f04f338bbf2c4a23b11c76a7fde77",
           "features": [
             "guest-ordering",
             "guest-account-tracking",
@@ -15374,7 +15415,7 @@
           ]
         },
         "components/LoyaltyCustomerContent.tsx": {
-          "sha256": "04a6eefef42e2fe27f4aa30c18f6d4707e7d1a925687719369a6d0f41f3b187b",
+          "sha256": "73bb2d1849657a8a1e3adce25af03069fc8b3123813739dae1635e1a3809d575",
           "features": [
             "website-navigation",
             "customers-loyalty-program",
@@ -15389,6 +15430,12 @@
         },
         "components/LoyaltyNotifications.tsx": {
           "sha256": "f9861b46d414d6b4e62200bbfb11b8af10b650d6df8d33f8341a595930c1bee5",
+          "features": [
+            "customers-loyalty-program"
+          ]
+        },
+        "components/LoyaltyOrderHistory.tsx": {
+          "sha256": "c71f1d1fe024bc9cc854b30afc6d5b806ed84974d7dd4b7bafaba1b2a9fc8621",
           "features": [
             "customers-loyalty-program"
           ]
@@ -16109,14 +16156,15 @@
           ]
         },
         "components/website-v3/SiteHeader.tsx": {
-          "sha256": "e50153949d9d1b75c7cd0941f6cd3172dc1c56f15d3369a14bad29a58267e35e",
+          "sha256": "aa42dd8bf676de62414c3f57dfb37c86b529f2db315bb31e0add6b997a26257a",
           "features": [
             "website-qr-customize-your-site",
             "website-design",
             "website-navigation",
             "website-sections",
             "website-order-design",
-            "website-journey"
+            "website-journey",
+            "customers-loyalty-program"
           ]
         },
         "components/website-v3/WebsiteFulfillmentDialog.tsx": {
@@ -16431,7 +16479,7 @@
           ]
         },
         "lib/customer-api-proxy.ts": {
-          "sha256": "f0cbb16350171e126756ff872f8cdf57ada59800a34fff00ff76ebb21a902414",
+          "sha256": "6325d8ee8daeb63a461d7c4ff71f608c8a3163e687c225b47b68b4656f509a9f",
           "features": [
             "guest-ordering",
             "guest-account-tracking",
@@ -16514,7 +16562,7 @@
           ]
         },
         "lib/i18n.tsx": {
-          "sha256": "4c21279254ea27814fb29ef1897fff5a7ebd32e5dd8aa7e2657003ed68301071",
+          "sha256": "8eaa3e29aeffe73613ba91cbe3c4997d9e9ca4903600420dce83c5c06924e894",
           "features": [
             "menu-variants-and-sizes",
             "payments-how-payments-work",
@@ -16562,7 +16610,7 @@
           ]
         },
         "lib/loyalty.ts": {
-          "sha256": "e15597f46d524f10bbb062d1d4630a0947ff35df0a400afe5baa67e15902168a",
+          "sha256": "83d9276d70bf403624d211035251db8b09c9f38c43310a70222d73ad75940903",
           "features": [
             "shared-runtime",
             "customers-loyalty-program"
@@ -16647,7 +16695,7 @@
         "lib/order-assistant-stream.ts": {
           "sha256": "fc03cf3175f628326e9bceab157985d56aad34390440f4ca2667a2d5210d6a1f",
           "features": [
-            "guest-ordering-assistant"
+            "shared-runtime"
           ]
         },
         "lib/order-lifecycle-v2-presentation.ts": {
@@ -17229,7 +17277,7 @@
           ]
         },
         "services/api.ts": {
-          "sha256": "719a7e2f3b3620bf285e829f8a0edd4d87ad0d1a5f27034a23f0311f425f6ed7",
+          "sha256": "c8bfb25a62a500fb120beb023152a8a45ed203d47b0861fa1fb0a225f0553472",
           "features": [
             "combos",
             "guest-ordering",
@@ -20582,7 +20630,7 @@
     },
     "foodylanding": {
       "repository": "https://github.com/Foody-isr/landing",
-      "sourceCommit": "c55bed935964c563f98790cd6b50a2cdf239cab9",
+      "sourceCommit": "3453d21e0c92277a3baf1c79c4f3d10abd605387",
       "releaseStatus": "versioned",
       "sourceSnapshot": "f3512ca95595befb5634f6d4de348f585df693992cdb72ca1bd76e1b0628481e",
       "workingTreeHasChanges": true,
@@ -23516,7 +23564,8 @@
           "internal/common/customer_identity.go",
           "internal/analytics/service.go",
           "cmd/server/boot_models.go",
-          "internal/common/phone.go"
+          "internal/common/phone.go",
+          "internal/loyalty/customer_insights.go"
         ],
         "foodypos": [
           "lib/features/trusted_customers/**"
@@ -23534,6 +23583,32 @@
             "en": "Search the customer list and inspect name, phone, address, order count and last order. Check the intended person before editing.\n\nCustomer profiles and address history require staff access outside Courier mode. Couriers see contact details for the stop they have opened.",
             "fr": "Recherchez dans la liste et vérifiez nom, téléphone, adresse, nombre de commandes et dernière commande. Confirmez la bonne personne avant modification.\n\nLes fiches clients et leur historique d’adresses sont réservés au personnel autorisé hors du rôle livreur. Le livreur consulte les coordonnées de l’arrêt qu’il a ouvert.",
             "he": "חפשו ברשימה ובדקו שם, טלפון, כתובת, מספר הזמנות והזמנה אחרונה. ודאו שמדובר באדם הנכון לפני עריכה.\n\nפרופילי לקוחות והיסטוריית כתובות זמינים לצוות מורשה מחוץ לתפקיד שליח. השליח רואה את פרטי הקשר של העצירה שפתח."
+          }
+        },
+        {
+          "id": "read-member-balance",
+          "title": {
+            "en": "Check account, membership and balance",
+            "fr": "Vérifier le compte, l’adhésion et le solde",
+            "he": "בדיקת החשבון, החברות והיתרה"
+          },
+          "instructions": {
+            "en": "With permission to manage customers, open **Customers** and look at **Account and loyalty**. Open the customer profile for the join date, current balance, next reward threshold, total earned, unused and redeemed rewards and latest earning date. The total includes bonuses and deducts recorded refunds. Converting points to a reward reduces the balance only. An account is linked through orders at this restaurant. A guest order alone cannot establish a link. If several accounts share a contact, the balances stay separate and are hidden. If the panel is unavailable, retry in the profile.",
+            "fr": "Si vous pouvez gérer les clients, ouvrez **Clients** et consultez **Compte et fidélité**. Ouvrez la fiche pour voir la date d’adhésion, le solde, le seuil de récompense, le cumul gagné, les bons non utilisés ou utilisés et la date du dernier gain. Le cumul inclut les bonus et déduit les remboursements enregistrés. La conversion en récompense réduit uniquement le solde. Le lien au compte repose sur les commandes de ce restaurant. Une commande en invité ne suffit pas à établir ce lien. Si plusieurs comptes partagent le même contact, leurs soldes restent séparés et masqués. Si la rubrique est indisponible, réessayez depuis la fiche.",
+            "he": "עם הרשאה לניהול לקוחות, פתחו את **לקוחות** ועיינו בעמודת **חשבון ומועדון**. פתחו את כרטיס הלקוח כדי לראות מועד הצטרפות, יתרה, סף להטבה, צבירה כוללת, שוברים שנוצלו או נותרו ומועד צבירה אחרון. הצבירה כוללת בונוסים בניכוי החזרים שנרשמו. המרה להטבה מפחיתה רק את היתרה. הקישור לחשבון מבוסס על הזמנות במסעדה זו. הזמנה כאורח אינה מספיקה לקישור. אם לאותו איש קשר כמה חשבונות, היתרות נשמרות בנפרד ואינן מוצגות. אם הנתונים אינם זמינים, נסו שוב בכרטיס הלקוח."
+          }
+        },
+        {
+          "id": "credit-a-past-order",
+          "title": {
+            "en": "Credit an earlier online order",
+            "fr": "Créditer une ancienne commande en ligne",
+            "he": "צבירה על הזמנה קודמת באתר"
+          },
+          "instructions": {
+            "en": "In the active member’s profile, open the balance controls. Choose **Past order**, check the paid online order, and enter its number, the credit you approve and an internal reason. The order must belong to this restaurant and account. An order placed as a guest needs an unambiguous contact already linked to the account at this restaurant. An order in the automatic loyalty flow, cancelled or already credited cannot be processed a second time. If refused, check the card, order and history. Adjustments are shown separately from purchase earnings. A later refund requires a separate correction.",
+            "fr": "Dans la fiche de l’adhérent actif, ouvrez **Ajuster le solde et voir l’historique**. Choisissez **Ancienne commande**. Vérifiez la commande en ligne payée, puis saisissez son numéro, le gain que vous accordez et un motif interne. La commande doit appartenir au restaurant et au compte. Pour un achat en invité, le contact doit déjà être relié sans ambiguïté à ce compte dans le restaurant. Une commande annulée, déjà créditée ou prise en charge par le calcul automatique est refusée. En cas de refus, vérifiez la carte, la commande et l’historique. Les ajustements sont comptés séparément des gains sur achat. Un remboursement ultérieur nécessite une correction distincte.",
+            "he": "בכרטיס של חבר פעיל פתחו את עדכון היתרה ובחרו **הזמנה קודמת**. בדקו הזמנה מקוונת ששולמה והזינו מספר הזמנה, כמות שאישרתם וסיבה פנימית. ההזמנה חייבת להיות של המסעדה ושל החשבון. להזמנת אורח נדרש איש קשר שכבר מקושר באופן חד משמעי לחשבון במסעדה. הזמנה שבוטלה, טופלה אוטומטית או כבר קיבלה צבירה תידחה. במקרה של סירוב בדקו את הכרטיס, ההזמנה וההיסטוריה. עדכונים ידניים נספרים בנפרד מצבירת רכישות. החזר מאוחר יותר מחייב תיקון נפרד."
           }
         },
         {
@@ -23636,7 +23711,7 @@
         "fr": "La modification et la fusion nécessitent la permission de gestion des clients.",
         "he": "עריכה ואיחוד דורשים הרשאת ניהול לקוחות."
       },
-      "procedureUpdatedAt": "2026-11-19",
+      "procedureUpdatedAt": "2026-12-14",
       "evidence": [
         {
           "service": "foodyadmin",
@@ -23660,11 +23735,19 @@
         },
         {
           "service": "foodyadmin",
+          "file": "src/components/customers/CustomerLoyalty.tsx"
+        },
+        {
+          "service": "foodyadmin",
           "file": "src/components/customers/CustomerPhoneCorrectionModal.tsx"
         },
         {
           "service": "foodyadmin",
           "file": "src/components/customers/CustomerPhoneFields.tsx"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/components/customers/LoyaltyAdjustments.tsx"
         },
         {
           "service": "foodyadmin",
@@ -23733,6 +23816,10 @@
         {
           "service": "foodyserver",
           "file": "internal/customers/service.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/loyalty/customer_insights.go"
         },
         {
           "service": "foodyserver",
@@ -44106,9 +44193,9 @@
             "he": "מציאת כרטיס המועדון באתר המסעדה"
           },
           "instructions": {
-            "en": "With a compatible website and an active loyalty program, open **Loyalty card** from the site’s navigation or its menu button on mobile. Check the link on the published website. The loyalty page shows the program rules and offers **Sign in** or **Create an account** before the customer joins.",
-            "fr": "Avec un site compatible et un programme de fidélité actif, ouvrez **Carte de fidélité** depuis la navigation du site ou son menu sur téléphone. Vérifiez le lien sur le site publié. La page affiche les règles du programme et les actions **Me connecter** et **Créer un compte** avant l’adhésion.",
-            "he": "באתר תואם עם תוכנית מועדון פעילה, פתחו **כרטיס מועדון** מתוך ניווט האתר או דרך כפתור התפריט בנייד. בדקו את הקישור באתר שפורסם. הדף מציג את כללי התוכנית ואת האפשרויות **התחברות** ו־**יצירת חשבון** לפני ההצטרפות."
+            "en": "On a compatible live site with an active program, choose **Loyalty card** in the menu. If navigation is switched off, look for **My loyalty card** in the website header. Open the program to read its rules, then sign in or create an account to join. If the link is missing, check that the program is active and the page is outside preview.",
+            "fr": "Sur le site publié compatible, ouvrez **Carte de fidélité** dans le menu. Si la navigation est désactivée, cherchez **Ma carte fidélité** dans l’en-tête. Lisez les règles, puis connectez-vous ou créez un compte pour adhérer. Si le lien est absent, vérifiez que le programme est actif et que vous êtes hors de l’aperçu.",
+            "he": "באתר פעיל ותואם, פתחו את כרטיס המועדון בתפריט. אם הניווט כבוי, חפשו את **כרטיס המועדון שלי** בכותרת האתר. קראו את הכללים והתחברו או צרו חשבון כדי להצטרף. אם אין קישור, ודאו שהתוכנית פעילה ושהאתר אינו במצב תצוגה מקדימה."
           }
         },
         {
@@ -44219,7 +44306,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-11-29",
+      "procedureUpdatedAt": "2026-12-14",
       "evidence": [
         {
           "service": "foodyadmin",
@@ -55056,6 +55143,19 @@
           }
         },
         {
+          "id": "checkout-loyalty-choice",
+          "title": {
+            "en": "Join at checkout",
+            "fr": "Adhérer en validant une commande",
+            "he": "הצטרפות בעת אישור ההזמנה"
+          },
+          "instructions": {
+            "en": "If the restaurant offers loyalty at checkout, sign in or choose to create an account. Read the program conditions and tick the separate box to join when you submit the online order. Leave it clear to continue without joining. If the conditions change, review them again before submitting. Joining does not subscribe you to marketing.",
+            "fr": "Si le restaurant propose la fidélité à cette étape, connectez-vous ou choisissez de créer un compte. Lisez les conditions du programme et cochez la case dédiée pour adhérer en validant la commande en ligne. Laissez-la vide pour continuer sans adhérer. Si les conditions changent, relisez-les avant de valider. L’adhésion ne vaut pas consentement marketing.",
+            "he": "אם המסעדה מציעה הצטרפות במעמד ההזמנה, התחברו או בחרו ליצור חשבון. קראו את התנאים וסמנו את תיבת ההצטרפות כדי להצטרף באישור ההזמנה באתר. השאירו אותה ריקה כדי להמשיך בלי להצטרף. אם התנאים השתנו, קראו אותם שוב לפני האישור. ההצטרפות אינה מהווה הסכמה לשיווק."
+          }
+        },
+        {
           "id": "verifone-iframe-payment",
           "title": {
             "en": "Pay by card on the restaurant website",
@@ -55306,7 +55406,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-11-29",
+      "procedureUpdatedAt": "2026-12-14",
       "updatedAt": "2026-11-20",
       "evidence": [
         {
@@ -55484,6 +55584,10 @@
         {
           "service": "foodyweb",
           "file": "components/CheckoutContactSummary.tsx"
+        },
+        {
+          "service": "foodyweb",
+          "file": "components/CheckoutLoyaltyEarning.tsx"
         },
         {
           "service": "foodyweb",
@@ -55848,10 +55952,6 @@
         },
         {
           "service": "foodyweb",
-          "file": "lib/order-assistant-stream.ts"
-        },
-        {
-          "service": "foodyweb",
           "file": "services/api.ts"
         },
         {
@@ -55965,6 +56065,32 @@
             "en": "Complete the offered customer authentication/verification, then open the correct restaurant’s history. Select an order to view its digital receipt and available print/share/new-order actions. Reopening a receipt does not create a new order or payment. If the restaurant has placed Order history in its mobile bar or in More, you can also open your orders from that link.",
             "fr": "Terminez l’authentification/vérification client, puis ouvrez l’historique du bon restaurant. Sélectionnez une commande pour reçu et actions impression/partage/nouvelle commande. Rouvrir le reçu ne crée ni commande ni paiement. Si le restaurant a placé Historique dans sa barre mobile ou dans Plus, vous pouvez aussi ouvrir vos commandes depuis ce lien.",
             "he": "השלימו אימות לקוח ופתחו היסטוריה לעסק הנכון. בחרו הזמנה לקבלה ופעולות הדפסה, שיתוף או הזמנה חדשה. פתיחת קבלה אינה הזמנה או תשלום חדש. אם המסעדה הוסיפה היסטוריית הזמנות לסרגל הנייד או לעוד, אפשר לפתוח את ההזמנות גם מהקישור הזה."
+          }
+        },
+        {
+          "id": "online-credits",
+          "title": {
+            "en": "Track credit from each order",
+            "fr": "Suivre les gains par commande",
+            "he": "מעקב אחר הצבירה בכל הזמנה"
+          },
+          "instructions": {
+            "en": "After payment, check the credit on the confirmation page. Sign in to the same member account and open your loyalty card. Under **Order history**, check the date, order number and credit. Use **See earlier orders** for older purchases. If the credit is pending, refresh. Guest orders and purchases before joining do not earn credit.",
+            "fr": "Après paiement, vérifiez le gain sur la confirmation. Connectez-vous au même compte adhérent et ouvrez la carte de fidélité. Sous **Historique des commandes**, consultez la date, le numéro et le gain. Utilisez **Voir les commandes précédentes** pour remonter dans le temps. Actualisez si le calcul est en cours. Les commandes en invité et celles passées avant l’adhésion ne rapportent rien.",
+            "he": "לאחר התשלום בדקו את הצבירה באישור. התחברו לאותו חשבון חבר ופתחו את כרטיס המועדון. תחת **היסטוריית ההזמנות** בדקו תאריך, מספר הזמנה וצבירה. לחצו על **הזמנות קודמות** להצגת רכישות ישנות יותר. אם החישוב נמשך, רעננו. הזמנות כאורח והזמנות לפני ההצטרפות אינן מזכות בצבירה."
+          }
+        },
+        {
+          "id": "track-adjustments",
+          "title": {
+            "en": "Check card adjustments",
+            "fr": "Retrouver les ajustements de la carte",
+            "he": "בדיקת עדכונים בכרטיס"
+          },
+          "instructions": {
+            "en": "On your active loyalty card, open **Card number** to copy the restaurant-specific number if the team needs it. Refresh the card and check **Recent adjustments** for the date, change and resulting balance. The order number appears when linked. Contact the restaurant if an entry seems wrong.",
+            "fr": "Sur votre carte active, ouvrez **Numéro de carte** pour copier le numéro propre au restaurant si son équipe en a besoin. Actualisez la carte. Sous **Ajustements récents**, vérifiez la date, la variation et le solde obtenu. Le numéro de commande apparaît si elle est associée au crédit. En cas d’erreur, contactez le restaurant.",
+            "he": "בכרטיס הפעיל פתחו את **מספר כרטיס** כדי להעתיק את המספר הייחודי למסעדה לפי הצורך. רעננו את הכרטיס ובדקו תחת **עדכונים אחרונים** את התאריך, השינוי והיתרה לאחריו. מספר ההזמנה יופיע אם קושרה לצבירה. במקרה של טעות פנו למסעדה."
           }
         },
         {
@@ -56088,7 +56214,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-11-24",
+      "procedureUpdatedAt": "2026-12-14",
       "evidence": [
         {
           "service": "foodyserver",
@@ -60449,6 +60575,14 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/loyalty/customer_adjustments.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/loyalty/customer_insights.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/loyalty/customer_rewards.go"
         },
         {
@@ -64507,6 +64641,10 @@
         {
           "service": "foodyweb",
           "file": "lib/order-assistant-copy.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "lib/order-assistant-stream.ts"
         },
         {
           "service": "foodyweb",
@@ -68673,7 +68811,11 @@
           "src/lib/wallet-stamp-icons.ts",
           "src/components/loyalty/WalletVisitStamps.tsx",
           "src/components/loyalty/LoyaltyEngagement.tsx",
-          "src/app/[restaurantId]/loyalty/program/engagement/page.tsx"
+          "src/app/[restaurantId]/loyalty/program/engagement/page.tsx",
+          "src/components/customers/CustomerLoyalty.tsx",
+          "src/components/customers/CustomerForms.tsx",
+          "src/app/[restaurantId]/customers/page.tsx",
+          "src/components/customers/LoyaltyAdjustments.tsx"
         ],
         "foodyserver": [
           "cmd/server/main.go",
@@ -68715,7 +68857,10 @@
           "internal/loyaltywallet/localization.go",
           "cmd/server/boot_models.go",
           "migrations/349_wallet_visit_stamps.sql",
-          "migrations/350_loyalty_engagement.sql"
+          "migrations/350_loyalty_engagement.sql",
+          "internal/loyalty/customer_insights.go",
+          "internal/loyalty/customer_adjustments.go",
+          "internal/loyalty/service.go"
         ],
         "foodyweb": [
           "app/r/[restaurantId]/account/loyalty/page.tsx",
@@ -68735,7 +68880,12 @@
           "lib/i18n.tsx",
           "lib/server/loyalty-proxy.ts",
           "components/LoyaltyNotifications.tsx",
-          "app/sw.js/route.ts"
+          "app/sw.js/route.ts",
+          "components/LoyaltyOrderHistory.tsx",
+          "components/CheckoutLoyaltyEarning.tsx",
+          "app/order/checkout/CheckoutFlow.tsx",
+          "app/api/customer-api/[...path]/route.ts",
+          "components/website-v3/SiteHeader.tsx"
         ],
         "foodypos": [
           "lib/features/loyalty/presentation/loyalty_camera.dart",
@@ -68846,9 +68996,22 @@
             "he": "צבירה באתר ההזמנות של המסעדה"
           },
           "instructions": {
-            "en": "After joining, sign in to the same account before placing an order. Eligible orders count after payment is confirmed, under the restaurant’s rules. Open **Loyalty** to see your progress and any earned rewards.",
-            "fr": "Après avoir adhéré, connectez-vous au même compte avant de commander. Les commandes éligibles comptent une fois le paiement confirmé, selon les règles du restaurant. Ouvrez **Fidélité** pour consulter votre progression et vos récompenses acquises.",
-            "he": "לאחר ההצטרפות, התחברו לאותו חשבון לפני ביצוע ההזמנה. הזמנות מזכות נספרות לאחר אישור התשלום, לפי כללי המסעדה. פתחו את **מועדון הלקוחות** כדי לראות את ההתקדמות ואת ההטבות שנצברו."
+            "en": "Sign in to the account used to join before placing an online order. When available, the estimate is based on eligible products after discounts, excluding delivery. Complex rules or products sold by weight can require a final calculation after payment. Check the confirmed credit on the payment confirmation page and in **Order history** on your card. Refresh if the calculation is pending. Purchase credits reflect recorded refunds. The balance can go down when you earn a reward. You can collect online without installing a Wallet pass.",
+            "fr": "Connectez-vous au compte utilisé pour adhérer avant de commander en ligne. Lorsqu’elle est disponible, l’estimation tient compte des produits éligibles après remise, hors livraison. Certaines règles ou ventes au poids nécessitent un calcul après paiement. Retrouvez le gain réel sur la confirmation de paiement et dans **Historique des commandes** sur la carte. Si le calcul est en cours, actualisez. Les gains tiennent compte des remboursements enregistrés. Le solde peut diminuer lors de la conversion en récompense. Vous pouvez cumuler en ligne sans installer la carte dans Wallet.",
+            "he": "לפני הזמנה באתר התחברו לחשבון שבאמצעותו הצטרפתם. אם מוצג אומדן, הוא מחושב לפי מוצרים זכאים אחרי הנחה וללא משלוח. כללים מיוחדים או מוצרים לפי משקל עשויים לדרוש חישוב לאחר התשלום. בדקו את הצבירה בפועל באישור התשלום וב**היסטוריית ההזמנות** בכרטיס. אם החישוב נמשך, רעננו. הצבירה כוללת הפחתת החזרים שנרשמו. היתרה עשויה לרדת בהמרה להטבה. אפשר לצבור באתר גם בלי לשמור את הכרטיס ב-Wallet."
+          }
+        },
+        {
+          "id": "adjust-member-balance",
+          "title": {
+            "en": "Adjust a member’s balance",
+            "fr": "Ajuster le solde d’un adhérent",
+            "he": "עדכון יתרה של חבר מועדון"
+          },
+          "instructions": {
+            "en": "An owner or manager with customer management and order discount permissions can adjust an active card. In **Customers**, open the profile, then **Adjust balance and view history**. Before the first purchase, use **Adjust a loyalty card** on the program overview. Paste the number shared by the member from **Card number** on the online card. Choose **Add**, **Remove** or **Past order**, enter the number of points or visits and give an internal reason. Review the projected balance and any vouchers, then apply. Crossing a threshold issues vouchers. Removing credit can cancel unused earned vouchers, newest first. A removal cannot leave a negative balance. Correct a mistake with an opposite entry. On an uncertain result, retry the same request. Check the last 20 adjustments before creating another one.",
+            "fr": "Le propriétaire ou un responsable autorisé à gérer les clients et à accorder des remises peut ajuster une carte active. Dans **Clients**, ouvrez la fiche puis **Ajuster le solde et voir l’historique**. Avant le premier achat, ouvrez **Ajuster une carte fidélité** dans la vue d’ensemble du programme. Collez le numéro que l’adhérent peut copier sous **Numéro de carte** sur sa carte en ligne. Choisissez **Ajouter**, **Retirer** ou **Ancienne commande**, saisissez les points ou visites et un motif interne. Vérifiez le solde prévu et les bons, puis appliquez. Le franchissement du seuil crée des bons. Un retrait peut annuler des bons acquis non utilisés, du plus récent au plus ancien. Il ne peut laisser un solde négatif. Corrigez une erreur par une opération inverse. Si le résultat est incertain, réessayez la même opération. Consultez les 20 derniers ajustements avant d’en créer un autre.",
+            "he": "בעלים או מנהלים עם הרשאות לניהול לקוחות ולמתן הנחות בהזמנות יכולים לעדכן כרטיס פעיל. פתחו את כרטיס הלקוח ב**לקוחות** ובחרו **עדכון יתרה וצפייה בהיסטוריה**. לפני ההזמנה הראשונה בחרו **עדכון כרטיס מועדון** בסקירת התוכנית. הדביקו את המספר שהחבר העתיק מתוך **מספר כרטיס** בכרטיס המקוון. בחרו הוספה, הפחתה או הזמנה קודמת, הזינו מספר נקודות או ביקורים וסיבה פנימית. בדקו את היתרה והשוברים ואשרו. הגעה לסף מנפיקה שוברים. הפחתה עשויה לבטל שוברים שנצברו וטרם נוצלו מהחדש לישן, ולא תותיר יתרה שלילית. מתקנים טעות בפעולה הפוכה. כשהתוצאה אינה ודאית, נסו שוב את אותה פעולה ובדקו את 20 העדכונים האחרונים לפני פעולה נוספת."
           }
         },
         {
@@ -68976,9 +69139,13 @@
       },
       "audience": "public",
       "status": "available",
-      "procedureUpdatedAt": "2026-11-25",
+      "procedureUpdatedAt": "2026-12-14",
       "preserveExisting": false,
       "evidence": [
+        {
+          "service": "foodyadmin",
+          "file": "src/app/[restaurantId]/customers/page.tsx"
+        },
         {
           "service": "foodyadmin",
           "file": "src/app/[restaurantId]/loyalty/program/engagement/page.tsx"
@@ -68990,6 +69157,18 @@
         {
           "service": "foodyadmin",
           "file": "src/components/Sidebar.tsx"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/components/customers/CustomerForms.tsx"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/components/customers/CustomerLoyalty.tsx"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/components/customers/LoyaltyAdjustments.tsx"
         },
         {
           "service": "foodyadmin",
@@ -69089,6 +69268,14 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/loyalty/customer_adjustments.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/loyalty/customer_insights.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/loyalty/earning.go"
         },
         {
@@ -69138,6 +69325,10 @@
         {
           "service": "foodyserver",
           "file": "internal/loyalty/rules.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/loyalty/service.go"
         },
         {
           "service": "foodyserver",
@@ -69209,11 +69400,23 @@
         },
         {
           "service": "foodyweb",
+          "file": "app/api/customer-api/[...path]/route.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "app/order/checkout/CheckoutFlow.tsx"
+        },
+        {
+          "service": "foodyweb",
           "file": "app/r/[restaurantId]/account/loyalty/page.tsx"
         },
         {
           "service": "foodyweb",
           "file": "app/sw.js/route.ts"
+        },
+        {
+          "service": "foodyweb",
+          "file": "components/CheckoutLoyaltyEarning.tsx"
         },
         {
           "service": "foodyweb",
@@ -69241,11 +69444,19 @@
         },
         {
           "service": "foodyweb",
+          "file": "components/LoyaltyOrderHistory.tsx"
+        },
+        {
+          "service": "foodyweb",
           "file": "components/LoyaltyWalletPanel.tsx"
         },
         {
           "service": "foodyweb",
           "file": "components/website-v3/MobileExperience.tsx"
+        },
+        {
+          "service": "foodyweb",
+          "file": "components/website-v3/SiteHeader.tsx"
         },
         {
           "service": "foodyweb",
@@ -71753,7 +71964,8 @@
       "service": "foodyadmin",
       "source": "src/app/[restaurantId]/customers/page.tsx",
       "features": [
-        "customers-profiles"
+        "customers-profiles",
+        "customers-loyalty-program"
       ],
       "kind": "next-page",
       "route": "/[restaurantId]/customers",
@@ -71764,7 +71976,8 @@
       "service": "foodyadmin",
       "source": "src/app/[restaurantId]/customers/page.tsx",
       "features": [
-        "customers-profiles"
+        "customers-profiles",
+        "customers-loyalty-program"
       ],
       "kind": "ui-controls",
       "labels": [
@@ -71772,6 +71985,7 @@
         "address",
         "canPayCash",
         "correctCustomerPhonesSelected",
+        "crmLoyalty",
         "customerLoadFailed",
         "customers",
         "editCustomer",
@@ -79443,7 +79657,8 @@
       "service": "foodyadmin",
       "source": "src/components/customers/CustomerForms.tsx",
       "features": [
-        "customers-profiles"
+        "customers-profiles",
+        "customers-loyalty-program"
       ],
       "kind": "ui-controls",
       "labels": [
@@ -79478,6 +79693,34 @@
         "saved",
         "savedPhone"
       ],
+      "line": 1
+    },
+    {
+      "id": "foodyadmin:src/components/customers/CustomerLoyalty.tsx:ui-controls:1",
+      "service": "foodyadmin",
+      "source": "src/components/customers/CustomerLoyalty.tsx",
+      "features": [
+        "customers-profiles",
+        "customers-loyalty-program"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "adjTotal",
+        "crmAvailable",
+        "crmBalance",
+        "crmEarned",
+        "crmEarnedHint",
+        "crmJoined",
+        "crmLastEarned",
+        "crmLinked",
+        "crmLoyalty",
+        "crmLoyaltyMissing",
+        "crmNotMember",
+        "crmRedeemed",
+        "loading",
+        "retry"
+      ],
+      "actions": [],
       "line": 1
     },
     {
@@ -79520,6 +79763,45 @@
         "removeCustomerPhone"
       ],
       "actions": [],
+      "line": 1
+    },
+    {
+      "id": "foodyadmin:src/components/customers/LoyaltyAdjustments.tsx:ui-controls:1",
+      "service": "foodyadmin",
+      "source": "src/components/customers/LoyaltyAdjustments.tsx",
+      "features": [
+        "customers-profiles",
+        "customers-loyalty-program"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "adjAction",
+        "adjAdd",
+        "adjAfter",
+        "adjCardHint",
+        "adjDebitWarning",
+        "adjDone",
+        "adjFind",
+        "adjHistory",
+        "adjIssued",
+        "adjNumber",
+        "adjOrder",
+        "adjOrderHint",
+        "adjReason",
+        "adjRemove",
+        "adjRetro",
+        "adjRevoked",
+        "adjThreshold",
+        "adjUnavailable",
+        "adjUnknown",
+        "crmBalance",
+        "loading",
+        "retry"
+      ],
+      "actions": [
+        "refresh",
+        "submit"
+      ],
       "line": 1
     },
     {
@@ -118316,8 +118598,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "staff",
-      "routeFragment": "/program",
-      "handler": "h.GetProgram",
+      "routeFragment": "/members/:memberID/adjustments",
+      "handler": "h.adjustmentHistory",
       "line": 44,
       "resolution": "router-group-relative"
     },
@@ -118330,15 +118612,15 @@
         "customers-loyalty-program"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "POST",
       "receiver": "staff",
-      "routeFragment": "/program",
-      "handler": "h.SaveProgram",
+      "routeFragment": "/members/:memberID/adjustments",
+      "handler": "h.adjustCustomer",
       "line": 45,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/loyalty/handler.go:api-registration:50",
+      "id": "foodyserver:internal/loyalty/handler.go:api-registration:46",
       "service": "foodyserver",
       "source": "internal/loyalty/handler.go",
       "features": [
@@ -118346,15 +118628,15 @@
         "customers-loyalty-program"
       ],
       "kind": "api-registration",
-      "method": "GET",
-      "receiver": "customer",
-      "routeFragment": "/loyalty/program",
-      "handler": "h.GetPublicProgram",
-      "line": 50,
+      "method": "POST",
+      "receiver": "staff",
+      "routeFragment": "/customer-summaries",
+      "handler": "h.customerSummaries",
+      "line": 46,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/loyalty/handler.go:api-registration:51",
+      "id": "foodyserver:internal/loyalty/handler.go:api-registration:47",
       "service": "foodyserver",
       "source": "internal/loyalty/handler.go",
       "features": [
@@ -118363,14 +118645,14 @@
       ],
       "kind": "api-registration",
       "method": "GET",
-      "receiver": "customer",
-      "routeFragment": "/me/loyalty-rewards",
-      "handler": "h.GetMyRewards",
-      "line": 51,
+      "receiver": "staff",
+      "routeFragment": "/program",
+      "handler": "h.GetProgram",
+      "line": 47,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/loyalty/handler.go:api-registration:52",
+      "id": "foodyserver:internal/loyalty/handler.go:api-registration:48",
       "service": "foodyserver",
       "source": "internal/loyalty/handler.go",
       "features": [
@@ -118378,11 +118660,11 @@
         "customers-loyalty-program"
       ],
       "kind": "api-registration",
-      "method": "GET",
-      "receiver": "customer",
-      "routeFragment": "/me/loyalty-membership",
-      "handler": "h.GetMyMembership",
-      "line": 52,
+      "method": "PUT",
+      "receiver": "staff",
+      "routeFragment": "/program",
+      "handler": "h.SaveProgram",
+      "line": 48,
       "resolution": "router-group-relative"
     },
     {
@@ -118394,10 +118676,10 @@
         "customers-loyalty-program"
       ],
       "kind": "api-registration",
-      "method": "POST",
+      "method": "GET",
       "receiver": "customer",
-      "routeFragment": "/me/loyalty-activity",
-      "handler": "h.SubmitActivity",
+      "routeFragment": "/loyalty/program",
+      "handler": "h.GetPublicProgram",
       "line": 53,
       "resolution": "router-group-relative"
     },
@@ -118410,11 +118692,75 @@
         "customers-loyalty-program"
       ],
       "kind": "api-registration",
+      "method": "GET",
+      "receiver": "customer",
+      "routeFragment": "/me/loyalty-orders",
+      "handler": "h.myOrderCredits",
+      "line": 54,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/loyalty/handler.go:api-registration:55",
+      "service": "foodyserver",
+      "source": "internal/loyalty/handler.go",
+      "features": [
+        "platform-api",
+        "customers-loyalty-program"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "customer",
+      "routeFragment": "/me/loyalty-rewards",
+      "handler": "h.GetMyRewards",
+      "line": 55,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/loyalty/handler.go:api-registration:56",
+      "service": "foodyserver",
+      "source": "internal/loyalty/handler.go",
+      "features": [
+        "platform-api",
+        "customers-loyalty-program"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "customer",
+      "routeFragment": "/me/loyalty-membership",
+      "handler": "h.GetMyMembership",
+      "line": 56,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/loyalty/handler.go:api-registration:57",
+      "service": "foodyserver",
+      "source": "internal/loyalty/handler.go",
+      "features": [
+        "platform-api",
+        "customers-loyalty-program"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "customer",
+      "routeFragment": "/me/loyalty-activity",
+      "handler": "h.SubmitActivity",
+      "line": 57,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/loyalty/handler.go:api-registration:58",
+      "service": "foodyserver",
+      "source": "internal/loyalty/handler.go",
+      "features": [
+        "platform-api",
+        "customers-loyalty-program"
+      ],
+      "kind": "api-registration",
       "method": "POST",
       "receiver": "customer",
       "routeFragment": "/me/loyalty-membership",
       "handler": "h.JoinProgram",
-      "line": 54,
+      "line": 58,
       "resolution": "router-group-relative"
     },
     {
@@ -120638,7 +120984,8 @@
       "service": "foodyweb",
       "source": "app/api/customer-api/[...path]/route.ts",
       "features": [
-        "platform-api"
+        "platform-api",
+        "customers-loyalty-program"
       ],
       "kind": "next-api-route",
       "route": "/api/customer-api/[...path]",
@@ -120792,7 +121139,8 @@
         "guest-ordering",
         "orders-internal-sumit-checkout",
         "stancer-cash-guarantee",
-        "orders-events"
+        "orders-events",
+        "customers-loyalty-program"
       ],
       "kind": "ui-controls",
       "labels": [
@@ -122068,6 +122416,31 @@
       "line": 1
     },
     {
+      "id": "foodyweb:components/CheckoutLoyaltyEarning.tsx:ui-controls:1",
+      "service": "foodyweb",
+      "source": "components/CheckoutLoyaltyEarning.tsx",
+      "features": [
+        "guest-ordering",
+        "customers-loyalty-program"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "loyaltyCheckoutCalculated",
+        "loyaltyCheckoutInvite",
+        "loyaltyCheckoutJoin",
+        "loyaltyCheckoutJoinError",
+        "loyaltyEarningEstimate",
+        "loyaltyMarketing",
+        "loyaltySessionChanged",
+        "loyaltyTerms"
+      ],
+      "actions": [
+        "accepted",
+        "published"
+      ],
+      "line": 1
+    },
+    {
       "id": "foodyweb:components/CheckoutPaymentCard.tsx:ui-controls:1",
       "service": "foodyweb",
       "source": "components/CheckoutPaymentCard.tsx",
@@ -122796,6 +123169,10 @@
         "loading",
         "loyaltyAccept",
         "loyaltyBack",
+        "loyaltyCardCopied",
+        "loyaltyCardCopy",
+        "loyaltyCardManualCopy",
+        "loyaltyCardNumber",
         "loyaltyCardTitle",
         "loyaltyCheckingSession",
         "loyaltyDebt",
@@ -122813,6 +123190,7 @@
         "loyaltyReadError",
         "loyaltyRefresh",
         "loyaltyRewardAt",
+        "loyaltySeeTerms",
         "loyaltySessionChanged",
         "loyaltySignInHint",
         "loyaltyStorage",
@@ -122887,6 +123265,32 @@
       "actions": [
         "load"
       ],
+      "line": 1
+    },
+    {
+      "id": "foodyweb:components/LoyaltyOrderHistory.tsx:ui-controls:1",
+      "service": "foodyweb",
+      "source": "components/LoyaltyOrderHistory.tsx",
+      "features": [
+        "customers-loyalty-program"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "loading",
+        "loyaltyChange",
+        "loyaltyChangeBalance",
+        "loyaltyChanges",
+        "loyaltyEarlierOrders",
+        "loyaltyOrderEarned",
+        "loyaltyOrderEmpty",
+        "loyaltyOrderHistory",
+        "loyaltyOrderHistoryHint",
+        "loyaltyOrderNumber",
+        "loyaltyOrderPending",
+        "loyaltyReadError",
+        "loyaltyRefresh"
+      ],
+      "actions": [],
       "line": 1
     },
     {
@@ -124210,11 +124614,13 @@
         "website-navigation",
         "website-sections",
         "website-order-design",
-        "website-journey"
+        "website-journey",
+        "customers-loyalty-program"
       ],
       "kind": "ui-controls",
       "labels": [
         "loyaltyCardTitle",
+        "loyaltyMyCard",
         "more",
         "navPrimary",
         "opensAt",
@@ -130309,11 +130715,11 @@
     }
   ],
   "coverage": {
-    "sharedRuntimeFiles": 436,
+    "sharedRuntimeFiles": 437,
     "features": 125,
-    "operations": 1217,
-    "sourceFiles": 3020,
-    "surfaces": 2541,
+    "operations": 1223,
+    "sourceFiles": 3026,
+    "surfaces": 2549,
     "unclassifiedRoutes": []
   }
 }

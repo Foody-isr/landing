@@ -953,7 +953,8 @@
         "internal/common/customer_identity.go",
         "internal/analytics/service.go",
         "cmd/server/boot_models.go",
-        "internal/common/phone.go"
+        "internal/common/phone.go",
+        "internal/loyalty/customer_insights.go"
       ],
       "foodypos": [
         "lib/features/trusted_customers/**"
@@ -971,6 +972,32 @@
           "en": "Search the customer list and inspect name, phone, address, order count and last order. Check the intended person before editing.\n\nCustomer profiles and address history require staff access outside Courier mode. Couriers see contact details for the stop they have opened.",
           "fr": "Recherchez dans la liste et vérifiez nom, téléphone, adresse, nombre de commandes et dernière commande. Confirmez la bonne personne avant modification.\n\nLes fiches clients et leur historique d’adresses sont réservés au personnel autorisé hors du rôle livreur. Le livreur consulte les coordonnées de l’arrêt qu’il a ouvert.",
           "he": "חפשו ברשימה ובדקו שם, טלפון, כתובת, מספר הזמנות והזמנה אחרונה. ודאו שמדובר באדם הנכון לפני עריכה.\n\nפרופילי לקוחות והיסטוריית כתובות זמינים לצוות מורשה מחוץ לתפקיד שליח. השליח רואה את פרטי הקשר של העצירה שפתח."
+        }
+      },
+      {
+        "id": "read-member-balance",
+        "title": {
+          "en": "Check account, membership and balance",
+          "fr": "Vérifier le compte, l’adhésion et le solde",
+          "he": "בדיקת החשבון, החברות והיתרה"
+        },
+        "instructions": {
+          "en": "With permission to manage customers, open **Customers** and look at **Account and loyalty**. Open the customer profile for the join date, current balance, next reward threshold, total earned, unused and redeemed rewards and latest earning date. The total includes bonuses and deducts recorded refunds. Converting points to a reward reduces the balance only. An account is linked through orders at this restaurant. A guest order alone cannot establish a link. If several accounts share a contact, the balances stay separate and are hidden. If the panel is unavailable, retry in the profile.",
+          "fr": "Si vous pouvez gérer les clients, ouvrez **Clients** et consultez **Compte et fidélité**. Ouvrez la fiche pour voir la date d’adhésion, le solde, le seuil de récompense, le cumul gagné, les bons non utilisés ou utilisés et la date du dernier gain. Le cumul inclut les bonus et déduit les remboursements enregistrés. La conversion en récompense réduit uniquement le solde. Le lien au compte repose sur les commandes de ce restaurant. Une commande en invité ne suffit pas à établir ce lien. Si plusieurs comptes partagent le même contact, leurs soldes restent séparés et masqués. Si la rubrique est indisponible, réessayez depuis la fiche.",
+          "he": "עם הרשאה לניהול לקוחות, פתחו את **לקוחות** ועיינו בעמודת **חשבון ומועדון**. פתחו את כרטיס הלקוח כדי לראות מועד הצטרפות, יתרה, סף להטבה, צבירה כוללת, שוברים שנוצלו או נותרו ומועד צבירה אחרון. הצבירה כוללת בונוסים בניכוי החזרים שנרשמו. המרה להטבה מפחיתה רק את היתרה. הקישור לחשבון מבוסס על הזמנות במסעדה זו. הזמנה כאורח אינה מספיקה לקישור. אם לאותו איש קשר כמה חשבונות, היתרות נשמרות בנפרד ואינן מוצגות. אם הנתונים אינם זמינים, נסו שוב בכרטיס הלקוח."
+        }
+      },
+      {
+        "id": "credit-a-past-order",
+        "title": {
+          "en": "Credit an earlier online order",
+          "fr": "Créditer une ancienne commande en ligne",
+          "he": "צבירה על הזמנה קודמת באתר"
+        },
+        "instructions": {
+          "en": "In the active member’s profile, open the balance controls. Choose **Past order**, check the paid online order, and enter its number, the credit you approve and an internal reason. The order must belong to this restaurant and account. An order placed as a guest needs an unambiguous contact already linked to the account at this restaurant. An order in the automatic loyalty flow, cancelled or already credited cannot be processed a second time. If refused, check the card, order and history. Adjustments are shown separately from purchase earnings. A later refund requires a separate correction.",
+          "fr": "Dans la fiche de l’adhérent actif, ouvrez **Ajuster le solde et voir l’historique**. Choisissez **Ancienne commande**. Vérifiez la commande en ligne payée, puis saisissez son numéro, le gain que vous accordez et un motif interne. La commande doit appartenir au restaurant et au compte. Pour un achat en invité, le contact doit déjà être relié sans ambiguïté à ce compte dans le restaurant. Une commande annulée, déjà créditée ou prise en charge par le calcul automatique est refusée. En cas de refus, vérifiez la carte, la commande et l’historique. Les ajustements sont comptés séparément des gains sur achat. Un remboursement ultérieur nécessite une correction distincte.",
+          "he": "בכרטיס של חבר פעיל פתחו את עדכון היתרה ובחרו **הזמנה קודמת**. בדקו הזמנה מקוונת ששולמה והזינו מספר הזמנה, כמות שאישרתם וסיבה פנימית. ההזמנה חייבת להיות של המסעדה ושל החשבון. להזמנת אורח נדרש איש קשר שכבר מקושר באופן חד משמעי לחשבון במסעדה. הזמנה שבוטלה, טופלה אוטומטית או כבר קיבלה צבירה תידחה. במקרה של סירוב בדקו את הכרטיס, ההזמנה וההיסטוריה. עדכונים ידניים נספרים בנפרד מצבירת רכישות. החזר מאוחר יותר מחייב תיקון נפרד."
         }
       },
       {
@@ -1073,7 +1100,7 @@
       "fr": "La modification et la fusion nécessitent la permission de gestion des clients.",
       "he": "עריכה ואיחוד דורשים הרשאת ניהול לקוחות."
     },
-    "procedureUpdatedAt": "2026-11-19"
+    "procedureUpdatedAt": "2026-12-14"
   },
   {
     "id": "promotions",
@@ -10351,9 +10378,9 @@
           "he": "מציאת כרטיס המועדון באתר המסעדה"
         },
         "instructions": {
-          "en": "With a compatible website and an active loyalty program, open **Loyalty card** from the site’s navigation or its menu button on mobile. Check the link on the published website. The loyalty page shows the program rules and offers **Sign in** or **Create an account** before the customer joins.",
-          "fr": "Avec un site compatible et un programme de fidélité actif, ouvrez **Carte de fidélité** depuis la navigation du site ou son menu sur téléphone. Vérifiez le lien sur le site publié. La page affiche les règles du programme et les actions **Me connecter** et **Créer un compte** avant l’adhésion.",
-          "he": "באתר תואם עם תוכנית מועדון פעילה, פתחו **כרטיס מועדון** מתוך ניווט האתר או דרך כפתור התפריט בנייד. בדקו את הקישור באתר שפורסם. הדף מציג את כללי התוכנית ואת האפשרויות **התחברות** ו־**יצירת חשבון** לפני ההצטרפות."
+          "en": "On a compatible live site with an active program, choose **Loyalty card** in the menu. If navigation is switched off, look for **My loyalty card** in the website header. Open the program to read its rules, then sign in or create an account to join. If the link is missing, check that the program is active and the page is outside preview.",
+          "fr": "Sur le site publié compatible, ouvrez **Carte de fidélité** dans le menu. Si la navigation est désactivée, cherchez **Ma carte fidélité** dans l’en-tête. Lisez les règles, puis connectez-vous ou créez un compte pour adhérer. Si le lien est absent, vérifiez que le programme est actif et que vous êtes hors de l’aperçu.",
+          "he": "באתר פעיל ותואם, פתחו את כרטיס המועדון בתפריט. אם הניווט כבוי, חפשו את **כרטיס המועדון שלי** בכותרת האתר. קראו את הכללים והתחברו או צרו חשבון כדי להצטרף. אם אין קישור, ודאו שהתוכנית פעילה ושהאתר אינו במצב תצוגה מקדימה."
         }
       },
       {
@@ -10464,7 +10491,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-29"
+    "procedureUpdatedAt": "2026-12-14"
   },
   {
     "id": "website-sections",
@@ -16097,6 +16124,19 @@
         }
       },
       {
+        "id": "checkout-loyalty-choice",
+        "title": {
+          "en": "Join at checkout",
+          "fr": "Adhérer en validant une commande",
+          "he": "הצטרפות בעת אישור ההזמנה"
+        },
+        "instructions": {
+          "en": "If the restaurant offers loyalty at checkout, sign in or choose to create an account. Read the program conditions and tick the separate box to join when you submit the online order. Leave it clear to continue without joining. If the conditions change, review them again before submitting. Joining does not subscribe you to marketing.",
+          "fr": "Si le restaurant propose la fidélité à cette étape, connectez-vous ou choisissez de créer un compte. Lisez les conditions du programme et cochez la case dédiée pour adhérer en validant la commande en ligne. Laissez-la vide pour continuer sans adhérer. Si les conditions changent, relisez-les avant de valider. L’adhésion ne vaut pas consentement marketing.",
+          "he": "אם המסעדה מציעה הצטרפות במעמד ההזמנה, התחברו או בחרו ליצור חשבון. קראו את התנאים וסמנו את תיבת ההצטרפות כדי להצטרף באישור ההזמנה באתר. השאירו אותה ריקה כדי להמשיך בלי להצטרף. אם התנאים השתנו, קראו אותם שוב לפני האישור. ההצטרפות אינה מהווה הסכמה לשיווק."
+        }
+      },
+      {
         "id": "verifone-iframe-payment",
         "title": {
           "en": "Pay by card on the restaurant website",
@@ -16347,7 +16387,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-29",
+    "procedureUpdatedAt": "2026-12-14",
     "updatedAt": "2026-11-20"
   },
   {
@@ -16537,6 +16577,32 @@
         }
       },
       {
+        "id": "online-credits",
+        "title": {
+          "en": "Track credit from each order",
+          "fr": "Suivre les gains par commande",
+          "he": "מעקב אחר הצבירה בכל הזמנה"
+        },
+        "instructions": {
+          "en": "After payment, check the credit on the confirmation page. Sign in to the same member account and open your loyalty card. Under **Order history**, check the date, order number and credit. Use **See earlier orders** for older purchases. If the credit is pending, refresh. Guest orders and purchases before joining do not earn credit.",
+          "fr": "Après paiement, vérifiez le gain sur la confirmation. Connectez-vous au même compte adhérent et ouvrez la carte de fidélité. Sous **Historique des commandes**, consultez la date, le numéro et le gain. Utilisez **Voir les commandes précédentes** pour remonter dans le temps. Actualisez si le calcul est en cours. Les commandes en invité et celles passées avant l’adhésion ne rapportent rien.",
+          "he": "לאחר התשלום בדקו את הצבירה באישור. התחברו לאותו חשבון חבר ופתחו את כרטיס המועדון. תחת **היסטוריית ההזמנות** בדקו תאריך, מספר הזמנה וצבירה. לחצו על **הזמנות קודמות** להצגת רכישות ישנות יותר. אם החישוב נמשך, רעננו. הזמנות כאורח והזמנות לפני ההצטרפות אינן מזכות בצבירה."
+        }
+      },
+      {
+        "id": "track-adjustments",
+        "title": {
+          "en": "Check card adjustments",
+          "fr": "Retrouver les ajustements de la carte",
+          "he": "בדיקת עדכונים בכרטיס"
+        },
+        "instructions": {
+          "en": "On your active loyalty card, open **Card number** to copy the restaurant-specific number if the team needs it. Refresh the card and check **Recent adjustments** for the date, change and resulting balance. The order number appears when linked. Contact the restaurant if an entry seems wrong.",
+          "fr": "Sur votre carte active, ouvrez **Numéro de carte** pour copier le numéro propre au restaurant si son équipe en a besoin. Actualisez la carte. Sous **Ajustements récents**, vérifiez la date, la variation et le solde obtenu. Le numéro de commande apparaît si elle est associée au crédit. En cas d’erreur, contactez le restaurant.",
+          "he": "בכרטיס הפעיל פתחו את **מספר כרטיס** כדי להעתיק את המספר הייחודי למסעדה לפי הצורך. רעננו את הכרטיס ובדקו תחת **עדכונים אחרונים** את התאריך, השינוי והיתרה לאחריו. מספר ההזמנה יופיע אם קושרה לצבירה. במקרה של טעות פנו למסעדה."
+        }
+      },
+      {
         "id": "methods",
         "title": {
           "en": "Manage payment enrollment",
@@ -16657,7 +16723,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-24"
+    "procedureUpdatedAt": "2026-12-14"
   },
   {
     "id": "guest-table",
@@ -20586,7 +20652,11 @@
         "src/lib/wallet-stamp-icons.ts",
         "src/components/loyalty/WalletVisitStamps.tsx",
         "src/components/loyalty/LoyaltyEngagement.tsx",
-        "src/app/[restaurantId]/loyalty/program/engagement/page.tsx"
+        "src/app/[restaurantId]/loyalty/program/engagement/page.tsx",
+        "src/components/customers/CustomerLoyalty.tsx",
+        "src/components/customers/CustomerForms.tsx",
+        "src/app/[restaurantId]/customers/page.tsx",
+        "src/components/customers/LoyaltyAdjustments.tsx"
       ],
       "foodyserver": [
         "cmd/server/main.go",
@@ -20628,7 +20698,10 @@
         "internal/loyaltywallet/localization.go",
         "cmd/server/boot_models.go",
         "migrations/349_wallet_visit_stamps.sql",
-        "migrations/350_loyalty_engagement.sql"
+        "migrations/350_loyalty_engagement.sql",
+        "internal/loyalty/customer_insights.go",
+        "internal/loyalty/customer_adjustments.go",
+        "internal/loyalty/service.go"
       ],
       "foodyweb": [
         "app/r/[restaurantId]/account/loyalty/page.tsx",
@@ -20648,7 +20721,12 @@
         "lib/i18n.tsx",
         "lib/server/loyalty-proxy.ts",
         "components/LoyaltyNotifications.tsx",
-        "app/sw.js/route.ts"
+        "app/sw.js/route.ts",
+        "components/LoyaltyOrderHistory.tsx",
+        "components/CheckoutLoyaltyEarning.tsx",
+        "app/order/checkout/CheckoutFlow.tsx",
+        "app/api/customer-api/[...path]/route.ts",
+        "components/website-v3/SiteHeader.tsx"
       ],
       "foodypos": [
         "lib/features/loyalty/presentation/loyalty_camera.dart",
@@ -20759,9 +20837,22 @@
           "he": "צבירה באתר ההזמנות של המסעדה"
         },
         "instructions": {
-          "en": "After joining, sign in to the same account before placing an order. Eligible orders count after payment is confirmed, under the restaurant’s rules. Open **Loyalty** to see your progress and any earned rewards.",
-          "fr": "Après avoir adhéré, connectez-vous au même compte avant de commander. Les commandes éligibles comptent une fois le paiement confirmé, selon les règles du restaurant. Ouvrez **Fidélité** pour consulter votre progression et vos récompenses acquises.",
-          "he": "לאחר ההצטרפות, התחברו לאותו חשבון לפני ביצוע ההזמנה. הזמנות מזכות נספרות לאחר אישור התשלום, לפי כללי המסעדה. פתחו את **מועדון הלקוחות** כדי לראות את ההתקדמות ואת ההטבות שנצברו."
+          "en": "Sign in to the account used to join before placing an online order. When available, the estimate is based on eligible products after discounts, excluding delivery. Complex rules or products sold by weight can require a final calculation after payment. Check the confirmed credit on the payment confirmation page and in **Order history** on your card. Refresh if the calculation is pending. Purchase credits reflect recorded refunds. The balance can go down when you earn a reward. You can collect online without installing a Wallet pass.",
+          "fr": "Connectez-vous au compte utilisé pour adhérer avant de commander en ligne. Lorsqu’elle est disponible, l’estimation tient compte des produits éligibles après remise, hors livraison. Certaines règles ou ventes au poids nécessitent un calcul après paiement. Retrouvez le gain réel sur la confirmation de paiement et dans **Historique des commandes** sur la carte. Si le calcul est en cours, actualisez. Les gains tiennent compte des remboursements enregistrés. Le solde peut diminuer lors de la conversion en récompense. Vous pouvez cumuler en ligne sans installer la carte dans Wallet.",
+          "he": "לפני הזמנה באתר התחברו לחשבון שבאמצעותו הצטרפתם. אם מוצג אומדן, הוא מחושב לפי מוצרים זכאים אחרי הנחה וללא משלוח. כללים מיוחדים או מוצרים לפי משקל עשויים לדרוש חישוב לאחר התשלום. בדקו את הצבירה בפועל באישור התשלום וב**היסטוריית ההזמנות** בכרטיס. אם החישוב נמשך, רעננו. הצבירה כוללת הפחתת החזרים שנרשמו. היתרה עשויה לרדת בהמרה להטבה. אפשר לצבור באתר גם בלי לשמור את הכרטיס ב-Wallet."
+        }
+      },
+      {
+        "id": "adjust-member-balance",
+        "title": {
+          "en": "Adjust a member’s balance",
+          "fr": "Ajuster le solde d’un adhérent",
+          "he": "עדכון יתרה של חבר מועדון"
+        },
+        "instructions": {
+          "en": "An owner or manager with customer management and order discount permissions can adjust an active card. In **Customers**, open the profile, then **Adjust balance and view history**. Before the first purchase, use **Adjust a loyalty card** on the program overview. Paste the number shared by the member from **Card number** on the online card. Choose **Add**, **Remove** or **Past order**, enter the number of points or visits and give an internal reason. Review the projected balance and any vouchers, then apply. Crossing a threshold issues vouchers. Removing credit can cancel unused earned vouchers, newest first. A removal cannot leave a negative balance. Correct a mistake with an opposite entry. On an uncertain result, retry the same request. Check the last 20 adjustments before creating another one.",
+          "fr": "Le propriétaire ou un responsable autorisé à gérer les clients et à accorder des remises peut ajuster une carte active. Dans **Clients**, ouvrez la fiche puis **Ajuster le solde et voir l’historique**. Avant le premier achat, ouvrez **Ajuster une carte fidélité** dans la vue d’ensemble du programme. Collez le numéro que l’adhérent peut copier sous **Numéro de carte** sur sa carte en ligne. Choisissez **Ajouter**, **Retirer** ou **Ancienne commande**, saisissez les points ou visites et un motif interne. Vérifiez le solde prévu et les bons, puis appliquez. Le franchissement du seuil crée des bons. Un retrait peut annuler des bons acquis non utilisés, du plus récent au plus ancien. Il ne peut laisser un solde négatif. Corrigez une erreur par une opération inverse. Si le résultat est incertain, réessayez la même opération. Consultez les 20 derniers ajustements avant d’en créer un autre.",
+          "he": "בעלים או מנהלים עם הרשאות לניהול לקוחות ולמתן הנחות בהזמנות יכולים לעדכן כרטיס פעיל. פתחו את כרטיס הלקוח ב**לקוחות** ובחרו **עדכון יתרה וצפייה בהיסטוריה**. לפני ההזמנה הראשונה בחרו **עדכון כרטיס מועדון** בסקירת התוכנית. הדביקו את המספר שהחבר העתיק מתוך **מספר כרטיס** בכרטיס המקוון. בחרו הוספה, הפחתה או הזמנה קודמת, הזינו מספר נקודות או ביקורים וסיבה פנימית. בדקו את היתרה והשוברים ואשרו. הגעה לסף מנפיקה שוברים. הפחתה עשויה לבטל שוברים שנצברו וטרם נוצלו מהחדש לישן, ולא תותיר יתרה שלילית. מתקנים טעות בפעולה הפוכה. כשהתוצאה אינה ודאית, נסו שוב את אותה פעולה ובדקו את 20 העדכונים האחרונים לפני פעולה נוספת."
         }
       },
       {
@@ -20889,7 +20980,7 @@
     },
     "audience": "public",
     "status": "available",
-    "procedureUpdatedAt": "2026-11-25",
+    "procedureUpdatedAt": "2026-12-14",
     "preserveExisting": false
   },
   {

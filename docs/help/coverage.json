@@ -187,7 +187,8 @@
           "internal/common/customer_identity.go",
           "internal/analytics/service.go",
           "cmd/server/boot_models.go",
-          "internal/common/phone.go"
+          "internal/common/phone.go",
+          "internal/loyalty/customer_insights.go"
         ],
         "foodypos": [
           "lib/features/trusted_customers/**"
@@ -3092,7 +3093,11 @@
           "src/lib/wallet-stamp-icons.ts",
           "src/components/loyalty/WalletVisitStamps.tsx",
           "src/components/loyalty/LoyaltyEngagement.tsx",
-          "src/app/[restaurantId]/loyalty/program/engagement/page.tsx"
+          "src/app/[restaurantId]/loyalty/program/engagement/page.tsx",
+          "src/components/customers/CustomerLoyalty.tsx",
+          "src/components/customers/CustomerForms.tsx",
+          "src/app/[restaurantId]/customers/page.tsx",
+          "src/components/customers/LoyaltyAdjustments.tsx"
         ],
         "foodyserver": [
           "cmd/server/main.go",
@@ -3134,7 +3139,10 @@
           "internal/loyaltywallet/localization.go",
           "cmd/server/boot_models.go",
           "migrations/349_wallet_visit_stamps.sql",
-          "migrations/350_loyalty_engagement.sql"
+          "migrations/350_loyalty_engagement.sql",
+          "internal/loyalty/customer_insights.go",
+          "internal/loyalty/customer_adjustments.go",
+          "internal/loyalty/service.go"
         ],
         "foodyweb": [
           "app/r/[restaurantId]/account/loyalty/page.tsx",
@@ -3154,7 +3162,12 @@
           "lib/i18n.tsx",
           "lib/server/loyalty-proxy.ts",
           "components/LoyaltyNotifications.tsx",
-          "app/sw.js/route.ts"
+          "app/sw.js/route.ts",
+          "components/LoyaltyOrderHistory.tsx",
+          "components/CheckoutLoyaltyEarning.tsx",
+          "app/order/checkout/CheckoutFlow.tsx",
+          "app/api/customer-api/[...path]/route.ts",
+          "components/website-v3/SiteHeader.tsx"
         ],
         "foodypos": [
           "lib/features/loyalty/presentation/loyalty_camera.dart",
