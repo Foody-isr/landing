@@ -1,4 +1,5 @@
 "use client";
+import { discovery, foodPath, toolsPath } from "@/lib/marketing/discovery";
 import { GA4_MEASUREMENT_ID } from "@/lib/marketing/analytics-config";
 import { isGoogleMeasurementId } from "@/lib/marketing/google-analytics";
 import FoodyLogo from "./brand/FoodyLogo";
@@ -35,6 +36,7 @@ export default function Footer() {
                 {t[key]}
               </Link>
             ))}
+            <Link href={localePath(foodPath)}>{discovery[lang].all}</Link>
             <h2 className="nav-group-spaced">{t.hardwarePayments}</h2>
             {(["hardware", "equipment", "payments"] as const).map((key) => (
               <Link key={key} href={localePath(routes[key])}>
@@ -48,6 +50,7 @@ export default function Footer() {
             <Link href={localePath("/contact")}>{t.contact}</Link>
             <Link href={localePath("/help")}>{t.help}</Link>
             <Link href={localePath("/guides/restaurant-pos-israel")}>{t.buyingGuide}</Link>
+            <Link href={localePath(toolsPath)}>{discovery[lang].tools}</Link>
             <Link href={localePath(FOOD_COST_PATH)}>{t.foodCostCalculator}</Link>
             <Link href={localePath(SUPPLIER_VARIANCE_PATH)}>{t.supplierVarianceCalculator}</Link>
             <Link href={localePath(PRODUCT_DEMOS_PATH)}>{t.productDemos}</Link>

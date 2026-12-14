@@ -19,7 +19,7 @@ const entries: Record<
   he: {
     restaurants: [
       "קופה למסעדה בישראל באייפד ובאנדרואיד",
-      "קופה למסעדה ולבית קפה: Foody POS באייפד ובאנדרואיד מחבר שולחנות, הזמנות מלצרים ותשלומים. Foody Restaurant כולל הזמנות ב־QR בשולחן.",
+      "קופה למסעדה בישראל עם ניהול שירות לשולחן. Foody POS באייפד ובאנדרואיד מחבר שולחנות, הזמנות מלצרים ותשלומים. Foody Restaurant כולל הזמנות ב־QR בשולחן.",
       "קופה למסעדה בישראל.\nבאייפד ובאנדרואיד.",
       "Foody Restaurant מרכז קופה בדלפק, הזמנות מהטאבלט של המלצר, ניהול שולחנות והזמנות ב־QR באותה פלטפורמה. הקופה והמשרד האחורי זמינים בעברית, בצרפתית ובאנגלית. לניהול מתכונים, מלאי חומרי גלם ופוד קוסט מוסיפים את Foody Kitchen.",
       [
@@ -43,15 +43,15 @@ const entries: Record<
         ],
         [
           "כמה עולה Foody Restaurant ומה כלול?",
-          `Foody Restaurant עולה ${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ, כולל קופה, מפת שולחנות, הזמנות ב־QR ו2 עמדות קופה פעילות. כל עמדה נוספת עולה ${pricingRates.extraPos} ₪ לחודש לפני מע״מ. אפשר להוסיף את Foody Online ואת Foody Kitchen בנפרד. הקמה, חומרה ושירותי תשלום מפורטים במחירון.`,
+          `Foody Restaurant עולה ${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ, כולל קופה, מפת שולחנות, הזמנות ב־QR ושתי עמדות קופה פעילות. כל עמדה נוספת עולה ${pricingRates.extraPos} ₪ לחודש לפני מע״מ. אפשר להוסיף את Foody Online ואת Foody Kitchen בנפרד. הקמה, חומרה ושירותי תשלום מפורטים במחירון.`,
         ],
         [
           "איך ההזמנות מגיעות למטבח?",
           "הצוות שולח את ההזמנה למסלול ההכנה שהוגדר למסעדה. הדפסת בוני מטבח היא תוספת בתשלום, בכפוף להצעת מחיר ובדיקת ציוד והגדרות. Foody Kitchen הוא מודול נפרד למתכונים, food cost, מלאי והכנות שאפשר לשלב עם Foody Restaurant.",
         ],
         [
-          "מתאים גם לבית קפה או למזון מהיר?",
-          "כן. אפשר להתאים את תהליך העבודה לשירות בדלפק, לישיבה במקום, לאיסוף ולמשלוחים. בהקמה בוחרים את המצבים והציוד הנחוצים לעסק.",
+          "איך עובדת קופה לבית קפה עם דלפק ושולחנות?",
+          "בדלפק בוחרים משקה, גודל ותוספות לפי התפריט שהגדרתם. במקביל, מלצר יכול לפתוח שולחן ולקחת הזמנה במכשיר תואם נוסף. שתי עמדות הקופה כלולות במסלול Foody Restaurant. הציוד ושירותי התשלום מתומחרים בנפרד.",
         ],
         [
           "האם אתר ההזמנות מחובר לקופה?",
@@ -153,7 +153,7 @@ const entries: Record<
         ],
         [
           "כמה עולה מסלול Foody קופה?",
-          `הקופה כלולה ב־Foody Restaurant במחיר ${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ. רישיון קופה אישי אחד כלול. כל עובד נוסף שמשתמש בקופה צריך רישיון ב־${pricingRates.extraPos} ₪ לחודש לפני מע״מ. במחירון מופיעים דמי הקמה, הדרכה, ציוד ותשלומים.`,
+          `מסלול Foody Restaurant עולה ${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ וכולל 2 עמדות קופה פעילות. לכל עובד חשבון אישי ללא חיוב לפי מספר העובדים. כל עמדת קופה נוספת עולה ${pricingRates.extraPos} ₪ לחודש לפני מע״מ. פרטים על הקמה, הדרכה, ציוד ושירותי תשלום מופיעים במחירון.`,
         ],
         [
           "האם כל טאבלט יכול לגבות תשלום בכרטיס?",
@@ -212,8 +212,8 @@ const entries: Record<
       ],
     ],
     ordering: [
-      "הזמנות אונליין למטבחי משלוחים ולמסעדות בישראל",
-      "אתר ממותג להזמנות להיום ולהזמנות מראש. נהלו איסוף, משלוחים, כמויות להכנה ואריזה לכל לקוח דרך Foody.",
+      "הזמנות אונליין למסעדות בישראל עם קופה או בלעדיה",
+      "קבלו הזמנות לאיסוף ולמשלוח באתר שלכם, ללא עמלת Foody על הזמנות ישירות. אפשר לעבוד עם Foody Online בנפרד או לשלב אותו עם קופת Foody Restaurant.",
       "Foody Online\nמהאתר ועד המשלוח.",
       "מטבח משלוחים שעובד לאורך היום, קייטרינג או עסק שמרכז הזמנות לסוף השבוע: הלקוחות מזמינים באתר שלכם והצוות עוקב אחרי ההזמנות והתשלומים במשרד האחורי, גם ללא שירות בשולחן.",
       [
@@ -240,8 +240,8 @@ const entries: Record<
           "כן. סוגי השירות נקבעים לפי הגדרות העסק. ניתן להתאים את תהליך ההזמנה לאיסוף, למשלוח או לשירות במקום.",
         ],
         [
-          "צריך קופת Foody כדי להשתמש ב־Foody Online?",
-          "לא. אפשר להשתמש ב־Foody Online כמסלול עצמאי ולנהל הזמנות, הכנות ומשלוחים מהמשרד האחורי. אפשר לשלב אותו עם Foody Restaurant. הדפסת פתקים במטבח היא תוספת בתשלום.",
+          "איך מקבלים הזמנות אונליין למסעדה עם קופה קיימת?",
+          "אפשר להמשיך לעבוד עם הקופה הקיימת ולנהל את הזמנות האתר בנפרד בממשק הניהול של Foody Online. אם רוצים שההזמנות יעברו אוטומטית לקופה חיצונית, צריך לבדוק מראש את הדגם, הגרסה ואפשרויות החיבור. עם Foody Restaurant הזמנות האתר והמסעדה מנוהלות באותה מערכת. הדפסת בוני מטבח כרוכה בתשלום נוסף.",
         ],
         [
           "מה ההבדל בין מעקב ההכנות ל־Foody Kitchen?",
@@ -352,8 +352,8 @@ const entries: Record<
           "L’équipe envoie la commande dans le parcours de préparation configuré pour le restaurant. L’impression des bons de cuisine est une option payante, sur devis et après vérification du matériel et du paramétrage. Foody Kitchen est le module distinct pour les recettes, le food cost, les stocks et les préparations que vous pouvez associer à Foody Restaurant.",
         ],
         [
-          "Et pour un café ou un comptoir ?",
-          "Oui. Le fonctionnement peut être adapté au service au comptoir, à table, au retrait et à la livraison. Les modes et le matériel sont choisis lors de la configuration.",
+          "Comment gérer le comptoir et les tables d’un café ?",
+          "Au comptoir, choisissez la boisson, le format et les suppléments configurés dans votre carte. En parallèle, un serveur peut ouvrir une table et prendre la commande sur un second appareil compatible. Foody Restaurant inclut les deux postes de caisse. Le matériel et les services de paiement sont facturés séparément.",
         ],
         [
           "Le site est-il relié à la caisse ?",
@@ -542,8 +542,8 @@ const entries: Record<
           "Oui. Les modes de service sont définis dans les paramètres du restaurant : retrait, livraison ou consommation sur place.",
         ],
         [
-          "Faut-il une caisse Foody pour utiliser Foody Online ?",
-          "Non. Foody Online peut être utilisé seul pour gérer les commandes, la préparation et les livraisons depuis le back-office. Vous pouvez aussi l’associer à Foody Restaurant. L’impression des bons en cuisine est une option payante.",
+          "Comment recevoir des commandes en ligne avec ma caisse actuelle ?",
+          "Vous pouvez conserver votre caisse et gérer séparément les commandes du site dans Foody Online. Pour un transfert automatique vers une caisse externe, il faut d’abord vérifier son modèle, sa version et les possibilités de connexion. Avec Foody Restaurant, les commandes du site et de la salle se gèrent dans le même système. L’impression des bons en cuisine est une option payante.",
         ],
         [
           "Quelle différence entre le suivi des préparations et Foody Kitchen ?",
@@ -654,8 +654,8 @@ const entries: Record<
           "Staff send orders into the preparation workflow configured for the restaurant. Kitchen ticket printing is a paid add-on, quoted separately after checking equipment and configuration. Foody Kitchen is the separate module for recipes, food cost, stock and preparations and can be paired with Foody Restaurant.",
         ],
         [
-          "Does it work for cafés and quick service?",
-          "Yes. Workflows can be adapted for counter service, dine-in, pickup and delivery. Modes and equipment are selected during setup.",
+          "Can my café serve the counter and tables at the same time?",
+          "At the counter, choose a drink, size and extras from your configured menu. Meanwhile, a server can open a table and take an order on a second compatible device. Foody Restaurant includes both POS licences. Hardware and payment services are billed separately.",
         ],
         [
           "Is the website connected to the POS?",
@@ -844,8 +844,8 @@ const entries: Record<
           "Yes. Service types are configured for the business. The ordering flow can be adapted to pickup, delivery or dine-in.",
         ],
         [
-          "Do I need a Foody POS to use Foody Online?",
-          "No. Foody Online can be used on its own to manage orders, preparation and deliveries from the back office. You can also pair it with Foody Restaurant. Kitchen ticket printing is a paid add-on.",
+          "How can I take online orders with my existing POS?",
+          "You can keep your POS and manage website orders separately in Foody Online. Automatic transfer to a third-party POS requires a compatibility check covering the model, version and available connections. With Foody Restaurant, you manage website and dining room orders in the same system. Kitchen ticket printing is a paid add-on.",
         ],
         [
           "How does preparation tracking differ from Foody Kitchen?",

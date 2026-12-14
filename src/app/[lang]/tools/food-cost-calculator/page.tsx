@@ -1,3 +1,4 @@
+import { ToolLinks } from "@/components/marketing/Discovery";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -24,5 +25,6 @@ export default async function FoodCostPage({ params }: { params: Promise<{ lang:
     <header className="shell resource-heading"><Link className="breadcrumb" href={`/${lang}/solutions/kitchen`}>{ui[lang].kitchen}</Link><h1>{t.heading}</h1><p>{t.intro}</p><p className="fine-print">{t.notice}</p></header>
     <section className="shell"><FoodCostCalculator lang={lang} /></section>
     <article className="shell calculator-explanation"><section><h2>{t.formulaTitle}</h2><p>{t.formula}</p></section><section><h2>{t.exampleTitle}</h2><p>{t.example}</p><p className="fine-print">{t.exampleNote}</p></section><section id="recipe-versus-actual"><h2>{t.periodTitle}</h2><p>{t.periodText}</p><Link className="text-link" href={`/${lang}${INVENTORY_GUIDE_PATH}`}>{inventoryGuide[lang].linkLabel}</Link></section><section><h2>{t.foodyTitle}</h2><p>{t.foodyText}</p><div className="resource-inline-links"><Link className="text-link" href={`/${lang}/solutions/kitchen`}>{t.kitchenLink}</Link><Link className="text-link" href={`/${lang}/help/kitchen/food-cost`}>{t.guideLink}</Link><Link className="text-link" href={`/${lang}${PRODUCT_DEMOS_PATH}`}>{t.demoLink}</Link></div></section></article>
+    <ToolLinks lang={lang} current={FOOD_COST_PATH}/>
     <CallToAction lang={lang} /></main><Footer /></>;
 }

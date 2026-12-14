@@ -8,7 +8,13 @@ const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.Modu
 const { softwareBillingAmounts } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
 
 test("the three modules and existing bundle prices receive exactly one free month", () => {
-  for (const [monthly, annual, fullYear] of [[59000, 649000, 708000], [89000, 979000, 1068000], [99000, 1089000, 1188000], [179000, 1969000, 2148000]]) {
+  for (const [monthly, annual, fullYear] of [
+    [49000, 539000, 588000],
+    [39000, 429000, 468000],
+    [69000, 759000, 828000],
+    [79000, 869000, 948000],
+    [129000, 1419000, 1548000],
+  ]) {
     const result = softwareBillingAmounts(monthly);
     assert.equal(result.monthlyMinor, monthly);
     assert.equal(result.annualMinor, annual);
@@ -26,4 +32,14 @@ test("invalid or overflowing catalogue money cannot become an advertised offer",
   for (const value of [0, -1, 0.5, NaN, Infinity, "59000", Number.MAX_SAFE_INTEGER]) {
     assert.throws(() => softwareBillingAmounts(value), RangeError);
   }
+});
+
+
+test("reviewed prices distinguish software from one-time implementation and training", async () => {
+  const grid = JSON.parse(await readFile(new URL("../src/lib/marketing/offer-grid.json", import.meta.url), "utf8"));
+  assert.deepEqual([grid.rates.restaurant, grid.rates.ordering, grid.rates.kitchen], [490, 390, 690]);
+  assert.deepEqual(Object.fromEntries(grid.bundles.map(b => [b.id, b.monthly_minor])), {
+    "restaurant-orders": 79000, integral: 129000,
+  });
+  assert.deepEqual([grid.rates.setup, grid.rates.orderingSetup, grid.rates.training], [1290, 1090, 990]);
 });

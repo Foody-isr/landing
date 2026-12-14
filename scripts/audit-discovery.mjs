@@ -1,9 +1,11 @@
+import { loadLocalTypeScript } from "./load-local-typescript.mjs";
 import { writeFile } from "node:fs/promises";
 
 const base = (process.env.DISCOVERY_BASE_URL || "https://foody-pos.co.il").replace(/\/$/, "");
 const canonicalBase = (process.env.NEXT_PUBLIC_SITE_URL || "https://foody-pos.co.il").replace(/\/$/, "");
-const paths = ["", "/sectors/food-beverage/restaurants", "/solutions/pos", "/solutions/kitchen", "/solutions/online-ordering", "/pricing", "/compare/tabit", "/guides/restaurant-pos-israel", "/guides/restaurant-inventory-israel", "/tools/food-cost-calculator", "/tools/supplier-variance-calculator", "/demos/kitchen", "/about"];
-const priorities = ["/sectors/food-beverage/restaurants", "/solutions/pos", "/solutions/kitchen", "/solutions/online-ordering", "/pricing", "/guides/restaurant-pos-israel", "/guides/restaurant-inventory-israel", "/tools/food-cost-calculator", "/tools/supplier-variance-calculator"];
+const { discoveryPaths, foodPath } = loadLocalTypeScript("src/lib/marketing/discovery.ts");
+const paths = [...discoveryPaths, foodPath, "/solutions/equipment", "/sectors/retail", "", "/sectors/food-beverage/restaurants", "/solutions/pos", "/solutions/kitchen", "/solutions/online-ordering", "/pricing", "/compare/tabit", "/guides/restaurant-pos-israel", "/guides/restaurant-inventory-israel", "/tools/food-cost-calculator", "/tools/supplier-variance-calculator", "/demos/kitchen", "/about"];
+const priorities = [...discoveryPaths, foodPath, "/sectors/food-beverage/restaurants", "/solutions/pos", "/solutions/kitchen", "/solutions/online-ordering", "/pricing", "/guides/restaurant-pos-israel", "/guides/restaurant-inventory-israel", "/tools/food-cost-calculator", "/tools/supplier-variance-calculator"];
 // This audit does not execute JavaScript. Request Next's HTML-limited rendering
 // so dynamic pages deliver their metadata in <head>, as they do for preview bots.
 // https://nextjs.org/docs/15/app/api-reference/functions/generate-metadata#streaming-metadata

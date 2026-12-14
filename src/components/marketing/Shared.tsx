@@ -193,7 +193,7 @@ export function Sectors({ lang }: { lang: Lang }) {
           >
             <div className="sector-photo">
               <Image
-                src={`/assets/marketing/${["cafe", "kitchen", "retail"][i]}-israel.webp`}
+                src={`/assets/marketing/${["comptoir-cafe", "cuisine-service", "epicerie-marche"][i]}.webp`}
                 alt={ui[lang][key]}
                 width={1536}
                 height={1024}

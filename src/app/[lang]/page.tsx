@@ -1,3 +1,4 @@
+import { ServiceDirectory } from "@/components/marketing/Discovery";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,7 +22,7 @@ import {
 import { marketing } from "@/lib/marketing/content";
 import { routes, ui } from "@/lib/marketing/ui";
 import { getMarketingMetadata, resolveLang, SITE_URL } from "@/lib/seo";
-import { publicContact } from "@/lib/marketing/resources";
+import { ABOUT_PATH, publicContact } from "@/lib/marketing/resources";
 
 /** Localized homepage metadata for the Israeli acquisition site. */
 export async function generateMetadata({
@@ -88,13 +89,20 @@ export default async function Home({
           <div className="hero-media">
             <div className="hero-photo">
               <Image
-                src="/assets/marketing/cafe-israel.webp"
+                src="/assets/marketing/service-tel-aviv.webp"
                 alt={t.photoAlt}
                 fill
                 priority
                 sizes="(max-width: 700px) 100vw, 65vw"
               />
-              <span>{t.photoLabel}</span>
+              <Link
+                className="hero-story"
+                href={`/${lang}${ABOUT_PATH}`}
+                aria-label={`${t.photoLabel} ${u.about}`}
+              >
+                <span>{t.photoLabel}</span>
+                <Icon name="arrow" className="directional" />
+              </Link>
             </div>
             <Link className="hero-hardware" href={`/${lang}${routes.hardware}`}>
               <div className="hero-hardware-heading">
@@ -123,6 +131,7 @@ export default async function Home({
           </div>
         </section>
         <Sectors lang={lang} />
+        <ServiceDirectory lang={lang} variant="home" />
         <section className="platform-section section-space" id="cloud">
           <div className="shell">
             <div className="cloud-section">
