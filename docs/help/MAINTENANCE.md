@@ -2099,3 +2099,24 @@ Le test FoodyPOS confirme qu’après le comptage, le premier envoi au Mini part
 Déployer l’API compatible avant FoodyPOS. Le propriétaire désigne un iPad principal. La désignation demande de terminer d’abord toute ancienne session ouverte sur un autre appareil. Les droits de gestion des commandes et des paiements autorisent l’ouverture et la clôture sur la caisse principale. Un Portable enrôlé consulte la session commune pour commencer une addition.
 
 Sur des données synthétiques, ouvrir la caisse sur l’iPad, démarrer deux additions sur le Portable avec un compte serveur, puis lancer la clôture depuis Solde en caisse. Vérifier l’envoi initial au Mini, le passage au Portable après confirmation, l’archivage du Z et l’ouverture de la prochaine session. Vérifier en français, hébreu et anglais les guides correspondants et le corpus d’assistance. Épingler la révision Landing validée avant la livraison.
+
+## Fidélité des commandes en ligne et fiche client (14 décembre 2026)
+
+La version locale relie la fiche de gestion des clients aux comptes identifiés
+sur des commandes du restaurant. Un même contact lié à plusieurs comptes
+n’expose aucun solde individuel. Le client choisit son adhésion séparément
+de la création du compte. Le gain affiché après paiement et l’historique
+proviennent des achats enregistrés. Les guides ne fixent ni barème ni seuil.
+
+Les ajustements manuels utilisent le journal existant et une autorisation
+de responsable avec gestion des clients et remises. La carte du membre
+affiche uniquement la variation, le solde, la date et l’éventuel numéro de
+commande. L’auteur et le motif interne sont réservés à l’administration.
+Une commande web passée hors fidélité peut recevoir un seul crédit manuel.
+Une correction ultérieure correspond à une nouvelle écriture.
+
+Publier les cinq guides avec les versions compatibles du serveur, du site et de
+l’administration. Les trois contrats référencent la révision documentaire
+contrôlée. L’inventaire reprend les preuves inchangées de Backoffice, POS
+et Owner de la révision 3453d21e. Les tests Wallet utilisent des données
+de test et ne valident pas l’installation sur un appareil.
