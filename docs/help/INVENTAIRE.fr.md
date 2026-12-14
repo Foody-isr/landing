@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-12-14.
+Révision du relevé : 2026-10-18.
 
-125 fiches de fonctionnalités, 1223 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 3026 fichiers applicatifs et 2549 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+127 fiches de fonctionnalités, 1240 procédures/sous-fonctionnalités, dont 112 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3048 fichiers applicatifs et 2572 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 884 | 883 | 721e13971476 ; versioned |
-| foodybackoffice | 59 | 55 | 92c2e3418a7c ; versioned |
-| foodyserver | 1008 | 1147 | 8a43308fe696 ; versioned |
-| foodyweb | 410 | 216 | 59270ba6131c ; versioned |
+| foodyadmin | 890 | 887 | 71da81dc2244 ; versioned |
+| foodybackoffice | 63 | 57 | 9f357d8832f8 ; versioned |
+| foodyserver | 1019 | 1164 | 2381f4829efd ; versioned |
+| foodyweb | 411 | 216 | 02e3d685d11c ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 158 | 31 | 3453d21e0c92 ; versioned |
+| foodylanding | 158 | 31 | 00d4ac8603a8 ; versioned |
 | foodyowner | 52 | 25 | f85c7fb9f9be ; local-release-unverified |
 
 ## getting-started
@@ -1641,6 +1641,19 @@ Identifiant : `message-templates`. Public : public. Disponibilité : available. 
 - [Choisir le mode d’envoi du rappel](../../src/content/help/fr/communications/templates-and-automation.mdx#delivery-reminder-review-and-send)
 - [Récupérer automatiquement l’image du modèle Meta](../../src/content/help/fr/communications/templates-and-automation.mdx#meta-template-image-sync)
 
+### [Expéditeur et modèles d’e-mails du restaurant](../../src/content/help/fr/communications/email-templates.mdx)
+
+Identifiant : `email-templates`. Public : public. Disponibilité : local-release-unverified. Services : foodyadmin, foodyserver.
+
+- [Connecter une boîte mail](../../src/content/help/fr/communications/email-templates.mdx#sender)
+- [Choisir le bon message](../../src/content/help/fr/communications/email-templates.mdx#routing)
+- [Personnaliser les e-mails des comptes clients](../../src/content/help/fr/communications/email-templates.mdx#customer-emails)
+- [Retrouver le déclencheur](../../src/content/help/fr/communications/email-templates.mdx#triggers)
+- [Composer un e-mail](../../src/content/help/fr/communications/email-templates.mdx#design)
+- [Insérer une variable dans le texte](../../src/content/help/fr/communications/email-templates.mdx#variables)
+- [Prévoir les données manquantes](../../src/content/help/fr/communications/email-templates.mdx#missing-data)
+- [Tester et publier](../../src/content/help/fr/communications/email-templates.mdx#test-publish)
+
 ## guest
 
 ### [Commander en ligne côté client](../../src/content/help/fr/guest/online-ordering.mdx)
@@ -1697,6 +1710,7 @@ Identifiant : `guest-account-tracking`. Public : public. Disponibilité : availa
 - [Gérer l’enregistrement d’un moyen](../../src/content/help/fr/guest/tracking-and-account.mdx#methods)
 - [Vérifier l’aperçu des liens de reçu, de confirmation et de suivi](../../src/content/help/fr/guest/tracking-and-account.mdx#link-preview)
 - [Choisir sa méthode de connexion](../../src/content/help/fr/guest/tracking-and-account.mdx#social-and-password)
+- [Retrouver l’accès à son compte depuis un restaurant](../../src/content/help/fr/guest/tracking-and-account.mdx#restaurant-recovery)
 - [Comprendre les données de connexion](../../src/content/help/fr/guest/tracking-and-account.mdx#sign-in-privacy)
 - [Se connecter pendant la commande](../../src/content/help/fr/guest/tracking-and-account.mdx#optional-entry-access)
 - [Corriger un téléphone mémorisé](../../src/content/help/fr/guest/tracking-and-account.mdx#saved-phone-validation)
@@ -1905,6 +1919,19 @@ Identifiant : `pos-online-background-printing`. Public : internal. Disponibilit�
 
 - [Préparer l’iPad et l’imprimante](internal/fr/foody-online-background-printing.md#prepare-ipad-print-profile)
 - [Vérifier le réveil serveur et le Double ding](internal/fr/foody-online-background-printing.md#verify-server-wake-and-double-ding)
+
+### [Gérer les modèles d’e-mails Foody](internal/fr/platform-email-templates.md)
+
+Identifiant : `platform-email-templates`. Public : internal. Disponibilité : local-release-unverified. Services : foodybackoffice, foodyserver.
+
+- [Choisir une communication Foody](internal/fr/platform-email-templates.md#scope)
+- [Retrouver le déclencheur](internal/fr/platform-email-templates.md#triggers)
+- [Sécurité des comptes Foody](internal/fr/platform-email-templates.md#platform-events)
+- [Distinguer les avis et les pièces jointes](internal/fr/platform-email-templates.md#subscription-documents)
+- [Composer un e-mail](internal/fr/platform-email-templates.md#design)
+- [Insérer une variable dans le texte](internal/fr/platform-email-templates.md#variables)
+- [Prévoir les données manquantes](internal/fr/platform-email-templates.md#missing-data)
+- [Tester et publier](internal/fr/platform-email-templates.md#test-publish)
 
 ## Traçabilité détaillée
 

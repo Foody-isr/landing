@@ -152,6 +152,10 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
       : saleReceiptLayoutModule ? ['printer-profiles']
       : ashraitReceiptOwnership[`${service}:${file}`] ?? currentPOSProofOwnership[`${service}:${file}`]
         ?? focusedStockOwnership[`${service}:${file}`] ?? rescheduledDelivery ?? mobileHomeOwnership ?? ids;
+    // The dedicated editor has its own operator guide. The general Backoffice
+    // components selector covers dashboard access and would also match it.
+    if (service === 'foodybackoffice' && file.startsWith('src/components/email-editor/')) ids = ['platform-email-templates'];
+    if (service === 'foodyserver' && file === 'internal/subscription/foody_billing_document_mail.go') ids = ['foody-billing-sandbox', 'platform-email-templates'];
     if (walletStudioModule) ids = ['customers-wallet-studio'];
     if (service === 'foodyserver' && (file.startsWith('internal/ai/owner_') || file === 'internal/common/owner_assistant.go' || ['internal/analytics/fulfillment_series_summary.go','internal/analytics/sales_history.go','internal/orders/staff_item_prices.go'].includes(file))) ids = ['owner-assistant'];
     if (service === 'foodyowner' && file === 'lib/features/settings/presentation/language_settings.dart') ids = ['owner-assistant'];

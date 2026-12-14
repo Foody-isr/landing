@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-14'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -97,7 +97,7 @@ The catalogue also previews an annual amount of 11 months for each module or pla
 
 For the CST pilot, configure the API with Foody’s Invoice4U QA organization, a synthetic customer in that organization and a controlled test inbox. The owner enables email delivery in the test restaurant’s Admin. Verify a collected monthly or annual installment, its amount and PDF under **Subscription invoices**, then check the message in the test inbox. Card registration and declines create no document. After an uncertain issue response, the server looks up the original reference in Invoice4U. **Foody review needed** requires checking the accounting record. If email delivery is uncertain, check the inbox before requesting a resend.
 
-For Verifone issuance, select the development restaurant and configure its authorized test inbox. Verify that the Foody merchant organization has an Invoice4U receipt contract. Foody requests an invoice-receipt on the first charge for the full monthly or annual price including VAT. Central shows the ILS 0.01 mandate signup separately. Each subsequent renewal requests its own invoice-receipt. Admin shows the request until the original is matched. Check the fiscal document type, sale reference, buyer, document number, VAT, total and delivery to the authorized inbox. If the original is missing, locate the existing sale before taking accounting action.
+For Verifone issuance, select the development restaurant and configure its authorized test inbox. Verify that the Foody merchant organization has an Invoice4U receipt contract. Foody requests an invoice-receipt on the first charge for the full monthly or annual price including VAT. Central shows the ILS 0.01 mandate signup separately. Each subsequent renewal requests its own invoice-receipt. Admin shows the request until the original is matched. Check the fiscal document type, sale reference, buyer, document number, VAT, total and delivery to the authorized inbox. If the original is missing, locate the existing sale before taking accounting action. When Foody emails is available in Backoffice, verify the Foody plan subscription template in the controlled inbox. Check the original payment information and the PDF when ready. The restaurant mailbox never sends this notice.
 
 <span id="manage-trial" />
 

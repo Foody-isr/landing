@@ -1,0 +1,70 @@
+---
+title: Expéditeur et modèles d’e-mails du restaurant
+description: >-
+  Dans votre restaurant, ouvrez Paramètres → E-mails si cette option figure dans votre version. Vous devez pouvoir
+  modifier les paramètres.
+apps: foodyadmin
+tags:
+  - communications
+  - email-templates
+updatedAt: '2026-12-14'
+featureId: email-templates
+audience: public
+releaseStatus: local-release-unverified
+---
+Dans votre restaurant, ouvrez Paramètres → E-mails si cette option figure dans votre version. Vous devez pouvoir modifier les paramètres.
+
+> **Disponibilité à confirmer**
+> Cette application existe dans les sources. Ce guide ne confirme ni sa distribution publique ni sa disponibilité dans votre version installée.
+
+<span id="sender" />
+
+## Connecter une boîte mail
+
+Foody assure l’envoi par défaut. Le propriétaire peut ouvrir Expéditeur et saisir le nom affiché. Si Google ou Microsoft est proposé, sélectionnez le service et autorisez la boîte dans le même onglet. Pour SMTP, choisissez le serveur autorisé et le port, saisissez l’adresse et le mot de passe d’application puis envoyez le code. Saisissez dans les dix minutes les six chiffres reçus sur cette boîte et choisissez Vérifier et activer. L’ancien expéditeur reste actif jusque-là. Revenir à Foody déconnecte la boîte.
+
+<span id="routing" />
+
+## Choisir le bon message
+
+Votre restaurant dispose de sept modèles liés à des envois. Les commandes client, les bons fournisseur et les plannings de livraison utilisent votre boîte vérifiée ou Foody par défaut. Le planning est en français. L’invitation d’un membre de l’équipe reprend le modèle de votre établissement. Foody transmet son lien sécurisé. Le code de vérification SMTP passe par la boîte en cours de connexion. Désactiver un modèle rétablit le message intégré dans cette langue.
+
+<span id="customer-emails" />
+
+## Personnaliser les e-mails des comptes clients
+
+Dans **Comptes clients du restaurant**, choisissez **Création de compte client** pour le code d’inscription et ses renvois ou **Mot de passe oublié du client** pour la récupération depuis votre boutique. Le second message concerne les clients associés à votre restaurant avec une adresse vérifiée. Modifiez l’objet, le texte, le style et la signature dans chaque langue. Vous pouvez insérer `{{prenom}}`, `{{nom}}`, `{{email}}` ou `{{restaurant}}`. Gardez le bloc de code obligatoire. L’aperçu et le test utilisent un exemple. Foody envoie le vrai code directement au client.
+
+<span id="triggers" />
+
+## Retrouver le déclencheur
+
+Dans Modèles, consultez Déclencheurs. Chaque ligne indique la condition d’envoi, la langue et le modèle actif. Cliquez sur Personnaliser ou Modifier. La confirmation part une fois par commande avec adresse e-mail, à la création ou après validation du paiement ou de la garantie. L’envoi du bon fournisseur et celui du planning Excel nécessitent de choisir l’e-mail. Les factures émises directement par Summit ou Invoice4U via Verifone et les reçus partagés avec la messagerie de l’appareil gardent leur présentation.
+
+<span id="design" />
+
+## Composer un e-mail
+
+Choisissez le type de mail et sa langue. Créez un modèle ou dupliquez-en un. Dans Message, saisissez le nom interne, l’objet et le texte d’aperçu. Insérez les variables proposées. Dans Style, choisissez les polices, les couleurs et l’arrondi des boutons. Ajoutez un titre, du texte, une signature, un séparateur, une image ou un logo PNG ou JPEG de 800 Ko maximum. Précisez le texte alternatif. Sélectionnez un bloc dans l’aperçu pour le modifier. Utilisez les flèches ou déplacez le bloc dans Contenu.
+
+<span id="variables" />
+
+## Insérer une variable dans le texte
+
+Placez le curseur dans l’objet, le texte d’aperçu ou le texte d’un bloc. Ouvrez Insérer une variable, cherchez le champ par son nom, puis cliquez sur son exemple. Pour une commande, essayez `Bonjour {{prenom}} {{nom}}, votre commande n°{{numero_commande}} est confirmée.` Lorsque seul le nom complet est enregistré, le premier mot sert de prénom et la suite de nom. Utilisez `{{client}}` pour garder le nom intact. Les exemples sont fictifs. Seuls les champs du message choisi sont proposés.
+
+<span id="missing-data" />
+
+## Prévoir les données manquantes
+
+Avant de choisir le champ, saisissez un texte de remplacement si nécessaire. Par exemple, `{{date_livraison|à confirmer}}` affiche « à confirmer » en l’absence de date. Sans remplacement, le champ reste vide. Distinguez la date prévue, la date estimée et le retrait. Un créneau encore en attente reste vide. Vérifiez les exemples en texte brut puis testez le modèle.
+
+<span id="test-publish" />
+
+## Tester et publier
+
+Vérifiez les exemples sur ordinateur, sur mobile et en texte brut. M’envoyer un test utilise votre adresse de connexion. Contrôlez l’expéditeur et le contenu dans votre boîte. Un brouillon laisse la version active en place. Publier remplace le modèle actif du même type dans la langue sélectionnée. Pour revenir à une version antérieure, ouvrez le modèle, choisissez-la dans Versions publiées puis publiez le brouillon restauré. Les modèles libres et les newsletters ne déclenchent aucune campagne.
+
+## En cas d’échec
+
+Si le code expire, demandez-en un nouveau. Si l’envoi reste incertain, vérifiez la boîte avant de réessayer. Ne communiquez jamais de mot de passe ou de code au support.
