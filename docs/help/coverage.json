@@ -2369,11 +2369,21 @@
           "hooks/useOrderStatus.ts",
           "lib/og.ts",
           "lib/og-render.ts",
-          "app/api/og/route.tsx"
+          "app/api/og/route.tsx",
+          "lib/storefront-email.ts",
+          "services/api.ts",
+          "lib/i18n.tsx",
+          "components/website-v3/WebsiteFulfillmentDialog.tsx",
+          "components/AIOrderAssistant.tsx",
+          "components/LoyaltyCustomerContent.tsx",
+          "components/LoyaltyPaymentResume.tsx",
+          "app/order/checkout/CheckoutFlow.tsx"
         ],
         "foodyserver": [
           "internal/guestauth/**",
-          "internal/support/corpus.json"
+          "internal/support/corpus.json",
+          "migrations/387_customer_storefront_mail.sql",
+          "internal/common/models.go"
         ],
         "foodylanding": [
           "src/app/[lang]/privacy/page.tsx"
@@ -3330,6 +3340,61 @@
           "lib/features/settings/presentation/language_settings.dart",
           "lib/services/network/api_service.dart",
           "ios/Runner/KitchenWorkspace.swift"
+        ]
+      }
+    },
+    {
+      "id": "email-templates",
+      "article": "communications/email-templates",
+      "audience": "public",
+      "selectors": {
+        "foodyadmin": [
+          "src/app/[restaurantId]/settings/emails/**",
+          "src/app/email-connect/**",
+          "src/components/email-editor/**",
+          "src/lib/api.ts",
+          "src/lib/i18n.tsx",
+          "src/lib/settings-navigation.ts",
+          "src/lib/route-permissions.ts",
+          "src/lib/help/registry.ts",
+          "src/lib/help/context.ts"
+        ],
+        "foodyserver": [
+          "internal/email/**",
+          "cmd/server/main.go",
+          "cmd/server/boot_models.go",
+          "config/config.go",
+          "migrations/386_email_studio.sql",
+          "internal/orders/handler.go",
+          "internal/suppliers/service.go",
+          "internal/support/corpus.json",
+          "internal/restaurants/staff_handler.go",
+          "internal/guestauth/storefront.go",
+          "migrations/387_customer_storefront_mail.sql"
+        ]
+      }
+    },
+    {
+      "id": "platform-email-templates",
+      "article": "internal/platform-email-templates",
+      "audience": "internal",
+      "selectors": {
+        "foodybackoffice": [
+          "src/app/dashboard/emails/**",
+          "src/components/email-editor/**",
+          "src/lib/api.ts",
+          "src/components/Sidebar.tsx"
+        ],
+        "foodyserver": [
+          "internal/email/**",
+          "cmd/server/main.go",
+          "cmd/server/boot_models.go",
+          "config/config.go",
+          "migrations/386_email_studio.sql",
+          "internal/subscription/foody_billing_document_mail.go",
+          "internal/auth/email_mfa.go",
+          "internal/guestauth/password.go",
+          "internal/contact/service.go"
         ]
       }
     }

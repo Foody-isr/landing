@@ -1,0 +1,68 @@
+---
+title: Restaurant email sender and templates
+description: 'In the restaurant, open Settings → Emails if your version includes this option. You need permission to edit settings.'
+apps: foodyadmin
+tags:
+  - communications
+  - email-templates
+updatedAt: '2026-12-14'
+featureId: email-templates
+audience: public
+releaseStatus: local-release-unverified
+---
+In the restaurant, open Settings → Emails if your version includes this option. You need permission to edit settings.
+
+> **Release availability must be confirmed**
+> This application exists in the source workspace. This guide does not confirm public distribution or availability in your installed release.
+
+<span id="sender" />
+
+## Connect a mailbox
+
+Foody sends by default. The owner can open Sender and enter a display name. If available, select Google or Microsoft and authorize the mailbox in this tab. For SMTP, select an approved server and port, enter the mailbox address and an app password, then send the code. Enter the six digits received at that address within ten minutes and select Verify and activate. The previous sender remains active until verification. Switch back to Foody removes the connection.
+
+<span id="routing" />
+
+## Choose the right message
+
+Your restaurant controls seven message templates. Customer order confirmations, purchase orders and delivery schedules use your verified mailbox or Foody by default. Schedules are sent in French. Team invitations use your restaurant’s template. Foody delivers the secure link. The SMTP verification code goes through the mailbox being connected. Deactivation restores the built-in message in that language.
+
+<span id="customer-emails" />
+
+## Customize customer account emails
+
+Under **Restaurant customer accounts**, select **Customer registration** for signup and resend messages or **Customer password reset** for recovery from your storefront. Recovery applies to customers linked to this restaurant with a verified address. Edit the subject, body, style and signature for each language. You can insert `{{prenom}}`, `{{nom}}`, `{{email}}` or `{{restaurant}}`. Keep the required code block. Previews and tests use a sample. Foody sends the real code directly to the customer.
+
+<span id="triggers" />
+
+## Find the sending event
+
+Open Templates and review Triggers. Each row shows when a message is sent, its language and its active template. Select Customize or Edit. Order confirmation is sent once per order with an email address, on creation or after payment or guarantee approval. Purchase orders and Excel schedules require selecting email delivery. Summit or Invoice4U documents sent directly by the provider and receipts shared through the device mail app keep their own design.
+
+<span id="design" />
+
+## Design an email
+
+Choose the message type and language. Create a template or duplicate one. Under Message, enter an internal name, subject and preview text. Insert the offered variables. Under Style, choose fonts, colors and button corners. Add a title, text, signature, divider or a PNG or JPEG image or logo up to 800 KB. Provide alternative text. Select a block in the preview to edit it. Reorder with the arrows or drag the block in Content.
+
+<span id="variables" />
+
+## Insert a variable into the text
+
+Place the cursor in the subject, preview text or a block’s text. Open Insert a variable, search by name, then select the field with its sample. For an order, try `Hello {{prenom}} {{nom}}, your order #{{numero_commande}} is confirmed.` When only a full name is stored, the first word is used as the first name and the rest as the family name. Use `{{client}}` to preserve the full name. Examples are fictitious. Available fields depend on the selected message.
+
+<span id="missing-data" />
+
+## Handle missing information
+
+Before choosing a field, optionally enter fallback text. For example, `{{date_livraison|to be confirmed}}` shows “to be confirmed” when no date is available. A missing field without a fallback stays blank. Distinguish a scheduled delivery date from an estimate or pickup. A pending time slot stays blank. Check the plain text and test the template.
+
+<span id="test-publish" />
+
+## Test and publish
+
+Review sample data on desktop, mobile and in plain text. Send me a test targets your own sign-in address. Check the sender and content in your inbox. Save draft leaves the active version in use. Publish replaces the active template for the selected type and language. To restore an earlier version, open the template, select it under Published versions and publish the restored draft. Newsletter and custom templates do not trigger campaigns.
+
+## If the operation fails
+
+If a code expires, request another one. If acceptance is uncertain, check the mailbox before retrying. Never share passwords or codes with support.
