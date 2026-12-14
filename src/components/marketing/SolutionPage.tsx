@@ -1,3 +1,4 @@
+import { ServiceDirectory } from "@/components/marketing/Discovery";
 import Image from "next/image";
 import Link from "next/link";
 import type { Lang } from "@/lib/seo";
@@ -39,7 +40,7 @@ function HeroVisual({ lang, page }: { lang: Lang; page: SolutionKey }) {
   if (page === "restaurants")
     return (
       <Image
-        src="/assets/marketing/cafe-israel.webp"
+        src="/assets/marketing/comptoir-cafe.webp"
         alt={ui[lang].restaurants}
         width={1536}
         height={1024}
@@ -120,7 +121,7 @@ function PageStory({ lang, page }: { lang: Lang; page: SolutionKey }) {
             </Link>
           </div>
           <Image
-            src="/assets/marketing/kitchen-israel.webp"
+            src="/assets/marketing/cuisine-service.webp"
             alt={ui[lang].chains}
             width={1536}
             height={1024}
@@ -328,6 +329,7 @@ export default function SolutionPage({
       <PageStory lang={lang} page={page} />
       {(page === "restaurants" || page === "kitchen" || page === "ordering" || page === "pos") && <AcquisitionWorkflow lang={lang} page={page} />}
       {page === "kitchen" && <ProductScreenshots lang={lang} />}
+      {page === "restaurants" && <ServiceDirectory lang={lang} />}
       <FaqSection lang={lang} items={t.faq} currentHref={routes[page]} />
       {page === "restaurants" && <section className="shell related-section">
         <h2>{comparisonCopy[lang].linksTitle}</h2>

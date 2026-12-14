@@ -30,8 +30,8 @@ const he = {
     description:
       "Foody POS היא פלטפורמת קופה וניהול בענן למסעדות, בתי קפה וחנויות בישראל. חברו קופה ב־iPad וב־Android, שולחנות, הזמנות אונליין ומטבח, עם ממשקי עבודה בעברית, בצרפתית ובאנגלית. בחרו את המוצרים שמתאימים לפעילות שלכם.",
     secondary: "לגלות את הקופה למסעדה",
-    photoAlt: "בעלת בית קפה מגישה קפה ללקוח ליד קופה על הדלפק",
-    photoLabel: "פחות להתעסק. יותר לארח.",
+    photoAlt: "מלצר מגיש שתי מנות לסועדים על הבר במסעדה בתל אביב",
+    photoLabel: "קופה שמסעדנים פיתחו בשביל מסעדנים.",
     intro: "כל מה שצריך כדי\nלעשות עסק טוב.",
     introText:
       "מוכרים בדלפק, מגישים לשולחן או מנהלים כמה סניפים? התחילו במה שצריך היום והוסיפו כלים כשהעסק גדל.",
@@ -134,7 +134,7 @@ const he = {
     steps: [
       "נכיר את הפעילות והאתגרים שלכם",
       "נדגים את הכלים שמתאימים לעסק",
-      "נבנה הצעה לתוכנה, ציוד וסליקה",
+      "נפרט בהצעה את עלות המנוי, דמי ההקמה ותמיכת הפרימיום לבחירה",
     ],
     firstName: "שם פרטי",
     lastName: "שם משפחה",
@@ -173,8 +173,8 @@ const fr: Copy = {
       "Foody POS est la plateforme de caisse et de gestion cloud pour les restaurants, cafés et commerces en Israël. Reliez caisse iPad et Android, tables, commandes en ligne et cuisine, avec des interfaces en français, hébreu et anglais. Choisissez les produits adaptés à votre activité.",
     secondary: "Découvrir la caisse restaurant",
     photoAlt:
-      "Une gérante de café sert un client au comptoir, à côté de sa caisse",
-    photoLabel: "Moins de gestion. Plus de liens.",
+      "Un serveur apporte deux assiettes au comptoir d’un restaurant de Tel-Aviv",
+    photoLabel: "Par des restaurateurs, pour des restaurateurs.",
     intro: "Tout pour faire\ntourner votre activité.",
     introText:
       "Au comptoir, à table ou dans plusieurs établissements : commencez avec les outils dont vous avez besoin et faites évoluer votre équipement.",
@@ -283,7 +283,7 @@ const fr: Copy = {
     steps: [
       "Comprendre votre activité et vos enjeux",
       "Montrer les outils utiles à vos équipes",
-      "Chiffrer logiciel, matériel et slika",
+      "Distinguer abonnement, mise en service et support premium sur le devis",
     ],
     firstName: "Prénom",
     lastName: "Nom",
@@ -327,8 +327,8 @@ const en: Copy = {
       "Foody POS is the cloud POS and management platform for restaurants, cafés and shops in Israel. Connect iPad and Android POS, tables, online ordering and kitchen work, with Hebrew, French and English interfaces. Choose the products that fit your operation.",
     secondary: "Explore restaurant POS",
     photoAlt:
-      "A café owner serving a customer at the counter beside her point of sale",
-    photoLabel: "Less admin. More connection.",
+      "A waiter serving two dishes at a restaurant counter in Tel Aviv",
+    photoLabel: "Built by restaurateurs, for restaurateurs.",
     intro: "Everything to keep\nyour business moving.",
     introText:
       "At the counter, at the table or across locations. Start with what you need today and add tools as your business grows.",
@@ -437,7 +437,7 @@ const en: Copy = {
     steps: [
       "Understand your business and challenges",
       "Show the tools that fit your team",
-      "Build a software, hardware and payments proposal",
+      "List the subscription, setup and optional premium support separately in your quote",
     ],
     firstName: "First name",
     lastName: "Last name",

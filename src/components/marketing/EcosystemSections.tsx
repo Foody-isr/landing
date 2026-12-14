@@ -113,7 +113,7 @@ export function CompanionTeaser({
     <section className="shell section-space companion-teaser">
       <div className="companion-photo">
         <Image
-          src="/assets/marketing/kitchen-israel.webp"
+          src="/assets/marketing/cuisine-service.webp"
           alt={ui[lang].companion}
           width={1536}
           height={1024}

@@ -1,3 +1,4 @@
+import { foodDescriptions, discoveryPaths } from "./marketing/discovery";
 import type { Metadata } from "next";
 import { marketing, type SolutionKey } from "./marketing/content";
 import { getSolution } from "./marketing/solutions";
@@ -95,7 +96,7 @@ export function getMarketingMetadata(
     description =
       page === "pricing" || page === "contact"
         ? marketing[lang][page].description
-        : HOME_DESCRIPTIONS[lang];
+        : page === "food" ? foodDescriptions[lang] : HOME_DESCRIPTIONS[lang];
   } else {
     const content = getSolution(lang, page);
     title = `${content.title} | ${page === "restaurants" ? "Foody POS" : "Foody"}`;
@@ -146,17 +147,19 @@ export function getContentMetadata(
 ): Metadata {
   const canonical = `${SITE_URL}/${lang}${path}`;
   const image = socialImage(lang, path, title);
+  const brandedTitle = `${title} | ${discoveryPaths.includes(path) ? "Foody POS" : "Foody"}`;
   return {
-    title: `${title} | Foody`,
+    title: brandedTitle,
     description,
     alternates: {
       canonical,
-      languages: Object.fromEntries(
-        translatedLanguages.map((l) => [`${l}-IL`, `${SITE_URL}/${l}${path}`]),
-      ),
+      languages: {
+        ...Object.fromEntries(translatedLanguages.map((l) => [`${l}-IL`, `${SITE_URL}/${l}${path}`])),
+        ...(translatedLanguages.includes("he") ? { "x-default": `${SITE_URL}/he${path}` } : {}),
+      },
     },
     openGraph: {
-      title: `${title} | Foody`,
+      title: brandedTitle,
       description,
       siteName: "Foody POS",
       url: canonical,
@@ -166,7 +169,7 @@ export function getContentMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | Foody`,
+      title: brandedTitle,
       description,
       images: [image],
     },

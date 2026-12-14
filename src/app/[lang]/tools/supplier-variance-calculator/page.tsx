@@ -1,3 +1,4 @@
+import { ToolLinks } from "@/components/marketing/Discovery";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -35,6 +36,7 @@ export default async function SupplierVariancePage({ params }: { params: Promise
       <section id="reconciliation-formula"><h2>{t.formulaTitle}</h2><p className="supplier-formula">{t.formula}</p><p>{t.formulaDetails}</p></section>
       <section><h2>{t.scopeTitle}</h2><p>{t.scopeText}</p><div className="resource-inline-links"><Link className="text-link" href={`/${lang}/solutions/kitchen`}>{t.kitchenLink}</Link><Link className="text-link" href={`/${lang}/help/kitchen/suppliers-and-purchases`}>{t.procedureLink}</Link><Link className="text-link" href={`/${lang}/help/kitchen/delivery-note-import`}>{t.importLink}</Link><Link className="text-link" href={`/${lang}${INVENTORY_GUIDE_PATH}`}>{t.inventoryLink}</Link><Link className="text-link" href={`/${lang}${FOOD_COST_PATH}`}>{t.foodCostLink}</Link></div></section>
     </article>
-    <FaqSection lang={lang} items={t.faq} currentHref={`/${lang}${SUPPLIER_VARIANCE_PATH}`} /><CallToAction lang={lang} />
+    <FaqSection lang={lang} items={t.faq} currentHref={`/${lang}${SUPPLIER_VARIANCE_PATH}`} /><ToolLinks lang={lang} current={SUPPLIER_VARIANCE_PATH}/>
+    <CallToAction lang={lang} />
   </main><Footer /></>;
 }

@@ -8,6 +8,9 @@ export function sharingResources() {
   const { getMarketingMetadata, getContentMetadata, SUPPORTED_LANGS } = loadLocalTypeScript('src/lib/seo.ts');
   const { routes } = loadLocalTypeScript('src/lib/marketing/ui.ts');
   const { getShareCard } = loadLocalTypeScript('src/lib/marketing/share-cards.ts');
+  const { serviceSlugs, servicePath, worksheetSlugs, worksheetPath, toolsPath } = loadLocalTypeScript('src/lib/marketing/discovery.ts');
+  const { toolsUI, toolCopy } = loadLocalTypeScript('src/lib/marketing/tool-copy.ts');
+  const { serviceCopy } = loadLocalTypeScript('src/lib/marketing/service-copy.ts');
   const resources = [];
   const add = (lang, pathname, title, description = '') => resources.push({ lang, path: pathname, title, description, card: getShareCard(lang, pathname, title), metadata: getContentMetadata(lang, pathname, title, description) });
   const pages = ['pricing', 'contact', 'food', ...Object.keys(routes)];
@@ -22,6 +25,15 @@ export function sharingResources() {
   ];
   const corpus = readCorpus();
   for (const lang of SUPPORTED_LANGS) {
+    add(lang, toolsPath, toolsUI[lang].title, toolsUI[lang].description);
+    for (const key of serviceSlugs) {
+      const item = serviceCopy[lang][key];
+      add(lang, servicePath(key), item.title, item.description);
+    }
+    for (const key of worksheetSlugs) {
+      const item = toolCopy[lang][key];
+      add(lang, worksheetPath(key), item.title, item.description);
+    }
     for (const page of pages) {
       const metadata = getMarketingMetadata(lang, page);
       const pathname = new URL(metadata.alternates.canonical).pathname.replace(`/${lang}`, '');

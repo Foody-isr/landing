@@ -1,4 +1,5 @@
 "use client";
+import { discovery, foodPath, toolsPath } from "@/lib/marketing/discovery";
 import { useEffect, useRef, useState } from "react";
 import FoodyLogo from "./brand/FoodyLogo";
 import Link from "next/link";
@@ -118,6 +119,7 @@ export default function Navbar() {
             <div>
               <p className="nav-group-label">{t.products}</p>
               <ProductLinks lang={lang} onNavigate={() => setOpen(false)} />
+              <Link href={localePath(toolsPath)} onClick={() => setOpen(false)}>{discovery[lang].tools}</Link>
             </div>
             <div>
               <p className="nav-group-label">{t.businesses}</p>
@@ -131,6 +133,7 @@ export default function Navbar() {
                   {t[key]}
                 </Link>
               ))}
+              <Link href={localePath(foodPath)} onClick={() => setOpen(false)}>{discovery[lang].all}</Link>
               <p className="nav-group-label nav-group-spaced">
                 {t.hardwarePayments}
               </p>

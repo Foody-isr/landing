@@ -155,7 +155,7 @@ Navigation and the footer expose POS, Orders, Restaurant and Kitchen. Companion 
 
 Restaurant includes one named POS licence. Each additional employee who takes orders or accepts payments uses an additional licence, including when staff share a device. The page lists one-time setup and optional on-site training separately. Its hardware and payments section distinguishes the Victa purchase, monthly physical EMV service, virtual terminal activation and monthly allowance, and 3D Secure when enabled. Card processing fees depend on the acquiring agreement.
 
-The online-ordering page covers same-day pickup/delivery and batch preorders with an ordering window, cutoff and fulfilment date. The weekly Sunday-to-Wednesday/Friday example is illustrative, not a fixed product schedule. Preparation quantities, portions and customer packing belong to this order-fulfilment workflow. Kitchen ticket printing is explicitly a paid add-on, with hardware and configuration quoted separately and compatibility checked; no unapproved amount or recurring billing period is implied. The standard preparation step uses a kitchen icon, with printing presented separately. Order fulfilment includes delivery management, distinct from external courier charges. POS licences apply to employees who take orders or accept payments through the POS. The Orders card displays its public ₪590 monthly rate, consistent with the localized pricing FAQ; there is no duplicate Orders page for Restaurant customers.
+The online-ordering page covers same-day pickup/delivery and batch preorders with an ordering window, cutoff and fulfilment date. The weekly Sunday-to-Wednesday/Friday example is illustrative, not a fixed product schedule. Preparation quantities, portions and customer packing belong to this order-fulfilment workflow. Kitchen ticket printing is explicitly a paid add-on, with hardware and configuration quoted separately and compatibility checked; no unapproved amount or recurring billing period is implied. The standard preparation step uses a kitchen icon, with printing presented separately. Order fulfilment includes delivery management, distinct from external courier charges. The initial Restaurant offer counts active devices. The standalone Online module uses the reviewed 390 ILS monthly price and one canonical ordering page per locale.
 
 Product section headings use concise editorial copy separate from search titles via `sectionTitle`. Search titles retain local product terms and Israel where relevant. Avoid em dashes in commercial copy; write natural sentences instead of combining a product name with an SEO keyword list.
 
@@ -179,7 +179,7 @@ The buying guide lives at `/{he,fr,en}/guides/restaurant-pos-israel` and is link
 
 The companion guide `/{he,fr,en}/guides/restaurant-inventory-israel` explains ingredient inventory, recipes, counts, supplier receipts and food cost with a synthetic reconciliation example. Restaurant, Kitchen, comparison and calculator pages link to it within their main content. The discovery audit verifies same-language contextual incoming links for the priority acquisition resources. See `docs/marketing/inventory-guide.md` for the evidence and limits.
 
-The existing POS page includes the reviewed order → kitchen → payment journey, five localized buying questions and software metadata for the Restaurant module’s 590 ILS monthly offer. It cross-links with Restaurant without duplicating a new iPad acquisition URL and is included among discovery priorities. See `docs/marketing/pos-acquisition-evidence.md`.
+The existing POS page includes the reviewed order → kitchen → payment journey, five localized buying questions and software metadata for the Restaurant module’s 490 ILS monthly offer. It cross-links with Restaurant without duplicating a new iPad acquisition URL and is included among discovery priorities. See `docs/marketing/pos-acquisition-evidence.md`.
 
 Orders has matching browser-software metadata, standalone pricing and qualified zero-commission answers. Marketing proof links are checked against the published help corpus and fetched during `test:marketing`; `test:marketing-links` covers invalid paths, language mistakes and English fallbacks. The former delivery-guide URL redirects permanently to the published procedure in each locale. Discovery now checks 21 priority targets across the same 36 pages. See `docs/marketing/ordering-evidence-links.md`.
 
@@ -206,6 +206,14 @@ preview questions proxy to development with a shared egress quota.
 Run `npm run render:help`, `npm run check:help`, `npm run test:help`, lint, TypeScript
 and build. See [maintenance and CI rules](docs/help/MAINTENANCE.md), the full
 [inventory](docs/help/inventory.json) and [French inventory index](docs/help/INVENTAIRE.fr.md).
+
+## Food-service directories and free calculators
+
+The trilingual `/{he,fr,en}/sectors/food-beverage` directory links to the restaurant offer and four service types. Edit the URL lists in `src/lib/marketing/discovery.ts` and the restaurant workflows in `service-copy.ts`. The links to software, setup and premium support point directly to the current pricing page. The generated editorial illustrations represent service situations, not endorsements or customers. The site self-hosts the Latin and Hebrew subsets of DM Sans and Heebo with OFL licences. The variable fonts share one type scale across public pages. The original TTF sources remain available to the approved social image renderer.
+
+The public `/{he,fr,en}/tools` directory lists food cost, supplier variance, dish contribution, delivery contribution, commission comparison and first-year POS cost. The last four examples are independent of the commercial catalogue. Their assumptions, validation and editable values remain in the browser. The models use agorot and basis points, with per-order rounding for commissions. Run `npm run test:worksheets` to validate the examples and boundary conditions.
+
+After building, run `npm run test:marketing` against the local preview and set `DISCOVERY_BASE_URL` to that preview for `npm run audit:discovery`. The checks cover rendered content, internal links, alternates, structured data and sitemap inclusion. Published indexing and citations must be evaluated separately.
 
 ## Verified visibility resources and GA4
 
@@ -252,16 +260,18 @@ contract instead of assuming the initial grid. Discovery requests the HTML-only
 bot rendering to check metadata on dynamic Pricing without executing JavaScript.
 No real catalogue, restaurant, lead or payment is changed by these checks.
 
-## Reviewed commercial grid — 16 November 2026
+## Reviewed commercial grid — 14 December 2026
 
-The software catalogue uses three independent modules: Restaurant 590 ILS/month
-with 2 active POS devices, Orders 590 standalone, and Kitchen 890 with 1 chef and
-1 KDS. Restaurant + Online is 990 with 2 devices; recommended Foody Integral is
-1,790 with 3 devices, 1 chef and 1 KDS. Additional active POS devices cost 149.
+The software catalogue uses three independent modules: Restaurant 490 ILS/month
+with 2 active POS devices, Orders 390 standalone, and Kitchen 690 with 1 chef and
+1 KDS. Restaurant + Online is 790 with 2 devices; recommended Foody Integral is
+1,290 with 3 devices, 1 chef and 1 KDS. Additional active POS devices cost 149.
 All prices exclude VAT and are per site. Personal POS accounts are not charged
 per employee on these offers; historical named-user grants keep their rules.
 Restaurant includes the table-QR web interface; remote ordering remains Orders.
-Hardware, setup, payment services and options are separate.
+Restaurant setup (ILS 1,290) and website setup (ILS 1,090) are one-time charges.
+Premium support is optional and quoted separately. Its scope, hours and response
+terms depend on the written quote. Hardware and payment services are separate.
 
 The API owns the versioned catalogue. Its reviewed seed is
 `foodyserver/internal/entitlements/offer-grid.json`; Landing keeps the identical

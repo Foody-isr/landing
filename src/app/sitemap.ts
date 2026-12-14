@@ -1,3 +1,4 @@
+import { discoveryPaths } from "@/lib/marketing/discovery";
 import type { MetadataRoute } from "next";
 import { getAllArticlePaths, getTopics } from "@/lib/help/content";
 import { ABOUT_PATH, FOOD_COST_PATH, PRODUCT_DEMOS_PATH, SUPPLIER_VARIANCE_PATH } from "@/lib/marketing/resources";
@@ -29,11 +30,15 @@ const PAGES: MarketingPage[] = [
   "companion",
 ];
 
-// These two pages received main-content edits in all three languages on this date.
 // Update only after a meaningful content change; never use build time as freshness.
 const CONTENT_MODIFIED: Partial<Record<MarketingPage, string>> = {
-  home: "2026-11-02",
-  restaurants: "2026-11-02",
+  home: "2026-12-14",
+  food: "2026-12-14",
+  pricing: "2026-12-14",
+  pos: "2026-12-14",
+  kitchen: "2026-12-14",
+  restaurants: "2026-12-14",
+  ordering: "2026-12-14",
 };
 
 /** Lists acquisition routes and existing help content without fictitious update dates. */
@@ -60,11 +65,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]);
   const comparisons = SUPPORTED_LANGS.map((lang) => ({
     url: `${SITE_URL}/${lang}${TABIT_COMPARISON_PATH}`,
+    lastModified: "2026-12-14",
     changeFrequency: "monthly" as const,
     priority: 0.7,
     alternates: { languages: languageAlternates(TABIT_COMPARISON_PATH) },
   }));
-  const guides = [BUYING_GUIDE_PATH, INVENTORY_GUIDE_PATH].flatMap(path => SUPPORTED_LANGS.map(lang => ({ url: `${SITE_URL}/${lang}${path}`, priority: 0.7, alternates: { languages: languageAlternates(path) } })));
-  const resources = [ABOUT_PATH, FOOD_COST_PATH, SUPPLIER_VARIANCE_PATH, PRODUCT_DEMOS_PATH].flatMap(path => SUPPORTED_LANGS.map(lang => ({ url: `${SITE_URL}/${lang}${path}`, priority: 0.7, alternates: { languages: languageAlternates(path) } })));
+  const guides = [BUYING_GUIDE_PATH, INVENTORY_GUIDE_PATH].flatMap(path => SUPPORTED_LANGS.map(lang => ({ url: `${SITE_URL}/${lang}${path}`, lastModified: path === BUYING_GUIDE_PATH ? "2026-12-14" : undefined, priority: 0.7, alternates: { languages: languageAlternates(path) } })));
+  const resources = [...discoveryPaths, ABOUT_PATH, FOOD_COST_PATH, SUPPLIER_VARIANCE_PATH, PRODUCT_DEMOS_PATH].flatMap(path =>
+    SUPPORTED_LANGS.map(lang => ({
+      url: `${SITE_URL}/${lang}${path}`,
+      lastModified: path === PRODUCT_DEMOS_PATH ? undefined : "2026-12-14",
+      priority: 0.7,
+      alternates: { languages: languageAlternates(path) },
+    })),
+  );
   return [...pages, ...comparisons, ...guides, ...resources, ...help];
 }

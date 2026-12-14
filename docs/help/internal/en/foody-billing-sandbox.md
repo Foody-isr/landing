@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-14'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -31,7 +31,7 @@ In **Foody billing (sandbox)** enter the Foody CST user ID, API key, entity and 
 
 In **Restaurants → selected restaurant → Billing & modules → Private sandbox offer**, choose an **Offer source**. **Foody catalogue** lists the plans and modules used by **Quotes & orders**. Select one to preview its monthly and annual prices including VAT. **Finalized quotation** lists issued quotations linked to this restaurant. Select one to copy the agreed recurring amounts, VAT, terms and acceptance deadline. Review the first payment date, then choose **Publish offer**. The owner can now accept and pay in Foody Admin. **Custom offer** lets you enter negotiated amounts and VAT treatment. **Customize this offer** starts a custom draft from the current preview. Review both prices before publishing.
 
-Standard monthly software has no minimum term. Annual prepayment covers 12 months for the price of 11 on software modules and plans: ILS 590/month becomes ILS 6,490/year excluding VAT, saving ILS 590. Additional licences, hardware, options and payment services do not receive this discount. Accepted offers, saved invitations and negotiated prices retain their agreed terms.
+Standard monthly software has no minimum term. Annual prepayment covers 12 months for the price of 11 on software modules and plans: ILS 490/month becomes ILS 5,390/year excluding VAT, saving ILS 490. Additional licences, hardware, options and payment services do not receive this discount. Accepted offers, saved invitations and negotiated prices retain their agreed terms.
 
 <span id="pay" />
 
@@ -73,7 +73,7 @@ In the development Backoffice open **Restaurants → Onboard New**. Enter the re
 
 Follow the invitation to confirm the account and open Billing for the specified restaurant. For a public offer, choose modules and review the monthly amount. For a private offer, review the agreed terms. Choose **Start my trial** when offered; the displayed end date starts from that confirmation and a retry keeps the original date. Billing remains available after expiry. Without a trial, the owner confirms the available payment cycle and terms to open hosted sandbox checkout. The application activates the paid scope after server verification. If the payment is pending, use the existing verification action. Monthly checkout requires the sandbox merchant’s recurring contract. Setup and equipment are quoted separately.
 
-Standard monthly software has no minimum term. Annual prepayment covers 12 months for the price of 11 on software modules and plans: ILS 590/month becomes ILS 6,490/year excluding VAT, saving ILS 590. Additional licences, hardware, options and payment services do not receive this discount. Accepted offers, saved invitations and negotiated prices retain their agreed terms.
+Standard monthly software has no minimum term. Annual prepayment covers 12 months for the price of 11 on software modules and plans: ILS 490/month becomes ILS 5,390/year excluding VAT, saving ILS 490. Additional licences, hardware, options and payment services do not receive this discount. Accepted offers, saved invitations and negotiated prices retain their agreed terms.
 
 The email uses the restaurant language. A new owner uses Set up my account. An owner with an active account uses Sign in to open Billing.
 

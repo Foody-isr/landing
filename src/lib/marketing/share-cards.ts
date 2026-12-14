@@ -20,7 +20,7 @@ const copy: Record<string, Copy> = {
 
 function kindFor(path: string): ShareCardKind {
   if (path.startsWith("/help")) return "help";
-  if (path.startsWith("/tools/")) return "calculator";
+  if (path === "/tools" || path.startsWith("/tools/")) return "calculator";
   if (path.startsWith("/demos/")) return "demo";
   if (path.startsWith("/compare/")) return "comparison";
   if (path.startsWith("/guides/")) return "document";
