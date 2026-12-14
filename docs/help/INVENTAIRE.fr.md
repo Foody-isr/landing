@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-10-18.
+Révision du relevé : 2026-12-14.
 
-125 fiches de fonctionnalités, 1212 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 2995 fichiers applicatifs et 2539 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+125 fiches de fonctionnalités, 1218 procédures/sous-fonctionnalités, dont 111 guides publics en trois langues et 14 fiches opérateur internes. Le relevé machine contient 3019 fichiers applicatifs et 2547 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 882 | 881 | f6776231c367 ; versioned |
+| foodyadmin | 884 | 883 | ee1083f019dc ; versioned |
 | foodybackoffice | 59 | 55 | 92c2e3418a7c ; versioned |
-| foodyserver | 987 | 1143 | d0723d4a656d ; versioned |
-| foodyweb | 406 | 213 | c98c49decd29 ; versioned |
+| foodyserver | 1007 | 1147 | 8cef649b30e9 ; versioned |
+| foodyweb | 408 | 215 | 666b24361e6b ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 158 | 31 | c55bed935964 ; versioned |
+| foodylanding | 158 | 31 | 748e189d4dae ; versioned |
 | foodyowner | 48 | 24 | 9538364910a5 ; local-release-unverified |
 
 ## getting-started
@@ -200,6 +200,8 @@ Identifiant : `staff-devices-shifts`. Public : public. Disponibilité : availabl
 Identifiant : `customers-profiles`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodypos.
 
 - [Retrouver un client](../../src/content/help/fr/customers/managing-customers.mdx#find)
+- [Vérifier le compte, l’adhésion et le solde](../../src/content/help/fr/customers/managing-customers.mdx#read-member-balance)
+- [Créditer une ancienne commande en ligne](../../src/content/help/fr/customers/managing-customers.mdx#credit-a-past-order)
 - [Modifier la fiche client](../../src/content/help/fr/customers/managing-customers.mdx#edit)
 - [Autoriser la commande en espèces](../../src/content/help/fr/customers/managing-customers.mdx#trusted)
 - [Fusionner des doublons](../../src/content/help/fr/customers/managing-customers.mdx#merge)
@@ -220,6 +222,7 @@ Identifiant : `customers-loyalty-program`. Public : public. Disponibilité : ava
 - [Personnaliser la carte Wallet](../../src/content/help/fr/customers/loyalty-program.mdx#wallet-appearance)
 - [Ouvrir et ajouter sa carte de fidélité personnelle](../../src/content/help/fr/customers/loyalty-program.mdx#open-loyalty-card)
 - [Cumuler sur le site de commande du restaurant](../../src/content/help/fr/customers/loyalty-program.mdx#member-purchase)
+- [Ajuster le solde d’un adhérent](../../src/content/help/fr/customers/loyalty-program.mdx#adjust-member-balance)
 - [Reprendre le design du site dans la carte Wallet](../../src/content/help/fr/customers/loyalty-program.mdx#generate-wallet-from-website)
 - [Comparer des modèles avec la bannière du restaurant](../../src/content/help/fr/customers/loyalty-program.mdx#preview-card-layouts)
 - [Composer une carte à la main](../../src/content/help/fr/customers/loyalty-program.mdx#compose-wallet-manually)
@@ -1647,6 +1650,7 @@ Identifiant : `guest-ordering`. Public : public. Disponibilité : available. Ser
 - [Choisir coordonnées et remise](../../src/content/help/fr/guest/online-ordering.mdx#fulfillment)
 - [Choisir une date à l’avance au paiement](../../src/content/help/fr/guest/online-ordering.mdx#checkout-calendar)
 - [Payer et vérifier la confirmation](../../src/content/help/fr/guest/online-ordering.mdx#payment)
+- [Adhérer en validant une commande](../../src/content/help/fr/guest/online-ordering.mdx#checkout-loyalty-choice)
 - [Payer par carte sur le site du restaurant](../../src/content/help/fr/guest/online-ordering.mdx#verifone-iframe-payment)
 - [Se connecter avant de commander](../../src/content/help/fr/guest/online-ordering.mdx#customer-sign-in-methods)
 - [Accès aux nouveaux réglages](../../src/content/help/fr/guest/online-ordering.mdx#related-service-controls)
@@ -1683,6 +1687,8 @@ Identifiant : `guest-account-tracking`. Public : public. Disponibilité : availa
 - [Se déconnecter pour commander sans compte](../../src/content/help/fr/guest/tracking-and-account.mdx#order-as-guest-after-sign-out)
 - [Lire l’état de commande](../../src/content/help/fr/guest/tracking-and-account.mdx#tracking)
 - [Accéder à l’historique et aux reçus](../../src/content/help/fr/guest/tracking-and-account.mdx#history)
+- [Suivre les gains par commande](../../src/content/help/fr/guest/tracking-and-account.mdx#online-credits)
+- [Retrouver les ajustements de la carte](../../src/content/help/fr/guest/tracking-and-account.mdx#track-adjustments)
 - [Gérer l’enregistrement d’un moyen](../../src/content/help/fr/guest/tracking-and-account.mdx#methods)
 - [Vérifier l’aperçu des liens de reçu, de confirmation et de suivi](../../src/content/help/fr/guest/tracking-and-account.mdx#link-preview)
 - [Choisir sa méthode de connexion](../../src/content/help/fr/guest/tracking-and-account.mdx#social-and-password)
