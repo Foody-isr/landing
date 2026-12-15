@@ -32,6 +32,8 @@ const he = {
     secondary: "לגלות את הקופה למסעדה",
     photoAlt: "מלצר מגיש שתי מנות לסועדים על הבר במסעדה בתל אביב",
     photoLabel: "קופה שמסעדנים פיתחו בשביל מסעדנים.",
+    storyLink: "הסיפור שלנו",
+    storyTitle: "הסיפור של Foody",
     intro: "כל מה שצריך כדי\nלעשות עסק טוב.",
     introText:
       "מוכרים בדלפק, מגישים לשולחן או מנהלים כמה סניפים? התחילו במה שצריך היום והוסיפו כלים כשהעסק גדל.",
@@ -175,6 +177,8 @@ const fr: Copy = {
     photoAlt:
       "Un serveur apporte deux assiettes au comptoir d’un restaurant de Tel-Aviv",
     photoLabel: "Par des restaurateurs, pour des restaurateurs.",
+    storyLink: "Notre histoire",
+    storyTitle: "L’histoire de Foody",
     intro: "Tout pour faire\ntourner votre activité.",
     introText:
       "Au comptoir, à table ou dans plusieurs établissements : commencez avec les outils dont vous avez besoin et faites évoluer votre équipement.",
@@ -329,6 +333,8 @@ const en: Copy = {
     photoAlt:
       "A waiter serving two dishes at a restaurant counter in Tel Aviv",
     photoLabel: "Built by restaurateurs, for restaurateurs.",
+    storyLink: "Our story",
+    storyTitle: "The story of Foody",
     intro: "Everything to keep\nyour business moving.",
     introText:
       "At the counter, at the table or across locations. Start with what you need today and add tools as your business grows.",

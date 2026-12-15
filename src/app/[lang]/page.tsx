@@ -19,6 +19,7 @@ import {
   Providers,
   Sectors,
 } from "@/components/marketing/Shared";
+import { companyCopy } from "@/lib/marketing/company";
 import { marketing } from "@/lib/marketing/content";
 import { routes, ui } from "@/lib/marketing/ui";
 import { getMarketingMetadata, resolveLang, SITE_URL } from "@/lib/seo";
@@ -41,6 +42,7 @@ export default async function Home({
 }) {
   const lang = resolveLang((await params).lang);
   const { home: t } = marketing[lang];
+  const company = companyCopy[lang];
   const u = ui[lang];
   const e = ecosystem[lang];
   return (
@@ -95,14 +97,13 @@ export default async function Home({
                 priority
                 sizes="(max-width: 700px) 100vw, 65vw"
               />
-              <Link
-                className="hero-story"
-                href={`/${lang}${ABOUT_PATH}`}
-                aria-label={`${t.photoLabel} ${u.about}`}
-              >
+              <a className="hero-story" href="#story">
                 <span>{t.photoLabel}</span>
-                <Icon name="arrow" className="directional" />
-              </Link>
+                <span className="hero-story-link">
+                  {t.storyLink}
+                  <Icon name="arrow" />
+                </span>
+              </a>
             </div>
             <Link className="hero-hardware" href={`/${lang}${routes.hardware}`}>
               <div className="hero-hardware-heading">
@@ -129,6 +130,23 @@ export default async function Home({
               </Link>
             ))}
           </div>
+        </section>
+        <section id="story" className="shell home-story" aria-labelledby="story-title">
+          <div>
+            <h2 id="story-title">{t.storyTitle}</h2>
+            <p>{company.intro}</p>
+            <Link className="text-link" href={`/${lang}${ABOUT_PATH}`}>
+              {u.about}
+              <Icon name="arrow" className="directional" />
+            </Link>
+          </div>
+          <Image
+            src="/assets/marketing/bistrot-france.webp"
+            alt={company.imageAlt}
+            width={1536}
+            height={1024}
+            sizes="(max-width: 700px) 94vw, (max-width: 1440px) 36vw, 475px"
+          />
         </section>
         <Sectors lang={lang} />
         <ServiceDirectory lang={lang} variant="home" />
