@@ -67,6 +67,12 @@ function checkMetaPixel(response, html, url) {
   );
 }
 
+const storyPlaces = {
+  he: ["צרפת", "ספרד", "בלגיה", "אירופה", "ישראל"],
+  fr: ["France", "Espagne", "Belgique", "Europe", "Israël"],
+  en: ["France", "Spain", "Belgium", "Europe", "Israel"],
+};
+
 for (const lang of ["he", "fr", "en"]) {
   const guestHelp = await fetch(`${base}/${lang}/help/guest`);
   assert.equal(guestHelp.status, 200);
@@ -113,9 +119,17 @@ for (const lang of ["he", "fr", "en"]) {
       assert.ok(heading.startsWith("Foody POS"), `Official brand is visible in the primary heading: ${url}`);
       assert.ok(main.includes("service-tel-aviv.webp"), `Restaurant service photograph on the home page: ${url}`);
       const story = main.match(/<a\b[^>]*class="hero-story"[^>]*>[\s\S]*?<\/a>/)?.[0] || "";
-      assert.ok(story.includes(`href="/${lang}/about"`), `Story opens the existing local About page: ${url}`);
+      assert.ok(story.includes('href="#story"'), `Hero links directly to the founders’ story: ${url}`);
       const founders = { he: "מסעדנים", fr: "restaurateurs", en: "restaurateurs" }[lang];
       assert.ok(story.replace(/<[^>]+>/g, "").includes(founders), `Visible founders' caption: ${url}`);
+      const section = main.match(/<section\b[^>]*id="story"[^>]*>[\s\S]*?<\/section>/)?.[0] || "";
+      assert.match(section, /<h2\b[^>]*>[^<]*Foody[^<]*<\/h2>/, `Named story on the homepage: ${url}`);
+      const intro = section.match(/<p>(.*?)<\/p>/s)?.[1] || "";
+      for (const place of storyPlaces[lang]) {
+        assert.ok(intro.includes(place), `Homepage tells the story in ${place} without a click: ${url}`);
+      }
+      assert.ok(section.includes("bistrot-france.webp"), `Bistro photo on the homepage: ${url}`);
+      assert.ok(section.includes(`href="/${lang}/about"`), `Story leads to the localized About page: ${url}`);
       const schemas = [...main.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
       const organization = schemas.find(schema => schema["@type"] === "Organization");
       const website = schemas.find(schema => schema["@type"] === "WebSite");
@@ -208,12 +222,7 @@ for (const lang of ["he", "fr", "en"]) {
       assert.ok(main.includes('href="https://apps.apple.com/il/app/foody-pos/id6758894756"'), `Official publisher page links to its verified iPad app: ${url}`);
       assert.ok(main.includes("bistrot-france.webp"), `Bistro photograph on the About page: ${url}`);
       const intro = main.match(/<header\b[\s\S]*?<\/header>/)?.[0] || "";
-      const places = {
-        he: ["צרפת", "ספרד", "בלגיה", "אירופה", "ישראל"],
-        fr: ["France", "Espagne", "Belgique", "Europe", "Israël"],
-        en: ["France", "Spain", "Belgium", "Europe", "Israel"],
-      };
-      for (const place of places[lang]) {
+      for (const place of storyPlaces[lang]) {
         assert.ok(intro.includes(place), `Founders’ story includes ${place}: ${url}`);
       }
       assert.doesNotMatch(main, /inclus dans Foody Restaurant|included in Foody Restaurant|כלול ב־Foody Restaurant/, `Online is an optional module: ${url}`);
