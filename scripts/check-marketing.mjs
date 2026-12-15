@@ -117,7 +117,11 @@ for (const lang of ["he", "fr", "en"]) {
       const heading = main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || "";
       assert.ok(title.startsWith("Foody POS |"), `Official brand leads the homepage search title: ${url}`);
       assert.ok(heading.startsWith("Foody POS"), `Official brand is visible in the primary heading: ${url}`);
-      assert.ok(main.includes("service-tel-aviv.webp"), `Restaurant service photograph on the home page: ${url}`);
+      assert.ok(main.includes('data-home-retail-link') && main.includes(`href="/${lang}/sectors/retail"`), `Direct shop path: ${url}`);
+      assert.ok(main.includes("cafe-israel.webp") && main.indexOf('data-showcase="cafe"') >= 0 && main.indexOf('data-showcase="cafe"') < main.indexOf('id="story"'), `Show the POS before the story: ${url}`);
+      assert.ok(main.includes('class="pos-budget"') && main.includes(`href="/${lang}/pricing#plan-restaurant"`), `Public POS budget links to the matching plan: ${url}`);
+      assert.ok(main.includes("kitchen-israel.webp"), `Kitchen service photograph on the home page: ${url}`);
+      assert.ok(main.includes('data-showcase="management"') && main.includes(lang === "en" ? "/assets/help-guides/kitchen-displays/tickets-en.webp" : "/assets/product/food-cost-"), `Management demo on the homepage: ${url}`);
       const story = main.match(/<a\b[^>]*class="hero-story"[^>]*>[\s\S]*?<\/a>/)?.[0] || "";
       assert.ok(story.includes('href="#story"'), `Hero links directly to the founders’ story: ${url}`);
       const founders = { he: "מסעדנים", fr: "restaurateurs", en: "restaurateurs" }[lang];
@@ -614,12 +618,20 @@ for (const lang of ["he", "fr", "en"]) {
         `Kitchen printing has a setup enquiry: ${url}`,
       );
     }
+    if (path === "/sectors/retail") {
+      assert.ok(main.includes('data-showcase="counter"') && main.includes('class="showcase-bill"'), `Shop sales example: ${url}`);
+      assert.ok(!main.includes('class="restaurant-price"'), `Retail pricing is quoted separately: ${url}`);
+    }
     if (path === "/sectors/food-beverage/restaurants") {
-      const heroImage = main.match(/<img\b[^>]*src="[^"]*comptoir-cafe[^>]*>/)?.[0];
+      assert.ok(main.includes('data-showcase="service"'), `Table service sample: ${url}`);
+      assert.ok(main.includes('id="story"') && main.includes(`href="/${lang}/about"`), `The restaurant landing page introduces the founders: ${url}`);
+      const snippet = main.match(/<div class="restaurant-price">[\s\S]*?<\/div>/)?.[0] ?? "";
+      assert.ok(snippet.includes("490") && snippet.includes("/pricing#setup-fees") && snippet.includes("/pricing#premium-support"), `Subscription, setup and support have distinct labels: ${url}`);
+      const heroImage = main.match(/<img\b[^>]*src="[^"]*service-tel-aviv[^>]*>/)?.[0];
       assert.ok(heroImage, `Restaurant LCP image is discoverable in initial HTML: ${url}`);
       assert.match(heroImage, /fetchpriority="high"/i, `Restaurant LCP image has explicit network priority: ${url}`);
       assert.doesNotMatch(heroImage, /loading="lazy"/i, `Restaurant LCP image is not deferred: ${url}`);
-      const heroPreload = [...html.matchAll(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/g)].find(match => match[0].includes("comptoir-cafe"))?.[0];
+      const heroPreload = [...html.matchAll(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/g)].find(match => match[0].includes("service-tel-aviv"))?.[0];
       assert.match(heroPreload || "", /fetchpriority="high"/i, `The responsive LCP preload has the same high priority: ${url}`);
       const category = { he: "קופה למסעדה", fr: "caisse restaurant", en: "restaurant POS" }[lang];
       const heading = main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] || "";
@@ -705,6 +717,14 @@ for (const lang of ["he", "fr", "en"]) {
         `Contextual inclusion links to its product or plan: ${route} from ${url}`,
       );
     }
+    if (path === "" || path === "/sectors/food-beverage/restaurants") {
+      for (const target of ["verifone", "equipment"]) assert.ok(main.includes(`href="/${lang}/solutions/${target}"`), `Equipment link retained: ${url}`);
+      assert.doesNotMatch(main, /victa-(?:portable|mini)-v2.webp|star-mc-print3.webp|epson-tm-u220ii.webp|cloud-map/, `Product story leads the page: ${url}`);
+    }
+    if (path === "/solutions/equipment" || path === "/solutions/verifone") {
+      const photo = path.endsWith("equipment") ? "ticket-au-passe" : "paiement-terrasse";
+      assert.ok(main.includes(`${photo}.webp`) && main.includes('id="models"'), `Device use and model specifications: ${url}`);
+    }
     if (path === "/solutions/equipment") {
       assert.ok(
         html.includes("epson-tm-u220ii.webp") &&
@@ -757,11 +777,13 @@ assert.ok(sitemap.includes("/he/help/kitchen/food-cost"));
 const datedEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => ({ url: match[1].match(/<loc>(.*?)<\/loc>/)?.[1], date: match[1].match(/<lastmod>(.*?)<\/lastmod>/)?.[1] })).filter(entry => entry.date);
 const reviewedDates = {};
 for (const lang of ["he", "fr", "en"]) {
-  reviewedDates[`${canonicalBase}/${lang}`] = "2026-12-14";
-  for (const path of [...discoveryPaths, foodPath, "/tools/food-cost-calculator", "/tools/supplier-variance-calculator", "/about", "/pricing", "/solutions/pos", "/solutions/kitchen", "/compare/tabit", "/guides/restaurant-pos-israel"]) {
+  reviewedDates[`${canonicalBase}/${lang}`] = "2026-12-15";
+  for (const path of [...discoveryPaths, foodPath, "/tools/food-cost-calculator", "/tools/supplier-variance-calculator", "/about", "/pricing", "/compare/tabit", "/guides/restaurant-pos-israel"]) {
     reviewedDates[`${canonicalBase}/${lang}${path}`] = "2026-12-14";
   }
-  reviewedDates[`${canonicalBase}/${lang}/sectors/food-beverage/restaurants`] = "2026-12-14";
+  for (const path of ["/sectors/food-beverage/restaurants", "/solutions/pos", "/solutions/kitchen", "/solutions/verifone", "/solutions/equipment", "/sectors/retail"]) {
+    reviewedDates[`${canonicalBase}/${lang}${path}`] = "2026-12-15";
+  }
   reviewedDates[`${canonicalBase}/${lang}/solutions/online-ordering`] = "2026-12-14";
 }
 assert.equal(datedEntries.length, Object.keys(reviewedDates).length);

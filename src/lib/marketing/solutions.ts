@@ -19,8 +19,8 @@ const entries: Record<
   he: {
     restaurants: [
       "קופה למסעדה בישראל באייפד ובאנדרואיד",
-      "קופה למסעדה בישראל עם ניהול שירות לשולחן. Foody POS באייפד ובאנדרואיד מחבר שולחנות, הזמנות מלצרים ותשלומים. Foody Restaurant כולל הזמנות ב־QR בשולחן.",
-      "קופה למסעדה בישראל.\nבאייפד ובאנדרואיד.",
+      "פותחים שולחן, שולחים הזמנה למטבח ומפצלים את החשבון. עם Foody Restaurant עובדים בעברית באייפד או באנדרואיד, והסועדים יכולים להזמין גם ב־QR בשולחן.",
+      "קופה למסעדה בישראל.",
       "Foody Restaurant מרכז קופה בדלפק, הזמנות מהטאבלט של המלצר, ניהול שולחנות והזמנות ב־QR באותה פלטפורמה. הקופה והמשרד האחורי זמינים בעברית, בצרפתית ובאנגלית. לניהול מתכונים, מלאי חומרי גלם ופוד קוסט מוסיפים את Foody Kitchen.",
       [
         [
@@ -95,9 +95,9 @@ const entries: Record<
     ],
     retail: [
       "קופה ממוחשבת לחנויות ולעסקים קטנים בישראל",
-      "קופה, קטלוג מוצרים ותשלום במסופי Verifone. פתרון לעסקים שרוצים לעבוד בקלות בדלפק ובתנועה.",
-      "עסק קטן.\nאפשרויות גדולות.",
-      "כל מכירה מתחילה בחוויית קנייה טובה. חברו קופה פשוטה לתפעול עם מסוף מתאים ומעקב אחר המכירות, והקדישו יותר תשומת לב ללקוחות.",
+      "בוחרים פריטים מהקטלוג, גובים תשלום בדלפק ובודקים את המכירות בסוף היום. בהדגמה נבדוק אם אפשר להמשיך לעבוד עם הציוד וספק הסליקה שלכם.",
+      "קופה לחנות בישראל.",
+      "כדאי להכין כמה פריטים מהקטלוג ואת דגמי המכשירים שלכם. נעבור יחד על מכירה לדוגמה ונכין הצעת מחיר להקמה.",
       [
         [
           "הדלפק שלכם, מסודר יותר.",
@@ -321,8 +321,8 @@ const entries: Record<
   fr: {
     restaurants: [
       "Caisse restaurant en Israël, sur iPad et Android",
-      "Une caisse pour restaurant et café : Foody POS sur iPad et Android réunit tables, commandes des serveurs et paiements. Foody Restaurant inclut les commandes par QR à table.",
-      "Caisse restaurant en Israël.\nSur iPad et Android.",
+      "Ouvrez une table, envoyez la commande en cuisine et partagez l’addition sur iPad ou Android. Avec Foody Restaurant, vos clients peuvent aussi commander par QR à table.",
+      "Votre caisse restaurant en Israël.",
       "Foody Restaurant réunit caisse au comptoir, commandes sur tablette serveur, tables et commandes par QR dans une même plateforme. La caisse et le back-office sont disponibles en français, hébreu et anglais. Ajoutez Foody Kitchen pour les recettes, les stocks d’ingrédients et le food cost.",
       [
         [
@@ -397,9 +397,9 @@ const entries: Record<
     ],
     retail: [
       "Caisse pour boutiques et commerces en Israël",
-      "Une caisse, un catalogue et les terminaux Verifone pour encaisser au comptoir ou en mobilité.",
-      "Petit commerce.\nGrandes possibilités.",
-      "Une vente réussie commence par une expérience agréable. Réunissez une caisse facile à prendre en main, un terminal adapté et le suivi des ventes.",
+      "Choisissez les articles, encaissez au comptoir et retrouvez les ventes de la journée. Pendant la démo, nous vérifions si vous pouvez garder votre équipement et votre prestataire de paiement.",
+      "Une caisse pour votre boutique en Israël.",
+      "Apportez quelques références de votre catalogue et les modèles de vos appareils. Nous pourrons parcourir une vente ensemble et chiffrer votre installation.",
       [
         [
           "Un comptoir mieux organisé.",
@@ -623,8 +623,8 @@ const entries: Record<
   en: {
     restaurants: [
       "Restaurant POS in Israel on iPad and Android",
-      "A POS for restaurants and cafés: Foody POS on iPad and Android connects tables, waiter orders and payments. Foody Restaurant includes QR ordering at the table.",
-      "Restaurant POS in Israel.\nOn iPad and Android.",
+      "Open a table, send the order to the kitchen and split the bill on iPad or Android. With Foody Restaurant, guests can also order by QR code at the table.",
+      "Restaurant POS in Israel.",
       "Foody Restaurant brings counter sales, waiter tablet orders, tables and QR orders into one platform. Both POS and back office support English, Hebrew and French. Add Foody Kitchen for recipes, ingredient inventory and food cost.",
       [
         [
@@ -699,9 +699,9 @@ const entries: Record<
     ],
     retail: [
       "POS for shops and small businesses in Israel",
-      "A POS, product catalogue and Verifone payments for businesses selling at the counter or on the move.",
-      "Small business.\nBig possibilities.",
-      "Every sale starts with a good customer experience. Combine an approachable POS, a suitable payment terminal and sales visibility.",
+      "Pick items from your catalogue, take payment at the counter and review the day’s sales. During the demo we check whether you can keep your hardware and payment provider.",
+      "A point of sale for your shop in Israel.",
+      "Bring a few products from your catalogue and your device model numbers. We can walk through a sale together and quote your setup.",
       [
         [
           "A better-organized counter.",
@@ -924,10 +924,7 @@ const entries: Record<
   },
 };
 
-const sectionTitles: Record<
-  Lang,
-  Partial<Record<SolutionKey, string>>
-> = {
+const sectionTitles: Record<Lang, Partial<Record<SolutionKey, string>>> = {
   fr: {
     restaurants: "Le service en salle et les commandes en ligne réunis.",
     pos: "Une caisse pour le comptoir et le service en salle.",

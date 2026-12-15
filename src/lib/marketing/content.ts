@@ -26,15 +26,20 @@ export type Solution = {
 
 const he = {
   home: {
-    title: "Foody POS\nקופה וניהול למסעדות בישראל.",
+    title: "קופה למסעדות ולחנויות בישראל.",
     description:
-      "Foody POS היא פלטפורמת קופה וניהול בענן למסעדות, בתי קפה וחנויות בישראל. חברו קופה ב־iPad וב־Android, שולחנות, הזמנות אונליין ומטבח, עם ממשקי עבודה בעברית, בצרפתית ובאנגלית. בחרו את המוצרים שמתאימים לפעילות שלכם.",
-    secondary: "לגלות את הקופה למסעדה",
-    photoAlt: "מלצר מגיש שתי מנות לסועדים על הבר במסעדה בתל אביב",
+      "מקבלים הזמנות בשולחן, שולחים למטבח ומפצלים חשבון. בחנות בוחרים פריטים וגובים תשלום בדלפק. בסוף היום רואים מה נמכר ובכמה.",
+    secondary: "קופה למסעדה",
+    retailLink: "קופה לחנות",
+    management: "ניהול מסעדה",
+    dishCost: "כמה באמת עולה לכם כל מנה?",
+    costText:
+      "מחיר חומר גלם עלה? ב־Foody Kitchen רואים איך השינוי משפיע על עלות המנה, בודקים מה נשאר במלאי ומתכננים את הרכישה הבאה.",
+    calculate: "למחשבון פוד קוסט חינם",
     photoLabel: "קופה שמסעדנים פיתחו בשביל מסעדנים.",
     storyLink: "הסיפור שלנו",
     storyTitle: "הסיפור של Foody",
-    intro: "כל מה שצריך כדי\nלעשות עסק טוב.",
+    intro: "איך אתם עובדים?",
     introText:
       "מוכרים בדלפק, מגישים לשולחן או מנהלים כמה סניפים? התחילו במה שצריך היום והוסיפו כלים כשהעסק גדל.",
     sectorText: [
@@ -55,10 +60,6 @@ const he = {
       "הזמנות לאיסוף, למשלוח וב־QR באתר ממותג, שמגיעות ישירות לתהליך העבודה שלכם.",
       "מחברים מתכונים, מחירי חומרי גלם ונתוני מכירות כדי להבין עלויות ופערים.",
     ],
-    verifoneTitle: "הטכנולוגיה של Verifone.\nהכול מתחבר עם Foody.",
-    verifoneText:
-      "כשותף ומפיץ רשמי של Verifone, אנחנו מחברים את העסק שלכם לדור החדש של מסופי התשלום. Victa Portable לשירות בתנועה. Victa Mini לדלפק קומפקטי.",
-    verifoneCta: "לגלות את מסופי Victa",
     opsTitle: "יותר מסניף אחד.\nאותה שליטה בפרטים.",
     opsText:
       "רשת טובה מתחילה בתפעול מדויק. מתכננים ייצור, עוקבים אחרי עלויות, מנהלים ספקים ובודקים פערים בין התכנון למה שקרה בפועל.",
@@ -85,6 +86,14 @@ const he = {
       {
         q: "האם Foody מתאים רק למסעדות?",
         a: "לא. Foody מציע קופה ותשלומים גם לחנויות ולעסקים קטנים. למסעדות ולרשתות יש בנוסף כלים ייעודיים לשולחנות, הזמנות, מטבח, ייצור, food cost וספקים. בהדגמה נבדוק את תהליכי העבודה והציוד שמתאימים לעסק שלכם.",
+      },
+      {
+        q: "אפשר להמשיך להשתמש בציוד הקיים?",
+        a: "בהדגמה נבדוק את דגם הטאבלט, גרסת מערכת ההפעלה, המדפסת, המסוף וספק הסליקה שלכם. כך תוכלו לדעת איזה ציוד אפשר להשאיר ומה צריך להחליף לפני ההתקנה.",
+      },
+      {
+        q: "מה קורה אם צריך עזרה בזמן השירות?",
+        a: "שירותי הענן והתשלומים המקוונים דורשים חיבור לאינטרנט. אם אתם זקוקים לליווי בשעות מסוימות, כדאי לציין זאת בהדגמה. תמיכת פרימיום היא שירות נפרד לבחירה. שעות הפעילות וזמני המענה מפורטים בהצעת המחיר.",
       },
       {
         q: "האם אתם שותפים רשמיים של Verifone?",
@@ -170,16 +179,20 @@ type Copy = typeof he;
 
 const fr: Copy = {
   home: {
-    title: "Foody POS\nCaisse et gestion de restaurant en Israël.",
+    title: "La caisse des restaurants et commerces en Israël.",
     description:
-      "Foody POS est la plateforme de caisse et de gestion cloud pour les restaurants, cafés et commerces en Israël. Reliez caisse iPad et Android, tables, commandes en ligne et cuisine, avec des interfaces en français, hébreu et anglais. Choisissez les produits adaptés à votre activité.",
-    secondary: "Découvrir la caisse restaurant",
-    photoAlt:
-      "Un serveur apporte deux assiettes au comptoir d’un restaurant de Tel-Aviv",
+      "À table, envoyez la commande en cuisine et partagez l’addition. En boutique, encaissez au comptoir. En fin de journée, retrouvez vos ventes.",
+    secondary: "Caisse restaurant",
+    retailLink: "Caisse boutique",
+    management: "Gestion de restaurant",
+    dishCost: "Combien coûte vraiment ce plat ?",
+    costText:
+      "Le prix d’un ingrédient augmente ? Avec Foody Kitchen, vérifiez son effet sur le coût de la recette, consultez vos stocks et préparez vos prochains achats.",
+    calculate: "Calculer mon coût matière",
     photoLabel: "Par des restaurateurs, pour des restaurateurs.",
     storyLink: "Notre histoire",
     storyTitle: "L’histoire de Foody",
-    intro: "Tout pour faire\ntourner votre activité.",
+    intro: "Comment servez-vous vos clients ?",
     introText:
       "Au comptoir, à table ou dans plusieurs établissements : commencez avec les outils dont vous avez besoin et faites évoluer votre équipement.",
     sectorText: [
@@ -200,10 +213,6 @@ const fr: Copy = {
       "Retrait, livraison et QR : votre site de commande alimente directement votre organisation.",
       "Reliez recettes, prix des ingrédients et ventes pour comprendre vos coûts et vos écarts.",
     ],
-    verifoneTitle: "La technologie Verifone.\nL’expérience Foody.",
-    verifoneText:
-      "Partenaire et distributeur officiel Verifone, nous connectons votre activité à la nouvelle génération de terminaux. Victa Portable pour le service en mouvement. Victa Mini pour les petits comptoirs.",
-    verifoneCta: "Découvrir les terminaux Victa",
     opsTitle: "Plusieurs adresses.\nLe même souci du détail.",
     opsText:
       "Un réseau solide commence par des opérations maîtrisées. Planifiez la production, suivez vos coûts, gérez les fournisseurs et comparez le prévu au réalisé.",
@@ -230,6 +239,14 @@ const fr: Copy = {
       {
         q: "Foody est-il réservé aux restaurants ?",
         a: "Non. La caisse et les paiements s’adressent aussi aux boutiques et petites entreprises. Les restaurants disposent en plus de fonctions pour la salle, les commandes, la cuisine, la production, le food cost et les fournisseurs. La démo permet de vérifier les outils et le matériel adaptés à votre métier.",
+      },
+      {
+        q: "Puis-je garder mon matériel actuel ?",
+        a: "Lors de la démo, nous vérifions le modèle de votre tablette, sa version logicielle, votre imprimante, votre terminal et votre prestataire de paiement. Vous saurez quels appareils conserver ou remplacer avant l’installation.",
+      },
+      {
+        q: "Qui peut m’aider en plein service ?",
+        a: "Précisez vos horaires de service lors de la démo. L’équipe Foody peut proposer un support premium en option, avec des horaires et des délais de réponse précisés sur le devis. Les services cloud et les paiements connectés nécessitent une connexion Internet.",
       },
       {
         q: "Êtes-vous partenaire officiel Verifone ?",
@@ -326,16 +343,20 @@ const fr: Copy = {
 
 const en: Copy = {
   home: {
-    title: "Foody POS\nRestaurant POS and management in Israel.",
+    title: "Point of sale for restaurants and shops in Israel.",
     description:
-      "Foody POS is the cloud POS and management platform for restaurants, cafés and shops in Israel. Connect iPad and Android POS, tables, online ordering and kitchen work, with Hebrew, French and English interfaces. Choose the products that fit your operation.",
-    secondary: "Explore restaurant POS",
-    photoAlt:
-      "A waiter serving two dishes at a restaurant counter in Tel Aviv",
+      "Send an order to the kitchen and split the bill at the table. Ring up a sale at the counter. See what sold at the end of the day.",
+    secondary: "Restaurant POS",
+    retailLink: "Retail POS",
+    management: "Restaurant management",
+    dishCost: "What does each dish really cost?",
+    costText:
+      "When an ingredient price rises, use Foody Kitchen to see how it affects the cost of a dish. Check stock levels and plan your next order.",
+    calculate: "Calculate my food cost",
     photoLabel: "Built by restaurateurs, for restaurateurs.",
     storyLink: "Our story",
     storyTitle: "The story of Foody",
-    intro: "Everything to keep\nyour business moving.",
+    intro: "How do you serve your customers?",
     introText:
       "At the counter, at the table or across locations. Start with what you need today and add tools as your business grows.",
     sectorText: [
@@ -356,10 +377,6 @@ const en: Copy = {
       "Pickup, delivery and QR orders on your branded website, connected to your workflow.",
       "Connect recipes, ingredient prices and sales to understand your costs and variances.",
     ],
-    verifoneTitle: "Verifone technology.\nThe Foody experience.",
-    verifoneText:
-      "As an official Verifone partner and reseller, we connect your business to the next generation of payment terminals. Victa Portable for service on the move. Victa Mini for compact counters.",
-    verifoneCta: "Explore Victa terminals",
     opsTitle: "More locations.\nThe same attention to detail.",
     opsText:
       "Strong restaurant groups start with well-run operations. Plan production, track costs, manage suppliers and compare what you planned with what actually happened.",
@@ -386,6 +403,14 @@ const en: Copy = {
       {
         q: "Is Foody only for restaurants?",
         a: "No. Foody POS and payments also serve shops and small businesses. Restaurants have additional tools for tables, orders, kitchen operations, production, food cost and suppliers. Your demo helps establish which workflows and devices fit your business.",
+      },
+      {
+        q: "Can I keep my current equipment?",
+        a: "During the demo, we check your tablet model, operating system, printer, terminal and payment provider. You can then see what to keep or replace before installation.",
+      },
+      {
+        q: "Who can help during a busy shift?",
+        a: "Tell us your opening hours during the demo. The Foody team can quote optional premium support with agreed coverage hours and response times. Cloud services and connected payments require internet access.",
       },
       {
         q: "Are you an official Verifone partner?",

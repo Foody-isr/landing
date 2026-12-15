@@ -1,4 +1,4 @@
-import { EquipmentTeaser } from "@/components/marketing/EcosystemSections";
+import { EquipmentLinks } from "@/components/marketing/RestaurantSections";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -118,11 +118,11 @@ export default async function ServicePage(props: Props) {
         <span>{copy.label}</span>
         <h1>{copy.heading}</h1>
         <div>
-          <Link className="button" href={root + "/pricing#plan-restaurant"}>
-            {u.pricing}
-          </Link>
-          <Link className="button" href={root + "/contact"}>
+          <Link className="button button-dark" href={root + "/contact"}>
             {u.demo}
+          </Link>
+          <Link className="text-link" href={root + "/pricing#plan-restaurant"}>
+            {u.pricing}
           </Link>
         </div>
       </header>
@@ -171,7 +171,7 @@ export default async function ServicePage(props: Props) {
           </div>
         </div>
       </section>
-      <EquipmentTeaser lang={lang} />
+      <EquipmentLinks lang={lang} />
       <section className="shell service-budget">
         <h2>{budget.question[key]}</h2>
         <div>

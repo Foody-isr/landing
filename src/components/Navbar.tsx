@@ -1,4 +1,5 @@
 "use client";
+import { marketing } from "@/lib/marketing/content";
 import { discovery, foodPath, toolsPath } from "@/lib/marketing/discovery";
 import { useEffect, useRef, useState } from "react";
 import FoodyLogo from "./brand/FoodyLogo";
@@ -39,13 +40,6 @@ export default function Navbar() {
       <a className="skip-link" href="#main-content">
         {t.skip}
       </a>
-      <div className="partner-strip">
-        <Link href={localePath(routes.hardware)}>
-          <span className="partner-dot" />
-          {t.partner}
-          <Icon name="arrow" className="directional" />
-        </Link>
-      </div>
       <header className="site-header no-print" ref={header}>
         <nav className="shell header-inner" aria-label={t.menu}>
           <Link
@@ -55,7 +49,12 @@ export default function Navbar() {
             dir="ltr"
             onClick={() => setOpen(false)}
           >
-            <FoodyLogo variant="symbol" monochrome width={30} className="brand-symbol" decorative />
+            <FoodyLogo
+              variant="symbol"
+              width={30}
+              className="brand-symbol"
+              decorative
+            />
             <FoodyLogo width={67.5} className="brand-wordmark" decorative />
           </Link>
           <button
@@ -69,10 +68,34 @@ export default function Navbar() {
             <span className="mobile-label">{open ? t.close : t.menu}</span>
             <Icon name={open ? "close" : "chevron"} />
           </button>
-          <Link className="desktop-nav" href={localePath(routes.hardware)}>
-            {t.hardware}
+          <Link
+            className="desktop-nav"
+            href={localePath(routes.restaurants)}
+            aria-current={
+              pathname === localePath(routes.restaurants) ? "page" : undefined
+            }
+            onClick={() => setOpen(false)}
+          >
+            {{ he: "מסעדות", fr: "Restaurants", en: "Restaurants" }[lang]}
           </Link>
-          <Link className="desktop-nav" href={localePath("/pricing")}>
+          <Link
+            className="desktop-nav"
+            href={localePath(toolsPath)}
+            aria-current={
+              pathname === localePath(toolsPath) ? "page" : undefined
+            }
+            onClick={() => setOpen(false)}
+          >
+            {discovery[lang].tools}
+          </Link>
+          <Link
+            className="desktop-nav"
+            href={localePath("/pricing")}
+            aria-current={
+              pathname === localePath("/pricing") ? "page" : undefined
+            }
+            onClick={() => setOpen(false)}
+          >
             {t.pricing}
           </Link>
           <div className="header-actions">
@@ -119,7 +142,9 @@ export default function Navbar() {
             <div>
               <p className="nav-group-label">{t.products}</p>
               <ProductLinks lang={lang} onNavigate={() => setOpen(false)} />
-              <Link href={localePath(toolsPath)} onClick={() => setOpen(false)}>{discovery[lang].tools}</Link>
+              <Link href={localePath(toolsPath)} onClick={() => setOpen(false)}>
+                {discovery[lang].tools}
+              </Link>
             </div>
             <div>
               <p className="nav-group-label">{t.businesses}</p>
@@ -133,7 +158,9 @@ export default function Navbar() {
                   {t[key]}
                 </Link>
               ))}
-              <Link href={localePath(foodPath)} onClick={() => setOpen(false)}>{discovery[lang].all}</Link>
+              <Link href={localePath(foodPath)} onClick={() => setOpen(false)}>
+                {discovery[lang].all}
+              </Link>
               <p className="nav-group-label nav-group-spaced">
                 {t.hardwarePayments}
               </p>
@@ -148,17 +175,20 @@ export default function Navbar() {
               ))}
             </div>
             <div className="menu-feature">
-              <strong>Foody × Verifone</strong>
-              <p>{t.partner}</p>
+              <strong>{marketing[lang].home.storyTitle}</strong>
+              <p>{marketing[lang].home.photoLabel}</p>
+              <Link href={localePath("/about")} onClick={() => setOpen(false)}>
+                {marketing[lang].home.storyLink}
+                <Icon name="arrow" className="directional" />
+              </Link>
+            </div>
+            <div className="menu-utility">
               <Link
                 href={localePath("/contact")}
                 onClick={() => setOpen(false)}
               >
                 {t.demo}
-                <Icon name="arrow" className="directional" />
               </Link>
-            </div>
-            <div className="menu-utility">
               <Link
                 href={localePath("/pricing")}
                 onClick={() => setOpen(false)}
