@@ -19,7 +19,7 @@ Dans le Backoffice, ouvrez Platform → Foody emails avec un compte superadminis
 
 ## Choisir une communication Foody
 
-La bibliothèque s’ouvre sur Souscription à un plan Foody. Choisissez le type et la langue. La publication modifie uniquement les communications de Foody. Les newsletters et modèles libres sont propres à cette bibliothèque.
+Choisissez la langue du mail et recherchez un modèle ou un déclencheur. La publication concerne uniquement les communications de Foody. Les newsletters et modèles libres appartiennent à cette bibliothèque.
 
 <span id="triggers" />
 
@@ -43,7 +43,7 @@ Un avis de souscription, de changement d’offre ou de renouvellement peut préc
 
 ## Composer un e-mail
 
-Choisissez le type de mail et sa langue. Créez un modèle ou dupliquez-en un. Dans Message, saisissez le nom interne, l’objet et le texte d’aperçu. Insérez les variables proposées. Dans Style, choisissez les polices, les couleurs et l’arrondi des boutons. Ajoutez un titre, du texte, une signature, un séparateur, une image ou un logo PNG ou JPEG de 800 Ko maximum. Précisez le texte alternatif. Sélectionnez un bloc dans l’aperçu pour le modifier. Utilisez les flèches ou déplacez le bloc dans Contenu.
+Recherchez un modèle ou un déclencheur. Partez d’un modèle de départ, dupliquez un modèle existant ou choisissez **Créer un modèle**, le type et la langue avant d’ouvrir l’éditeur. Dans **Message**, saisissez le nom interne, l’objet et le texte d’aperçu. Insérez les variables proposées. Dans **Style**, choisissez les polices, les couleurs et l’arrondi des boutons. Ajoutez un titre, du texte, une signature, un séparateur, une image ou un logo PNG ou JPEG de 800 Ko maximum. Précisez le texte alternatif. Sélectionnez un bloc dans l’aperçu pour le modifier. Utilisez les flèches pour le déplacer ou faites-le glisser dans **Structure** sur ordinateur. Les blocs marqués d’un cadenas sont obligatoires.
 
 <span id="variables" />
 
@@ -63,4 +63,4 @@ Vous pouvez prévoir une solution de remplacement comme `{{renouvellement|aucun 
 
 ## Tester et publier
 
-Vérifiez les exemples sur ordinateur, sur mobile et en texte brut. M’envoyer un test utilise votre adresse de connexion. Contrôlez l’expéditeur et le contenu dans votre boîte. Un brouillon laisse la version active en place. Publier remplace le modèle actif du même type dans la langue sélectionnée. Pour revenir à une version antérieure, ouvrez le modèle, choisissez-la dans Versions publiées puis publiez le brouillon restauré. Les modèles libres et les newsletters ne déclenchent aucune campagne.
+Vérifiez les exemples sur ordinateur, sur mobile et en texte brut. Choisissez **M’envoyer un test** et vérifiez l’expéditeur, le destinataire et l’objet. **Envoyer le test** adresse un exemple uniquement à votre adresse de connexion. Vérifiez le contenu dans votre boîte. Un brouillon laisse la version active en place. Publier remplace le modèle actif du même type dans la langue sélectionnée. Pour revenir à une version antérieure, ouvrez le modèle, choisissez-la dans Versions publiées puis publiez le brouillon restauré. Les modèles libres et les newsletters ne déclenchent aucune campagne.
