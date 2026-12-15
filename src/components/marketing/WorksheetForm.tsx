@@ -25,6 +25,10 @@ export default function WorksheetForm({
   });
   return (
     <div className="worksheet">
+      <a className="quick-result" href="#worksheet-results">
+        <span>{invalid.length ? ui.error : labels[0]}</span>
+        <bdi dir="ltr">{invalid.length ? "—" : decimal.format(results[0]) + (outputs[0] === "percent" ? "%" : " ₪")}</bdi>
+      </a>
       <div className="worksheet-inputs">
         {fields.map(({ id, unit, positive }, i) => {
           const error = invalid.includes(i);
@@ -67,6 +71,7 @@ export default function WorksheetForm({
         <noscript>{ui.js}</noscript>
       </div>
       <section
+        id="worksheet-results"
         className="worksheet-output"
         aria-label={ui.result}
         aria-live="polite"

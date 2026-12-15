@@ -27,6 +27,10 @@ export default function FoodCostCalculator({ lang }: { lang: Lang }) {
   const fieldError = (id: string, field: FoodCostError["field"], index?: number) => hasError(field, index) ? <span className="calculator-field-error" id={`${id}-error`}>{errorText[field]}</span> : null;
   const validity = (id: string, field: FoodCostError["field"], index?: number) => ({ "aria-invalid": hasError(field, index), "aria-describedby": hasError(field, index) ? `${id}-error` : undefined });
   return <div className="calculator-layout" data-food-cost-calculator>
+    <a className="quick-result" href="#cost-results-title">
+      <span>{result.ok ? t.percent : t.error}</span>
+      <bdi>{result.ok ? percent(result.foodCostPercent) : "—"}</bdi>
+    </a>
     <div className="calculator-sheet calculator-settings-sheet">
       <h2>{t.recipe}</h2>
       <div className="calculator-settings">

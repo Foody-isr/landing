@@ -3,6 +3,7 @@ import {
   EquipmentLinks,
   FoundersStory,
   RestaurantPrice,
+  StandalonePrice,
   ShopQuote,
 } from "./RestaurantSections";
 import { ServiceDirectory } from "@/components/marketing/Discovery";
@@ -37,13 +38,17 @@ import {
   comparisonCopy,
   TABIT_COMPARISON_PATH,
 } from "@/lib/marketing/comparison";
-import { pricingRates } from "@/lib/marketing/pricing";
+import { moduleChoice, pricingRates } from "@/lib/marketing/pricing";
 import { POS_APP_STORE_URL } from "@/lib/marketing/resources";
 import AcquisitionWorkflow from "./AcquisitionWorkflow";
 import ProductScreenshots from "./ProductScreenshots";
 
 function HeroVisual({ lang, page }: { lang: Lang; page: SolutionKey }) {
-  if (page === "restaurants" || page === "pos" || page === "kitchen") {
+  if (page === "pos")
+    return <ProductDemo lang={lang} copy={marketing[lang].demo} compact />;
+  if (page === "ordering")
+    return <Experience lang={lang} kind="ordering" />;
+  if (page === "restaurants" || page === "kitchen") {
     return (
       <ServiceShowcase
         lang={lang}
@@ -55,9 +60,8 @@ function HeroVisual({ lang, page }: { lang: Lang; page: SolutionKey }) {
   if (page === "retail")
     return <ServiceShowcase lang={lang} journey="counter" priority />;
   const scenes = {
-    ordering: "service-comptoir",
     companion: "cuisine-service",
-    payments: "cafe-israel",
+    payments: "comptoir-cafe",
     hardware: "paiement-terrasse",
     equipment: "ticket-au-passe",
     chains: "service-boulangerie",
@@ -77,6 +81,12 @@ function HeroVisual({ lang, page }: { lang: Lang; page: SolutionKey }) {
 
 function ProductExample({ lang, page }: { lang: Lang; page: SolutionKey }) {
   if (page === "restaurants" || page === "pos") return null;
+  if (page === "ordering")
+    return (
+      <Image src="/assets/marketing/service-comptoir.webp" alt=""
+        width={1536} height={1024} className="ordering-counter"
+        sizes="(max-width:820px) 93vw, 46vw" />
+    );
   if (page === "payments")
     return <ServiceShowcase lang={lang} journey="service" />;
   if (page === "hardware" || page === "equipment")
@@ -91,6 +101,11 @@ function ProductExample({ lang, page }: { lang: Lang; page: SolutionKey }) {
           {page === "hardware"
             ? ui[lang].availability
             : ecosystem[lang].equipmentNote}
+          {page === "hardware" && (
+            <>{" "}<Link className="text-link" href={"/" + lang + "/pricing#hardware-and-payments"}>
+              {{ he: "גם Victa Mobile מופיע במחירון המסופים", fr: "Voir aussi le tarif du Victa Mobile", en: "See pricing for the Victa Mobile, too" }[lang]}
+            </Link></>
+          )}
         </p>
       </div>
     );
@@ -199,9 +214,7 @@ function PageStory({ lang, page }: { lang: Lang; page: SolutionKey }) {
                   <p className="fine-print">{t.cloudNote}</p>
                 </div>
               </div>
-              <div className="tablet-presentation">
-                <ProductDemo lang={lang} copy={marketing[lang].demo} compact />
-              </div>
+              <ServiceShowcase lang={lang} journey="service" />
             </div>
           </section>
           <EquipmentLinks lang={lang} />
@@ -236,6 +249,7 @@ export default function SolutionPage({
   const e = ecosystem[lang];
   const product = productNavigation.find((item) => item.href === routes[page]);
   const pageLabel = product ? u[product.key] : u[page];
+  const offer = page === "companion" ? "kitchen" : page === "retail" ? "retail" : productNavigation.find(m=>m.href===routes[page] || (m.detail && routes[m.detail]===routes[page]))?.plan;
   const softwareOffer =
     page === "restaurants"
       ? {
@@ -278,13 +292,21 @@ export default function SolutionPage({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             "@id": `${SITE_URL}/#${softwareOffer.entity}`,
-            name: pageLabel,
+            name: page === "pos" ? "Foody POS" : pageLabel,
             url: `${SITE_URL}/${lang}${routes[page]}`,
             description: t.description,
             applicationCategory: "BusinessApplication",
             operatingSystem: softwareOffer.operatingSystem,
             inLanguage: ["he", "fr", "en"],
-            ...(page === "pos" ? { sameAs: [POS_APP_STORE_URL] } : {}),
+            ...(page === "pos"
+              ? {
+                  sameAs: [POS_APP_STORE_URL],
+                  isPartOf: {
+                    "@id": `${SITE_URL}/#restaurant-software`,
+                    name: u.restaurantPlan,
+                  },
+                }
+              : {}),
             publisher: {
               "@type": "Organization",
               "@id": `${SITE_URL}/#organization`,
@@ -348,15 +370,21 @@ export default function SolutionPage({
               {t.description}
             </ProductMentions>
           </p>
-          {page === "ordering" && (
-            <p className="solution-offer-note" data-ordering-included>
+          {(page === "ordering" ||
+            page === "kitchen" ||
+            page === "restaurants") && (
+            <p
+              className="solution-offer-note"
+              data-module-choice
+              data-ordering-included={page === "ordering" ? true : undefined}
+            >
               <ProductMentions lang={lang} currentHref={routes[page]}>
-                {e.orderingIncluded}
+                {moduleChoice[lang][page]}
               </ProductMentions>
             </p>
           )}
           <div className="solution-actions">
-            <Link className="button button-dark" href={`/${lang}/contact`}>
+            <Link className="button button-dark" href={`/${lang}/contact${offer?"?offer="+offer:""}`}>
               {u.demo}
               <Icon name="arrow" className="directional" />
             </Link>
@@ -382,6 +410,9 @@ export default function SolutionPage({
           </div>
           {(page === "restaurants" || page === "pos") && (
             <RestaurantPrice lang={lang} />
+          )}
+          {(page === "ordering" || page === "kitchen") && (
+            <StandalonePrice lang={lang} plan={page} />
           )}
           {page === "retail" && <ShopQuote lang={lang} />}
         </div>
@@ -471,7 +502,7 @@ export default function SolutionPage({
           ))}
         </div>
       </section>
-      <CallToAction lang={lang} />
+      <CallToAction lang={lang} offer={offer}/>
     </main>
   );
 }

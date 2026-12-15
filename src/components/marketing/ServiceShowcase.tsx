@@ -161,10 +161,10 @@ function capture(view: View, lang: Lang) {
     view === "cost"
       ? lang === "he"
         ? "food-cost-he-dark"
-        : "food-cost-fr"
+        : lang==="en" ? "food-cost-en" : "food-cost-fr"
       : lang === "he"
         ? "stock-workspace-he-dark"
-        : "stock-workspace-fr-mobile";
+        : lang==="en" ? "stock-workspace-en" : "stock-workspace-fr-mobile";
   return "/assets/product/" + file + ".png";
 }
 
@@ -230,10 +230,7 @@ export default function ServiceShowcase({
 }) {
   const t = copy[lang];
   const [index, setIndex] = useState(0);
-  const choices =
-    lang === "en" && journey === "management"
-      ? (["pass", "cost", "stock"] as const)
-      : journeys[journey];
+  const choices = journeys[journey];
   const view = choices[index];
   const label = (key: View) =>
     journey === "cafe" && key === "cart" ? t.counter : t.labels[key];
@@ -247,25 +244,19 @@ export default function ServiceShowcase({
   const focusKitchen = useRef(false);
   const counter = view === "cart" || view === "checkout" || view === "report";
   const sample = counter || view === "order" || view === "paid";
-  const note = sample
-    ? t.sample
-    : lang === "en" && view !== "pass"
-      ? "Sample data · French interface"
-      : view === "pass" && journey === "service"
-        ? t.kds
-        : t.preview;
+  const note = sample ? t.sample : view === "pass" && journey === "service" ? t.kds : t.preview;
   const path = capture(view, lang);
   const width =
     view === "pass"
       ? 1536
       : view === "cost" && lang !== "he"
         ? 1920
-        : view === "stock" && lang !== "he"
+        : view === "stock" && lang === "fr"
           ? 375
           : 1440;
   const height =
     view === "pass" ? 930 : view === "cost" && lang !== "he" ? 1080 : 1000;
-  const mobile = view === "stock" && lang !== "he";
+  const mobile = view === "stock" && lang === "fr";
   const paid = view === "paid";
 
   return (

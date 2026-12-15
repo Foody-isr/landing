@@ -118,7 +118,7 @@ export default async function ServicePage(props: Props) {
         <span>{copy.label}</span>
         <h1>{copy.heading}</h1>
         <div>
-          <Link className="button button-dark" href={root + "/contact"}>
+          <Link className="button button-dark" href={root + "/contact?offer=restaurant"}>
             {u.demo}
           </Link>
           <Link className="text-link" href={root + "/pricing#plan-restaurant"}>
@@ -192,7 +192,7 @@ export default async function ServicePage(props: Props) {
         </div>
       </section>
       <FaqSection lang={lang} items={copy.faq} />
-      <CallToAction lang={lang} showPricing />
+      <CallToAction lang={lang} showPricing offer="restaurant" />
     </main>
   );
 }

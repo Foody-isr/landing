@@ -121,7 +121,7 @@ for (const lang of ["he", "fr", "en"]) {
       assert.ok(main.includes("cafe-israel.webp") && main.indexOf('data-showcase="cafe"') >= 0 && main.indexOf('data-showcase="cafe"') < main.indexOf('id="story"'), `Show the POS before the story: ${url}`);
       assert.ok(main.includes('class="pos-budget"') && main.includes(`href="/${lang}/pricing#plan-restaurant"`), `Public POS budget links to the matching plan: ${url}`);
       assert.ok(main.includes("kitchen-israel.webp"), `Kitchen service photograph on the home page: ${url}`);
-      assert.ok(main.includes('data-showcase="management"') && main.includes(lang === "en" ? "/assets/help-guides/kitchen-displays/tickets-en.webp" : "/assets/product/food-cost-"), `Management demo on the homepage: ${url}`);
+      assert.ok(main.includes('data-showcase="management"') && main.includes("/assets/product/food-cost-"), `Management demo on the homepage: ${url}`);
       const story = main.match(/<a\b[^>]*class="hero-story"[^>]*>[\s\S]*?<\/a>/)?.[0] || "";
       assert.ok(story.includes('href="#story"'), `Hero links directly to the founders’ story: ${url}`);
       const founders = { he: "מסעדנים", fr: "restaurateurs", en: "restaurateurs" }[lang];
@@ -217,6 +217,12 @@ for (const lang of ["he", "fr", "en"]) {
       assert.deepEqual([...main.matchAll(/data-product-walkthrough="([^"]+)"/g)].map(match => match[1]), ["sale-to-stock", "supplier-receipt", "companion-day"], `Three documented screen walkthroughs: ${url}`);
       assert.ok(main.includes('/help/kitchen/suppliers-and-purchases'), `Supplier workflow links to its procedure: ${url}`);
     }
+    if (path === "/contact") {
+      const fields = main.match(/<(?:input|select)\b[^>]*>/g) ?? [];
+      assert.deepEqual(fields.filter(tag => /\brequired\b/.test(tag)).map(tag => tag.match(/name="([^"]+)"/)?.[1]),
+        ["first_name", "business_name", "phone"], "A callback does not require email: " + url);
+      assert.ok(main.includes('name="offer"') && main.includes('name="email"'), "Offer selection and optional email: " + url);
+    }
     if (path === "/about" || path === "/contact") {
       assert.ok(main.includes('href="tel:+972537081799"'), `Owner-approved professional phone: ${url}`);
       assert.ok(main.includes('08:00') && main.includes('20:00') && main.includes('15:00'), `Owner-approved contact hours: ${url}`);
@@ -237,9 +243,13 @@ for (const lang of ["he", "fr", "en"]) {
       assert.ok(main.includes(`href="/${lang}/guides/restaurant-pos-israel"`), `Product links to localized buying guide: ${url}`);
     }
     if (path === "/solutions/pos") {
+      const hero = main.split('class="solution-hero-visual"')[1]?.split("</section>")[0] || "";
+      assert.equal((hero.match(/<button[^>]*class="product-tile /g) || []).length, 4, "Illustrative POS has four interactive items: " + url);
+      assert.ok(hero.includes('class="order-total"') && hero.includes('class="preview-pay"'), "Demo includes total and simulated payment: " + url);
       const schemas = [...main.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
       const software = schemas.find(schema => schema["@type"] === "SoftwareApplication");
       assert.equal(software?.url, `${canonicalBase}/${lang}/solutions/pos`, `POS software describes its own page: ${url}`);
+      assert.equal(software?.isPartOf?.name, "Foody Restaurant", `The app belongs to Restaurant: ${url}`);
       assert.equal(software?.offers.price, 490, `POS is priced through Restaurant: ${url}`);
       assert.equal(software?.offers.url, `${canonicalBase}/${lang}/pricing#plan-restaurant`, `POS offer links to Restaurant: ${url}`);
       assert.equal(software?.offers.priceCurrency, "ILS");
@@ -260,8 +270,48 @@ for (const lang of ["he", "fr", "en"]) {
     }
     if (path === "/solutions/kitchen" || path === "/compare/tabit") {
       assert.ok(main.includes('id="product-captures"'), `Real product evidence included: ${url}`);
-      const capture = lang === "he" ? "food-cost-he-dark.png" : "food-cost-fr.png";
+      const capture = lang === "he" ? "food-cost-he-dark.png" : lang === "en" ? "food-cost-en.png" : "food-cost-fr.png";
       assert.ok(main.includes(`href="/assets/product/${capture}"`), `Full-size inspected capture: ${url}`);
+    }
+    const independentPlans = {
+      restaurant: ["/sectors/food-beverage/restaurants", 490],
+      ordering: ["/solutions/online-ordering", 390],
+      kitchen: ["/solutions/kitchen", 690],
+    };
+    if (["", "/pricing", ...Object.values(independentPlans).map(([route]) => route)].includes(path)) {
+      const statement = main.match(/<p\b[^>]*data-module-choice[^>]*>([\s\S]*?)<\/p>/)?.[1] || "";
+      assert.match(statement, { he: /חבילת בסיס/, fr: /abonnement de base/, en: /base subscription/ }[lang], `No base subscription is required: ${url}`);
+      assert.ok(main.indexOf("data-module-choice") < main.indexOf("</section>"), `Module choice is visible in the first section: ${url}`);
+    }
+    if (path === "") {
+      const menu = main.match(/<div class="module-menu">([\s\S]*?)<\/nav>/)?.[1] || "";
+      const links = [...menu.matchAll(/<a\b[^>]*data-module-link="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)];
+      assert.deepEqual(links.map(([, plan]) => plan), Object.keys(independentPlans), `Direct access to each standalone module: ${url}`);
+      for (const [link, plan] of links) {
+        const [route, amount] = independentPlans[plan];
+        assert.ok(link.includes(`href="/${lang}${route}"`) && link.includes(String(amount)), `Standalone price and destination for ${plan}: ${url}`);
+      }
+    }
+    for (const plan of ["ordering", "kitchen"]) {
+      const [route, amount] = independentPlans[plan];
+      if (path !== route) continue;
+      const intro = main.split("</section>")[0];
+      assert.ok(intro.includes(`data-standalone-price="${plan}"`) && intro.includes(String(amount)), `Single module price: ${url}`);
+      const compatibility = intro.match(/<details[^>]*data-external-pos[^>]*>([\s\S]*?)<\/details>/)?.[1] || "";
+      assert.match(compatibility, { he: /הצעת מחיר נפרדת/, fr: /devis séparé/, en: /quoting the integration separately/ }[lang], `External POS integration is separately quoted: ${url}`);
+      assert.ok(compatibility.includes(`href="/${lang}/contact?offer=${plan}"`), `Compatibility contact: ${url}`);
+    }
+    assert.doesNotMatch(html, /Foody Caisse|Foody קופה|Foody POS and Foody Restaurant/i, `No additional POS subscription: ${url}`);
+    if (path === "" || path === "/about") {
+      const block = main.match(/class="feature-columns">([\s\S]*?)<\/section>/)?.[1] || "";
+      const destinations = [...block.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*)/g)]
+        .filter(([, , text]) => text.startsWith("Foody "))
+        .map(([, href, text]) => [text.trim(), href]);
+      assert.deepEqual(destinations.slice(0, 3), [
+        ["Foody Restaurant", `/${lang}/sectors/food-beverage/restaurants`],
+        ["Foody Online", `/${lang}/solutions/online-ordering`],
+        ["Foody Kitchen", `/${lang}/solutions/kitchen`],
+      ], `Three official modules on ${url}`);
     }
     const mentions = [
       ...main.matchAll(
@@ -351,17 +401,13 @@ for (const lang of ["he", "fr", "en"]) {
           [...markup.matchAll(/data-product="([^"]+)"/g)].map(
             (match) => match[1],
           ),
-          ["pos", "ordering", "restaurant", "kitchen"],
-          `Four product links in ${landmark}: ${url}`,
+          ["restaurant", "ordering", "kitchen"],
+          `The three subscriptions appear in pricing order in ${landmark}: ${url}`,
         );
+        const moduleNames = { restaurant: "Foody Restaurant", ordering: "Foody Online", kitchen: "Foody Kitchen" };
         for (const [plan, route, detail] of [
-          ["pos", "/solutions/pos", null],
+          ["restaurant", "/sectors/food-beverage/restaurants", "/solutions/pos"],
           ["ordering", "/solutions/online-ordering", null],
-          [
-            "restaurant",
-            "/sectors/food-beverage/restaurants",
-            null,
-          ],
           ["kitchen", "/solutions/kitchen", "/solutions/kitchen-companion"],
         ]) {
           const item = markup.match(
@@ -378,6 +424,7 @@ for (const lang of ["he", "fr", "en"]) {
             );
           }
           const title = item.match(/<a\b[^>]*>([\s\S]*?)<\/a>/)?.[1];
+          assert.equal(title, moduleNames[plan], `Official module name in ${landmark}: ${url}`);
           if (landmark === "header") navigationTitles[plan] = title;
           else
             assert.equal(
@@ -416,6 +463,13 @@ for (const lang of ["he", "fr", "en"]) {
         assert.ok(main.includes('id="plan-' + key + '"'), "Module anchor: " + key + " " + url);
         assert.ok(card.includes('href="/' + lang + route + '"'), "Module links to its product: " + key + " " + url);
         const published = pricingCatalogue?.products.find(product => product.id === key);
+        assert.ok(card.includes('href="/' + lang + '/contact?offer=' + key + '"'), "Offer-specific demo: " + url + " " + key);
+        const setupId = { restaurant: "setup", ordering: "orderingSetup", kitchen: "kitchenSetup" }[key];
+        const tariff = pricingCatalogue?.tariffs.find(row => row.id === setupId);
+        const setupMinor = tariff ? tariff.amount_minor : { restaurant: 129000, ordering: 109000, kitchen: null }[key];
+        const initial = card.match(/<p class="plan-initial">([\s\S]*?)<\/p>/)?.[1];
+        if (setupMinor === null) assert.equal(initial, undefined, "No numeric total for setup on request: " + url);
+        else assert.ok(initial && visibleText(initial).includes(amountText((setupMinor + (published?.monthly_minor ?? amount * 100)) / 100)), "Initial monthly cost with setup: " + url);
         assert.ok(visibleText(card).includes(amountText(published ? published.monthly_minor / 100 : amount)), "Module monthly price: " + key + " " + url);
         const glance = main.match(/<div class="pricing-glance">([\s\S]*?)<\/div>/)?.[1] || "";
         const shortcut = glance.match(new RegExp(`href="#plan-${key}"(.*?)</a>`))?.[1];
@@ -505,7 +559,8 @@ for (const lang of ["he", "fr", "en"]) {
       const faq = [...main.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
         .map(match => JSON.parse(match[1]))
         .find(schema => schema["@type"] === "FAQPage");
-      assert.equal(faq?.mainEntity.length, pricingCatalogue ? 7 : 4, "Localized pricing FAQ: " + url);
+      assert.equal(faq?.mainEntity.length, pricingCatalogue ? 8 : 4, "Localized pricing FAQ: " + url);
+      assert.ok(faq.mainEntity.some(({acceptedAnswer}) => ["Foody Restaurant", "Foody Online", "Foody Kitchen"].every(name => acceptedAnswer.text.includes(name))), `Keeping a POS and using one module is explained in pricing FAQ: ${url}`);
       assert.ok(faq.mainEntity.some(item => item.name.toLowerCase().includes(premium.toLowerCase())), `Support appears in the localized FAQ: ${url}`);
       assert.ok(faq.mainEntity.every(({ acceptedAnswer }) => !acceptedAnswer.text.includes("<a")));
       assert.ok(main.includes(pricingCatalogue
@@ -578,6 +633,8 @@ for (const lang of ["he", "fr", "en"]) {
       );
     }
     if (path === "/solutions/online-ordering") {
+      assert.ok(main.split('class="solution-hero-visual"')[1]?.split("</section>")[0].includes('class="service-switch"'),
+        "The order mode can be changed in the opening section: " + url);
       const schemas = [...main.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
       const software = schemas.find(schema => schema["@type"] === "SoftwareApplication");
       assert.equal(software?.url, `${canonicalBase}/${lang}/solutions/online-ordering`);
@@ -743,13 +800,17 @@ for (const path of [
   "/he/help",
   "/fr/help/kitchen/food-cost",
   "/en/help/kitchen/daily-operations",
-  "/he/privacy",
-  "/en/terms",
+  ...["he", "fr", "en"].flatMap(lang => ["/" + lang + "/privacy", "/" + lang + "/terms"]),
 ]) {
   const response = await fetch(base + path);
   assert.equal(response.status, 200, path);
   const html = await response.text();
   checkMetaPixel(response, html, base + path);
+  if (/\/(terms|privacy)$/.test(path)) {
+    const lang = path.split("/")[1];
+    assert.ok(html.includes('class="legal-page" lang="' + lang + '" dir="' + (lang === "he" ? "rtl" : "ltr") + '"'), "Translated policy: " + path);
+    assert.equal((html.match(/<main[\s\S]*?<\/main>/)?.[0].match(/<h2>/g) ?? []).length, path.endsWith("/terms") ? 13 : 10, "All legal sections present: " + path);
+  }
   if (path === "/he/privacy") {
     assert.ok(html.includes("Meta (Facebook) Pixel"), "Privacy policy discloses Meta tracking");
     assert.ok(!html.includes("We do not use third-party advertising trackers"));
@@ -778,19 +839,18 @@ const datedEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match 
 const reviewedDates = {};
 for (const lang of ["he", "fr", "en"]) {
   reviewedDates[`${canonicalBase}/${lang}`] = "2026-12-15";
-  for (const path of [...discoveryPaths, foodPath, "/tools/food-cost-calculator", "/tools/supplier-variance-calculator", "/about", "/pricing", "/compare/tabit", "/guides/restaurant-pos-israel"]) {
+  for (const path of [...discoveryPaths, foodPath, "/tools/food-cost-calculator", "/tools/supplier-variance-calculator", "/compare/tabit", "/guides/restaurant-pos-israel"]) {
     reviewedDates[`${canonicalBase}/${lang}${path}`] = "2026-12-14";
   }
-  for (const path of ["/sectors/food-beverage/restaurants", "/solutions/pos", "/solutions/kitchen", "/solutions/verifone", "/solutions/equipment", "/sectors/retail"]) {
+  for (const path of ["/about", "/pricing", "/sectors/food-beverage/restaurants", "/solutions/pos", "/solutions/kitchen", "/solutions/online-ordering", "/solutions/verifone", "/solutions/equipment", "/sectors/retail"]) {
     reviewedDates[`${canonicalBase}/${lang}${path}`] = "2026-12-15";
   }
-  reviewedDates[`${canonicalBase}/${lang}/solutions/online-ordering`] = "2026-12-14";
 }
 assert.equal(datedEntries.length, Object.keys(reviewedDates).length);
 for (const entry of datedEntries) assert.equal(entry.date, reviewedDates[entry.url], `Reviewed editorial modification date: ${entry.url}`);
 const robots = await (await fetch(base + "/robots.txt")).text();
 assert.ok(robots.includes(`${canonicalBase}/sitemap.xml`));
-for (const file of ["food-cost-fr.png", "food-cost-he-dark.png", "kitchen-fr.png", "kitchen-he-dark.png"]) {
+for (const file of ["food-cost-en.png", "stock-workspace-en.png", "supplier-receive-en.png", "kitchen-en.png", "food-cost-fr.png", "food-cost-he-dark.png", "kitchen-fr.png", "kitchen-he-dark.png"]) {
   const response = await fetch(`${base}/assets/product/${file}`);
   assert.equal(response.status, 200, `Product capture available: ${file}`);
   const bytes = Buffer.from(await response.arrayBuffer());

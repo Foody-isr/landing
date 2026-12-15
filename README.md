@@ -22,6 +22,20 @@ npm run test:marketing
 
 `MARKETING_BASE_URL` changes the smoke-test target. `NEXT_PUBLIC_SITE_URL` controls canonical URLs (default `https://foody-pos.co.il`). No deployment or environment changes are needed to preview locally. After moving route files, `npx next typegen` regenerates Next's route types. Do not run a production build and the development server against the same `.next` directory concurrently.
 
+## Demo requests and language selection
+
+Every module and bundle on Pricing links to a localized contact form with an
+offer ID. Visitors may change the selection or ask for advice. The form requires
+a name, business and phone number. Email, sector and volume are optional.
+Monthly and annual comparisons include known one-time setup costs in the
+starting amount. The monthly option links to the cancellation notice in the
+terms. Setup on request has no calculated starting amount.
+
+Publish the compatible contact API before enabling the new form. A request
+with no email requires server support for callbacks. The contact alert includes
+the offer and language. They stay out of measurement events. Keep the website
+and API public help corpus on the same reviewed release.
+
 ## Advertising measurement
 
 Production builds include Meta Pixel `1059276727609296` on every landing route and language. `src/components/MetaPixel.tsx` initializes it after hydration and sends `PageView` with `trackSingle` for the initial page and subsequent pathname changes, including browser back/forward. This supports repeated page views for this Pixel; global `track` deduplicates them. Meta's automatic history tracking is disabled to prevent duplicate events. A direct `noscript` image covers visits without JavaScript. `next dev` does not load the Pixel; local production previews do.
@@ -64,7 +78,7 @@ articles and the support corpus are retained.
 - `src/lib/marketing/pricing.ts`: approved public launch prices and localized plan, setup, payment and cancellation details.
 - `src/lib/marketing/solutions.ts`: editorial content for restaurants, chains, retail, POS, kitchen, online orders, payments and Verifone.
 - `src/lib/marketing/ecosystem.ts`: cloud, Star/Epson, table service, companion and Siri content.
-- `src/components/marketing/ServiceShowcase.tsx` shows simulated POS and counter receipts separately from demo Kitchen captures. English inventory and food cost views label the French interface. No payment, order or data request is sent.
+- `src/components/marketing/ServiceShowcase.tsx` shows simulated POS and counter receipts separately from demo Kitchen captures. English inventory and food cost views use English captures of isolated Admin test scenarios. No payment, order or data request is sent.
 - `src/components/marketing/Experience.tsx`: distinct illustrations for each product; interactive examples only, with no live operations.
 - `src/lib/marketing/ui.ts`: navigation labels and shared route map.
 - `src/components/marketing/`: reusable product illustrations, page sections, accessible tabs and contact form.
@@ -119,7 +133,7 @@ and standard-setup example with hardware and optional training separated. Kitche
 answers distinguish order displays, configured recipe consumption, supplier receipts
 and standalone versus combined offers, with direct links to their procedures.
 Kitchen's structured software offer describes the same visible standalone plan
-and its VAT-exclusive monthly rate, using the existing POS/Restaurant/Orders pattern.
+and its VAT-exclusive monthly rate, using the existing POS/Restaurant/Online pattern.
 The inventory guide links its purchasing scope to pricing; the free calculator
 distinguishes a recipe estimate from actual restaurant consumption. No new keyword
 URLs, operational capability, rate or calculator behavior is introduced. The adjacent
@@ -152,9 +166,9 @@ The public price grid is defined in `src/lib/marketing/offer-grid.json` and over
 
 The pricing page presents three independent modules per establishment: Foody Restaurant for POS and table service, Foody Online for a branded ordering site, and Foody Kitchen for recipes, costs, stock, suppliers and prep. Companion is included in Kitchen. Each module can be purchased on its own or combined with the others. Connecting an external POS or website requires a compatibility check and a quote.
 
-Navigation and the footer expose POS, Orders, Restaurant and Kitchen. Companion sits under Kitchen. The POS product links to the Restaurant pricing card. The three cards link to their product pages, and Foody Online keeps its shared URL at `/solutions/online-ordering`.
+Navigation and the footer expose Foody Restaurant, Foody Online and Foody Kitchen in pricing order. The POS feature sits under Restaurant and Companion sits under Kitchen. The POS feature page links to the Restaurant pricing card. The three cards link to their product pages, and Foody Online keeps its shared URL at `/solutions/online-ordering`.
 
-Restaurant includes one named POS licence. Each additional employee who takes orders or accepts payments uses an additional licence, including when staff share a device. The page lists one-time setup and optional on-site training separately. Its hardware and payments section distinguishes the Victa purchase, monthly physical EMV service, virtual terminal activation and monthly allowance, and 3D Secure when enabled. Card processing fees depend on the acquiring agreement.
+The current Restaurant offer covers two active registers. Employees sign in with their personal accounts and may share an active register. Additional active registers cost 149 ILS per month excluding VAT. Older named-user agreements keep their own conditions. The page lists one-time setup and optional on-site training separately. Its hardware and payments section distinguishes the Victa purchase, monthly physical EMV service, virtual terminal activation and monthly allowance, and 3D Secure when enabled. Card processing fees depend on the acquiring agreement.
 
 The online-ordering page covers same-day pickup/delivery and batch preorders with an ordering window, cutoff and fulfilment date. The weekly Sunday-to-Wednesday/Friday example is illustrative, not a fixed product schedule. Preparation quantities, portions and customer packing belong to this order-fulfilment workflow. Kitchen ticket printing is explicitly a paid add-on, with hardware and configuration quoted separately and compatibility checked; no unapproved amount or recurring billing period is implied. The standard preparation step uses a kitchen icon, with printing presented separately. Order fulfilment includes delivery management, distinct from external courier charges. The initial Restaurant offer counts active devices. The standalone Online module uses the reviewed 390 ILS monthly price and one canonical ordering page per locale.
 
@@ -183,7 +197,7 @@ The companion guide `/{he,fr,en}/guides/restaurant-inventory-israel` explains in
 
 The existing POS page includes the reviewed order → kitchen → payment journey, five localized buying questions and software metadata for the Restaurant module’s 490 ILS monthly offer. It cross-links with Restaurant without duplicating a new iPad acquisition URL and is included among discovery priorities. See `docs/marketing/pos-acquisition-evidence.md`.
 
-Orders has matching browser-software metadata, standalone pricing and qualified zero-commission answers. Marketing proof links are checked against the published help corpus and fetched during `test:marketing`; `test:marketing-links` covers invalid paths, language mistakes and English fallbacks. The former delivery-guide URL redirects permanently to the published procedure in each locale. Discovery now checks 21 priority targets across the same 36 pages. See `docs/marketing/ordering-evidence-links.md`.
+Foody Online has matching browser-software metadata, standalone pricing and qualified zero-commission answers. Marketing proof links are checked against the published help corpus and fetched during `test:marketing`; `test:marketing-links` covers invalid paths, language mistakes and English fallbacks. The former delivery-guide URL redirects permanently to the published procedure in each locale. Discovery now checks 21 priority targets across the same 36 pages. See `docs/marketing/ordering-evidence-links.md`.
 
 ## Cloud, equipment and companion update
 
@@ -201,6 +215,10 @@ Epson is positioned for professional and fine-dining kitchens in Israel. No unsu
 Public help lives at `/fr/help`, `/he/help` and `/en/help`. The authored feature
 catalogue renders all three languages, while internal procedures stay outside the
 public corpus. Full-text search and the API support assistant use the same release.
+The help hub renders localized summaries first. The initial search focus
+fetches a static language-specific word index from /[lang]/help/search-index.json.
+Queries stay in the browser. Guides with five or more main sections include
+a linked outline, preserving the original published anchors.
 The API owns AI credentials and private Redis; Landing has no AI provider secret.
 Canonical browsers call `/api/v1/public/support/chat` on the runtime-selected API;
 preview questions proxy to development with a shared egress quota.
@@ -265,12 +283,12 @@ No real catalogue, restaurant, lead or payment is changed by these checks.
 ## Reviewed commercial grid — 14 December 2026
 
 The software catalogue uses three independent modules: Restaurant 490 ILS/month
-with 2 active POS devices, Orders 390 standalone, and Kitchen 690 with 1 chef and
+with 2 active POS devices, Online 390 standalone, and Kitchen 690 with 1 chef and
 1 KDS. Restaurant + Online is 790 with 2 devices; recommended Foody Integral is
 1,290 with 3 devices, 1 chef and 1 KDS. Additional active POS devices cost 149.
 All prices exclude VAT and are per site. Personal POS accounts are not charged
 per employee on these offers; historical named-user grants keep their rules.
-Restaurant includes the table-QR web interface; remote ordering remains Orders.
+Restaurant includes the table-QR web interface; Foody Online handles remote orders.
 Restaurant setup (ILS 1,290) and website setup (ILS 1,090) are one-time charges.
 Premium support is optional and quoted separately. Its scope, hours and response
 terms depend on the written quote. Hardware and payment services are separate.

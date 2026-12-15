@@ -15,15 +15,33 @@ export const aliases = [
 /** Normalizes accents and Hebrew vowel marks for multilingual lexical retrieval. */
 export function normalize(value) { return value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase(); }
 
+// Prefer the relevant starting guide for a complete product query only.
+// More specific questions still use the words in the published guides.
+const shortcuts = [
+  [['foody online', 'פודי אונליין', 'הזמנות אונליין', 'commande en ligne', 'online ordering'], 'website-qr/customize-your-site'],
+  [['foody kitchen', 'פודי קיטשן', 'ניהול מטבח', 'gestion cuisine', 'kitchen management'], 'kitchen/daily-operations'],
+  [['foody restaurant', 'פודי רסטורנט', 'קופה למסעדה', 'caisse restaurant', 'restaurant pos'], 'orders/taking-an-order-pos'],
+  [['pricing', 'prices', 'tarifs', 'prix', 'מחיר', 'מחירים', 'מחירון', 'מסלולים'], 'getting-started/offers-and-contact'],
+];
+
+/** The browser only needs distinct body tokens for the same exact and prefix matches. */
+export function searchIndex(entries) {
+  return entries.map(({ body, ...summary }) => ({
+    ...summary,
+    body: [...new Set(normalize(body || '').split(/[^\p{L}\p{N}]+/u).filter(Boolean))].join(' '),
+  }));
+}
+
 /** Ranks only matching articles, shared by full-text search and grounded AI retrieval. */
 export function searchArticles(entries, query, topic = '') {
   const original = [...new Set(normalize(query).split(/[^\p{L}\p{N}]+/u).filter(t => t.length > 1 && !stopwords.has(t)))];
   if (!original.length) return [];
+  const preferred = shortcuts.find(([terms]) => terms.includes(original.join(' ')))?.[1];
   const expanded = new Set(original);
   for (const group of aliases) if (group.some(t => expanded.has(t))) group.forEach(t => expanded.add(t));
   return entries.map(entry => {
     const fields = [[entry.title, 8], [entry.tags?.join(' ') || '', 5], [entry.description, 3], [entry.body || '', 1]];
-    let score = 0;
+    let score = entry.id === preferred ? 100 : 0;
     for (const [text, weight] of fields) {
       const words = new Set(normalize(String(text)).split(/[^\p{L}\p{N}]+/u));
       for (const token of expanded) if (words.has(token) || (token.length >= 3 && original.includes(token) && [...words].some(word => word.startsWith(token)))) score += Number(weight) * (original.includes(token) ? 1 : 0.3);

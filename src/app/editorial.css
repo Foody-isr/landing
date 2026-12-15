@@ -760,3 +760,235 @@
     text-wrap: balance;
   }
 }
+/* Independent plans, contact and first-visit controls */
+.plan .plan-request {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .25em;
+  padding: 12px 8px;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+  margin-top: 14px;
+}
+.pricing-overview .plan .plan-initial {
+  margin: 12px 0 0;
+  color: #434a45;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.plan-initial strong { white-space: nowrap }
+.contact-layout .lead-form { gap: 16px; align-self: start }
+.contact-layout .lead-form label { display: block; font-size: 15px; line-height: 1.45; color: var(--text) }
+.contact-layout .lead-form input,.contact-layout .lead-form select { font-size: 16px; padding: 11px 12px; height: 48px }
+.contact-layout .lead-form select { width: 100%; min-width: 0; text-overflow: ellipsis }
+.contact-layout .lead-selection select { font-weight: 560 }
+.lead-more summary { font-size: 15px; cursor:pointer; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px }
+.lead-more[open] label { margin-top: 12px }
+.contact-layout .form-consent,.contact-layout .contact-email > span,.contact-layout .fine-print { color:#404943; font-size:14px }
+.contact-intro h1 { text-wrap:balance }
+.contact-layout .contact-official-details { margin-top:1.75rem }
+.contact-layout .contact-details { align-self:start }
+.contact-layout .contact-official-details a { display:inline-block; padding-block:4px }
+.contact-layout .form-submit { min-height:48px }
+.analytics-choice { width:min(430px,calc(100% - 2rem));padding:18px 20px;border:1px solid #c6cbc7;box-shadow:0 5px 24px #19201e12 }
+.analytics-choice h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.analytics-choice p { font-size:15px; line-height:1.45 }
+.analytics-choice .analytics-choice-actions { gap:10px;margin-top:12px }
+.analytics-choice .analytics-choice-actions button { font-size:15px;line-height:1.3 }
+.voice-section .voice-layout p { color:#343b39 }
+.voice-section .voice-layout .fine-print { color:#464d4a;font-size:14px }
+.voice-section .voice-examples li { border-color: #cad0cc }
+.demo-frame .demo-topbar > div > span,.demo-frame .preview-service { color:#3d4945 }
+.demo-frame .preview-pay { background-color:#191918; color:#fff }
+.legal-inner a,.help-article-body a,.help-sidebar-link-active {color:#9f3503;text-decoration:underline;text-underline-offset:.2em}
+.help-article-body pre:focus-visible { outline:2px solid #a93800;outline-offset:4px }
+.site-footer .footer-bottom {font-size:14px;line-height:1.6;color:#515954;gap:14px;flex-wrap:wrap}
+.site-footer .footer-bottom > div {flex-wrap:wrap;gap:12px 24px}
+.site-footer .footer-bottom a,.site-footer .footer-preferences { font-size:inherit;color:inherit;padding:4px 0 }
+.site-footer .footer-direct {display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin:15px 0; text-decoration:underline; text-underline-offset:4px}
+.site-footer .footer-top .footer-group > div > a {display:block;color:#363e39;font-size:14px;line-height:1.45;padding-block:6px}
+.footer-group summary {font-size:16px;font-weight:600;cursor:pointer;padding-bottom:12px}
+.footer-group summary:hover, .footer-group a:hover {text-decoration:underline;text-underline-offset:4px}
+.footer-group h2 {margin:16px 0 4px}
+.site-footer .footer-group .product-links ul a { font-size:14px; min-height:32px; justify-content:center }
+.site-footer .footer-group .product-links > li > a { display:flex; align-items:center; min-height:32px; font-size:14px; margin-block-end:3px; padding-block:4px }
+@media (max-width:840px) {
+ .contact-layout {gap:20px;padding-block:26px 44px}
+ .contact-layout .contact-intro h1 {font-size:clamp(34px,9.5vw,40px);line-height:1.08;margin-bottom:10px}
+ .contact-layout .contact-intro>p {font-size:16px;line-height:1.5}
+ .contact-layout .contact-official-details {margin-top:0}
+ .contact-layout .lead-form {padding:18px;gap:12px}
+ .contact-layout .lead-form .form-submit {font-size:16px}
+}
+/* An unanswered first visit must never obscure interactive content. */
+.analytics-choice[data-initial="true"] {
+  position: relative;
+  inset: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 3vw, 44px);
+  width: 100%;
+  max-height: none;
+  padding: 9px max(4.5vw, 16px);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--sheet);
+  color: var(--text);
+}
+.analytics-choice[data-initial="true"] p { font-size:14px; line-height:1.45 }
+.analytics-choice[data-initial="true"] .analytics-choice-actions { margin-top:0; flex-shrink:0 }
+.analytics-choice[data-initial="true"] button { min-width:108px; min-height:44px; padding:6px 10px; border-radius:5px }
+@media (max-width:840px) {
+  .analytics-choice[data-initial="true"] { display:block; padding-block:10px }
+  .analytics-choice[data-initial="true"] .analytics-choice-actions { margin-top:8px }
+  .analytics-choice .analytics-choice-actions button { border-radius:4px; min-height:44px; padding:5px 9px }
+}
+@media (max-width:840px),(max-height:620px) {
+ .opening .opening-copy>p {margin-top:10px}
+ .opening .module-menu {margin-top:14px}
+ .opening .button-row {margin-top:14px}
+}
+@media (max-width:700px) {
+ .site-footer .footer-top {display:block}
+ .footer-group {border-block-start:1px solid #d5dbd6;padding:0}
+ .footer-group summary {padding-block:15px;display:flex;align-items:center;justify-content:space-between;font-weight:520;list-style:none}
+ .footer-group summary::-webkit-details-marker {display:none}
+ .footer-group summary::after {content:"+";font-size:21px;line-height:1}
+ .footer-group[open] summary::after {content:"−"}
+ .footer-group[open]>div {padding-bottom:12px}
+ .site-footer .footer-brand {margin-block-end:21px}
+ .site-footer .footer-bottom {gap:4px 12px;align-items:flex-start;text-align:start;margin-top:6px;padding-top:14px}
+ .site-footer .footer-bottom>div {justify-content:flex-start;gap:4px 14px}
+ .site-footer .footer-bottom span {display:block}
+ .site-footer .footer-brand p {font-size:15px}
+ .site-footer .footer-partner {font-size:14px}
+ .pricing-overview .plan .pricing-module-intro,.pricing-overview .plan .check-list li {font-size:16px}
+ .pricing-page .pricing-payment-list > div {gap:8px}
+ .solution-hero-copy .standalone-price,.solution-hero-copy .pos-budget, .opening .pos-budget p {font-size:14px}
+ .solution-actions .button,.solution-actions .text-link {min-height:44px}
+}
+@media (max-width:480px) {
+ .pricing-page .pricing-payment-list > div {grid-template-columns:minmax(0,1fr)}
+ .pricing-page .pricing-payment-list dd,.pricing-page .pricing-payment-list .cost-amount {text-align:start;justify-items:start;align-items:start}
+ .demo-frame .pos-preview {grid-template-columns:minmax(0,1fr);gap:14px}
+ .demo-frame .product-tile {min-height:76px;grid-template-columns:1fr;background:#f3f5f3}
+ .demo-frame .order-preview {padding:12px}
+ .demo-frame,.demo-frame .demo-panel,.demo-frame .demo-workspace {min-width:0;height:auto}
+ .demo-frame :is(.order-line,.order-heading strong,.product-tile strong,.product-tile span:not(.food-shape),.preview-service,.demo-topbar>div span,.preview-pay) {font-size:13px}
+ .demo-frame .order-line {gap:8px;flex-wrap:wrap}
+ .demo-frame .preview-service {gap:20px}
+}
+@media (max-width:390px) {
+ .opening.shell {padding-top:19px}
+ .opening-copy h1 span {font-size:clamp(31px,9.2vw,36px)}
+}
+@media print {.analytics-choice,.site-footer{display:none!important}}
+/* Register and order demos use the space available in the product column. */
+.solution-pos .product-demo {
+  container-type: inline-size;
+  width: 100%;
+  margin-inline: auto;
+}
+.solution-pos .demo-frame {
+  background: #fff;
+  border: 1px solid #d6dbd5;
+  border-radius: 16px;
+  min-height: 0;
+  box-shadow: 0 14px 46px #15221b14;
+}
+.solution-pos .demo-frame .demo-workspace { min-width: 0; padding: clamp(12px,3cqw,24px); flex: 1 }
+.solution-pos .demo-topbar strong { font-size: 16px; line-height: 1.35 }
+.solution-pos .demo-frame .pos-preview { grid-template-columns: minmax(0,1.14fr) minmax(0,1fr); gap: 14px }
+.solution-pos .preview-service { margin: 0 0 10px; gap: 16px }
+.solution-pos .demo-frame button { background: none; border: none; color: #242a25; font: inherit; padding: 0; cursor: pointer; min-height: 36px }
+.solution-pos .demo-frame button:disabled { cursor: default }
+.solution-pos .preview-service button { font-size: 14px; border-bottom: 2px solid transparent }
+.solution-pos .preview-service button[aria-pressed="true"] { border-color: currentColor; font-weight: 600 }
+.solution-pos .demo-frame .product-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px }
+.solution-pos .demo-frame button.product-tile { display: grid; text-align: start; padding: 10px; align-content: space-between; background: #dfece1; min-height: 108px; grid-template-columns: 1fr }
+.solution-pos .demo-frame button.tile-1 { background: #f6e9d9 }
+.solution-pos .demo-frame button.tile-2 { background: #eee9e6 }
+.solution-pos .demo-frame button.tile-3 { background: #fce9cf }
+.solution-pos .product-tile .tile-plus { line-height: 1; justify-self: end; font-size: 21px }
+.solution-pos .demo-frame .product-tile strong,
+.solution-pos .demo-frame .product-tile span:last-child { font-size: 13px; overflow-wrap: anywhere; color: #202522 }
+.solution-pos .demo-frame .order-heading { flex-wrap: wrap; font-size: 14px; gap: 6px }
+.solution-pos .demo-frame .order-heading > span { font-size: 13px; color: #47544e }
+.solution-pos .demo-frame .order-line { font-size: 13px; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 4px 0 }
+.solution-pos .order-line button { border-radius: 25px; font-size: 18px; min-height: 29px; flex: 0 0 29px; background: #eef0ed }
+.solution-pos .order-line span { flex: 1; overflow-wrap: anywhere }
+.solution-pos .demo-frame button.preview-pay { color: #fff; background: #181a19; font-size: 14px; padding: 10px 4px; gap: 6px; min-height: 43px }
+.solution-pos .demo-frame button.preview-pay:disabled { background:#5a625b }
+.solution-pos .demo-frame button:not(:disabled):hover { box-shadow: inset 0 0 0 1px currentColor }
+.solution-pos .demo-caption { font-size: 13px; color: #455249 }
+@container (max-width: 588px) {
+  .solution-pos .demo-sidebar { display: none }
+}
+@container (max-width: 488px) {
+  .solution-pos .demo-frame .pos-preview { grid-template-columns: minmax(0,1fr) }
+  .solution-pos .demo-frame button.product-tile { min-height: 80px; grid-template-columns: 1fr auto }
+  .solution-pos .product-tile strong { grid-row: 1; grid-column: 1 }
+  .solution-pos .demo-frame .product-tile .tile-plus { grid-column: 2; grid-row: 1; align-self: start; font-size: 20px }
+}
+.solution-ordering .experience-ordering {
+  background: #e9efea;
+  border-radius: var(--radius-card);
+  margin: 0;
+  padding: clamp(20px,2.3vw,38px) clamp(10px,2vw,34px) 16px;
+}
+.solution-ordering .guest-cover {
+  background: linear-gradient(0deg,#09170bcc,#09170b66),url("/assets/marketing/cafe-israel.webp") 50% 55%/cover;
+  color: #fff;
+  padding: 18px 20px;
+}
+.solution-ordering .guest-cover h3 { color: inherit; font-size: 22px }
+.solution-ordering .experience-ordering figcaption { text-align:center; color:#364b40; margin: 19px 0 0; font-size:13px }
+.product-features .ordering-counter { width: 100%; height: auto; border-radius: var(--radius-card) }
+.service-directory .restaurant-entry { display: grid; grid-template-columns: 45% 1fr; align-items: center; background: #f5f5f2; border-radius: var(--radius-card); overflow: hidden; margin-block-end: 54px }
+.restaurant-entry img { width:100%; height:100%; object-fit:cover; min-height: 220px }
+.restaurant-entry > div { padding: clamp(24px,4vw,56px) }
+.service-directory .restaurant-entry h2 { font-size: clamp(28px,3.4vw,48px); margin:0; line-height:1.1 }
+.restaurant-entry p { line-height:1.55; margin-block: 16px 24px }
+.restaurant-entry span { display:inline-flex; gap:12px; align-items:center; font-weight:600 }
+.restaurant-entry:hover span { text-decoration:underline }
+@media (max-width: 640px) {
+  .service-directory .restaurant-entry { grid-template-columns: 1fr; margin-block-end: 36px }
+  .restaurant-entry img { min-height:0; aspect-ratio: 1.9 }
+}
+
+.help-article-body .help-outline { background:#f3f5f2; padding:16px 20px; margin-block:22px; border-radius:8px }
+.help-outline summary { font-weight:600; cursor:pointer; line-height:1.6 }
+.help-article-body .help-outline ol { margin-block:12px 0; padding-inline-start:21px }
+.help-article-body .help-outline li { padding-block:4px }
+.help-article-body h2[id] { scroll-margin-top:110px }
+
+
+/* The compact value stays with the fields on phones, linking to the full breakdown. */
+.quick-result { display: none }
+.supplier-document-desk { margin-block: 28px }
+:is(#worksheet-results,#supplier-result-title,#cost-results-title) { scroll-margin-block-start: 172px }
+@media screen and (max-width: 760px) {
+  .calculator-layout:has(.quick-result) { grid-template-areas: "summary" "settings" "ingredients" "results"; gap: 16px }
+  .calculator-layout .quick-result { grid-area: summary }
+  .calculator-layout .calculator-results { position: static }
+  .quick-result {
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:12px 16px; font-size:14px; line-height:1.35;
+    background:#203c32; color:white; border-radius:8px;
+    position: sticky; top: 74px; z-index: 6;
+  }
+  .quick-result bdi { font-size:clamp(16px,4.6vw,21px); font-weight:600; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; min-width: 0 }
+  .quick-result span { flex:1 }
+  .quick-result:hover span { text-decoration: underline }
+  .supplier-simulator .supplier-calculation-layout { padding-block: 18px 0 }
+  :is(.worksheet,.supplier-simulator,.calculator-layout) :is(input,button,select) { scroll-margin-block-start:170px }
+}
+@media screen and (max-height: 460px) { .quick-result { position:static } }

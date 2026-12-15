@@ -6,15 +6,29 @@ import FoodyLogo from "./brand/FoodyLogo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n/context";
-import { routes, ui } from "@/lib/marketing/ui";
+import { productNavigation, routes, ui } from "@/lib/marketing/ui";
 import Icon from "./marketing/Icon";
 import ProductLinks from "./marketing/ProductLinks";
 
 /** Responsive navigation with keyboard-accessible solution disclosure. */
-export default function Navbar() {
+export default function Navbar({
+  selectedOffer = "",
+}: {
+  selectedOffer?: string;
+}) {
   const { lang, localePath } = useI18n();
   const t = ui[lang];
   const pathname = usePathname();
+  const suffix = selectedOffer
+    ? "?offer=" + encodeURIComponent(selectedOffer)
+    : "";
+  const subpath = pathname.slice(lang.length + 1);
+  const product = productNavigation.find(
+    (n) => n.href === subpath || (n.detail && routes[n.detail] === subpath),
+  );
+  const plan =
+    product?.plan ?? (subpath === routes.retail ? "retail" : undefined);
+  const request = localePath("/contact") + (plan ? "?offer=" + plan : suffix);
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -103,7 +117,7 @@ export default function Navbar() {
               {(["he", "en", "fr"] as const).map((l) => (
                 <Link
                   key={l}
-                  href={`/${l}${pathname.replace(/^\/(he|en|fr)(?=\/|$)/, "") || ""}`}
+                  href={`/${l}${pathname.replace(/^\/(he|en|fr)(?=\/|$)/, "") || ""}${suffix}`}
                   hrefLang={l}
                   lang={l}
                   aria-label={{ he: "עברית", en: "English", fr: "Français" }[l]}
@@ -119,7 +133,7 @@ export default function Navbar() {
             </a>
             <Link
               className="button button-dark button-small header-cta"
-              href={localePath("/contact")}
+              href={request}
               onClick={() => setOpen(false)}
             >
               {t.demo}
@@ -142,9 +156,6 @@ export default function Navbar() {
             <div>
               <p className="nav-group-label">{t.products}</p>
               <ProductLinks lang={lang} onNavigate={() => setOpen(false)} />
-              <Link href={localePath(toolsPath)} onClick={() => setOpen(false)}>
-                {discovery[lang].tools}
-              </Link>
             </div>
             <div>
               <p className="nav-group-label">{t.businesses}</p>
@@ -183,10 +194,7 @@ export default function Navbar() {
               </Link>
             </div>
             <div className="menu-utility">
-              <Link
-                href={localePath("/contact")}
-                onClick={() => setOpen(false)}
-              >
+              <Link href={request} onClick={() => setOpen(false)}>
                 {t.demo}
               </Link>
               <Link
@@ -194,6 +202,9 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
               >
                 {t.pricing}
+              </Link>
+              <Link href={localePath(toolsPath)} onClick={() => setOpen(false)}>
+                {discovery[lang].tools}
               </Link>
               <Link href={localePath("/help")} onClick={() => setOpen(false)}>
                 {t.help}

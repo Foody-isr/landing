@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { readCorpus, localizedCorpus, validateCorpus } from '../src/lib/help/corpus.mjs';
 import { boundedHistory } from '../src/lib/help/conversation.mjs';
-import { searchArticles } from '../src/lib/help/search.mjs';
+import { searchArticles, searchIndex } from '../src/lib/help/search.mjs';
 import { handleSupportRequest, validateQuestion } from '../src/lib/help/assistant.mjs';
 
 const entry = { id: 'menu/groups', slug: 'groups', topic: 'menu', lang: 'en', title: 'Menus and groups', description: 'Items must belong to groups', body: 'Check web channel and breakfast hours.', tags: ['menu'], apps: 'both', url: '/en/help/menu/groups', updatedAt: '2026-10-18', markdown: 'Check groups.' };
@@ -139,5 +139,24 @@ test('inventory tracks only explicitly selected SQL migrations', () => {
     assert.equal(scan(['internal/**']).services.foodyserver.sourceFiles['migrations/280_synthetic.sql'], undefined);
   } finally {
     fs.rmSync(fixture, { recursive: true, force: true });
+  }
+});
+
+test('product names and local purchase terms open a published starting guide in each language', () => {
+  const corpus = readCorpus();
+  for (const lang of ['he', 'fr', 'en']) {
+    const entries = localizedCorpus(corpus, lang);
+    const index = searchIndex(entries);
+    for (const [q, id] of [
+      ['Foody Online', 'website-qr/customize-your-site'],
+      ['FOODY Kitchen', 'kitchen/daily-operations'],
+      ['Foody Restaurant', 'orders/taking-an-order-pos'],
+      ['קופה למסעדה', 'orders/taking-an-order-pos'],
+      ['מחירון', 'getting-started/offers-and-contact'],
+    ]) assert.equal(searchArticles(index, q)[0]?.id, id);
+    for (const q of ['scanner', 'menu', 'תפריט', 'équipe', 'break', 'Foody Online']) {
+      const ids = items => searchArticles(items, q).map(article => article.id);
+      assert.deepEqual(ids(index), ids(entries));
+    }
   }
 });

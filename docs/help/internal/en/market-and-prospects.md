@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-market
-updatedAt: '2026-11-15'
+updatedAt: '2026-12-15'
 featureId: backoffice-market
 audience: internal
 releaseStatus: retired
@@ -23,3 +23,5 @@ Segment records are retained in the API. Their operations are no longer exposed 
 ## Existing prospects
 
 Prospect records are retained in the API. For access to historical records, contact the internal Foody team. Keep contact details out of public guides and AI support.
+
+For website demo requests, read the name, business and phone number in the notification. Email is optional. Use the requested offer and form language when provided.

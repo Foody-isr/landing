@@ -22,10 +22,10 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 /** Shared acquisition call to action. */
 export function CallToAction({
   lang,
-  showPricing = false,
+  showPricing = false, offer,
 }: {
   lang: Lang;
-  showPricing?: boolean;
+  showPricing?: boolean; offer?:string;
 }) {
   const t = ui[lang];
   return (
@@ -36,7 +36,7 @@ export function CallToAction({
           <p>{t.ctaText}</p>
         </div>
         <div className="closing-actions">
-          <Link className="button button-light" href={`/${lang}/contact`}>
+          <Link className="button button-light" href={`/${lang}/contact${offer?"?offer="+encodeURIComponent(offer):""}`}>
             {t.demo}
             <Icon name="arrow" className="directional" />
           </Link>

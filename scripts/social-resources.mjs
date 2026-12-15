@@ -15,6 +15,8 @@ export function sharingResources() {
   const add = (lang, pathname, title, description = '') => resources.push({ lang, path: pathname, title, description, card: getShareCard(lang, pathname, title), metadata: getContentMetadata(lang, pathname, title, description) });
   const pages = ['pricing', 'contact', 'food', ...Object.keys(routes)];
   const extras = [
+    ['/privacy', 'legal.ts', 'privacyCopy'],
+    ['/terms', 'legal.ts', 'termsCopy'],
     ['/compare/tabit', 'comparison.ts', 'comparisonCopy'],
     ['/guides/restaurant-pos-israel', 'buying-guide.ts', 'buyingGuide'],
     ['/guides/restaurant-inventory-israel', 'inventory-guide.ts', 'inventoryGuide'],
@@ -44,8 +46,6 @@ export function sharingResources() {
       const content = loadLocalTypeScript(`src/lib/marketing/${file}`)[exported][lang];
       add(lang, pathname, content.title, content.description);
     }
-    add(lang, '/privacy', 'Privacy Policy', 'Foody privacy policy.');
-    add(lang, '/terms', 'Terms of Service', 'Foody terms of service.');
     const translations = JSON.parse(fs.readFileSync(`src/lib/i18n/${lang}.json`, 'utf8'));
     add(lang, '/help', translations.help.hub_title, translations.help.hub_subtitle);
     const articles = localizedCorpus(corpus, lang);

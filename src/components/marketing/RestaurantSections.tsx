@@ -3,9 +3,9 @@ import Link from "next/link";
 import type { Lang } from "@/lib/seo";
 import { companyCopy } from "@/lib/marketing/company";
 import { marketing } from "@/lib/marketing/content";
-import { pricingRates } from "@/lib/marketing/pricing";
+import { moduleChoice, pricingRates } from "@/lib/marketing/pricing";
 import { ABOUT_PATH } from "@/lib/marketing/resources";
-import { routes, ui } from "@/lib/marketing/ui";
+import { productNavigation, routes, ui } from "@/lib/marketing/ui";
 import Icon from "./Icon";
 
 /** Country names and the public origin story share their source with About. */
@@ -103,72 +103,158 @@ const labels = {
   },
 };
 
-/** This summary uses the same reviewed rates as the page's structured offer and FAQ. */
-export function RestaurantPrice({
+/** Keep the currency label together in right-to-left and left-to-right text. */
+function formatAmount(lang: Lang, value: number) {
+  return <bdi>{value.toLocaleString(lang === "fr" ? "fr-FR" : "en-US")} ₪</bdi>;
+}
+
+function FirstMonth({
   lang,
-  compact = false,
+  plan,
 }: {
   lang: Lang;
-  compact?: boolean;
+  plan: "restaurant" | "ordering";
 }) {
-  const l = labels[lang],
-    link = "/" + lang + "/pricing#";
-  const amount = (value: number) => (
-    <bdi>{value.toLocaleString(lang === "fr" ? "fr-FR" : "en-US")} ₪</bdi>
-  );
-  const firstMonth = (
+  const l = labels[lang];
+  return (
     <p>
       <strong>
-        {l.first} · {amount(pricingRates.restaurant + pricingRates.setup)}{" "}
+        {l.first} ·{" "}
+        {formatAmount(
+          lang,
+          pricingRates[plan] +
+            (plan === "restaurant"
+              ? pricingRates.setup
+              : pricingRates.orderingSetup),
+        )}{" "}
         {l.net}
       </strong>
     </p>
   );
-  const breakdown = (
-    <>
-      <p>
-        <a href={link + "plan-restaurant"}>
-          <bdi>Foody Restaurant</bdi>
-        </a>
-        {" · "}
-        {amount(pricingRates.restaurant)} {l.period} · {l.includes}
-      </p>
-      <p>
-        <a href={link + "setup-fees"}>{l.setup}</a> {amount(pricingRates.setup)}
-        . {l.training}
-      </p>
-      {firstMonth}
-      <p>
-        <a href={link + "premium-support"}>{l.premium}</a>. {l.extra}
-      </p>
-    </>
-  );
-  if (compact)
-    return (
+}
+
+/** The first click can go straight to any of the three standalone offers. */
+export function ModuleMenu({ lang }: { lang: Lang }) {
+  const t = moduleChoice[lang];
+  const l = labels[lang];
+  const link = `/${lang}/pricing#`;
+  return (
+    <div className="module-menu">
+      <nav aria-label={ui[lang].products}>
+        {productNavigation.map(({ key, plan, href }) => (
+          <Link
+            key={plan}
+            href={`/${lang}${href}`}
+            data-module-link={plan}
+            data-home-restaurant-link={plan === "restaurant" ? true : undefined}
+          >
+            <span>
+              {t.links[plan]}
+              <span className="visually-hidden"> · {ui[lang][key]}</span>
+            </span>
+            <strong>
+              {formatAmount(lang, pricingRates[plan])}
+              <span className="visually-hidden"> {t.unit}</span>
+            </strong>
+            <Icon name="arrow" className="directional" />
+          </Link>
+        ))}
+      </nav>
       <details className="pos-budget">
         <summary>
+          <span>{t.unit}</span>
           <span>
-            <bdi>Foody Restaurant</bdi> ·{" "}
-            <strong>
-              {amount(pricingRates.restaurant)} {l.short}
-            </strong>
+            {t.fees}
+            <Icon name="chevron" />
           </span>
-          <Icon name="chevron" />
         </summary>
-        {breakdown}
+        <p>
+          <a href={link + "plan-restaurant"}>
+            <bdi>Foody Restaurant</bdi>
+          </a>{" "}
+          · {formatAmount(lang, pricingRates.restaurant)} {l.short}. {l.setup}{" "}
+          {formatAmount(lang, pricingRates.setup)} {l.net}. {l.training}
+        </p>
+        <FirstMonth lang={lang} plan="restaurant" />
+        <p>
+          <bdi>Foody Online</bdi> · {formatAmount(lang, pricingRates.ordering)}{" "}
+          {l.short}. {t.setupOnline}{" "}
+          {formatAmount(lang, pricingRates.orderingSetup)} {l.net}.
+        </p>
+        <FirstMonth lang={lang} plan="ordering" />
+        <p>
+          <bdi>Foody Kitchen</bdi> · {formatAmount(lang, pricingRates.kitchen)}{" "}
+          {l.short}. {t.setupKitchen}
+        </p>
+        <p>
+          <a href={link + "setup-fees"}>{t.fees}</a> ·{" "}
+          <a href={link + "premium-support"}>{l.premium}</a>.
+        </p>
       </details>
-    );
+    </div>
+  );
+}
+
+/** Standalone onboarding prices and the scope of a third-party POS connection. */
+export function StandalonePrice({
+  lang,
+  plan,
+}: {
+  lang: Lang;
+  plan: "ordering" | "kitchen";
+}) {
+  const t = moduleChoice[lang],
+    l = labels[lang];
+  return (
+    <div
+      className="restaurant-price standalone-price"
+      data-standalone-price={plan}
+    >
+      <p>
+        <strong>
+          {formatAmount(lang, pricingRates[plan])} {l.short}
+        </strong>
+        {" · "}
+        <Link href={`/${lang}/pricing#setup-fees`}>
+          {plan === "ordering" ? (
+            <>
+              {t.setupOnline} {formatAmount(lang, pricingRates.orderingSetup)}{" "}
+              {l.net}
+            </>
+          ) : (
+            t.setupKitchen
+          )}
+        </Link>
+      </p>
+      <details className="pos-budget" data-external-pos>
+        <summary>
+          {t.external} <Icon name="chevron" />
+        </summary>
+        <p>{plan === "ordering" ? t.orderingDetail : t.kitchenDetail}</p>
+        <p>{t.check}</p>
+        <p>
+          <Link href={`/${lang}/contact?offer=${plan}`}>{t.ask}</Link>
+        </p>
+      </details>
+    </div>
+  );
+}
+
+/** This summary uses the same reviewed rates as the page's structured offer and FAQ. */
+export function RestaurantPrice({ lang }: { lang: Lang }) {
+  const l = labels[lang],
+    link = "/" + lang + "/pricing#";
   return (
     <div className="restaurant-price">
       <p>
         <strong>
-          {amount(pricingRates.restaurant)} {l.period}
+          {formatAmount(lang, pricingRates.restaurant)} {l.period}
         </strong>{" "}
         · {l.includes}
       </p>
       <p>
         <a href={link + "setup-fees"}>
-          {l.setup} {amount(pricingRates.setup)}
+          {l.setup} {formatAmount(lang, pricingRates.setup)}
         </a>{" "}
         · <a href={link + "premium-support"}>{l.premium}</a>. {l.tax}
       </p>
@@ -176,7 +262,7 @@ export function RestaurantPrice({
         <summary>
           {l.budget} <Icon name="chevron" />
         </summary>
-        {firstMonth}
+        <FirstMonth lang={lang} plan="restaurant" />
         <p>
           {l.training} {l.extra}
         </p>

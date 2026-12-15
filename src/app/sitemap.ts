@@ -34,12 +34,12 @@ const PAGES: MarketingPage[] = [
 const CONTENT_MODIFIED: Partial<Record<MarketingPage, string>> = {
   home: "2026-12-15",
   food: "2026-12-14",
-  pricing: "2026-12-14",
+  pricing: "2026-12-15",
   pos: "2026-12-15",
   kitchen: "2026-12-15",
   restaurants: "2026-12-15",
   retail: "2026-12-15",
-  ordering: "2026-12-14",
+  ordering: "2026-12-15",
   hardware: "2026-12-15",
   equipment: "2026-12-15",
 };
@@ -77,7 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const resources = [...discoveryPaths, ABOUT_PATH, FOOD_COST_PATH, SUPPLIER_VARIANCE_PATH, PRODUCT_DEMOS_PATH].flatMap(path =>
     SUPPORTED_LANGS.map(lang => ({
       url: `${SITE_URL}/${lang}${path}`,
-      lastModified: path === PRODUCT_DEMOS_PATH ? undefined : "2026-12-14",
+      lastModified: path === PRODUCT_DEMOS_PATH ? undefined : path === ABOUT_PATH ? "2026-12-15" : "2026-12-14",
       priority: 0.7,
       alternates: { languages: languageAlternates(path) },
     })),

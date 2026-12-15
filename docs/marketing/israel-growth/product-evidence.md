@@ -34,3 +34,7 @@ La comparaison ne reçoit aucune nouvelle affirmation négative sur Tabit : les
 absences restent attribuées à l’évaluation du propriétaire, indépendamment non
 confirmées. Vérifier une configuration locale datée avant de les qualifier de
 preuves concurrentes indépendantes.
+
+## Captures anglaises du 15 décembre 2026
+
+Les quatre fichiers anglais sont de nouvelles captures du même instantané Admin du 4 octobre. Le scénario de calibration en anglais utilise des données de démonstration traduites, sur une instance isolée sans compte ni serveur réel. Les pixels proviennent directement du navigateur. La fiche de coût est celle de la salade, le suivi des réceptions utilise une commande fictive et les écrans de la journée et du stock utilisent les scénarios de test correspondants. Cette série remplace les écrans en français pour la version anglaise du site.
