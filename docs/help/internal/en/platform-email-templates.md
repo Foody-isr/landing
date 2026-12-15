@@ -19,7 +19,7 @@ In Backoffice, sign in as a Foody superadmin and open Platform → Foody emails.
 
 ## Choose a Foody message
 
-The library opens on Foody plan subscription. Select the type and language. Publishing affects only Foody messages. Newsletters and custom designs belong to this library.
+Choose an email language and search the library by template or trigger. Publishing affects Foody communications only. Newsletters and custom designs belong to this library.
 
 <span id="triggers" />
 
@@ -43,7 +43,7 @@ A subscription, upgrade or renewal notice can precede the invoice. With an attac
 
 ## Design an email
 
-Choose the message type and language. Create a template or duplicate one. Under Message, enter an internal name, subject and preview text. Insert the offered variables. Under Style, choose fonts, colors and button corners. Add a title, text, signature, divider or a PNG or JPEG image or logo up to 800 KB. Provide alternative text. Select a block in the preview to edit it. Reorder with the arrows or drag the block in Content.
+Search for a template or trigger. Start from a suggested layout, duplicate an existing template or select **New template**, choose a type and language and open the editor. Under **Message**, enter an internal name, subject and preview text. Insert variables as needed. Under **Style**, set fonts, colors and button corners. Add a heading, text, signature, divider or a PNG or JPEG image or logo up to 800 KB. Provide alternative text. Select a block in the preview to edit it. Reorder with the arrows or drag blocks in **Layout** on desktop. Keep the locked blocks required for the selected message.
 
 <span id="variables" />
 
@@ -63,4 +63,4 @@ You can provide a fallback such as `{{renouvellement|no renewal scheduled}}`. Th
 
 ## Test and publish
 
-Review sample data on desktop, mobile and in plain text. Send me a test targets your own sign-in address. Check the sender and content in your inbox. Save draft leaves the active version in use. Publish replaces the active template for the selected type and language. To restore an earlier version, open the template, select it under Published versions and publish the restored draft. Newsletter and custom templates do not trigger campaigns.
+Review sample data on desktop, mobile and in plain text. Select **Send me a test** and check the sender, recipient and subject. **Send test** delivers sample content only to your sign-in address. Check your inbox. Save draft leaves the active version in use. Publish replaces the active template for the selected type and language. To restore an earlier version, open the template, select it under Published versions and publish the restored draft. Newsletter and custom templates do not trigger campaigns.
