@@ -1,29 +1,27 @@
 import { ServiceDirectory } from "@/components/marketing/Discovery";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
-  CompanionTeaser,
-  EquipmentTeaser,
-} from "@/components/marketing/EcosystemSections";
-import { ecosystem } from "@/lib/marketing/ecosystem";
-import Experience from "@/components/marketing/Experience";
+  EquipmentLinks,
+  FoundersStory,
+  RestaurantPrice,
+} from "@/components/marketing/RestaurantSections";
+import ServiceShowcase from "@/components/marketing/ServiceShowcase";
+import { CompanionTeaser } from "@/components/marketing/EcosystemSections";
 import Icon from "@/components/marketing/Icon";
 import {
   CallToAction,
   FaqSection,
-  HardwareDisplay,
   JsonLd,
   Providers,
   Sectors,
 } from "@/components/marketing/Shared";
-import { companyCopy } from "@/lib/marketing/company";
 import { marketing } from "@/lib/marketing/content";
 import { routes, ui } from "@/lib/marketing/ui";
 import { getMarketingMetadata, resolveLang, SITE_URL } from "@/lib/seo";
-import { ABOUT_PATH, publicContact } from "@/lib/marketing/resources";
+import { publicContact } from "@/lib/marketing/resources";
 
 /** Localized homepage metadata for the Israeli acquisition site. */
 export async function generateMetadata({
@@ -42,9 +40,7 @@ export default async function Home({
 }) {
   const lang = resolveLang((await params).lang);
   const { home: t } = marketing[lang];
-  const company = companyCopy[lang];
   const u = ui[lang];
-  const e = ecosystem[lang];
   return (
     <>
       <Navbar />
@@ -71,94 +67,55 @@ export default async function Home({
             },
           }}
         />
-        <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Foody POS", alternateName: "Foody", url: `${SITE_URL}/`, inLanguage: ["he", "fr", "en"], publisher: { "@id": `${SITE_URL}/#organization` } }} />
-        <section className="shell home-hero">
-          <div className="hero-heading">
-            <h1>{t.title}</h1>
-            <div>
-              <p>{t.description}</p>
-              <div className="button-row">
-                <Link className="button button-dark" href={`/${lang}/contact`}>
-                  {u.demo}
-                </Link>
-                <Link className="text-link" href={`/${lang}${routes.restaurants}`} data-home-restaurant-link>
-                  {t.secondary}
-                  <Icon name="arrow" className="directional" />
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="hero-media">
-            <div className="hero-photo">
-              <Image
-                src="/assets/marketing/service-tel-aviv.webp"
-                alt={t.photoAlt}
-                fill
-                priority
-                sizes="(max-width: 700px) 100vw, 65vw"
-              />
-              <a className="hero-story" href="#story">
-                <span>{t.photoLabel}</span>
-                <span className="hero-story-link">
-                  {t.storyLink}
-                  <Icon name="arrow" />
-                </span>
-              </a>
-            </div>
-            <Link className="hero-hardware" href={`/${lang}${routes.hardware}`}>
-              <div className="hero-hardware-heading">
-                <span>{u.partner}</span>
-                <strong dir="ltr">
-                  Verifone<span className="brand-dot">.</span>
-                </strong>
-              </div>
-              <HardwareDisplay lang={lang} compact />
-              <div className="hero-hardware-link">
-                <span>{u.hardware}</span>
-                <span className="circle-arrow">
-                  <Icon name="arrow" className="directional" />
-                </span>
-              </div>
-            </Link>
-          </div>
-          <div className="hero-shortcuts">
-            {(["pos", "ordering", "kitchen"] as const).map((key, i) => (
-              <Link href={`/${lang}${routes[key]}`} key={key}>
-                <Icon name={(["pos", "globe", "chart"] as const)[i]} />
-                <span>{u[key]}</span>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": `${SITE_URL}/#website`,
+            name: "Foody POS",
+            alternateName: "Foody",
+            url: `${SITE_URL}/`,
+            inLanguage: ["he", "fr", "en"],
+            publisher: { "@id": `${SITE_URL}/#organization` },
+          }}
+        />
+        <section className="shell opening">
+          <div className="opening-copy">
+            <h1>
+              Foody POS <span>{t.title}</span>
+            </h1>
+            <p>{t.description}</p>
+            <div className="button-row">
+              <Link
+                className="button button-dark"
+                href={`/${lang}${routes.restaurants}`}
+                data-home-restaurant-link
+              >
+                {t.secondary}
                 <Icon name="arrow" className="directional" />
               </Link>
-            ))}
-          </div>
-        </section>
-        <section id="story" className="shell home-story" aria-labelledby="story-title">
-          <div>
-            <h2 id="story-title">{t.storyTitle}</h2>
-            <p>{company.intro}</p>
-            <Link className="text-link" href={`/${lang}${ABOUT_PATH}`}>
-              {u.about}
+              <Link
+                className="text-link"
+                href={`/${lang}${routes.retail}`}
+                data-home-retail-link
+              >
+                {t.retailLink}
+              </Link>
+            </div>
+            <RestaurantPrice lang={lang} compact />
+            <a className="hero-story" href="#story">
+              {t.photoLabel}
               <Icon name="arrow" className="directional" />
-            </Link>
+            </a>
           </div>
-          <Image
-            src="/assets/marketing/bistrot-france.webp"
-            alt={company.imageAlt}
-            width={1536}
-            height={1024}
-            sizes="(max-width: 700px) 94vw, (max-width: 1440px) 36vw, 475px"
-          />
+          <ServiceShowcase journey="cafe" lang={lang} priority />
         </section>
-        <Sectors lang={lang} />
-        <ServiceDirectory lang={lang} variant="home" />
-        <section className="platform-section section-space" id="cloud">
+        <FoundersStory lang={lang} />
+        <section className="home-products section-space" id="cloud">
           <div className="shell">
-            <div className="cloud-section">
-              <div>
-                <h2>{e.cloudTitle}</h2>
-                <p>{e.cloudText}</p>
-                <p className="fine-print">{e.cloudNote}</p>
-              </div>
-              <Experience kind="cloud" lang={lang} />
+            <div className="section-heading split-heading">
+              <h2>{t.platformTitle}</h2>
+              <p>{t.platformText}</p>
             </div>
             <div className="feature-columns">
               {(["pos", "ordering", "kitchen"] as const).map((key, i) => (
@@ -175,51 +132,30 @@ export default async function Home({
             </div>
           </div>
         </section>
-        <section className="verifone-section" id="verifone">
-          <div className="shell verifone-inner">
-            <div className="verifone-copy">
-              <span className="partner-pill">
-                <span className="partner-dot" />
-                {u.partner}
-              </span>
-              <h2>{t.verifoneTitle}</h2>
-              <p>{t.verifoneText}</p>
-              <p>{e.serviceSummary}</p>
-              <ol
-                className="verifone-service-flow"
-                role="list"
-                aria-label="Victa Portable"
-              >
-                {e.serviceSummarySteps.map((label, i) => (
-                  <li key={label}>
-                    <span>
-                      <Icon
-                        name={(["restaurant", "card", "printer"] as const)[i]}
-                      />
-                      {label}
-                    </span>
-                    {i < e.serviceSummarySteps.length - 1 && (
-                      <Icon name="arrow" className="directional" />
-                    )}
-                  </li>
-                ))}
-              </ol>
+        <section className="shell cost-preview" aria-labelledby="cost-title">
+          <div>
+            <span>{t.management}</span>
+            <h2 id="cost-title">{t.dishCost}</h2>
+            <p>{t.costText}</p>
+            <div className="button-row">
               <Link
-                className="button button-light"
-                href={`/${lang}${routes.hardware}`}
+                className="button button-dark"
+                href={`/${lang}/tools/food-cost-calculator`}
               >
-                {t.verifoneCta}
+                {t.calculate}
+              </Link>
+              <Link className="text-link" href={`/${lang}${routes.kitchen}`}>
+                {u.kitchen}
                 <Icon name="arrow" className="directional" />
               </Link>
             </div>
-            <div>
-              <HardwareDisplay lang={lang} />
-              <p className="fine-print">{u.availability}</p>
-            </div>
           </div>
+          <ServiceShowcase journey="management" lang={lang} />
         </section>
+        <Sectors lang={lang} />
+        <ServiceDirectory lang={lang} variant="home" />
         <CompanionTeaser lang={lang} />
-        <EquipmentTeaser lang={lang} />
+        <EquipmentLinks lang={lang} />
         <section className="payments-section section-space">
           <div className="shell">
             <div className="split-heading">

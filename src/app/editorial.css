@@ -1,0 +1,762 @@
+/* Shared editorial rhythm. Product examples, forms and reading pages keep their own measure. */
+:root {
+  --space-section: clamp(52px, 6.05vw, 94px);
+  --space-gutter: clamp(24px, 5.1vw, 86px);
+  --sheet: #f3f5f3;
+  --coal: #191b1a;
+  --reading: #313531;
+}
+.site-header .header-inner {
+  font-size: 15px;
+}
+.site-header .desktop-nav,
+.site-header .login-link,
+.site-header .solutions-toggle {
+  font-size: 15px;
+  white-space: nowrap;
+}
+.header-actions .button {
+  white-space: nowrap;
+}
+.site-header .menu-feature a {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.site-header .menu-feature a:hover {
+  background: transparent;
+  color: white;
+}
+.site-header .menu-feature {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.site-header .locale-switch a {
+  font-size: 12px;
+  min-width: 30px;
+  min-height: 32px;
+}
+.site-header .mega-grid .menu-utility {
+  row-gap: 6px;
+}
+.site-header .mega-grid a {
+  min-height: 40px;
+}
+@media (min-width: 901px) and (max-width: 1190px) {
+  .site-header .desktop-nav[href$="/tools"] {
+    display: none;
+  }
+  .site-header .header-inner {
+    gap: 20px;
+  }
+  .site-header .header-actions {
+    gap: 15px;
+  }
+  .site-header .brand {
+    margin-inline-end: 0;
+  }
+}
+@media (max-width: 990px) {
+  .site-header .login-link {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .site-header .solutions-toggle {
+    font-size: 14px;
+  }
+  .site-header .locale-switch a {
+    font-size: 11px;
+    min-width: 26px;
+    padding: 8px 4px;
+  }
+  .site-header .header-inner {
+    gap: 11px;
+  }
+  .site-header .menu-feature {
+    padding: 16px 20px;
+  }
+  .site-header .mega-grid {
+    gap: 20px 18px;
+  }
+  .site-header .mega-grid a {
+    overflow-wrap: anywhere;
+  }
+  .site-header .menu-utility {
+    column-gap: 22px;
+  }
+}
+@media (max-width: 360px) {
+  .site-header .header-inner {
+    gap: 6px;
+  }
+  .site-header .brand-lockup {
+    gap: 5px;
+  }
+  .site-header .brand-lockup > .brand-symbol {
+    width: 22px;
+    height: 22px;
+  }
+  .site-header .brand-lockup > .brand-wordmark {
+    height: 20px;
+  }
+}
+@media screen {
+  .section-space {
+    padding-block: var(--space-section);
+  }
+  .section-heading {
+    margin-bottom: clamp(32px, 4vw, 62px);
+  }
+  .section-heading p,
+  .split-heading p,
+  .solution-intro p {
+    line-height: 1.62;
+    text-wrap: pretty;
+  }
+  .section-heading h2,
+  .split-heading h2,
+  .faq-section h2,
+  .workflow-section h2,
+  .solution-intro h2,
+  .service-directory h2 {
+    font-size: clamp(31px, 3.15vw, 48px);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.13;
+  }
+  .feature-columns h3,
+  .sector-card h3,
+  .product-benefit h3 {
+    font-size: clamp(22px, 1.82vw, 27px);
+    line-height: 1.2;
+  }
+  .feature-columns p,
+  .product-benefit p,
+  .workflow-steps p,
+  .sector-card p {
+    font-size: 16px;
+    line-height: 1.63;
+    text-wrap: pretty;
+  }
+  .feature-columns > div > .icon {
+    width: 27px;
+    height: 27px;
+    color: #242824;
+  }
+  .home-products .feature-columns > div,
+  .solution-features .feature-columns > div {
+    border-block-start: 1px solid #cbd1cc;
+    padding-block-start: 26px;
+  }
+  .sector-photo,
+  .company-origin > img,
+  .companion-photo,
+  .chain-story img,
+  .product-walkthrough img {
+    border-radius: var(--radius-card);
+  }
+  .platform-section,
+  .voice-section,
+  .service-section,
+  .workflow-section,
+  .solutions-section {
+    background: var(--sheet);
+    color: var(--text);
+  }
+  .workflow-section .workflow-steps li {
+    border-top: 1px solid #b7c1bd;
+    padding-block-start: 22px;
+  }
+  .workflow-steps li::marker {
+    font-variant-numeric: tabular-nums;
+  }
+  .workflow-steps .text-link,
+  .workflow-offer a,
+  .resource-inline-links .text-link,
+  .product-benefit .product-mention {
+    text-underline-offset: 0.22em;
+  }
+  .hero-story,
+  .text-link,
+  .related-section a,
+  .site-footer a {
+    transition: color 0.16s ease;
+  }
+  .related-section h2 {
+    font-size: clamp(25px, 2.1vw, 34px);
+  }
+  .faq-item summary {
+    padding-block: 25px;
+    font-size: clamp(17px, 1.33vw, 21px);
+    line-height: 1.4;
+    font-weight: var(--display-weight);
+  }
+  .faq-item p {
+    font-size: 16px;
+    max-width: 65ch;
+    line-height: 1.7;
+  }
+  .faq-item summary:hover,
+  .related-section a:hover,
+  .site-footer a:hover {
+    color: var(--primary-dark);
+  }
+  .faq-item summary:hover {
+    text-decoration: none;
+  }
+  .closing-cta {
+    background: var(--coal);
+    color: white;
+    padding-block: clamp(45px, 5.6vw, 86px);
+  }
+  .closing-inner h2 {
+    font-size: clamp(32px, 3.64vw, 52px);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.1;
+  }
+  .closing-inner p {
+    color: #d6dbd6;
+    margin-top: 17px;
+    line-height: 1.6;
+    max-width: 54ch;
+  }
+  .closing-actions .button-light {
+    color: var(--text);
+    white-space: normal;
+  }
+  .closing-actions .text-link {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.27em;
+  }
+  .footer-top h2 {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .footer-top .footer-brand p,
+  .site-footer .footer-partner {
+    line-height: 1.6;
+  }
+  .site-footer .footer-partner {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .payments-section {
+    background: white;
+    border-bottom: 1px solid var(--border);
+  }
+  .payments-section .provider-grid {
+    margin-top: 2rem;
+  }
+  .provider-grid > div {
+    border-color: var(--border);
+  }
+  .payments-section .split-heading p {
+    font-size: 17px;
+  }
+  .companion-teaser p {
+    line-height: 1.65;
+  }
+}
+/* Dedicated pages start with the task. Detailed hardware is kept by the relevant specifications. */
+.solution-hero:not(.solution-restaurants, .solution-pos, .solution-retail) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 51%;
+  align-items: center;
+  gap: var(--space-gutter);
+  padding-block: clamp(36px, 4.4vw, 66px);
+}
+.solution-hero:not(.solution-restaurants, .solution-pos, .solution-retail) h1 {
+  font-size: clamp(37px, 3.82vw, 60px);
+  line-height: 1.09;
+  margin-block: 0.3em 0.43em;
+}
+.solution-hero-visual > img {
+  aspect-ratio: 1.27;
+  height: auto;
+  border-radius: var(--radius-card);
+}
+.solution-hero .breadcrumb:not(.solution-restaurants *) {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--text);
+  margin-block-end: 20px;
+}
+.solution-hero .breadcrumb:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.solution-hero-copy .solution-offer-note {
+  margin: 1.2em 0 0;
+}
+.solution-hero-copy .ecosystem-partner,
+.solution-hero-copy .partner-pill {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.solution-features {
+  border-top: 1px solid var(--border);
+}
+.solution-intro {
+  margin-block-end: clamp(32px, 4.3vw, 64px);
+}
+.solution-intro p {
+  font-size: clamp(16px, 1.3vw, 19px);
+}
+.product-features {
+  display: grid;
+  grid-template-columns: 52% minmax(0, 1fr);
+  column-gap: var(--space-gutter);
+  align-items: start;
+  grid-auto-rows: auto;
+}
+.product-features > :first-child {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: center;
+  min-width: 0;
+}
+.product-features > .product-benefit {
+  grid-column: 2;
+  border-top: 1px solid var(--border);
+  padding-block: clamp(21px, 2vw, 32px);
+}
+.product-features > .product-benefit:nth-child(2) {
+  border-top: 0;
+}
+.product-features > .product-benefit p {
+  margin-top: 12px;
+}
+.product-features .experience,
+.model-gallery {
+  border-radius: var(--radius-card);
+  background: var(--sheet);
+  padding: clamp(22px, 3vw, 54px);
+}
+.product-features .experience > figcaption {
+  color: #4f554f;
+  font-size: 13px;
+  margin: 0;
+  padding: 22px 0 0;
+}
+.model-gallery {
+  background: #f6f7f6;
+}
+.model-gallery .hardware-display {
+  margin: 0 auto;
+  max-width: 580px;
+}
+.model-gallery .hardware-display figcaption {
+  color: var(--text);
+}
+.model-gallery .hardware-display img {
+  max-height: 300px;
+  object-fit: contain;
+}
+.model-gallery .printer-gallery {
+  padding: 0;
+  background: transparent;
+}
+.model-gallery .printer-gallery figure {
+  background: transparent;
+}
+.model-gallery .hardware-note {
+  margin: 24px 0 0;
+  text-align: start;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.product-features .experience-ordering {
+  background: #e4efe9;
+}
+.product-features .experience-recipe {
+  background: #f6f0e7;
+}
+.product-features .experience-companion {
+  background: #e7eef1;
+}
+.tool-feature {
+  display: grid;
+  grid-template-columns: 1fr 48%;
+  gap: var(--space-gutter);
+  align-items: center;
+  padding-block: clamp(40px, 5vw, 74px);
+}
+.tool-feature h1 {
+  font-size: clamp(40px, 4.55vw, 68px);
+}
+.tool-feature p {
+  max-width: 42ch;
+  margin: 1.25em 0 1.5em;
+  font-size: clamp(17px, 1.42vw, 21px);
+  line-height: 1.55;
+}
+.tool-feature img {
+  border-radius: var(--radius-card);
+  width: 100%;
+  aspect-ratio: 1.57;
+  object-fit: cover;
+}
+@media (max-width: 1000px) {
+  .product-features {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3.5vw;
+  }
+  .product-features .experience,
+  .model-gallery {
+    padding: 22px;
+  }
+  .solution-hero .solution-hero-copy {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 820px) {
+  .solution-hero:not(.solution-restaurants, .solution-pos, .solution-retail),
+  .tool-feature {
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 30px 38px;
+  }
+  .solution-hero-visual > img {
+    aspect-ratio: 1.48;
+  }
+  .solution-hero .breadcrumb:not(.solution-restaurants *) {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .tool-feature h1,
+  .solution-hero:not(.solution-restaurants, .solution-pos, .solution-retail)
+    h1 {
+    font-size: clamp(36px, 8.7vw, 50px);
+  }
+  .tool-feature p {
+    font-size: 16px;
+    margin-block: 18px;
+  }
+  .product-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .product-features > :first-child {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .product-features .product-benefit {
+    width: 100%;
+    padding-block: 22px;
+  }
+  .product-features .product-benefit:last-child {
+    padding-bottom: 0;
+  }
+  .model-gallery .hardware-display figure img {
+    height: 190px;
+  }
+  .model-gallery .hardware-display figure.mini-device img {
+    height: 153px;
+  }
+  .product-features .experience,
+  .model-gallery {
+    padding: 20px 14px;
+  }
+  .closing-inner {
+    gap: 28px;
+  }
+  .closing-inner p {
+    font-size: 16px;
+  }
+  .home-products .feature-columns > div,
+  .solution-features .feature-columns > div {
+    padding-block-start: 20px;
+  }
+  .workflow-section .workflow-steps li {
+    padding-block-start: 16px;
+  }
+  .faq-item summary {
+    padding-block: 19px;
+  }
+  .faq-item p {
+    font-size: 15px;
+  }
+}
+/* Commercial comparison, contact, long-form reading and help. */
+@media screen {
+  .pricing-overview .plan {
+    --plan-inset: clamp(18px, 2.1vw, 32px);
+    padding: var(--plan-inset);
+    border-color: #dfe3df;
+    border-radius: 10px;
+  }
+  .plan-scene {
+    display: block;
+    aspect-ratio: 2.65;
+    object-fit: cover;
+    margin: calc(-1 * var(--plan-inset)) calc(-1 * var(--plan-inset))
+      var(--plan-inset);
+    width: calc(100% + 2 * var(--plan-inset));
+    max-width: none;
+    border-radius: 10px 10px 0 0;
+  }
+  .pricing-page .pricing-heading {
+    gap: var(--space-gutter);
+  }
+  .pricing-page .pricing-overview h1 {
+    font-size: clamp(38px, 4.12vw, 62px);
+    letter-spacing: var(--display-tracking);
+  }
+  .pricing-glance strong,
+  .pricing-index strong,
+  .pricing-overview .plan-price strong,
+  .pricing-bundle .plan-price strong {
+    font-weight: var(--display-weight);
+    letter-spacing: var(--heading-tracking);
+  }
+  .pricing-overview .plan h2 {
+    font-size: clamp(24px, 2vw, 30px);
+    letter-spacing: var(--heading-tracking);
+  }
+  .pricing-overview .plan > .pricing-module-intro {
+    font-size: 16px;
+  }
+  .pricing-support {
+    background: var(--sheet);
+    border-radius: var(--radius-card);
+  }
+  .pricing-index a {
+    transition: background-color 0.15s;
+  }
+  .pricing-index a:hover {
+    background: var(--sheet);
+  }
+  .pricing-launch-terms {
+    background: var(--sheet);
+    border-color: var(--text);
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .pricing-billing-switch button {
+    border-radius: 6px;
+  }
+  .pricing-billing-switch button[aria-pressed="true"] {
+    background: var(--coal);
+  }
+  .pricing-payment-card {
+    background: #f5f6f5;
+  }
+  .guide-cover {
+    width: 100%;
+    border-radius: var(--radius-card);
+    aspect-ratio: 2.85;
+    object-fit: cover;
+    margin-block-start: 32px;
+  }
+  .buying-guide header .guide-intro,
+  .resource-heading > p {
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .buying-guide header .guide-disclosure {
+    margin-top: 18px;
+  }
+  .buying-guide header .fine-print {
+    margin-top: 12px;
+  }
+  .buying-guide .guide-section p,
+  .legal-inner p,
+  .legal-inner li,
+  .help-article-body p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .legal-inner h1,
+  .help-hub-hero h1,
+  .comparison-heading h1,
+  .company-origin h1 {
+    font-size: clamp(36px, 4.4vw, 64px);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.1;
+  }
+  .legal-inner h2 {
+    font-size: clamp(21px, 2vw, 26px);
+  }
+  .help-hub-hero,
+  .help-topic-page,
+  .help-article-page {
+    color: var(--text);
+  }
+  .help-search-input-wrap {
+    background: var(--sheet);
+    border-color: var(--border);
+    border-radius: 8px;
+  }
+  .help-topic-grid .help-topic-card,
+  .help-article-sidebar,
+  .help-search-results {
+    box-shadow: none;
+    border-color: var(--border);
+  }
+  .help-article-title,
+  .help-topic-title {
+    letter-spacing: var(--display-tracking);
+  }
+  .help-article-body h2 {
+    letter-spacing: var(--heading-tracking);
+  }
+  .company-origin img {
+    border-radius: var(--radius-card);
+  }
+  .company-contact,
+  .walkthrough-example,
+  .calculator-results,
+  .calculator-explanation .example,
+  .supplier-results {
+    background: var(--sheet);
+  }
+  .comparison-table th,
+  .guide-budget th {
+    background: var(--sheet);
+    color: var(--text);
+  }
+  .walkthrough-example {
+    border-inline-start: 2px solid var(--text);
+  }
+  .walkthrough-navigation a,
+  .guide-section .text-link {
+    text-underline-offset: 0.24em;
+    text-decoration: underline;
+  }
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    column-gap: var(--space-gutter);
+    row-gap: 0;
+    padding-block: var(--space-section);
+  }
+  .contact-layout .lead-form {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    background: var(--sheet);
+    border: none;
+    border-radius: var(--radius-card);
+    gap: 19px;
+  }
+  .lead-form input,
+  .lead-form select,
+  .lead-form textarea {
+    border-color: #bfc5c0;
+  }
+  .contact-details > img {
+    aspect-ratio: 2.3;
+    object-fit: cover;
+    object-position: 50% 44%;
+    border-radius: var(--radius-card);
+    width: 100%;
+  }
+  .contact-intro .check-list {
+    margin-block: 25px 30px;
+  }
+  .contact-intro .check-list li {
+    font-size: 16px;
+  }
+  .contact-official-details {
+    border-block-start: 0;
+    margin-block: 0 24px;
+    padding-top: 12px;
+  }
+  .contact-intro > p {
+    line-height: 1.6;
+  }
+  .contact-layout .form-required,
+  .contact-layout .form-consent {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+}
+@media screen and (max-width: 840px) {
+  .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: 36px 55px;
+  }
+  .contact-intro .check-list {
+    margin-bottom: 0;
+  }
+  .contact-intro h1 {
+    margin-bottom: 16px;
+  }
+  .contact-layout .lead-form {
+    grid-area: auto;
+  }
+  .contact-layout .lead-form input,
+  .contact-layout .lead-form select {
+    font-size: 16px;
+  }
+  .pricing-page .pricing-heading {
+    gap: 24px;
+  }
+  .plan-scene {
+    aspect-ratio: 3;
+  }
+  .guide-cover {
+    aspect-ratio: 1.9;
+    margin-top: 24px;
+  }
+  .pricing-overview .plan,
+  .pricing-support {
+    border-radius: 8px;
+  }
+  .legal-inner p,
+  .legal-inner li,
+  .buying-guide .guide-section p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-footer .footer-top > div:last-child {
+    display: grid;
+    grid-column: 1/-1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+    align-items: start;
+  }
+  .footer-top > div:last-child h2 {
+    grid-column: 1/-1;
+  }
+  .footer-top > div:not(:first-child) > a,
+  .footer-top .product-links > li > a {
+    font-size: 14px;
+    line-height: 1.45;
+    padding-block: 8px;
+  }
+  .site-footer {
+    padding-block: 44px 24px;
+  }
+  .footer-bottom {
+    margin-top: 40px;
+  }
+  .contact-layout .lead-form {
+    padding: 22px 17px;
+  }
+}
+@media (max-width: 410px) {
+  .solution-hero .solution-actions .button .icon {
+    display: none;
+  }
+  .solution-hero .solution-actions .text-link {
+    font-size: 13px;
+  }
+  .solution-hero .solution-actions {
+    gap: 12px;
+  }
+  .restaurant-price p:first-child {
+    text-wrap: balance;
+  }
+}

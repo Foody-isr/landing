@@ -64,6 +64,7 @@ articles and the support corpus are retained.
 - `src/lib/marketing/pricing.ts`: approved public launch prices and localized plan, setup, payment and cancellation details.
 - `src/lib/marketing/solutions.ts`: editorial content for restaurants, chains, retail, POS, kitchen, online orders, payments and Verifone.
 - `src/lib/marketing/ecosystem.ts`: cloud, Star/Epson, table service, companion and Siri content.
+- `src/components/marketing/ServiceShowcase.tsx` shows simulated POS and counter receipts separately from demo Kitchen captures. English inventory and food cost views label the French interface. No payment, order or data request is sent.
 - `src/components/marketing/Experience.tsx`: distinct illustrations for each product; interactive examples only, with no live operations.
 - `src/lib/marketing/ui.ts`: navigation labels and shared route map.
 - `src/components/marketing/`: reusable product illustrations, page sections, accessible tabs and contact form.
@@ -81,8 +82,8 @@ searches, including Hebrew `קופה למסעדה` and `קופות למסעדו�
 primary heading and opening describe table service, devices and the included ordering
 offer. Homepage category cards and both restaurant guides link to that same page;
 no keyword-variant URL is created. Order, table, checkout and recipe-mapping claims
-link to the published help corpus. The 890 ILS Restaurant plan and separate Kitchen
-scope remain unchanged. `audit:discovery` checks Restaurant among 24 localized
+link to the published help corpus. The Restaurant subscription and setup fee use the shared price grid.
+The kitchen display belongs to the separate Kitchen offer. `audit:discovery` checks Restaurant among 24 localized
 priority targets. These HTTP and content checks do not establish Google indexing,
 organic position or LLM recommendation gains. Editorial impact evidence is recorded
 in `docs/help/reviews/restaurant-search-intent.json`.
@@ -143,7 +144,7 @@ unchanged approved logo, sharing images, locale URLs, prices, procedures and
 analytics remain authoritative. Exact editorial impact evidence is recorded in
 `docs/help/reviews/official-brand-home.json`.
 
-Square-inspired navigation by business and product, large merchant photography, real hardware images, specific use cases and a consistent demo CTA. Palette: white `#ffffff`, ink `#171717`, Foody orange `#eb5204`, campaign orange `#ff7b45`, light blue `#dceaff`, navy `#153b5b`. Heebo serves Hebrew; Manrope serves French and English. Both are self-hosted with their OFL licenses.
+Square-inspired navigation by business and product, large merchant photography, real hardware images, specific use cases and a consistent demo CTA. Palette: white `#ffffff`, ink `#171717`, Foody orange `#eb5204`, campaign orange `#ff7b45`, light blue `#dceaff`, navy `#153b5b`. Heebo serves Hebrew. DM Sans serves French and English. Both are self-hosted with their OFL licenses.
 
 The official Verifone partner/reseller status is supplied by Foody's owner in the redesign brief. No external certification, customer endorsement, revenue statistic, testimonial or guaranteed saving is invented. Software capabilities were checked against the workspace's payment resolver and kitchen/help implementation. Illustrative product panels are labelled as sample data; they are not screenshots or customer performance claims. Food cost examples exclude VAT consistently and do not present ingredient margin as net profit.
 
@@ -163,6 +164,7 @@ Verifone, PayPlus and SUMIT integrations are presented with market/contract qual
 
 ## Asset provenance
 
+- `paiement-terrasse.webp` and `ticket-au-passe.webp` are AI-generated editorial illustrations of a payment and a kitchen pass. They do not represent identified customers, a specific certified device or an endorsement.
 - `cafe-israel.webp`, `kitchen-israel.webp`, `retail-israel.webp`: original AI-generated lifestyle illustrations created for this redesign. These do not depict identified Foody customers or testimonials.
 - `victa-portable-v2.webp`: optimized manufacturer asset from [Verifone Victa family](https://www.verifone.com/fr-fr/verifone-victa), source `https://cdn.prod.website-files.com/69dff366f2242bfb12942d5a/69dff366f2242bfb12943c29_Rectangle%204.avif`.
 - `victa-mini-v2.webp`: optimized manufacturer asset from the same family page, source `https://cdn.prod.website-files.com/69dff366f2242bfb12942d5a/6aac33796034f3715a4064d4_ID%20Render_Victa%20Mini_r0035_1024x1024_300dpi%20(1).png`.

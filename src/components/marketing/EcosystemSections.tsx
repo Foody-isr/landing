@@ -153,27 +153,6 @@ export function CompanionTeaser({
   );
 }
 
-/** Shared hardware discovery section for iPad/Android setups and receipt printing. */
-export function EquipmentTeaser({ lang }: { lang: Lang }) {
-  const t = ecosystem[lang];
-  return (
-    <section className="equipment-teaser section-space">
-      <div className="shell equipment-layout">
-        <div>
-          <span className="ecosystem-partner">{t.equipmentPartner}</span>
-          <h2>{t.equipmentTitle}</h2>
-          <p>{t.equipmentText}</p>
-          <Link className="text-link" href={`/${lang}${routes.equipment}`}>
-            {t.equipmentLink}
-            <Icon name="arrow" className="directional" />
-          </Link>
-        </div>
-        <PrinterGallery lang={lang} />
-      </div>
-    </section>
-  );
-}
-
 /** Kitchen-printer detail grounded in manufacturer specifications and Foody routing. */
 export function PrinterDetail({ lang }: { lang: Lang }) {
   const t = ecosystem[lang];
@@ -251,21 +230,6 @@ export function OrderRouting({ lang }: { lang: Lang }) {
           </div>
         </aside>
       </div>
-    </section>
-  );
-}
-
-/** Shows cloud benefits without promising unsupported offline payment behaviour. */
-export function CloudSection({ lang }: { lang: Lang }) {
-  const t = ecosystem[lang];
-  return (
-    <section className="shell section-space cloud-section">
-      <div>
-        <h2>{t.cloudTitle}</h2>
-        <p>{t.cloudText}</p>
-        <p className="fine-print">{t.cloudNote}</p>
-      </div>
-      <Experience kind="cloud" lang={lang} />
     </section>
   );
 }
