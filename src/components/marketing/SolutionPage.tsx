@@ -1,3 +1,10 @@
+import ServiceShowcase from "./ServiceShowcase";
+import {
+  EquipmentLinks,
+  FoundersStory,
+  RestaurantPrice,
+  ShopQuote,
+} from "./RestaurantSections";
 import { ServiceDirectory } from "@/components/marketing/Discovery";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,9 +22,7 @@ import {
   Providers,
 } from "./Shared";
 import {
-  CloudSection,
   CompanionTeaser,
-  EquipmentTeaser,
   OrderRouting,
   PrinterDetail,
   PrinterGallery,
@@ -28,49 +33,81 @@ import Experience from "./Experience";
 import ProductDemo from "./ProductDemo";
 import Icon from "./Icon";
 import ProductMentions from "./ProductMentions";
-import { comparisonCopy, TABIT_COMPARISON_PATH } from "@/lib/marketing/comparison";
+import {
+  comparisonCopy,
+  TABIT_COMPARISON_PATH,
+} from "@/lib/marketing/comparison";
 import { pricingRates } from "@/lib/marketing/pricing";
 import { POS_APP_STORE_URL } from "@/lib/marketing/resources";
 import AcquisitionWorkflow from "./AcquisitionWorkflow";
 import ProductScreenshots from "./ProductScreenshots";
 
 function HeroVisual({ lang, page }: { lang: Lang; page: SolutionKey }) {
-  if (page === "hardware") return <HardwareDisplay lang={lang} />;
-  if (page === "equipment") return <PrinterGallery lang={lang} />;
-  if (page === "restaurants")
+  if (page === "restaurants" || page === "pos" || page === "kitchen") {
     return (
-      <Image
-        src="/assets/marketing/comptoir-cafe.webp"
-        alt={ui[lang].restaurants}
-        width={1536}
-        height={1024}
+      <ServiceShowcase
+        lang={lang}
+        journey={page === "kitchen" ? "management" : "service"}
         priority
-        fetchPriority="high"
-        sizes="(max-width:800px) 92vw, 50vw"
       />
     );
-  const kinds = {
-    pos: "cloud",
-    kitchen: "recipe",
-    chains: "chains",
-    retail: "retail",
-    ordering: "ordering",
-    payments: "payments",
-    companion: "companion",
+  }
+  if (page === "retail")
+    return <ServiceShowcase lang={lang} journey="counter" priority />;
+  const scenes = {
+    ordering: "service-comptoir",
+    companion: "cuisine-service",
+    payments: "cafe-israel",
+    hardware: "paiement-terrasse",
+    equipment: "ticket-au-passe",
+    chains: "service-boulangerie",
   } as const;
-  return <Experience key={page} lang={lang} kind={kinds[page]} />;
+  return (
+    <Image
+      src={`/assets/marketing/${scenes[page]}.webp`}
+      alt=""
+      width={1536}
+      height={1024}
+      priority
+      fetchPriority="high"
+      sizes="(max-width:820px) 93vw, (max-width:1440px) 50vw, 710px"
+    />
+  );
+}
+
+function ProductExample({ lang, page }: { lang: Lang; page: SolutionKey }) {
+  if (page === "restaurants" || page === "pos") return null;
+  if (page === "payments")
+    return <ServiceShowcase lang={lang} journey="service" />;
+  if (page === "hardware" || page === "equipment")
+    return (
+      <div className="model-gallery" id="models">
+        {page === "hardware" ? (
+          <HardwareDisplay lang={lang} />
+        ) : (
+          <PrinterGallery lang={lang} />
+        )}
+        <p className="fine-print hardware-note">
+          {page === "hardware"
+            ? ui[lang].availability
+            : ecosystem[lang].equipmentNote}
+        </p>
+      </div>
+    );
+  return (
+    <Experience
+      key={page}
+      lang={lang}
+      kind={page === "kitchen" ? "recipe" : page}
+    />
+  );
 }
 
 function PageStory({ lang, page }: { lang: Lang; page: SolutionKey }) {
   const t = ecosystem[lang];
   switch (page) {
     case "restaurants":
-      return (
-        <>
-          <TableServiceSection lang={lang} />
-          <EquipmentTeaser lang={lang} />
-        </>
-      );
+      return null;
     case "hardware":
       return (
         <>
@@ -95,8 +132,25 @@ function PageStory({ lang, page }: { lang: Lang; page: SolutionKey }) {
     case "retail":
       return (
         <>
-          <CloudSection lang={lang} />
-          <EquipmentTeaser lang={lang} />
+          <section className="shell section-space chain-story">
+            <div>
+              <h2>{t.cloudTitle}</h2>
+              <p>{t.cloudText}</p>
+              <p className="fine-print">{t.cloudNote}</p>
+              <Link className="text-link" href={`/${lang}${routes.pos}`}>
+                {ui[lang].pos}
+                <Icon name="arrow" className="directional" />
+              </Link>
+            </div>
+            <Image
+              src="/assets/marketing/epicerie-marche.webp"
+              alt={ui[lang].retail}
+              width={1536}
+              height={1024}
+              sizes="(max-width:800px) 92vw, 45vw"
+            />
+          </section>
+          <EquipmentLinks lang={lang} shop />
         </>
       );
     case "kitchen":
@@ -150,7 +204,7 @@ function PageStory({ lang, page }: { lang: Lang; page: SolutionKey }) {
               </div>
             </div>
           </section>
-          <EquipmentTeaser lang={lang} />
+          <EquipmentLinks lang={lang} />
         </>
       );
   }
@@ -182,38 +236,78 @@ export default function SolutionPage({
   const e = ecosystem[lang];
   const product = productNavigation.find((item) => item.href === routes[page]);
   const pageLabel = product ? u[product.key] : u[page];
-  const softwareOffer = page === "restaurants"
-    ? { plan: "restaurant", entity: "restaurant-software", rate: pricingRates.restaurant, description: t.faq[1].a, operatingSystem: "iPadOS, Android" }
-    : page === "pos"
-      ? { plan: "restaurant", entity: "pos-software", rate: pricingRates.restaurant, description: t.faq[2].a, operatingSystem: "iPadOS, Android" }
-      : page === "ordering"
-        ? { plan: "ordering", entity: "ordering-software", rate: pricingRates.ordering, description: t.faq[4].a, operatingSystem: "Web browser" }
-        : page === "kitchen"
-          ? { plan: "kitchen", entity: "kitchen-software", rate: pricingRates.kitchen, description: t.faq[3].a, operatingSystem: "Web browser" }
-          : null;
+  const softwareOffer =
+    page === "restaurants"
+      ? {
+          plan: "restaurant",
+          entity: "restaurant-software",
+          rate: pricingRates.restaurant,
+          description: t.faq[1].a,
+          operatingSystem: "iPadOS, Android",
+        }
+      : page === "pos"
+        ? {
+            plan: "restaurant",
+            entity: "pos-software",
+            rate: pricingRates.restaurant,
+            description: t.faq[2].a,
+            operatingSystem: "iPadOS, Android",
+          }
+        : page === "ordering"
+          ? {
+              plan: "ordering",
+              entity: "ordering-software",
+              rate: pricingRates.ordering,
+              description: t.faq[4].a,
+              operatingSystem: "Web browser",
+            }
+          : page === "kitchen"
+            ? {
+                plan: "kitchen",
+                entity: "kitchen-software",
+                rate: pricingRates.kitchen,
+                description: t.faq[3].a,
+                operatingSystem: "Web browser",
+              }
+            : null;
   return (
     <main id="main-content">
-      {softwareOffer && <JsonLd data={{
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "@id": `${SITE_URL}/#${softwareOffer.entity}`,
-        name: pageLabel,
-        url: `${SITE_URL}/${lang}${routes[page]}`,
-        description: t.description,
-        applicationCategory: "BusinessApplication",
-        operatingSystem: softwareOffer.operatingSystem,
-        inLanguage: ["he", "fr", "en"],
-        ...(page === "pos" ? { sameAs: [POS_APP_STORE_URL] } : {}),
-        publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Foody POS", url: SITE_URL },
-        offers: {
-          "@type": "Offer",
-          url: `${SITE_URL}/${lang}/pricing#plan-${softwareOffer.plan}`,
-          price: softwareOffer.rate,
-          priceCurrency: "ILS",
-          description: softwareOffer.description,
-          priceSpecification: { "@type": "UnitPriceSpecification", price: softwareOffer.rate, priceCurrency: "ILS", valueAddedTaxIncluded: false, unitText: "month" },
-        },
-      }} />}
+      {softwareOffer && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "@id": `${SITE_URL}/#${softwareOffer.entity}`,
+            name: pageLabel,
+            url: `${SITE_URL}/${lang}${routes[page]}`,
+            description: t.description,
+            applicationCategory: "BusinessApplication",
+            operatingSystem: softwareOffer.operatingSystem,
+            inLanguage: ["he", "fr", "en"],
+            ...(page === "pos" ? { sameAs: [POS_APP_STORE_URL] } : {}),
+            publisher: {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: "Foody POS",
+              url: SITE_URL,
+            },
+            offers: {
+              "@type": "Offer",
+              url: `${SITE_URL}/${lang}/pricing#plan-${softwareOffer.plan}`,
+              price: softwareOffer.rate,
+              priceCurrency: "ILS",
+              description: softwareOffer.description,
+              priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                price: softwareOffer.rate,
+                priceCurrency: "ILS",
+                valueAddedTaxIncluded: false,
+                unitText: "month",
+              },
+            },
+          }}
+        />
+      )}
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -237,7 +331,7 @@ export default function SolutionPage({
       <section className={`solution-hero shell solution-${page}`}>
         <div className="solution-hero-copy">
           <Link href={`/${lang}`} className="breadcrumb">
-            Foody / {pageLabel}
+            {page === "restaurants" ? pageLabel : <>Foody / {pageLabel}</>}
           </Link>
           {page === "hardware" && (
             <span className="partner-pill">
@@ -266,6 +360,17 @@ export default function SolutionPage({
               {u.demo}
               <Icon name="arrow" className="directional" />
             </Link>
+            {(page === "hardware" || page === "equipment") && (
+              <a className="text-link" href="#models">
+                {
+                  {
+                    he: "להשוואת הדגמים",
+                    fr: "Comparer les modèles",
+                    en: "Compare models",
+                  }[lang]
+                }
+              </a>
+            )}
             {softwareOffer && (
               <Link
                 className="text-link"
@@ -275,18 +380,17 @@ export default function SolutionPage({
               </Link>
             )}
           </div>
+          {(page === "restaurants" || page === "pos") && (
+            <RestaurantPrice lang={lang} />
+          )}
+          {page === "retail" && <ShopQuote lang={lang} />}
         </div>
-        <div
-          className={`solution-hero-visual${page === "hardware" ? " blue-visual" : ""}`}
-        >
+        <div className="solution-hero-visual">
           <HeroVisual lang={lang} page={page} />
         </div>
       </section>
-      {(page === "hardware" || page === "equipment") && (
-        <p className="shell fine-print hardware-note">
-          {page === "hardware" ? u.availability : e.equipmentNote}
-        </p>
-      )}
+
+      {page === "restaurants" && <FoundersStory lang={lang} />}
       <section className="shell section-space solution-features">
         <div
           className={`solution-intro${t.intro === t.description ? " intro-single" : ""}`}
@@ -300,18 +404,19 @@ export default function SolutionPage({
             </p>
           )}
         </div>
-        <div className="feature-columns">
+        <div
+          className={
+            page === "restaurants" || page === "pos"
+              ? "feature-columns"
+              : "product-features"
+          }
+        >
+          <ProductExample page={page} lang={lang} />
           {t.features.map((feature, i) => (
-            <div key={feature.title}>
-              <Icon
-                name={
-                  page === "equipment"
-                    ? "printer"
-                    : page === "companion"
-                      ? "kitchen"
-                      : (["pos", "kitchen", "chart"] as const)[i % 3]
-                }
-              />
+            <div key={feature.title} className="product-benefit">
+              {(page === "restaurants" || page === "pos") && (
+                <Icon name={(["pos", "kitchen", "chart"] as const)[i % 3]} />
+              )}
               <h3>
                 <ProductMentions lang={lang} currentHref={routes[page]}>
                   {feature.title}
@@ -327,18 +432,34 @@ export default function SolutionPage({
         </div>
       </section>
       <PageStory lang={lang} page={page} />
-      {(page === "restaurants" || page === "kitchen" || page === "ordering" || page === "pos") && <AcquisitionWorkflow lang={lang} page={page} />}
+      {(page === "restaurants" ||
+        page === "kitchen" ||
+        page === "ordering" ||
+        page === "pos") && <AcquisitionWorkflow lang={lang} page={page} />}
       {page === "kitchen" && <ProductScreenshots lang={lang} />}
-      {page === "restaurants" && <ServiceDirectory lang={lang} />}
+      {page === "restaurants" && (
+        <>
+          <ServiceDirectory lang={lang} />
+          <EquipmentLinks lang={lang} />
+        </>
+      )}
       <FaqSection lang={lang} items={t.faq} currentHref={routes[page]} />
-      {page === "restaurants" && <section className="shell related-section">
-        <h2>{comparisonCopy[lang].linksTitle}</h2>
-        <div>
-          <Link href={`/${lang}${TABIT_COMPARISON_PATH}`}>{comparisonCopy[lang].compareLink}</Link>
-          <Link href={`/${lang}/help/orders/taking-an-order-pos`}>{comparisonCopy[lang].orderGuide}</Link>
-          <Link href={`/${lang}/help/tables-floors/floor-plans`}>{comparisonCopy[lang].tableGuide}</Link>
-        </div>
-      </section>}
+      {page === "restaurants" && (
+        <section className="shell related-section">
+          <h2>{comparisonCopy[lang].linksTitle}</h2>
+          <div>
+            <Link href={`/${lang}${TABIT_COMPARISON_PATH}`}>
+              {comparisonCopy[lang].compareLink}
+            </Link>
+            <Link href={`/${lang}/help/orders/taking-an-order-pos`}>
+              {comparisonCopy[lang].orderGuide}
+            </Link>
+            <Link href={`/${lang}/help/tables-floors/floor-plans`}>
+              {comparisonCopy[lang].tableGuide}
+            </Link>
+          </div>
+        </section>
+      )}
       <section className="shell related-section">
         <h2>{u.related}</h2>
         <div>

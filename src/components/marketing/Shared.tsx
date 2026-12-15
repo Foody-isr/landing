@@ -36,7 +36,7 @@ export function CallToAction({
           <p>{t.ctaText}</p>
         </div>
         <div className="closing-actions">
-          <Link className="button button-dark" href={`/${lang}/contact`}>
+          <Link className="button button-light" href={`/${lang}/contact`}>
             {t.demo}
             <Icon name="arrow" className="directional" />
           </Link>
@@ -96,15 +96,9 @@ export function FaqSection({
 }
 
 /** Authentic product images with source specification links. */
-export function HardwareDisplay({
-  lang,
-  compact = false,
-}: {
-  lang: Lang;
-  compact?: boolean;
-}) {
+export function HardwareDisplay({ lang }: { lang: Lang }) {
   return (
-    <div className={`hardware-display${compact ? " compact" : ""}`} dir="ltr">
+    <div className="hardware-display" dir="ltr">
       <figure className="portable-device">
         <Image
           src="/assets/marketing/victa-portable-v2.webp"
@@ -115,15 +109,13 @@ export function HardwareDisplay({
         />
         <figcaption>
           <span>Victa Portable</span>
-          {!compact && (
-            <a
-              href="https://www.verifone.com/hardware-product/verifone-victa-portable"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {ui[lang].source}
-            </a>
-          )}
+          <a
+            href="https://www.verifone.com/hardware-product/verifone-victa-portable"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {ui[lang].source}
+          </a>
         </figcaption>
       </figure>
       <figure className="mini-device">
@@ -136,15 +128,13 @@ export function HardwareDisplay({
         />
         <figcaption>
           <span>Victa Mini</span>
-          {!compact && (
-            <a
-              href="https://www.verifone.com/hardware-product/verifone-victa-mini"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {ui[lang].source}
-            </a>
-          )}
+          <a
+            href="https://www.verifone.com/hardware-product/verifone-victa-mini"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {ui[lang].source}
+          </a>
         </figcaption>
       </figure>
     </div>
@@ -193,7 +183,7 @@ export function Sectors({ lang }: { lang: Lang }) {
           >
             <div className="sector-photo">
               <Image
-                src={`/assets/marketing/${["comptoir-cafe", "cuisine-service", "epicerie-marche"][i]}.webp`}
+                src={`/assets/marketing/${["service-tel-aviv", "service-boulangerie", "epicerie-marche"][i]}.webp`}
                 alt={ui[lang][key]}
                 width={1536}
                 height={1024}
@@ -201,7 +191,11 @@ export function Sectors({ lang }: { lang: Lang }) {
               />
             </div>
             <div className="sector-card-heading">
-              <h3>{key === "restaurants" ? acquisitionContent[lang].restaurantLink : ui[lang][key]}</h3>
+              <h3>
+                {key === "restaurants"
+                  ? acquisitionContent[lang].restaurantLink
+                  : ui[lang][key]}
+              </h3>
               <span className="circle-arrow">
                 <Icon name="arrow" className="directional" />
               </span>

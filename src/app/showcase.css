@@ -1,0 +1,672 @@
+/* The first screen is shared by the brand, restaurant and POS journeys. */
+.opening,
+.solution-hero:is(.solution-restaurants, .solution-pos, .solution-retail) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54%;
+  align-items: center;
+  gap: clamp(36px, 4.65vw, 84px);
+  padding-block: clamp(32px, 3.4vw, 58px) clamp(40px, 4vw, 70px);
+}
+.opening-copy,
+.solution-restaurants .solution-hero-copy,
+:is(.solution-pos, .solution-retail) .solution-hero-copy {
+  padding-bottom: 2.2rem;
+  margin: 0;
+}
+.opening h1,
+.solution-restaurants .breadcrumb {
+  font-size: 18px;
+  display: block;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  color: var(--text);
+  margin: 0;
+}
+.opening h1::before,
+.solution-restaurants .breadcrumb::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 9px;
+  height: 9px;
+  margin-inline-end: 9px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.opening h1 span,
+.solution-hero:is(.solution-restaurants, .solution-pos, .solution-retail) h1 {
+  display: block;
+  font-size: clamp(42px, 4.15vw, 65px);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+  margin: 0.25em 0 0.4em;
+  text-wrap: balance;
+}
+.opening-copy > p,
+.solution-hero .solution-hero-copy > p:not(.solution-offer-note) {
+  font-size: clamp(17px, 1.39vw, 21px);
+  color: #393b39;
+  line-height: 1.54;
+  letter-spacing: -0.013em;
+  max-width: 30em;
+  margin: 0;
+  text-wrap: pretty;
+}
+.opening .button-row,
+.solution-hero .solution-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px clamp(18px, 1.7vw, 30px);
+  margin-top: clamp(21px, 2vw, 32px);
+}
+.opening .text-link,
+.solution-actions .text-link,
+.equipment-links a,
+.founders .text-link {
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+  text-decoration-thickness: 1px;
+}
+.opening .text-link:hover,
+.equipment-links a:hover,
+.founders .text-link:hover {
+  color: var(--text-secondary);
+}
+.hero-story {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.hero-story:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hero-story .directional {
+  width: 19px;
+  transform: rotate(90deg);
+}
+html[dir="rtl"] .hero-story .directional {
+  transform: rotate(90deg);
+}
+.restaurant-price,
+.shop-quote {
+  margin-top: 23px;
+}
+.restaurant-price p,
+.pos-budget p,
+.shop-quote p {
+  font-size: clamp(14px, 1.04vw, 16px);
+  line-height: 1.62;
+  margin: 0;
+  max-width: 36em;
+  text-wrap: pretty;
+  color: #505250;
+}
+.restaurant-price p strong {
+  font-size: 1.15em;
+  color: var(--text);
+}
+.restaurant-price a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.pos-budget {
+  font-size: clamp(14px, 1.06vw, 16px);
+  margin-top: 6px;
+}
+.opening-copy .pos-budget {
+  margin-top: 18px;
+}
+.pos-budget summary {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  width: fit-content;
+  list-style: none;
+  min-height: 34px;
+  cursor: pointer;
+}
+.pos-budget summary::-webkit-details-marker {
+  display: none;
+}
+.pos-budget summary:hover,
+.pos-budget a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.pos-budget strong {
+  font-weight: 600;
+}
+.pos-budget[open] summary .icon {
+  transform: rotate(180deg);
+}
+.pos-budget .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.pos-budget p {
+  margin-top: 0.62em;
+}
+.cost-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48%;
+  gap: clamp(45px, 6vw, 100px);
+  align-items: center;
+  padding-block: clamp(50px, 6vw, 95px);
+}
+.cost-preview > div > span {
+  font-weight: 500;
+}
+.cost-preview h2 {
+  margin-top: 0.3em;
+  font-size: clamp(32px, 3.62vw, 56px);
+  text-wrap: balance;
+}
+.cost-preview p {
+  font-size: clamp(17px, 1.34vw, 20px);
+  margin-block: 1em 1.5em;
+  text-wrap: pretty;
+}
+.cost-preview .button-row {
+  flex-wrap: wrap;
+}
+.showcase-scene {
+  position: relative;
+  aspect-ratio: 1.32;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-card);
+  background: #e8ebe8;
+  container-type: inline-size;
+}
+.showcase-photo {
+  object-fit: cover;
+  object-position: 54% center;
+  z-index: -1;
+}
+.showcase-bill,
+.showcase-screen {
+  position: absolute;
+  bottom: 6%;
+  left: 5%;
+  box-shadow:
+    0 10px 35px #18130945,
+    0 2px 5px #0002;
+}
+.showcase-bill {
+  background: #fff;
+  color: var(--text);
+  padding: 3.2%;
+  width: 41%;
+  min-width: 218px;
+  line-height: 1.32;
+  font-size: clamp(14px, 2.1cqw, 17px);
+  font-weight: 500;
+  border-radius: 9px;
+}
+.showcase-bill > div,
+.showcase-bill > button,
+.showcase-bill > p {
+  display: flex;
+  align-items: center;
+}
+.showcase-bill > div {
+  justify-content: space-between;
+  padding: 0.33em 0;
+  gap: 0.35em;
+}
+.showcase-bill > div:first-child {
+  padding: 0 0 0.6em;
+  margin-bottom: 0.56em;
+  border-bottom: 1px solid #dadbd8;
+}
+.showcase-bill > div:nth-child(4) {
+  padding-top: 0.85em;
+  margin-top: 0.55em;
+  border-top: 1px dashed #b8bcb8;
+}
+.showcase-bill strong {
+  font-size: 1.19em;
+  font-weight: 600;
+}
+.showcase-bill bdi {
+  white-space: nowrap;
+}
+.showcase-bill svg:not(.icon) {
+  width: 4.4em;
+}
+.showcase-bill > button,
+.showcase-bill > p {
+  background: var(--text);
+  color: white;
+  padding: 0.78em 0.18em;
+  border-radius: 5px;
+  text-align: center;
+  font: inherit;
+  line-height: 1.27;
+  margin: 0.75em 0 0;
+  width: 100%;
+  border: 0;
+  gap: 0.5em;
+  justify-content: center;
+}
+.showcase-bill > button:hover {
+  background: #373737;
+}
+.showcase-bill > p {
+  background: #e1f4e7;
+  color: #145139;
+}
+.showcase-bill .icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+.showcase-screen {
+  border: clamp(6px, 1.3cqw, 11px) solid #161716;
+  box-shadow:
+    0 0 0 2px #62645e,
+    0 15px 44px #0006;
+  border-radius: 2.15cqw;
+  overflow: hidden;
+  padding: 0;
+  width: 60%;
+  background: #131516;
+  cursor: zoom-in;
+  bottom: 7%;
+}
+.showcase-screen img {
+  width: 100%;
+  height: auto;
+}
+.showcase-screen span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 4%;
+  left: 3%;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 1px solid #fff8;
+  background: #191919d9;
+  color: white;
+}
+.showcase-screen .icon {
+  width: 17px;
+  height: 17px;
+}
+.showcase-screen:hover span {
+  background: #fff;
+  color: #151515;
+}
+.showcase-mobile {
+  width: 22.5%;
+  border-width: 6px;
+}
+.showcase-caption {
+  position: absolute;
+  inset: auto 3% 3% auto;
+  max-width: 71%;
+  font-size: 12px;
+  background: #171717ca;
+  color: white;
+  line-height: 1.4;
+  padding: 0.36em 0.7em;
+  border-radius: 4px;
+}
+.showcase[data-showcase="service"] [data-view="pass"] .showcase-caption {
+  max-width: 94%;
+  font-size: clamp(11px, 2cqw, 13px);
+  bottom: 2%;
+}
+.showcase[data-showcase="service"] [data-view="pass"] .showcase-screen {
+  bottom: 12%;
+}
+.showcase-steps {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1.4rem;
+  border-bottom: 1px solid #c8cac7;
+}
+.showcase-steps button {
+  position: relative;
+  color: #545852;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 500;
+  padding: 1em 0;
+}
+.showcase-steps button[aria-pressed="true"],
+.showcase-steps button:hover {
+  color: var(--text);
+}
+.showcase-steps button[aria-pressed="true"]:after {
+  content: "";
+  height: 3px;
+  position: absolute;
+  inset: auto 0 -1px;
+  background: currentColor;
+}
+.showcase-zoom {
+  max-width: 96vw;
+  max-height: 95dvh;
+  overflow: auto;
+  border: 0;
+  background: #171717;
+  border-radius: 8px;
+  color: #fff;
+  padding: 0;
+}
+.showcase-zoom::backdrop {
+  background: #101210cf;
+}
+.showcase-zoom > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 8px 1.3em;
+  font-size: 15px;
+}
+.showcase-zoom button {
+  border: 0;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: transparent;
+  min-width: 44px;
+  min-height: 44px;
+}
+.showcase-zoom img {
+  max-width: 100%;
+  max-height: 78dvh;
+  object-fit: contain;
+  margin-inline: auto;
+  width: auto;
+  height: auto;
+}
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .showcase-bill,
+  .showcase-screen {
+    animation: demonstrate 0.22s ease-out;
+  }
+  @keyframes demonstrate {
+    from {
+      opacity: 0.55;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+.founders {
+  display: flex;
+  align-items: center;
+  gap: clamp(40px, 7vw, 120px);
+  border-top: 1px solid var(--border);
+  padding-block: clamp(35px, 4.1vw, 73px);
+}
+.founders img {
+  width: 42%;
+  border-radius: var(--radius-card);
+  aspect-ratio: 1.94;
+  object-fit: cover;
+}
+.founders h2 {
+  font-size: clamp(32px, 3vw, 46px);
+}
+.founders p {
+  max-width: 33em;
+  text-wrap: pretty;
+  font-size: clamp(17px, 1.32vw, 20px);
+  margin: 1em 0 1.18em;
+  line-height: 1.55;
+}
+.founders + .solution-features {
+  border-top: 1px solid var(--border);
+}
+.home-products {
+  background: #f3f5f3;
+}
+.home-products .feature-columns {
+  margin-top: 0;
+}
+.equipment-links {
+  background: #eff4f6;
+  color: #182f3b;
+}
+.equipment-links > .shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6em;
+  padding-block: 2.1em;
+}
+.equipment-links h2 {
+  font-size: clamp(19px, 1.6vw, 26px);
+}
+.equipment-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  font-weight: 500;
+}
+@media (max-width: 1090px) {
+  .opening,
+  .solution-hero:is(.solution-restaurants, .solution-pos, .solution-retail) {
+    grid-template-columns: minmax(0, 1fr) 51%;
+    gap: 3.8vw;
+  }
+  .showcase-scene {
+    aspect-ratio: 1.02;
+  }
+  .showcase-screen:not(.showcase-mobile) {
+    width: 72%;
+    bottom: 11%;
+  }
+  .showcase-mobile {
+    width: 29%;
+  }
+  .opening-copy,
+  .solution-restaurants .solution-hero-copy,
+  :is(.solution-pos, .solution-retail) .solution-hero-copy {
+    padding: 0;
+  }
+  .opening h1 span,
+  .solution-hero:is(.solution-restaurants, .solution-pos, .solution-retail) h1 {
+    font-size: 4.5vw;
+  }
+  .equipment-links > .shell {
+    gap: 1.3em;
+  }
+  .showcase-steps {
+    gap: 0.4em;
+  }
+}
+@media (max-width: 820px) {
+  .cost-preview {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 40px;
+  }
+  .cost-preview .button-row {
+    gap: 18px;
+  }
+  .cost-preview .button {
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+  .cost-preview .text-link {
+    font-size: 14px;
+  }
+  .opening,
+  .solution-hero:is(.solution-restaurants, .solution-pos, .solution-retail) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 32px;
+  }
+  .showcase-scene {
+    aspect-ratio: 1.35;
+  }
+  .showcase-screen:not(.showcase-mobile) {
+    width: 59%;
+    bottom: 8%;
+  }
+  .showcase-mobile {
+    width: 22%;
+  }
+  .opening h1,
+  .solution-restaurants .breadcrumb {
+    font-size: 16px;
+  }
+  .opening h1 span,
+  .solution-hero:is(.solution-restaurants, .solution-pos, .solution-retail) h1 {
+    font-size: clamp(39px, 7.3vw, 53px);
+  }
+  .founders,
+  .equipment-links > .shell {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .founders {
+    gap: 26px;
+  }
+  .founders img {
+    width: 100%;
+    aspect-ratio: 2.15;
+  }
+  .hero-story {
+    margin-top: 9px;
+  }
+  .equipment-links > .shell {
+    gap: 1em;
+  }
+}
+@media (max-width: 540px) {
+  .opening,
+  .solution-hero:is(.solution-restaurants, .solution-pos, .solution-retail) {
+    padding-block: 26px 33px;
+    gap: 21px;
+  }
+  .opening-copy > p,
+  .solution-hero .solution-hero-copy > p:not(.solution-offer-note) {
+    font-size: 16px;
+  }
+  .opening h1 span,
+  .solution-hero:is(.solution-restaurants, .solution-pos, .solution-retail) h1 {
+    font-size: clamp(34px, 9.4vw, 46px);
+  }
+  .opening .button-row,
+  .solution-hero .solution-actions {
+    margin-top: 17px;
+    gap: 14px 18px;
+  }
+  .opening .button,
+  .solution-hero .button {
+    padding: 12px 17px;
+    min-height: 47px;
+    font-size: 14px;
+  }
+  .opening .text-link,
+  .solution-hero .text-link {
+    font-size: 14px;
+  }
+  .opening-copy .pos-budget {
+    margin-top: 9px;
+  }
+  .hero-story {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  .restaurant-price,
+  .shop-quote {
+    margin-top: 15px;
+  }
+  .restaurant-price p,
+  .pos-budget p,
+  .shop-quote p {
+    font-size: 13px;
+  }
+  .showcase-scene {
+    aspect-ratio: 1.08;
+  }
+  .showcase-bill {
+    font-size: clamp(12px, 3.64cqw, 14px);
+    width: 54%;
+    min-width: 0;
+    padding: 4%;
+  }
+  .showcase-bill > div {
+    padding: 0.25em 0;
+  }
+  .showcase-bill > div:first-child {
+    padding-bottom: 0.5em;
+  }
+  .showcase-bill svg:not(.icon) {
+    width: 3.4em;
+  }
+  .showcase-bill > button,
+  .showcase-bill > p {
+    min-height: 38px;
+    margin-top: 0.63em;
+  }
+  .showcase-screen:not(.showcase-mobile) {
+    width: 70%;
+    bottom: 12%;
+  }
+  .showcase-mobile {
+    width: 27%;
+    bottom: 9%;
+  }
+  .showcase-caption {
+    font-size: 11px;
+  }
+  .showcase-steps button {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .showcase-zoom > div {
+    font-size: 13px;
+  }
+  .equipment-links a {
+    font-size: 15px;
+  }
+  .founders p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .showcase-bill svg:not(.icon) {
+    display: none;
+  }
+  .showcase-bill {
+    width: 56%;
+  }
+  .showcase-bill .directional {
+    display: none;
+  }
+  .showcase-steps button {
+    font-size: 13px;
+  }
+}

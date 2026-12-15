@@ -10,6 +10,8 @@ import {
   type Lang,
 } from "@/lib/seo";
 import "../globals.css";
+import "../showcase.css";
+import "../editorial.css";
 
 /** Pre-render each locale with correct document language and text direction. */
 export function generateStaticParams() {

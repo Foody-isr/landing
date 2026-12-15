@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -259,6 +260,7 @@ export default async function PricingPage({
                 return (
                   <article key={key} id={`plan-${key}`} data-pricing-plan={key} className="plan">
                     {key === "restaurant" && <span id="plan-pos" className="pricing-anchor" aria-hidden="true" />}
+                    <Image className="plan-scene" src={`/assets/marketing/${{restaurant:"service-tel-aviv",ordering:"service-comptoir",kitchen:"cuisine-service"}[key]}.webp`} width={1536} height={1024} alt="" sizes="(max-width:800px) 92vw, 32vw" />
                     <h2><Link href={`/${lang}${href}`}>{commercial?.name[lang] ?? u[label]}</Link></h2>
                     <p className="pricing-module-intro">{plan.text}</p>
                     <SoftwarePrice lang={lang} monthlyMinor={commercial?.monthly_minor ?? Math.round(pricingRates[key] * 100)} />

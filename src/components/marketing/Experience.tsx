@@ -7,14 +7,12 @@ import FoodyLogo from "../brand/FoodyLogo";
 import Icon from "./Icon";
 
 type ExperienceKind =
-  | "cloud"
   | "service"
   | "companion"
   | "ordering"
   | "retail"
   | "chains"
-  | "recipe"
-  | "payments";
+  | "recipe";
 
 /** Dedicated product illustrations; state changes are local examples, never live operations. */
 export default function Experience({
@@ -29,36 +27,6 @@ export default function Experience({
   const [delivery, setDelivery] = useState(false);
   return (
     <figure className={`experience experience-${kind}`} data-experience={kind}>
-      {kind === "cloud" && (
-        <div className="cloud-map">
-          <div className="cloud-core">
-            <FoodyLogo variant="symbol" monochrome width={34} decorative />
-            <strong><FoodyLogo width={100} /></strong>
-            <span>{t.cloudCenter}</span>
-          </div>
-          <div className="cloud-nodes">
-            {t.cloudLabels.map((label, i) => (
-              <div key={label}>
-                <Icon
-                  name={
-                    (
-                      [
-                        "tablet",
-                        "pos",
-                        "card",
-                        "kitchen",
-                        "globe",
-                        "chart",
-                      ] as const
-                    )[i]
-                  }
-                />
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
       {kind === "service" && (
         <div className="service-demo">
           <div
@@ -334,28 +302,6 @@ export default function Experience({
               </div>
             </div>
             <p>{t.recipeNote}</p>
-          </div>
-        </div>
-      )}
-      {kind === "payments" && (
-        <div className="payment-map">
-          <span className="mini-brand"><FoodyLogo variant="lockup" width={104} /></span>
-          <div className="payment-channels">
-            {t.channels.map((label, i) => (
-              <div key={label}>
-                <Icon name={(["pos", "card", "globe"] as const)[i]} />
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
-          <div className="payment-connection" />
-          <div className="linked-order">
-            <Icon name="check" />
-            <strong>{t.linked}</strong>
-            <span dir="ltr">#1048 · ₪80</span>
-          </div>
-          <div className="payment-brands" dir="ltr">
-            Verifone · PayPlus · SUMIT · Stancer
           </div>
         </div>
       )}
