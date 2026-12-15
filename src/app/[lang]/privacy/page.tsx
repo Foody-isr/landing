@@ -21,7 +21,7 @@ function EnglishText() {
   return (
     <>
       <h1>Privacy Policy</h1>
-      <p className="legal-updated">Last updated: November 1, 2026</p>
+      <p className="legal-updated">Last updated: December 15, 2026</p>
 
       <p>Foody (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) operates the <strong>Foody POS</strong> iPad application, the <strong>Foody</strong> web ordering platform, and the <strong>Foody</strong> marketing website. This Privacy Policy explains how we collect, use, and protect your information when you use our services.</p>
 
@@ -48,6 +48,14 @@ function EnglishText() {
       <h3>d) Documentation Support Assistant</h3>
       <p>When you use the support assistant, your question, recent conversation turns and relevant public guides are sent to Anthropic to generate a response. The Admin sends only the current product topic and language, without forwarding sign-in credentials or restaurant records. Do not include passwords, payment details or personal customer information. This feature keeps the conversation in browser-tab memory and does not persist its messages in the Foody application; our AI provider handles requests under the applicable provider agreement.</p>
       <p>For abuse prevention, the support service uses a keyed hash of the connection IP address in expiring request counters. Questions and provider response bodies are not written to this feature’s application logs.</p>
+
+      <h3 id="gmail">e) Sending restaurant emails with Foody Mail and Gmail</h3>
+      <p>When an authorized restaurant administrator connects Gmail, Google shares the verified email address and grants Foody permission to send email on behalf of that account. Foody uses the address to identify the sender in FoodyAdmin. This permission does not allow Foody to read the inbox, contacts or message history.</p>
+      <p>Foody uses Gmail to send order confirmations, supplier orders, delivery schedules and requested test emails. To deliver them, Foody sends Google the sender, recipients, subject, message and any attachments. Recipients see the sender and the email addressed to them. Google handles these messages under the settings of the connected account.</p>
+      <p>Foody stores the sender address and encrypted authorization tokens so that the restaurant can send emails even while the administrator is signed out. Selecting “Switch back to Foody” in the sender settings removes the connection from the restaurant’s active settings. Replacing the sender replaces the stored connection. Previously sent emails remain in the mailboxes involved.</p>
+      <p>You can also revoke Foody Mail access in your Google Account. This may affect other restaurants connected to the same Google account. For questions or deletion requests, contact us using the details below.</p>
+      <p><a href="https://myaccount.google.com/connections">Manage Google connections</a></p>
+      <p>Foody uses Google data for this sending feature. Foody’s use and transfer of information received from Google APIs are subject to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy, including the Limited Use requirements</a>.</p>
 
       <h2>2. How We Use Your Information</h2>
       <ul>
@@ -118,7 +126,7 @@ function HebrewText() {
   return (
     <>
       <h1>מדיניות הפרטיות</h1>
-      <p className="legal-updated">עדכון אחרון ב־1 בנובמבר 2026</p>
+      <p className="legal-updated">עדכון אחרון ב־15 בדצמבר 2026</p>
 
       <p>Foody (״אנחנו״, ״שלנו״ או ״אותנו״) מפעילה את יישומון <strong>Foody POS</strong> ל־iPad, את פלטפורמת ההזמנות המקוונת של <strong>Foody</strong> ואת האתר השיווקי של <strong>Foody</strong>. מדיניות זו מסבירה כיצד אנו אוספים מידע עליכם, משתמשים בו ומגינים עליו בעת השימוש בשירותים שלנו.</p>
 
@@ -145,6 +153,14 @@ function HebrewText() {
       <h3>ד. העוזר של מרכז העזרה</h3>
       <p>בעת השימוש בעוזר נשלחים השאלה שלכם, חילופי ההודעות האחרונים והמדריכים הציבוריים הרלוונטיים ל־Anthropic כדי לייצר תשובה. ממשק הניהול מעביר רק את נושא המוצר הנוכחי ואת השפה, ללא פרטי כניסה או רשומות של המסעדה. אין לכלול סיסמאות, פרטי תשלום או מידע אישי של לקוחות. השיחה נשמרת בזיכרון הלשונית בדפדפן וההודעות אינן נשמרות באחסון קבוע ביישומון Foody. ספק הבינה המלאכותית שלנו מטפל בבקשות בהתאם להסכם החל עליו.</p>
       <p>למניעת שימוש לרעה, שירות התמיכה משתמש בערך גיבוב מבוסס מפתח של כתובת ה־IP של החיבור במוני בקשות שתוקפם מוגבל. השאלות ותוכן התשובות של הספק אינם נכתבים ביומני היישומון של תכונה זו.</p>
+
+      <h3 id="gmail">ה. שליחת הודעות מהמסעדה דרך Foody Mail ו־Gmail</h3>
+      <p>כשמנהל מורשה מחבר את Gmail, חברת Google מוסרת ל־Foody את כתובת הדוא״ל המאומתת ומאפשרת לשלוח הודעות בשם החשבון. הכתובת מוצגת ב־FoodyAdmin לזיהוי השולח. ההרשאה אינה מאפשרת ל־Foody לקרוא את תיבת הדואר הנכנס, את אנשי הקשר או את היסטוריית ההודעות.</p>
+      <p>דרך Gmail נשלחים אישורי הזמנה, הזמנות רכש לספקים, לוחות משלוחים והודעות בדיקה לפי בקשה. לצורך השליחה Foody מעבירה ל־Google את פרטי השולח והנמענים, הנושא, תוכן ההודעה והקבצים המצורפים, אם יש כאלה. הנמענים רואים את פרטי השולח ואת ההודעה שנשלחה אליהם. Google מטפלת בהודעות בהתאם להגדרות החשבון המחובר.</p>
+      <p>Foody שומרת את כתובת השולח ומצפינה את אסימוני ההרשאה כדי לאפשר שליחה גם כשהמנהל אינו מחובר. בחירה באפשרות ״חזרה לשליחה דרך Foody״ בהגדרות השולח מסירה את החיבור מההגדרות הפעילות של המסעדה. החלפת השולח מחליפה את החיבור השמור. הודעות שכבר נשלחו נשארות בתיבות הדואר של השולח והנמענים.</p>
+      <p>אפשר גם לבטל את הגישה של Foody Mail בחשבון Google. הביטול עלול להשפיע על מסעדות נוספות המחוברות לאותו חשבון Google. לשאלות ולבקשות מחיקה אפשר לפנות אלינו לפי פרטי הקשר שבתחתית העמוד.</p>
+      <p><a href="https://myaccount.google.com/connections">ניהול חיבורים בחשבון Google</a></p>
+      <p>Foody משתמשת בנתוני Google לצורך שירות השליחה. השימוש במידע שמתקבל מממשקי Google API והעברתו כפופים להוראות <a href="https://developers.google.com/terms/api-services-user-data-policy">המדיניות של שירותי Google API בנושא נתוני משתמשים, כולל דרישות השימוש המוגבל</a>.</p>
 
       <h2>2. השימוש במידע שלכם</h2>
       <ul>
@@ -215,7 +231,7 @@ function FrenchText() {
   return (
     <>
       <h1>Politique de confidentialité</h1>
-      <p className="legal-updated">Dernière mise à jour le 1er novembre 2026</p>
+      <p className="legal-updated">Dernière mise à jour le 15 décembre 2026</p>
 
       <p>Foody (« nous », « notre » ou « nos ») exploite l’application iPad <strong>Foody POS</strong>, la plateforme de commande en ligne <strong>Foody</strong> et le site de présentation de <strong>Foody</strong>. Cette politique explique comment nous recueillons, utilisons et protégeons vos informations lorsque vous utilisez nos services.</p>
 
@@ -242,6 +258,14 @@ function FrenchText() {
       <h3>d) Assistant du centre d’aide</h3>
       <p>Quand vous utilisez l’assistant, Foody envoie votre question, les derniers échanges et les guides publics pertinents à Anthropic pour générer une réponse. L’interface d’administration transmet uniquement le sujet en cours et la langue. Elle ne transmet ni identifiants de connexion ni données du restaurant. N’indiquez aucun mot de passe, détail de paiement ou renseignement personnel sur des clients. La conversation reste en mémoire dans l’onglet du navigateur. L’application Foody ne conserve pas les messages de façon persistante. Notre fournisseur d’IA traite les demandes selon l’accord qui le lie à Foody.</p>
       <p>Pour prévenir les abus, le service d’assistance utilise une empreinte calculée par hachage à clé de l’adresse IP de connexion dans des compteurs de requêtes à durée limitée. Les journaux de cette fonctionnalité ne contiennent ni les questions ni le corps des réponses du fournisseur.</p>
+
+      <h3 id="gmail">e) Envoi des e-mails du restaurant avec Foody Mail et Gmail</h3>
+      <p>Lorsqu’un responsable autorisé connecte Gmail, Google communique à Foody l’adresse e-mail vérifiée et l’autorise à envoyer des messages au nom du compte. Foody affiche cette adresse pour identifier l’expéditeur dans FoodyAdmin. Cette autorisation ne donne aucun accès en lecture à la boîte de réception, aux contacts ou à l’historique des messages.</p>
+      <p>Foody utilise Gmail pour envoyer les confirmations de commande, les bons de commande aux fournisseurs, les plannings de livraison et les tests demandés. Pour les transmettre, Foody communique à Google l’expéditeur, les destinataires, l’objet, le contenu et les éventuelles pièces jointes. Les destinataires voient l’expéditeur et le message qui leur est adressé. Google traite ces messages selon les réglages du compte connecté.</p>
+      <p>Foody conserve l’adresse d’expédition et chiffre les jetons d’autorisation pour permettre les envois même lorsque le responsable est déconnecté. Dans les paramètres de l’expéditeur, « Revenir à Foody » supprime la connexion des réglages actifs du restaurant. Changer d’expéditeur remplace la connexion enregistrée. Les e-mails déjà envoyés restent dans les boîtes concernées.</p>
+      <p>Vous pouvez également retirer l’accès de Foody Mail depuis votre compte Google. Ce retrait peut affecter les autres restaurants connectés au même compte Google. Pour toute question ou demande de suppression, utilisez les coordonnées en bas de page.</p>
+      <p><a href="https://myaccount.google.com/connections">Gérer les connexions Google</a></p>
+      <p>Foody utilise les données Google pour cette fonction d’envoi. L’utilisation et le transfert des informations reçues via les API Google sont soumis au <a href="https://developers.google.com/terms/api-services-user-data-policy">Règlement sur les données utilisateur des services d’API Google, y compris ses exigences d’utilisation limitée</a>.</p>
 
       <h2>2. Utilisation de vos informations</h2>
       <ul>

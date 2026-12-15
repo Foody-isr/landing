@@ -79,6 +79,10 @@ const he = {
     ],
     faq: [
       {
+        q: "אפשר לשלוח אישורי הזמנה מחשבון Gmail של המסעדה?",
+        a: "אם Gmail זמין, בעל המסעדה יכול לחבר אותו ב־FoodyAdmin בהגדרות הדוא״ל, תחת שולח. Foody Mail מאמתת את הכתובת ומבקשת הרשאה לשלוח אישורי הזמנה, הזמנות רכש לספקים ולוחות משלוחים. אין גישה לקריאת תיבת הדואר הנכנס. אפשר לחזור לשליחה דרך Foody בכל עת.",
+      },
+      {
         q: "האם Foody מתאים רק למסעדות?",
         a: "לא. Foody מציע קופה ותשלומים גם לחנויות ולעסקים קטנים. למסעדות ולרשתות יש בנוסף כלים ייעודיים לשולחנות, הזמנות, מטבח, ייצור, food cost וספקים. בהדגמה נבדוק את תהליכי העבודה והציוד שמתאימים לעסק שלכם.",
       },
@@ -224,6 +228,10 @@ const fr: Copy = {
       "Paiements sur marchés compatibles",
     ],
     faq: [
+      {
+        q: "Puis-je envoyer les confirmations de commande depuis mon adresse Gmail ?",
+        a: "Si Gmail est proposé, le propriétaire peut le connecter dans FoodyAdmin sous Paramètres → E-mails → Expéditeur. Foody Mail vérifie l’adresse et demande l’autorisation d’envoyer les confirmations, les bons de commande aux fournisseurs et les plannings de livraison. Cette autorisation ne permet pas de lire votre boîte de réception. Vous pouvez revenir à Foody à tout moment.",
+      },
       {
         q: "Foody est-il réservé aux restaurants ?",
         a: "Non. La caisse et les paiements s’adressent aussi aux boutiques et petites entreprises. Les restaurants disposent en plus de fonctions pour la salle, les commandes, la cuisine, la production, le food cost et les fournisseurs. La démo permet de vérifier les outils et le matériel adaptés à votre métier.",
@@ -381,6 +389,10 @@ const en: Copy = {
       "Payments in supported markets",
     ],
     faq: [
+      {
+        q: "Can I send order confirmations from my own Gmail account?",
+        a: "Where Gmail is available, the restaurant owner can connect it in FoodyAdmin under Settings → Emails → Sender. Foody Mail verifies the address and requests permission to send confirmations, supplier orders and delivery schedules. It cannot read your inbox. You can switch back to Foody at any time.",
+      },
       {
         q: "Is Foody only for restaurants?",
         a: "No. Foody POS and payments also serve shops and small businesses. Restaurants have additional tools for tables, orders, kitchen operations, production, food cost and suppliers. Your demo helps establish which workflows and devices fit your business.",
