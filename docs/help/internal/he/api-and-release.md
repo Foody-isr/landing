@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - platform-api
-updatedAt: '2026-12-02'
+updatedAt: '2026-12-15'
 featureId: platform-api
 audience: internal
 releaseStatus: available
@@ -75,6 +75,8 @@ releaseStatus: available
 ## תחזוקת חוזי API ממוקדים
 
 המלאי מכיל רישום נתיבים, מטפלים ומקורות. חלק יחסי לקבוצה אינו URL מלא. אמתו קלט, תפקיד JWT ובעלות עסק; גם נתיב ציבורי של עסק דורש הקשר. סנכרנו Go, TypeScript ו-Dart. פרטי לקוח לפי שיטת ביצוע דורשים capability הגדרות `pos_fulfillment_customer_information_supported` ו־`customer_information` בשליחה קבוצתית. שימרו דגל חסר לפי מזהה יציב; false מפורש מכבה אותו. אמתו וכללו אטומית customer_name/customer_phone/delivery_notes/delivery_apt/custom_fields בטביעת האידמפוטנטיות. אצוות נוספות יורשות רק פרטים עקביים; לקוחות מעורבים וחשבונות מפוצלים דוחים החלפה. יצירה קבוצתית אינה שולחת אישורי לקוח לכל שלב, בלי לפגוע באירועי מטבח/צוות או הודעות סטטוס עצמאיות. אין לשלוח הודעות אמיתיות בבדיקות. הקלט pos_guest_details לצוות בלבד מכיל first_name, last_name, identifier ו־note ומפורסם ב־checks/capabilities. ערכים מוגבלים ומנורמלים עוברים בעקביות במשלוחי מנות נוספים ללא פיצול. יצירה ציבורית מסירה קלט זה ותצוגות ציבוריות מסננות את המטא־נתונים. פרסו את השרת לפני הפעלת שדות הקופה; שרת ישן משאיר אותם מושבתים. ההכנה מקומית עד אישור ופרסום הגרסה התואמת.
+
+לפני הפעלת הטופס החדש באתר, בדקו את POST /api/v1/public/contact. לבקשת שיחה נדרשים first_name, business_name ו־phone. לקוחות קיימים יכולים לשלוח שם וכתובת דוא״ל תקינה. השדות offer ו־language הם רשות. קודי השפה הם he, fr או en.
 
 <span id="release" />
 

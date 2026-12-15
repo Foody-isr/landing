@@ -26,10 +26,9 @@ export type Solution = {
 
 const he = {
   home: {
-    title: "קופה למסעדות ולחנויות בישראל.",
+    title: "קופה וניהול למסעדות ולחנויות בישראל.",
     description:
-      "מקבלים הזמנות בשולחן, שולחים למטבח ומפצלים חשבון. בחנות בוחרים פריטים וגובים תשלום בדלפק. בסוף היום רואים מה נמכר ובכמה.",
-    secondary: "קופה למסעדה",
+      "בוחרים רק מה שצריך. כל מודול עובד בנפרד, בלי חבילת בסיס.",
     retailLink: "קופה לחנות",
     management: "ניהול מסעדה",
     dishCost: "כמה באמת עולה לכם כל מנה?",
@@ -47,18 +46,14 @@ const he = {
       "ייצור, חומרי גלם וספקים. שליטה שמתחילה בפרטים.",
       "קופה נוחה ותשלום מהיר. גם כשהדלפק קטן.",
     ],
-    platformTitle: "מההזמנה ועד התשלום.\nהכול מתחבר.",
+    platformTitle: "מערכת אחת. שלושה מודולים.\nהבחירה שלכם.",
     platformText:
-      "הצוות מקבל כלים פשוטים לעבודה. אתם מקבלים תמונה ברורה של מה שקורה בעסק.",
-    featureTitles: [
-      "קופה שעובדת בקצב שלכם.",
-      "הלקוחות שלכם. האתר שלכם.",
-      "לדעת מה נשאר מכל מנה.",
-    ],
+      "כבר יש לכם קופה? אפשר להישאר איתה ולהתחיל רק עם הזמנות אונליין או עם ניהול המטבח. חיבור אוטומטי לקופה קיימת דורש בדיקת התאמה והצעת מחיר.",
+    featureTitles: ["קופה למסעדה", "הזמנות אונליין", "ניהול מטבח ומלאי"],
     featureTexts: [
-      "הזמנות, שולחנות, תוספות ופיצול תשלום בממשק אחד, ב־iPad וב־Android, מחוברים לענן.",
-      "הזמנות לאיסוף, למשלוח וב־QR באתר ממותג, שמגיעות ישירות לתהליך העבודה שלכם.",
-      "מחברים מתכונים, מחירי חומרי גלם ונתוני מכירות כדי להבין עלויות ופערים.",
+      "פותחים שולחן, מקבלים הזמנות ומפצלים חשבון באייפד או באנדרואיד. הזמנה ב־QR בשולחן כלולה.",
+      "מקבלים הזמנות לאיסוף עצמי ולמשלוח באתר משלכם ומנהלים אותן בנפרד מהקופה הקיימת.",
+      "מחשבים פוד קוסט לפי מתכונים ומחירי קנייה, עוקבים אחרי המלאי ומתכננים הכנות גם בלי לחבר קופה.",
     ],
     opsTitle: "יותר מסניף אחד.\nאותה שליטה בפרטים.",
     opsText:
@@ -139,14 +134,8 @@ const he = {
   },
   pricing: pricing.he,
   contact: {
-    title: "בואו נדבר\nעל העסק שלכם.",
-    description:
-      "מסעדה אחת, רשת שלמה או חנות חדשה? ספרו לנו מה אתם צריכים. נחזור אליכם לתיאום הדגמה והצעה מותאמת.",
-    steps: [
-      "נכיר את הפעילות והאתגרים שלכם",
-      "נדגים את הכלים שמתאימים לעסק",
-      "נפרט בהצעה את עלות המנוי, דמי ההקמה ותמיכת הפרימיום לבחירה",
-    ],
+    title: "נתאם הדגמה?",
+    description: "נחזור אליכם כדי להציג את הכלים שמתאימים לעסק שלכם ולפרט את עלויות המנוי, ההקמה והתמיכה.",
     firstName: "שם פרטי",
     lastName: "שם משפחה",
     email: "כתובת אימייל",
@@ -179,10 +168,9 @@ type Copy = typeof he;
 
 const fr: Copy = {
   home: {
-    title: "La caisse des restaurants et commerces en Israël.",
+    title: "Caisse et gestion pour restaurants et commerces en Israël.",
     description:
-      "À table, envoyez la commande en cuisine et partagez l’addition. En boutique, encaissez au comptoir. En fin de journée, retrouvez vos ventes.",
-    secondary: "Caisse restaurant",
+      "Choisissez un seul module ou combinez-les, sans abonnement de base.",
     retailLink: "Caisse boutique",
     management: "Gestion de restaurant",
     dishCost: "Combien coûte vraiment ce plat ?",
@@ -200,18 +188,18 @@ const fr: Copy = {
       "Production, matières premières et fournisseurs sous contrôle.",
       "Une caisse simple. Un paiement fluide. Même sur un petit comptoir.",
     ],
-    platformTitle: "De la commande au paiement.\nTout se connecte.",
+    platformTitle: "Une plateforme. Trois modules.\nÀ vous de choisir.",
     platformText:
-      "Des outils simples pour vos équipes. Une vue claire de votre activité pour vous.",
+      "Vous avez déjà une caisse ? Gardez-la et démarrez avec la vente en ligne ou la gestion de cuisine. Toute synchronisation avec votre caisse nécessite une vérification de compatibilité et un devis.",
     featureTitles: [
-      "Une caisse au rythme du service.",
-      "Vos clients. Votre site.",
-      "Comprendre la marge de chaque plat.",
+      "Caisse et service en salle",
+      "Commandes en ligne",
+      "Gestion de cuisine et des stocks",
     ],
     featureTexts: [
-      "Commandes, tables, suppléments et partage du paiement dans une caisse cloud sur iPad et Android.",
-      "Retrait, livraison et QR : votre site de commande alimente directement votre organisation.",
-      "Reliez recettes, prix des ingrédients et ventes pour comprendre vos coûts et vos écarts.",
+      "Ouvrez une table, prenez les commandes et partagez l’addition sur iPad ou Android. La commande par QR à table est incluse.",
+      "Recevez les commandes à emporter et en livraison sur votre site. Gérez-les séparément de votre caisse actuelle.",
+      "Calculez le coût de vos plats à partir de vos recettes et prix d’achat. Suivez les stocks et planifiez les préparations sans connecter de caisse.",
     ],
     opsTitle: "Plusieurs adresses.\nLe même souci du détail.",
     opsText:
@@ -298,14 +286,8 @@ const fr: Copy = {
   },
   pricing: pricing.fr,
   contact: {
-    title: "Parlons de\nvotre activité.",
-    description:
-      "Un restaurant, tout un réseau ou une nouvelle boutique : dites-nous ce dont vous avez besoin. Nous vous recontactons pour une démo et une proposition adaptée.",
-    steps: [
-      "Comprendre votre activité et vos enjeux",
-      "Montrer les outils utiles à vos équipes",
-      "Distinguer abonnement, mise en service et support premium sur le devis",
-    ],
+    title: "Planifions votre démo.",
+    description: "Nous vous rappellerons pour vous montrer les outils adaptés à votre établissement et détailler le prix de l’abonnement, de la mise en service et du support.",
     firstName: "Prénom",
     lastName: "Nom",
     email: "Adresse e-mail",
@@ -343,10 +325,9 @@ const fr: Copy = {
 
 const en: Copy = {
   home: {
-    title: "Point of sale for restaurants and shops in Israel.",
+    title: "POS and management for restaurants and shops in Israel.",
     description:
-      "Send an order to the kitchen and split the bill at the table. Ring up a sale at the counter. See what sold at the end of the day.",
-    secondary: "Restaurant POS",
+      "Start with one module or combine them. No base subscription required.",
     retailLink: "Retail POS",
     management: "Restaurant management",
     dishCost: "What does each dish really cost?",
@@ -364,18 +345,18 @@ const en: Copy = {
       "Production, ingredients and suppliers. Control in every detail.",
       "A simple POS and a smooth checkout. Even on a small counter.",
     ],
-    platformTitle: "From first order to final payment.\nIt all connects.",
+    platformTitle: "One platform. Three modules.\nYour choice.",
     platformText:
-      "Simple tools for your team. A clearer picture of your business for you.",
+      "Already have a POS? Keep it and start with online ordering or kitchen management. Syncing with your existing POS requires a compatibility check and a separate quote.",
     featureTitles: [
-      "A POS that keeps up with service.",
-      "Your customers. Your website.",
-      "Know what every dish leaves you.",
+      "Restaurant POS",
+      "Online ordering",
+      "Kitchen and inventory management",
     ],
     featureTexts: [
-      "Orders, tables, modifiers and split payments in a cloud POS on iPad and Android.",
-      "Pickup, delivery and QR orders on your branded website, connected to your workflow.",
-      "Connect recipes, ingredient prices and sales to understand your costs and variances.",
+      "Open tables, take orders and split bills on iPad or Android. Table QR ordering is included.",
+      "Accept pickup and delivery orders on your own website and manage them separately from your current POS.",
+      "Cost each dish using your recipes and purchase prices. Check inventory and plan prep without connecting a POS.",
     ],
     opsTitle: "More locations.\nThe same attention to detail.",
     opsText:
@@ -462,14 +443,8 @@ const en: Copy = {
   },
   pricing: pricing.en,
   contact: {
-    title: "Let’s talk about\nyour business.",
-    description:
-      "One restaurant, an entire group or a brand-new shop. Tell us what you need and we’ll get in touch to arrange a demo and tailored proposal.",
-    steps: [
-      "Understand your business and challenges",
-      "Show the tools that fit your team",
-      "List the subscription, setup and optional premium support separately in your quote",
-    ],
+    title: "Let’s plan your demo.",
+    description: "We’ll call to show you the tools that fit your business and explain subscription, setup and support costs.",
     firstName: "First name",
     lastName: "Last name",
     email: "Email address",

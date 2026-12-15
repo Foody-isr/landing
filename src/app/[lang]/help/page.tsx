@@ -40,7 +40,7 @@ export default async function HelpHubPage({ params }: { params: Promise<{ lang: 
         <h1>{t.help.hub_title}</h1>
         <p>{t.help.hub_subtitle}</p>
         <HelpSearchBar
-          manifest={manifest}
+          manifest={manifest.map(({ body: _body, ...summary }) => summary)}
           lang={lang}
           fallbackLabel={t.help.english}
           placeholder={t.help.search_placeholder}

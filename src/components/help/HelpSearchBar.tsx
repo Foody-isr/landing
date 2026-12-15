@@ -7,24 +7,37 @@ import type { ArticleManifestEntry } from '@/lib/help/types';
 
 interface Props {
   /** Lang-filtered article summaries used for in-memory search */
-  manifest: ArticleManifestEntry[];
+  manifest: Omit<ArticleManifestEntry, 'body'>[];
   placeholder: string;
   noResultsLabel: string;
   lang: string;
   fallbackLabel: string;
 }
 
-/**
- * In-memory search bar. Filters articles by title, description.
- * No server round-trip needed — the full manifest is passed as a prop.
- */
+// Search summaries immediately and fetch the public, per-language word index
+// on first focus. Search terms and keystrokes stay in the browser.
 export default function HelpSearchBar({ manifest, placeholder, noResultsLabel, lang, fallbackLabel }: Props) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const results: ArticleManifestEntry[] = query.trim().length > 1
-    ? searchArticles(manifest, query).slice(0, 8)
+  const [index, setIndex] = useState<ArticleManifestEntry[]>();
+  const loading = useRef(false);
+  async function loadIndex() {
+    if (index || loading.current) return;
+    loading.current = true;
+    try {
+      const response = await fetch('/' + lang + '/help/search-index.json');
+      if (response.ok) setIndex(await response.json());
+    } catch {
+      // Title, description and tag search remain available offline.
+    } finally {
+      loading.current = false;
+    }
+  }
+
+  const results: Omit<ArticleManifestEntry, 'body'>[] = query.trim().length > 1
+    ? searchArticles(index ?? manifest, query).slice(0, 8)
     : [];
 
   useEffect(() => {
@@ -50,7 +63,7 @@ export default function HelpSearchBar({ manifest, placeholder, noResultsLabel, l
             setQuery(e.target.value);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => { setOpen(true); void loadIndex(); }}
           onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}
           aria-label={placeholder}
           autoComplete="off"

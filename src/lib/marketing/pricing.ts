@@ -65,12 +65,70 @@ type PricingCopy = {
   faq: { q: string; a: string }[];
 };
 
+/** The modules are independent. Connecting another POS is a separate technical service. */
+export const moduleChoice = {
+  he: {
+    choice: "בוחרים מודול אחד או משלבים כמה. אין צורך בחבילת בסיס.",
+    links: {"restaurant": "קופה למסעדה", "ordering": "הזמנות אונליין", "kitchen": "ניהול מטבח ומלאי"},
+    unit: "לחודש לסניף, לפני מע״מ",
+    fees: "עלויות הקמה",
+    setupOnline: "הקמת אתר ההזמנות",
+    setupKitchen: "ליווי בהקמת המטבח לפי הצורך, בהצעת מחיר.",
+    restaurants: "אפשר להתחיל עם הקופה בלבד. אין צורך במנוי נוסף או בחבילת בסיס.",
+    kitchen: "אפשר לבחור רק ב־Foody Kitchen ולהמשיך עם הקופה הקיימת. אין צורך בחבילת בסיס.",
+    ordering: "Foody Online עובד גם בלי קופה וללא חבילת בסיס. אפשר להוסיף את Foody Restaurant כדי לנהל יחד הזמנות מהאתר ומהשולחנות.",
+    external: "כבר יש לכם קופה?",
+    check: "לסנכרון אוטומטי נבדוק את דגם הקופה, גרסת התוכנה ואפשרויות החיבור ונכין הצעת מחיר נפרדת.",
+    kitchenDetail: "אפשר לנהל מתכונים, עלויות ומלאי בלי לחבר קופה. עדכון המלאי לפי מכירות דורש גם התאמה בין פריטי המכירה למתכונים.",
+    orderingDetail: "אפשר לקבל ולנהל את ההזמנות באתר דרך המשרד האחורי של Foody בלי להחליף את הקופה.",
+    ask: "לבדיקת התאמה",
+    q: "אפשר להזמין רק מודול אחד ולהישאר עם הקופה שלי?",
+    a: "כן. אפשר לבחור במודול אחד בלבד, בלי חבילת בסיס. Foody Online מאפשר לקבל הזמנות באתר ו־Foody Kitchen מאפשר לנהל מתכונים, מלאי ועלויות. שניהם זמינים גם בלי Foody Restaurant. סנכרון עם קופה חיצונית כפוף לבדיקת התאמה ולהצעת מחיר נפרדת.",
+  },
+  fr: {
+    choice: "Choisissez un module ou combinez-en plusieurs. Aucun abonnement de base obligatoire.",
+    links: {"restaurant": "Caisse restaurant", "ordering": "Commandes en ligne", "kitchen": "Gestion de cuisine"},
+    unit: "HT par mois et par établissement",
+    fees: "Frais de départ",
+    setupOnline: "Création du site de commande",
+    setupKitchen: "Aide à la mise en service sur devis, selon vos besoins.",
+    restaurants: "La caisse fonctionne seule, sans abonnement de base ni autre module obligatoire.",
+    kitchen: "Vous pouvez utiliser Foody Kitchen seul et garder votre caisse, sans abonnement de base.",
+    ordering: "Foody Online fonctionne seul, sans abonnement de base. Pour réunir les commandes du site et de la salle, vous pouvez ajouter Foody Restaurant.",
+    external: "Vous avez déjà une caisse ?",
+    check: "Pour une synchronisation automatique, nous vérifions le modèle, la version et les possibilités de connexion avant de vous proposer un devis séparé.",
+    kitchenDetail: "Gérez vos recettes, vos coûts et vos stocks sans connecter votre caisse. Pour déduire les ingrédients à chaque vente, il faut aussi associer les articles vendus aux recettes.",
+    orderingDetail: "Vous pouvez recevoir et traiter vos commandes en ligne dans le back-office Foody en conservant votre caisse actuelle.",
+    ask: "Vérifier la compatibilité",
+    q: "Puis-je prendre un seul module et garder ma caisse ?",
+    a: "Oui. Chaque module fonctionne seul, sans abonnement de base. Vous pouvez choisir Foody Online pour vendre sur votre site ou Foody Kitchen pour gérer recettes, stocks et coûts, sans souscrire à Foody Restaurant. La synchronisation avec une caisse externe nécessite une vérification de compatibilité et un devis séparé.",
+  },
+  en: {
+    choice: "Choose one module or combine several. Each works independently, with no base subscription required.",
+    links: {"restaurant": "Restaurant POS", "ordering": "Online ordering", "kitchen": "Kitchen management"},
+    unit: "Per month per location, excl. VAT",
+    fees: "Setup fees",
+    setupOnline: "Ordering website setup",
+    setupKitchen: "Optional onboarding is quoted according to your needs.",
+    restaurants: "Use the POS on its own. No base subscription or other module is required.",
+    kitchen: "Keep your POS and use Foody Kitchen on its own. No base subscription required.",
+    ordering: "Use Foody Online on its own with no base subscription. Add Foody Restaurant if you want to manage online and table orders together.",
+    external: "Already have a POS?",
+    check: "To sync automatically, we check your POS model, software version and connection options before quoting the integration separately.",
+    kitchenDetail: "Manage recipes, costs and stock without connecting your POS. To deduct ingredients from sales, you also need to link each item sold to its recipe.",
+    orderingDetail: "Keep your existing POS and manage website orders separately in the Foody back office.",
+    ask: "Check compatibility",
+    q: "Can I choose just one module and keep my current POS?",
+    a: "Yes. Each module works on its own, with no base subscription. Choose Foody Online for website orders or Foody Kitchen for recipes, stock and costs without subscribing to Foody Restaurant. Syncing a third-party POS requires a compatibility check and a separate quote.",
+  },
+} as const;
+
 /** Localized copy for the three independent modules and their additional fees. */
 export const pricing: Record<Lang, PricingCopy> = {
   fr: {
     title: "Combien coûte Foody ?",
     intro: "Prix mensuels HT par établissement",
-    description: "Comparez les abonnements Foody en Israël pour la caisse, les commandes en ligne et la cuisine. Consultez les frais de mise en service et le support premium.",
+    description: "En Israël, choisissez la caisse, les commandes en ligne ou la gestion de cuisine sans abonnement de base. Comparez les tarifs, la mise en service et le support premium.",
     monthly: "/ mois",
     unit: "Abonnements HT par établissement",
     quote: "Sur devis",
@@ -144,7 +202,7 @@ export const pricing: Record<Lang, PricingCopy> = {
     },
     projects: "Bornes Kiosk, impression des bons en cuisine, SMS, intégrations et projets multi-établissements sur devis.",
     faq: [
-      { q: "Puis-je garder ma caisse ou mon site actuel ?", a: "Oui. Chaque module s’achète séparément. Si vous souhaitez connecter une caisse ou un site existant à Foody, nous vérifions la compatibilité et chiffrons l’intégration." },
+      { q: moduleChoice.fr.q, a: moduleChoice.fr.a },
       { q: "Que signifie 0 % de commission Foody ?", a: "Foody Online fonctionne au forfait mensuel. Foody ne prélève pas de pourcentage sur vos commandes directes. Les frais de paiement et les prestations externes se chiffrent séparément." },
       { q: billingCopy.fr.faqQuestion, a: billingCopy.fr.faqAnswer },
     ],
@@ -152,7 +210,7 @@ export const pricing: Record<Lang, PricingCopy> = {
   en: {
     title: "How much does Foody cost?",
     intro: "Monthly rates per location, excluding VAT",
-    description: "Compare Foody POS, online ordering and kitchen subscriptions for restaurants in Israel. See one-time setup fees and optional premium support.",
+    description: "Choose restaurant POS, online ordering or kitchen management in Israel with no base subscription. Compare monthly rates, setup and optional support.",
     monthly: "/ month",
     unit: "Subscriptions per location, excluding VAT",
     quote: "On request",
@@ -226,7 +284,7 @@ export const pricing: Record<Lang, PricingCopy> = {
     },
     projects: "Kiosks, kitchen ticket printing, SMS, integrations and multi-location projects are quoted separately.",
     faq: [
-      { q: "Can I keep my existing POS or website?", a: "Yes. You can buy each module separately. If you want to connect an existing POS or website to Foody, we check compatibility and quote the integration." },
+      { q: moduleChoice.en.q, a: moduleChoice.en.a },
       { q: "What does 0% Foody commission mean?", a: "Foody Online has a fixed monthly subscription. Foody charges no percentage on your direct orders. Payment fees and external services are priced separately." },
       { q: billingCopy.en.faqQuestion, a: billingCopy.en.faqAnswer },
     ],
@@ -234,7 +292,7 @@ export const pricing: Record<Lang, PricingCopy> = {
   he: {
     title: "מחיר קופה למסעדה ומודולים לבחירה",
     intro: "מחיר חודשי לסניף, לפני מע״מ",
-    description: "מחיר קופה למסעדה בישראל, הזמנות אונליין וניהול מטבח. השוו בין מסלולי המנוי של Foody, דמי ההקמה החד־פעמיים ותמיכת פרימיום לבחירה.",
+    description: "מחיר קופה למסעדה בישראל, הזמנות אונליין וניהול מטבח. בוחרים מודול אחד או משלבים כמה, ללא חבילת בסיס. השוו מחירים, עלויות הקמה ותמיכת פרימיום.",
     monthly: "לחודש",
     unit: "מחירי המנוי לסניף, לפני מע״מ",
     quote: "בהצעת מחיר",
@@ -308,7 +366,7 @@ export const pricing: Record<Lang, PricingCopy> = {
     },
     projects: "עמדות קיוסק, הדפסת בוני מטבח, הודעות SMS, אינטגרציות ופרויקטים מרובי סניפים מתומחרים בהצעת מחיר.",
     faq: [
-      { q: "אפשר להישאר עם הקופה או האתר הקיימים?", a: "כן. אפשר לרכוש כל מודול בנפרד. אם תרצו לחבר קופה או אתר קיימים ל־Foody, נבדוק תאימות ונתמחר את החיבור." },
+      { q: moduleChoice.he.q, a: moduleChoice.he.a },
       { q: "מה המשמעות של 0% עמלת Foody?", a: "Foody Online מחויב במנוי חודשי קבוע. Foody לא גובה אחוז מההזמנות הישירות שלכם. דמי תשלום ושירותים חיצוניים מתומחרים בנפרד." },
       { q: billingCopy.he.faqQuestion, a: billingCopy.he.faqAnswer },
     ],

@@ -120,8 +120,6 @@ export const ecosystem = {
       "Siri et les widgets nécessitent un iPad sous iPadOS 18 ou ultérieur, l’activation dans Foody et les autorisations du compte. Les actions sensibles restent soumises à confirmation.",
     voiceLabel: "Exemple de briefing vocal",
     routeTitle: "Du téléphone de votre client\nau bon poste en cuisine.",
-    orderingIncluded:
-      "Utilisez Foody Online seul ou associez-le à Foody Restaurant pour réunir les commandes du site et de la salle.",
     routeText:
       "Un parcours de commande à votre marque, avec le menu, les options et les modes de service que vous avez choisis. Le statut du paiement accompagne la commande jusqu’à votre équipe.",
     routeSteps: [
@@ -295,8 +293,6 @@ export const ecosystem = {
       "Siri and widgets require an iPad with iPadOS 18 or later, activation in Foody and account permissions. Sensitive actions still require confirmation.",
     voiceLabel: "Illustrative voice briefing",
     routeTitle: "From your customer’s phone\nto the right kitchen station.",
-    orderingIncluded:
-      "Use Foody Online on its own or pair it with Foody Restaurant to bring web and table orders together.",
     routeText:
       "A branded ordering journey with your menu, options and service types. Payment status follows the order through to your team.",
     routeSteps: [
@@ -460,8 +456,6 @@ export const ecosystem = {
     routeTitle: "מהטלפון של הלקוח\nלעמדה הנכונה במטבח.",
     routeText:
       "תהליך הזמנה ממותג עם התפריט, האפשרויות וסוגי השירות שבחרתם. סטטוס התשלום מלווה את ההזמנה עד לצוות.",
-    orderingIncluded:
-      "אפשר להשתמש ב־Foody Online בנפרד או לשלב אותו עם Foody Restaurant לניהול הזמנות מהאתר ומהשולחנות יחד.",
     routeSteps: ["הלקוח מזמין", "התשלום מאושר", "הצוות מכין"],
     printingLabel: "תוספת בתשלום",
     printingTitle: "פתקי ההזמנה מגיעים למטבח.",

@@ -53,9 +53,9 @@ export default async function LangLayout({
   return (
     <html lang={lang} dir={lang === "he" ? "rtl" : "ltr"}>
       <body>
+        <GoogleAnalytics lang={lang} />
         <I18nProvider lang={lang}>{children}</I18nProvider>
         {process.env.NODE_ENV === "production" && <MetaPixel />}
-        <GoogleAnalytics lang={lang} />
       </body>
     </html>
   );

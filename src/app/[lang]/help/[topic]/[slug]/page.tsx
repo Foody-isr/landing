@@ -1,5 +1,7 @@
 import { getContentMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
+import { toString } from "mdast-util-to-string";
+import type { Root } from "mdast";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import {
@@ -75,11 +77,23 @@ export default async function HelpArticlePage({
 
   const { frontmatter, rawContent, usedFallback } = articleData;
 
+  const outline: { id: string; label: string }[] = [];
+  function sectionLinks() {
+    return (tree: Root) => {
+      for (const node of tree.children) {
+        if (node.type !== "heading" || node.depth !== 2) continue;
+        const id = "guide-section-" + (outline.length + 1);
+        node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id } };
+        outline.push({ id, label: toString(node) });
+      }
+    };
+  }
   const { content } = await compileMDX({
     source: rawContent,
+    components: { pre: props => <pre {...props} tabIndex={0} /> },
     options: {
       parseFrontmatter: false,
-      mdxOptions: { remarkPlugins: [remarkGfm] },
+      mdxOptions: { remarkPlugins: [remarkGfm, sectionLinks] },
     },
   });
 
@@ -148,6 +162,14 @@ export default async function HelpArticlePage({
               )}
             </div>
 
+            {outline.length >= 5 && (
+              <details className="help-outline">
+                <summary>{{ he: "במדריך הזה", fr: "Dans ce guide", en: "In this guide" }[lang]}</summary>
+                <ol>
+                  {outline.map(({ id, label }) => <li key={id}><a href={"#" + id}>{label}</a></li>)}
+                </ol>
+              </details>
+            )}
             {content}
           </div>
         </article>

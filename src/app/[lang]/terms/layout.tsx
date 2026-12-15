@@ -1,9 +1,11 @@
-import { getContentMetadata, resolveLang } from '@/lib/seo';
+import { getContentMetadata, resolveLang, SUPPORTED_LANGS } from '@/lib/seo';
 
-/** Canonical metadata for the existing legal document. */
+import { termsCopy } from '@/lib/marketing/legal';
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return getContentMetadata(resolveLang((await params).lang), '/terms', 'Terms of Service', 'Foody terms of service.');
+  const lang = resolveLang((await params).lang);
+  const { title, description } = termsCopy[lang];
+  return getContentMetadata(lang, '/terms', title, description, SUPPORTED_LANGS);
 }
 
-/** Keeps the legal document in the current locale navigation. */
 export default function Layout({ children }: { children: React.ReactNode }) { return children; }

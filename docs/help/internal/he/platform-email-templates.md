@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - platform-email-templates
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-15'
 featureId: platform-email-templates
 audience: internal
 releaseStatus: local-release-unverified
@@ -50,6 +50,8 @@ releaseStatus: local-release-unverified
 ## הוספת משתנה לטקסט
 
 מציבים את הסמן בנושא, בטקסט התצוגה המקדימה או בבלוק טקסט. פותחים הוספת משתנה ובוחרים שדה זמין. במנוי אפשר לנסות `תשלום בסך {{montant}} עבור {{offre}}`. התצוגה המקדימה משתמשת בנתונים פיקטיביים.
+
+בהודעת יצירת קשר מהאתר אפשר להוסיף את {{offre_demandee}} עבור ההצעה שנבחרה ואת {{langue_site}} עבור שפת הטופס (he, fr, en). בדקו את מספר הטלפון גם אם אין כתובת דוא״ל. אם התבנית אינה מציגה את הפרטים האלה, המערכת משלימה את הערכים הזמינים בהודעה.
 
 <span id="missing-data" />
 

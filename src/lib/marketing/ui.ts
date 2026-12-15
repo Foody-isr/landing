@@ -14,16 +14,15 @@ export const routes = {
   companion: "/solutions/kitchen-companion",
 } as const;
 
-/** Product families and their included features, shared by navigation and footer. */
+/** The three subscriptions, with their included features nested under the parent module. */
 export const productNavigation = [
-  { key: "pos", href: routes.pos, plan: "pos", detail: null },
-  { key: "ordering", href: routes.ordering, plan: "ordering", detail: null },
   {
     key: "restaurantPlan",
     href: routes.restaurants,
     plan: "restaurant",
-    detail: null,
+    detail: "pos",
   },
+  { key: "ordering", href: routes.ordering, plan: "ordering", detail: null },
   {
     key: "kitchen",
     href: routes.kitchen,
@@ -36,7 +35,7 @@ export const ui = {
   he: {
     solutions: "פתרונות",
     businesses: "לפי סוג העסק",
-    products: "המוצרים שלנו",
+    products: "שלושת המודולים שלנו",
     pricing: "מחירים",
     help: "מרכז עזרה",
     login: "כניסה לחשבון",
@@ -48,10 +47,10 @@ export const ui = {
     restaurants: "מסעדות ובתי קפה",
     chains: "רשתות וקבוצות מסעדות",
     retail: "חנויות ועסקים",
-    pos: "Foody קופה",
+    pos: "קופה לאייפד ולאנדרואיד",
     restaurantPlan: offerGrid.plans.restaurant.name.he,
     hardwarePayments: "ציוד ותשלומים",
-    included: "כלול במסלול",
+    included: "חלק מהמסלול",
     viewPlan: "לפרטי המסלול והמחיר",
     kitchen: offerGrid.plans.kitchen.name.he,
     ordering: offerGrid.plans.ordering.name.he,
@@ -87,7 +86,7 @@ export const ui = {
   fr: {
     solutions: "Solutions",
     businesses: "Votre activité",
-    products: "Nos produits",
+    products: "Nos trois modules",
     pricing: "Tarifs",
     help: "Centre d’aide",
     login: "Connexion",
@@ -99,10 +98,10 @@ export const ui = {
     restaurants: "Restaurants et cafés",
     chains: "Chaînes et groupes",
     retail: "Commerces et boutiques",
-    pos: "Foody Caisse",
+    pos: "Caisse iPad et Android",
     restaurantPlan: offerGrid.plans.restaurant.name.fr,
     hardwarePayments: "Matériel et paiements",
-    included: "Inclus dans l’offre",
+    included: "Fonction incluse",
     viewPlan: "Voir l’offre et son tarif",
     kitchen: offerGrid.plans.kitchen.name.fr,
     ordering: offerGrid.plans.ordering.name.fr,
@@ -138,7 +137,7 @@ export const ui = {
   en: {
     solutions: "Solutions",
     businesses: "Your business",
-    products: "Our products",
+    products: "Our three modules",
     pricing: "Pricing",
     help: "Help center",
     login: "Sign in",
@@ -150,7 +149,7 @@ export const ui = {
     restaurants: "Restaurants & cafés",
     chains: "Restaurant groups",
     retail: "Shops & businesses",
-    pos: "Foody POS",
+    pos: "iPad and Android POS",
     restaurantPlan: offerGrid.plans.restaurant.name.en,
     hardwarePayments: "Hardware and payments",
     included: "Included in the plan",

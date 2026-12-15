@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import {
   EquipmentLinks,
   FoundersStory,
-  RestaurantPrice,
+  ModuleMenu,
 } from "@/components/marketing/RestaurantSections";
 import ServiceShowcase from "@/components/marketing/ServiceShowcase";
 import { CompanionTeaser } from "@/components/marketing/EcosystemSections";
@@ -19,7 +19,7 @@ import {
   Sectors,
 } from "@/components/marketing/Shared";
 import { marketing } from "@/lib/marketing/content";
-import { routes, ui } from "@/lib/marketing/ui";
+import { productNavigation, routes, ui } from "@/lib/marketing/ui";
 import { getMarketingMetadata, resolveLang, SITE_URL } from "@/lib/seo";
 import { publicContact } from "@/lib/marketing/resources";
 
@@ -52,7 +52,7 @@ export default async function Home({
             "@id": `${SITE_URL}/#organization`,
             name: "Foody POS",
             alternateName: "Foody",
-            description: t.description,
+            description: u.footer,
             url: SITE_URL,
             logo: `${SITE_URL}/assets/logo.svg`,
             email: publicContact.email,
@@ -84,14 +84,11 @@ export default async function Home({
             <h1>
               Foody POS <span>{t.title}</span>
             </h1>
-            <p>{t.description}</p>
+            <p data-module-choice>{t.description}</p>
+            <ModuleMenu lang={lang} />
             <div className="button-row">
-              <Link
-                className="button button-dark"
-                href={`/${lang}${routes.restaurants}`}
-                data-home-restaurant-link
-              >
-                {t.secondary}
+              <Link className="button button-dark" href={`/${lang}/contact`}>
+                {u.demo}
                 <Icon name="arrow" className="directional" />
               </Link>
               <Link
@@ -102,7 +99,6 @@ export default async function Home({
                 {t.retailLink}
               </Link>
             </div>
-            <RestaurantPrice lang={lang} compact />
             <a className="hero-story" href="#story">
               {t.photoLabel}
               <Icon name="arrow" className="directional" />
@@ -118,12 +114,12 @@ export default async function Home({
               <p>{t.platformText}</p>
             </div>
             <div className="feature-columns">
-              {(["pos", "ordering", "kitchen"] as const).map((key, i) => (
+              {productNavigation.map(({ key, href }, i) => (
                 <div key={key}>
                   <Icon name={(["pos", "globe", "chart"] as const)[i]} />
                   <h3>{t.featureTitles[i]}</h3>
                   <p>{t.featureTexts[i]}</p>
-                  <Link className="text-link" href={`/${lang}${routes[key]}`}>
+                  <Link className="text-link" href={`/${lang}${href}`}>
                     {u[key]}
                     <Icon name="arrow" className="directional" />
                   </Link>

@@ -4,17 +4,17 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Icon from "@/components/marketing/Icon";
 import ProductMentions from "@/components/marketing/ProductMentions";
-import { PricingBilling, SoftwarePrice } from "@/components/marketing/PricingBilling";
+import { PricingBilling, SoftwarePrice, InitialCost } from "@/components/marketing/PricingBilling";
 import { billingCopy } from "@/lib/marketing/pricing-billing";
 import { CallToAction, FaqSection } from "@/components/marketing/Shared";
 import { marketing } from "@/lib/marketing/content";
-import { paymentRates as initialPaymentRates, pricingRates as initialPricingRates, bundleCopy, serviceCopy } from "@/lib/marketing/pricing";
+import { moduleChoice, paymentRates as initialPaymentRates, pricingRates as initialPricingRates, bundleCopy, serviceCopy } from "@/lib/marketing/pricing";
 import { publicContact } from "@/lib/marketing/resources";
 import offerGrid from "@/lib/marketing/offer-grid.json";
 const deliveryCopy = {
-  en: { title: 'Foody Delivery', description: 'Assign orders to couriers and plan delivery routes with Google Maps.' },
-  fr: { title: 'Foody Livraison', description: 'Affectez les commandes aux livreurs et planifiez leurs tournées avec Google Maps.' },
-  he: { title: 'Foody משלוחים', description: 'שבצו הזמנות לשליחים ותכננו מסלולי משלוח בעזרת Google Maps.' },
+  en: { title: 'Managing your own deliveries', description: 'Assign orders to couriers and plan delivery routes with Google Maps.' },
+  fr: { title: 'Gestion de vos livreurs', description: 'Affectez les commandes aux livreurs et planifiez leurs tournées avec Google Maps.' },
+  he: { title: 'ניהול משלוחים עם שליחים משלכם', description: 'שבצו הזמנות לשליחים ותכננו מסלולי משלוח בעזרת Google Maps.' },
 };
 import { routes, ui } from "@/lib/marketing/ui";
 import { resolveLang } from "@/lib/seo";
@@ -90,7 +90,7 @@ export default async function PricingPage({
     const priority = primary[module ?? ''] ?? [];
     const ordered = [...priority.filter(key => keys.includes(key)), ...keys.filter(key => !priority.includes(key))];
     const rows = (items: string[]) => <ul className="check-list">{items.map(key => <li key={key}><Icon name="check" />{editable?.capabilities.find(feature => feature.key === key)?.name[lang] ?? key}</li>)}</ul>;
-    return <>{rows(ordered.slice(0, 6))}{ordered.length > 6 && <details className="pricing-payment-options"><summary>{catalogueCopy[lang].details} ({ordered.length})</summary>{rows(ordered.slice(6))}</details>}</>;
+    return <>{rows(ordered.slice(0, 3))}{ordered.length > 3 && <details className="pricing-payment-options"><summary>{catalogueCopy[lang].details} ({ordered.length})</summary>{rows(ordered.slice(3))}</details>}</>;
   };
   const paymentGroups: {
     id: string;
@@ -221,6 +221,7 @@ export default async function PricingPage({
           <header className="pricing-heading">
             <div>
               <h1 id="pricing-title">{t.title}</h1>
+              <p className="module-choice" data-module-choice>{moduleChoice[lang].choice}</p>
               <div className="pricing-glance">
                 {modules.map(({ key }) => (
                   <a key={key} href={`#plan-${key}`}>
@@ -276,6 +277,8 @@ export default async function PricingPage({
                     <a className="pricing-setup-link" href="#setup-fees">
                       {services.setup} <strong>{price(setup)}</strong>
                     </a>
+                    <InitialCost lang={lang} monthlyMinor={commercial?.monthly_minor ?? Math.round(pricingRates[key]*100)} setup={setup} />
+                    <Link className="button button-dark plan-request" href={`/${lang}/contact?offer=${key}`}>{({he:"לתיאום הדגמה של",fr:"Démo de",en:"Demo for"})[lang]}{" "}<bdi>{commercial?.name[lang] ?? u[label]}</bdi></Link>
                   </article>
                 );
               })}
@@ -383,6 +386,7 @@ export default async function PricingPage({
         </dl></section>}
 
         <FaqSection lang={lang} items={[...(editable ? [
+ {q:moduleChoice[lang].q,a:moduleChoice[lang].a},
  {q:billingCopy[lang].faqQuestion,a:billingCopy[lang].faqAnswer},
  {q: lang === "fr" ? "Le QR à table exige-t-il Foody Online ?" : lang === "he" ? "האם QR בשולחן דורש את מודול ההזמנות?" : "Does table QR ordering require Foody Online?", a:b.qr},
  {q:lang === "fr" ? "Peut-on vendre en ligne sans caisse ?" : lang === "he" ? "אפשר למכור אונליין בלי קופה?" : "Can I sell online without a POS?", a:b.printing},

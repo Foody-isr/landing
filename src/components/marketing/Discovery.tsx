@@ -98,6 +98,19 @@ export function ServiceDirectory({
       ) : (
         <h2>{d.choose}</h2>
       )}
+      {variant === "hub" && (
+        <>
+          <Link className="restaurant-entry" href={root + routes.restaurants}>
+            <Image src="/assets/marketing/service-tel-aviv.webp" alt="" width={1536} height={1024} priority sizes="(max-width:640px) 92vw, 44vw" />
+            <div>
+              <h2>{{ he: "מסעדות בשירות מלא", fr: "Restaurants avec service à table", en: "Full-service restaurants" }[lang]}</h2>
+              <p>{{ he: "פתחו שולחן, שלחו הזמנה למטבח ופצלו את החשבון בסוף הארוחה.", fr: "Ouvrez une table, envoyez les plats en cuisine et partagez l’addition en fin de repas.", en: "Open a table, send orders to the kitchen and split the bill at the end of the meal." }[lang]}</p>
+              <span>{ui[lang].restaurantPlan} <Icon name="arrow" className="directional" /></span>
+            </div>
+          </Link>
+          <h2>{d.types}</h2>
+        </>
+      )}
       <div className="service-grid">
         {entries.map(({ key, name, href }) => (
           <Link key={href} href={root + href}>
@@ -118,9 +131,6 @@ export function ServiceDirectory({
       <div className="resource-inline-links">
         {variant === "hub" ? (
           <>
-            <Link className="text-link" href={root + routes.restaurants}>
-              {ui[lang].restaurantPlan}
-            </Link>
             <Link className="text-link" href={root + routes.chains}>
               {ui[lang].chains}
             </Link>

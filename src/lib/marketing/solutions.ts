@@ -125,7 +125,7 @@ const entries: Record<
     ],
     pos: [
       "קופת ענן ל־iPad ול־Android בישראל",
-      "Foody קופה מרכז מכירות, קטלוג, שולחנות וניהול בענן על iPad או Android. הקופה היא חלק מ־Foody Restaurant. למכירה באתר אפשר להוסיף את Foody Online.",
+      "הקופה כלולה ב־Foody Restaurant. מנהלים מכירות, קטלוג ושולחנות באייפד או באנדרואיד. למכירה באתר אפשר להוסיף את Foody Online.",
       "הקופה שלכם,\nב־iPad או ב־Android.",
       "הקופה פועלת על iPad או Android. העסק מנוהל בענן. Foody מחברת הזמנות, קטלוג, צוות ותשלומים, בדלפק וגם מרחוק.",
       [
@@ -152,7 +152,7 @@ const entries: Record<
           "ממשק קופת Foody וממשק הניהול זמינים בעברית, בצרפתית ובאנגלית, עם תצוגה מימין לשמאל בעברית. מדובר בשפת כלי העבודה של הצוות, בנוסף לתוכן התפריט ללקוחות.",
         ],
         [
-          "כמה עולה מסלול Foody קופה?",
+          "האם הקופה כלולה ב־Foody Restaurant?",
           `מסלול Foody Restaurant עולה ${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ וכולל 2 עמדות קופה פעילות. לכל עובד חשבון אישי ללא חיוב לפי מספר העובדים. כל עמדת קופה נוספת עולה ${pricingRates.extraPos} ₪ לחודש לפני מע״מ. פרטים על הקמה, הדרכה, ציוד ושירותי תשלום מופיעים במחירון.`,
         ],
         [
@@ -191,14 +191,14 @@ const entries: Record<
         ],
         [
           "מתי ניהול המלאי מתעדכן לפי המכירות?",
-          "עם Foody POS, מתכונים, כמויות וקישורי מכירות שהוגדרו מאפשרים רישום צריכת חומרי גלם בתהליך ההזמנה. בסגירה אין לנכות שוב צריכה שכבר נרשמה. מכירה לא מקושרת או מתכון חסר מצביעים על כיסוי חלקי, לא על צריכה אפס. קופה חיצונית דורשת בדיקת חיבור נפרדת.",
+          "עם הקופה של Foody Restaurant, מתכונים, כמויות וקישורי מכירות שהוגדרו מאפשרים רישום צריכת חומרי גלם בתהליך ההזמנה. בסגירה אין לנכות שוב צריכה שכבר נרשמה. מכירה לא מקושרת או מתכון חסר מצביעים על כיסוי חלקי, לא על צריכה אפס. קופה חיצונית דורשת בדיקת חיבור נפרדת.",
         ],
         [
           "איך בודקים פערים מול ספק?",
           "משווים את הזמנת הרכש לכמות שהגיעה בפועל. במסמך מיובא בודקים התאמת חומרי גלם, יחידות, כמויות ומחירים לפני אישור קבלה. ניתוח מסמך אינו מאשר את הקבלה; אין לזכות אותה אספקה פעמיים.",
         ],
         [
-          "כמה עולה Foody Kitchen והאם צריך קופת Foody?",
+          "כמה עולה Foody Kitchen והאם צריך גם את Foody Restaurant?",
           `Foody Kitchen עולה ${pricingRates.kitchen} ₪ לחודש לסניף לפני מע״מ, כולל Foody Companion. אפשר לרכוש אותו בנפרד או לשלב אותו עם מודולים אחרים של Foody. חיבור לקופה חיצונית דורש בדיקת התאמה והצעת מחיר.`,
         ],
         [
@@ -213,7 +213,7 @@ const entries: Record<
     ],
     ordering: [
       "הזמנות אונליין למסעדות בישראל עם קופה או בלעדיה",
-      "קבלו הזמנות לאיסוף ולמשלוח באתר שלכם, ללא עמלת Foody על הזמנות ישירות. אפשר לעבוד עם Foody Online בנפרד או לשלב אותו עם קופת Foody Restaurant.",
+      "קבלו הזמנות לאיסוף עצמי ולמשלוח באתר שלכם. נהלו הזמנות להיום והזמנות מראש בלי לשלם ל־Foody עמלה על הזמנות ישירות.",
       "Foody Online\nמהאתר ועד המשלוח.",
       "מטבח משלוחים שעובד לאורך היום, קייטרינג או עסק שמרכז הזמנות לסוף השבוע: הלקוחות מזמינים באתר שלכם והצוות עוקב אחרי ההזמנות והתשלומים במשרד האחורי, גם ללא שירות בשולחן.",
       [
@@ -427,7 +427,7 @@ const entries: Record<
     ],
     pos: [
       "Caisse cloud sur iPad et Android en Israël",
-      "Foody Caisse réunit encaissement, catalogue, tables et gestion dans le cloud sur iPad ou Android. La caisse est incluse dans Foody Restaurant. Ajoutez Foody Online pour vendre sur votre site.",
+      "La caisse est incluse dans Foody Restaurant. Sur iPad ou Android, gérez les ventes, le catalogue et les tables. Ajoutez Foody Online pour vendre sur votre site.",
       "Votre caisse,\nsur iPad ou Android.",
       "Votre caisse tourne sur iPad ou Android. Votre activité se pilote dans le cloud. Foody relie les commandes, le catalogue, les équipes et les paiements, au comptoir comme à distance.",
       [
@@ -454,7 +454,7 @@ const entries: Record<
           "Les interfaces de la caisse Foody et de l’administration sont disponibles en français, hébreu et anglais, avec un affichage de droite à gauche en hébreu. Il s’agit de la langue des outils du personnel, en complément du contenu du menu client.",
         ],
         [
-          "Combien coûte Foody Caisse ?",
+          "La caisse est-elle incluse dans Foody Restaurant ?",
           `La caisse fait partie de Foody Restaurant à ${pricingRates.restaurant} ₪ HT par mois et par établissement. 2 postes de caisse actifs sont inclus, avec un compte personnel par employé. Chaque poste supplémentaire coûte ${pricingRates.extraPos} ₪ HT par mois. La page Tarifs détaille la mise en service, la formation, le matériel et les paiements.`,
         ],
         [
@@ -493,14 +493,14 @@ const entries: Record<
         ],
         [
           "Quand les ventes mettent-elles les stocks à jour ?",
-          "Avec Foody Caisse, les recettes, quantités et correspondances de ventes configurées permettent d’enregistrer les consommations dans le parcours de commande. La clôture ne doit pas déduire à nouveau une consommation déjà enregistrée. Une vente non rapprochée ou une recette manquante signale une couverture partielle, pas une consommation nulle. Une caisse externe demande une validation de connexion distincte.",
+          "Avec la caisse de Foody Restaurant, les recettes, quantités et correspondances de ventes configurées permettent d’enregistrer les consommations dans le parcours de commande. La clôture ne doit pas déduire à nouveau une consommation déjà enregistrée. Une vente non rapprochée ou une recette manquante signale une couverture partielle, pas une consommation nulle. Une caisse externe demande une validation de connexion distincte.",
         ],
         [
           "Comment contrôler un écart fournisseur ?",
           "Comparez la commande fournisseur aux quantités réellement reçues. Pour un document importé, contrôlez correspondances des ingrédients, unités, quantités et prix avant de confirmer la réception. L’analyse du document ne valide pas la réception ; ne créditez pas la même livraison deux fois.",
         ],
         [
-          "Combien coûte Foody Kitchen et faut-il une caisse Foody ?",
+          "Combien coûte Foody Kitchen et peut-on l’utiliser sans Foody Restaurant ?",
           `Foody Kitchen coûte ${pricingRates.kitchen} ₪ HT par mois et par établissement, avec Foody Compagnon. Vous pouvez le prendre seul ou avec les autres modules Foody. La synchronisation avec une caisse externe dépend d’une validation technique et d’un devis.`,
         ],
         [
@@ -729,7 +729,7 @@ const entries: Record<
     ],
     pos: [
       "Cloud POS for iPad and Android in Israel",
-      "Foody POS brings sales, catalogues, tables and cloud management to iPad or Android. POS is part of Foody Restaurant. Add Foody Online to sell through your website.",
+      "Foody Restaurant includes the POS. Manage sales, your catalogue and tables on iPad or Android. Add Foody Online to sell through your website.",
       "Your POS,\non iPad or Android.",
       "Your POS runs on iPad or Android. Your business is managed in the cloud. Foody connects orders, catalogues, teams and payments, at the counter and remotely.",
       [
@@ -756,7 +756,7 @@ const entries: Record<
           "Foody POS and management interfaces are available in French, Hebrew and English, with right-to-left display for Hebrew. These are staff interface languages, in addition to guest menu content.",
         ],
         [
-          "How much does Foody POS cost?",
+          "Is the POS included in Foody Restaurant?",
           `POS is part of Foody Restaurant at ILS ${pricingRates.restaurant} per location/month excluding VAT. It includes 2 active POS devices with personal staff accounts. Each additional device costs ILS ${pricingRates.extraPos} per month excluding VAT. The pricing page details setup, training, hardware and payment fees.`,
         ],
         [
@@ -795,14 +795,14 @@ const entries: Record<
         ],
         [
           "When do sales update ingredient stock?",
-          "With Foody POS, configured recipes, quantities and sales mappings allow ingredient consumption to be recorded in the order workflow. Closing must not deduct previously recorded consumption again. An unmatched sale or missing recipe means partial coverage, not zero consumption. An external POS requires a separate connection review.",
+          "With the POS in Foody Restaurant, configured recipes, quantities and sales mappings allow ingredient consumption to be recorded in the order workflow. Closing must not deduct previously recorded consumption again. An unmatched sale or missing recipe means partial coverage, not zero consumption. An external POS requires a separate connection review.",
         ],
         [
           "How can I check a supplier discrepancy?",
           "Compare the purchase order with quantities actually received. For an imported document, check ingredient matches, units, quantities and prices before confirming receipt. Document analysis does not confirm receipt; do not credit the same delivery twice.",
         ],
         [
-          "How much does Foody Kitchen cost, and do I need Foody POS?",
+          "How much does Foody Kitchen cost, and do I need Foody Restaurant?",
           `Foody Kitchen costs ILS ${pricingRates.kitchen} per location/month excluding VAT, including Foody Companion. Buy it on its own or combine it with other Foody modules. Connecting an external POS requires a compatibility check and a quote.`,
         ],
         [

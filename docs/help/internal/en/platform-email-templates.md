@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - platform-email-templates
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-15'
 featureId: platform-email-templates
 audience: internal
 releaseStatus: local-release-unverified
@@ -50,6 +50,8 @@ Choose the message type and language. Create a template or duplicate one. Under 
 ## Insert a variable into the text
 
 Place the cursor in the subject, preview or a text block. Open Insert a variable and select a supported field. For a subscription, try `Payment of {{montant}} for {{offre}}`. The preview uses fictional data.
+
+In the website contact notification, use {{offre_demandee}} for the selected offer and {{langue_site}} for the form language (he, fr, en). Check the callback number even if there is no email address. When the template omits these details, available values are added to the message.
 
 <span id="missing-data" />
 

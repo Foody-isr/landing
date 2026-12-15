@@ -19,6 +19,39 @@ export default function ProductDemo({
   initial?: number;
   compact?: boolean;
 }) {
+  const prices = [48, 42, 16, 18];
+  const [quantities, setQuantities] = useState([1, 0, 2, 0]);
+  const [pickup, setPickup] = useState(false);
+  const [paid, setPaid] = useState(false);
+  const total = quantities.reduce((sum, qty, i) => sum + qty * prices[i], 0);
+  const labels = {
+    he: [
+      "הוספה",
+      "הסרה",
+      "התשלום הודגם",
+      "הזמנה חדשה",
+      "לחצו על מנה כדי להוסיף אותה להזמנה",
+    ],
+    fr: [
+      "Ajouter",
+      "Retirer",
+      "Paiement simulé",
+      "Nouvelle commande",
+      "Touchez un article pour l’ajouter au ticket",
+    ],
+    en: [
+      "Add",
+      "Remove",
+      "Payment simulated",
+      "New order",
+      "Tap an item to add it to the bill",
+    ],
+  }[lang];
+  function change(index: number, delta: number) {
+    setQuantities((current) =>
+      current.map((qty, i) => (i === index ? Math.max(0, qty + delta) : qty)),
+    );
+  }
   const [active, setActive] = useState(initial);
   const id = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -60,7 +93,9 @@ export default function ProductDemo({
       )}
       <div className="demo-frame">
         <div className="demo-sidebar" aria-hidden="true">
-          <span className="demo-monogram"><FoodyLogo variant="symbol" width={26} decorative /></span>
+          <span className="demo-monogram">
+            <FoodyLogo variant="symbol" width={26} decorative />
+          </span>
           <Icon name="pos" />
           <Icon name="restaurant" />
           <Icon name="kitchen" />
@@ -70,7 +105,11 @@ export default function ProductDemo({
           <div className="demo-topbar">
             <div>
               <strong>
-                {active === 0 ? t.title : active === 1 ? t.production : t.cost}
+                {active === 0
+                  ? labels[4]
+                  : active === 1
+                    ? t.production
+                    : t.cost}
               </strong>
               <span>{t.branch}</span>
             </div>
@@ -89,40 +128,73 @@ export default function ProductDemo({
               <div className="pos-preview">
                 <div className="pos-catalog">
                   <div className="preview-service">
-                    <span>{t.dinein}</span>
-                    <span>{t.takeaway}</span>
+                    {[t.dinein, t.takeaway].map((option, i) => (
+                      <button
+                        key={option}
+                        disabled={paid}
+                        aria-pressed={Number(pickup) === i}
+                        onClick={() => setPickup(i === 1)}
+                      >
+                        {option}
+                      </button>
+                    ))}
                   </div>
                   <div className="product-tiles">
                     {t.items.map((item, i) => (
-                      <div className={`product-tile tile-${i}`} key={item}>
-                        <span className="food-shape" aria-hidden="true">
-                          {["🥗", "🥪", "☕", "🍊"][i]}
+                      <button
+                        className={`product-tile tile-${i}`}
+                        key={item}
+                        disabled={paid}
+                        onClick={() => change(i, 1)}
+                        aria-label={`${labels[0]} ${item} ₪${prices[i]}`}
+                      >
+                        <span className="tile-plus" aria-hidden="true">
+                          +
                         </span>
                         <strong>{item}</strong>
-                        <span dir="ltr">₪{[48, 42, 16, 18][i]}</span>
-                      </div>
+                        <span dir="ltr">₪{prices[i]}</span>
+                      </button>
                     ))}
                   </div>
                 </div>
                 <div className="order-preview">
                   <div className="order-heading">
                     <strong>{t.order}</strong>
-                    <span>{t.table}</span>
+                    <span>{pickup ? t.takeaway : t.table}</span>
                   </div>
-                  {[0, 2, 2].map((item, i) => (
-                    <div className="order-line" key={i}>
-                      <span>{t.items[item]}</span>
-                      <span dir="ltr">₪{[48, 42, 16, 18][item]}</span>
-                    </div>
-                  ))}
-                  <div className="order-total">
-                    <strong>{t.total}</strong>
-                    <strong dir="ltr">₪80</strong>
+                  {quantities.map(
+                    (qty, i) =>
+                      qty > 0 && (
+                        <div className="order-line" key={i}>
+                          <button
+                            aria-label={labels[1] + " " + t.items[i]}
+                            disabled={paid}
+                            onClick={() => change(i, -1)}
+                          >
+                            −
+                          </button>
+                          <span>
+                            {qty} × {t.items[i]}
+                          </span>
+                          <bdi dir="ltr">₪{prices[i] * qty}</bdi>
+                        </div>
+                      ),
+                  )}
+                  <div className="order-total" role="status">
+                    <strong>{paid ? labels[2] : t.total}</strong>
+                    <strong dir="ltr">₪{total}</strong>
                   </div>
-                  <span className="preview-pay">
-                    {t.pay}
-                    <Icon name="card" />
-                  </span>
+                  <button
+                    className="preview-pay"
+                    disabled={!total && !paid}
+                    onClick={() => {
+                      if (paid) setQuantities([0, 0, 0, 0]);
+                      setPaid(!paid);
+                    }}
+                  >
+                    {paid ? labels[3] : t.pay}
+                    <Icon name={paid ? "check" : "card"} />
+                  </button>
                 </div>
               </div>
             )}

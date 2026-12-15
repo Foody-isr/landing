@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - platform-email-templates
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-15'
 featureId: platform-email-templates
 audience: internal
 releaseStatus: local-release-unverified
@@ -50,6 +50,8 @@ Choisissez le type de mail et sa langue. Créez un modèle ou dupliquez-en un. D
 ## Insérer une variable dans le texte
 
 Placez le curseur dans l’objet, le texte d’aperçu ou un bloc de texte. Ouvrez Insérer une variable et choisissez un champ disponible. Pour une souscription, essayez `Paiement de {{montant}} pour {{offre}}`. Les données de l’aperçu sont fictives.
+
+Dans la notification de contact du site, utilisez {{offre_demandee}} pour l’offre choisie et {{langue_site}} pour la langue du formulaire (he, fr, en). Vérifiez le numéro de rappel même sans adresse e-mail. Si le modèle omet ces informations, la notification les ajoute quand elles sont disponibles.
 
 <span id="missing-data" />
 
