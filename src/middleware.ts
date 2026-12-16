@@ -28,6 +28,14 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Older links to support should reach the localized help centre in one hop.
+  const support = pathname.match(/^\/(?:(he|fr|en)\/)?support\/?$/);
+  if (support) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${support[1] || getPreferredLocale(request)}/help`;
+    return NextResponse.redirect(url, support[1] ? 308 : 302);
+  }
+
   // Check if pathname already has a locale prefix
   const segments = pathname.split('/');
   const firstSegment = segments[1];

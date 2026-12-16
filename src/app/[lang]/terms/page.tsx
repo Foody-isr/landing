@@ -22,7 +22,7 @@ function EnglishText() {
   return (
     <>
       <h1>Terms of Service</h1>
-      <p className="legal-updated">Last updated: March 5, 2026</p>
+      <p className="legal-updated">Last updated: December 15, 2026</p>
 
       <p>These Terms of Service (&quot;Terms&quot;) govern your use of the Foody platform, including the Foody POS application, Foody web ordering, and related services (collectively, the &quot;Service&quot;) operated by Foody (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;).</p>
 
@@ -49,7 +49,7 @@ function EnglishText() {
 
       <h2>4. Subscription and Payments</h2>
       <ul>
-        <li>Foody offers monthly software subscription plans, priced per establishment excluding VAT. Launch subscription prices listed on our pricing page are fixed for the first 12 months; subsequent changes require prior notice. Hardware, setup, payment services and usage charges are separate.</li>
+        <li>Foody offers monthly software subscription plans, priced per establishment excluding VAT. Launch subscription prices listed on our pricing page are fixed for the first 12 months; subsequent changes require prior notice. New software subscriptions include setup and training at no extra charge. Hardware, payment services and usage charges remain separate.</li>
         <li>Subscription fees are billed monthly in advance.</li>
         <li>Payment processing fees are separate and charged per transaction by the payment provider.</li>
         <li>You may cancel your software subscription with 30 days’ notice. No refunds are provided for partial billing periods. Hardware and payment provider agreements have their own terms.</li>
@@ -98,7 +98,7 @@ function HebrewText() {
   return (
     <>
       <h1>תנאי השימוש</h1>
-      <p className="legal-updated">עדכון אחרון ב־5 במרץ 2026</p>
+      <p className="legal-updated">עדכון אחרון ב־15 בדצמבר 2026</p>
 
       <p>תנאי שימוש אלה (״התנאים״) מסדירים את השימוש שלכם בפלטפורמה של Foody, הכוללת את יישומון Foody POS, את שירות ההזמנות המקוון של Foody ואת השירותים הנלווים (יחד, ״השירות״). Foody (״אנחנו״, ״שלנו״ או ״אותנו״) מפעילה את השירות.</p>
 
@@ -125,7 +125,7 @@ function HebrewText() {
 
       <h2>4. מנוי ותשלומים</h2>
       <ul>
-        <li>Foody מציעה מנויים חודשיים לתוכנה בתמחור לכל סניף, לפני מע״מ. מחירי ההשקה המופיעים בדף המחירים שלנו קבועים ל־12 החודשים הראשונים. כל שינוי לאחר מכן מחייב הודעה מראש. ציוד, הקמה, שירותי תשלום וחיובים לפי שימוש מתומחרים בנפרד.</li>
+        <li>Foody מציעה מנויים חודשיים לתוכנה בתמחור לכל סניף, לפני מע״מ. מחירי ההשקה המופיעים בדף המחירים שלנו קבועים ל־12 החודשים הראשונים. כל שינוי לאחר מכן מחייב הודעה מראש. מנויים חדשים לתוכנה כוללים הקמה והדרכה ללא תשלום נוסף. ציוד, שירותי תשלום וחיובים לפי שימוש מתומחרים בנפרד.</li>
         <li>דמי המנוי נגבים מדי חודש מראש.</li>
         <li>ספק התשלומים גובה עמלת עיבוד נפרדת לכל עסקה.</li>
         <li>ניתן לבטל את המנוי לתוכנה בהודעה מוקדמת של 30 יום. לא יינתן החזר עבור חלק מתקופת חיוב. להסכמי הציוד ולהסכמים עם ספקי התשלום תנאים משלהם.</li>
@@ -174,7 +174,7 @@ function FrenchText() {
   return (
     <>
       <h1>Conditions d’utilisation</h1>
-      <p className="legal-updated">Dernière mise à jour le 5 mars 2026</p>
+      <p className="legal-updated">Dernière mise à jour le 15 décembre 2026</p>
 
       <p>Les présentes conditions d’utilisation (les « Conditions ») régissent votre utilisation de la plateforme Foody, qui comprend l’application Foody POS, la commande en ligne Foody et les services associés (ensemble, le « Service »). Foody (« nous », « notre » ou « nos ») exploite ce Service.</p>
 
@@ -201,7 +201,7 @@ function FrenchText() {
 
       <h2>4. Abonnement et paiements</h2>
       <ul>
-        <li>Foody propose des abonnements mensuels au logiciel, facturés par établissement et hors TVA. Les tarifs de lancement indiqués sur notre page Tarifs sont fixes pendant les 12 premiers mois. Toute modification ultérieure exige un préavis. Le matériel, la mise en service, les services de paiement et les frais liés à l’utilisation sont facturés séparément.</li>
+        <li>Foody propose des abonnements mensuels au logiciel, facturés par établissement et hors TVA. Les tarifs de lancement indiqués sur notre page Tarifs sont fixes pendant les 12 premiers mois. Toute modification ultérieure exige un préavis. Les nouveaux abonnements logiciels incluent la mise en service et la formation sans frais supplémentaires. Le matériel, les services de paiement et les frais liés à l’utilisation restent facturés séparément.</li>
         <li>L’abonnement est facturé chaque mois à l’avance.</li>
         <li>Le prestataire de paiement facture séparément des frais de traitement pour chaque transaction.</li>
         <li>Vous pouvez résilier votre abonnement au logiciel avec un préavis de 30 jours. Les périodes de facturation entamées ne donnent lieu à aucun remboursement partiel. Les contrats relatifs au matériel et aux prestataires de paiement ont leurs propres conditions.</li>

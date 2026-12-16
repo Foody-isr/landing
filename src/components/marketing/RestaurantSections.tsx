@@ -44,14 +44,15 @@ const labels = {
     short: "לחודש לפני מע״מ",
     budget: "כמה עולה להתחיל?",
     first: "חודש ראשון כולל הקמה",
-    training: "כולל הגדרת קופה ומפת שולחנות, קליטת תפריט שתספקו והדרכה מרחוק.",
+    training: "כולל הגדרת קופה ומפת שולחנות, קליטת תפריט שתספקו והדרכת הצוות.",
     extra:
       "ציוד, סליקה, מסך מטבח ותוספות בתשלום נפרד. שעות התמיכה וזמני המענה בפרימיום נקבעים בהצעה.",
-    quote: "הצעת מחיר לחנות לפי מספר הקופות, הציוד וההקמה.",
+    quote: "הצעת מחיר לחנות לפי מספר הקופות והציוד שנבחר. ההקמה וההדרכה כלולות.",
     shop: "ציוד לחנות",
     period: "לחודש לסניף",
     includes: "רישוי לשתי עמדות קופה",
-    setup: "הקמה חד־פעמית",
+    setup: "הקמה והדרכה כלולות במנוי",
+    onboardingDetails: "מה כלול בכל מודול?",
     tax: "המחירים לפני מע״מ.",
     premium: "תמיכת פרימיום לבחירה בהצעת מחיר",
     devices: "ציוד למסעדה",
@@ -65,15 +66,16 @@ const labels = {
     budget: "Quel budget pour démarrer ?",
     first: "Premier mois avec mise en service",
     training:
-      "Configuration de la caisse et du plan de salle, import du menu fourni et formation à distance inclus.",
+      "Configuration de la caisse et du plan de salle, import du menu fourni et formation de votre équipe inclus.",
     extra:
       "Matériel, paiements, écran cuisine et options en supplément. Le devis du support premium précise les horaires et les délais de réponse.",
     quote:
-      "Devis boutique selon le nombre de caisses, le matériel et la mise en service.",
+      "Devis boutique selon le nombre de caisses et le matériel. Mise en service et formation incluses.",
     shop: "Équiper sa boutique",
     period: "par mois et par établissement",
     includes: "2 licences de caisse incluses",
-    setup: "Mise en service unique",
+    setup: "Mise en service et formation incluses",
+    onboardingDetails: "Détail par module",
     tax: "Prix HT.",
     premium: "Support premium en option sur devis",
     devices: "Équiper son restaurant",
@@ -87,14 +89,15 @@ const labels = {
     budget: "What does it cost to start?",
     first: "First month including setup",
     training:
-      "Includes POS and floor plan setup, import of your existing menu and remote training.",
+      "Includes POS and floor plan setup, import of your existing menu and team training.",
     extra:
       "Hardware, payment services, kitchen display and add-ons cost extra. The premium support quote specifies coverage hours and response times.",
-    quote: "Shop quotes cover your number of registers, hardware and setup.",
+    quote: "Shop quotes cover your registers and hardware. Setup and training are included.",
     shop: "Shop hardware",
     period: "per month per location",
     includes: "2 active POS licences included",
-    setup: "One-time setup",
+    setup: "Setup and training included",
+    onboardingDetails: "What each module includes",
     tax: "Prices exclude VAT.",
     premium: "Optional premium support by quote",
     devices: "Restaurant hardware",
@@ -106,31 +109,6 @@ const labels = {
 /** Keep the currency label together in right-to-left and left-to-right text. */
 function formatAmount(lang: Lang, value: number) {
   return <bdi>{value.toLocaleString(lang === "fr" ? "fr-FR" : "en-US")} ₪</bdi>;
-}
-
-function FirstMonth({
-  lang,
-  plan,
-}: {
-  lang: Lang;
-  plan: "restaurant" | "ordering";
-}) {
-  const l = labels[lang];
-  return (
-    <p>
-      <strong>
-        {l.first} ·{" "}
-        {formatAmount(
-          lang,
-          pricingRates[plan] +
-            (plan === "restaurant"
-              ? pricingRates.setup
-              : pricingRates.orderingSetup),
-        )}{" "}
-        {l.net}
-      </strong>
-    </p>
-  );
 }
 
 /** The first click can go straight to any of the three standalone offers. */
@@ -163,39 +141,22 @@ export function ModuleMenu({ lang }: { lang: Lang }) {
       <details className="pos-budget">
         <summary>
           <span>{t.unit}</span>
-          <span>
-            {t.fees}
-            <Icon name="chevron" />
-          </span>
+          <span>{l.setup} <Icon name="chevron" /></span>
         </summary>
         <p>
-          <a href={link + "plan-restaurant"}>
-            <bdi>Foody Restaurant</bdi>
-          </a>{" "}
-          · {formatAmount(lang, pricingRates.restaurant)} {l.short}. {l.setup}{" "}
-          {formatAmount(lang, pricingRates.setup)} {l.net}. {l.training}
-        </p>
-        <FirstMonth lang={lang} plan="restaurant" />
-        <p>
-          <bdi>Foody Online</bdi> · {formatAmount(lang, pricingRates.ordering)}{" "}
-          {l.short}. {t.setupOnline}{" "}
-          {formatAmount(lang, pricingRates.orderingSetup)} {l.net}.
-        </p>
-        <FirstMonth lang={lang} plan="ordering" />
-        <p>
-          <bdi>Foody Kitchen</bdi> · {formatAmount(lang, pricingRates.kitchen)}{" "}
-          {l.short}. {t.setupKitchen}
+          <a href={link + "plan-restaurant"}><bdi>Foody Restaurant</bdi></a>
+          {" · "}{l.training}
         </p>
         <p>
-          <a href={link + "setup-fees"}>{t.fees}</a> ·{" "}
-          <a href={link + "premium-support"}>{l.premium}</a>.
+          <a href={link + "setup-fees"}>{l.onboardingDetails}</a>
+          {" · "}<a href={link + "premium-support"}>{l.premium}</a>.
         </p>
       </details>
     </div>
   );
 }
 
-/** Standalone onboarding prices and the scope of a third-party POS connection. */
+/** Standalone module prices and the scope of a third-party POS connection. */
 export function StandalonePrice({
   lang,
   plan,
@@ -216,14 +177,7 @@ export function StandalonePrice({
         </strong>
         {" · "}
         <Link href={`/${lang}/pricing#setup-fees`}>
-          {plan === "ordering" ? (
-            <>
-              {t.setupOnline} {formatAmount(lang, pricingRates.orderingSetup)}{" "}
-              {l.net}
-            </>
-          ) : (
-            t.setupKitchen
-          )}
+          {l.setup}
         </Link>
       </p>
       <details className="pos-budget" data-external-pos>
@@ -254,7 +208,7 @@ export function RestaurantPrice({ lang }: { lang: Lang }) {
       </p>
       <p>
         <a href={link + "setup-fees"}>
-          {l.setup} {formatAmount(lang, pricingRates.setup)}
+          {l.setup}
         </a>{" "}
         · <a href={link + "premium-support"}>{l.premium}</a>. {l.tax}
       </p>
@@ -262,7 +216,7 @@ export function RestaurantPrice({ lang }: { lang: Lang }) {
         <summary>
           {l.budget} <Icon name="chevron" />
         </summary>
-        <FirstMonth lang={lang} plan="restaurant" />
+        <p><strong>{l.first} · {formatAmount(lang, pricingRates.restaurant)} {l.net}</strong></p>
         <p>
           {l.training} {l.extra}
         </p>

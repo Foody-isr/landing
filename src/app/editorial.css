@@ -2,105 +2,9 @@
 :root {
   --space-section: clamp(52px, 6.05vw, 94px);
   --space-gutter: clamp(24px, 5.1vw, 86px);
-  --sheet: #f3f5f3;
-  --coal: #191b1a;
-  --reading: #313531;
-}
-.site-header .header-inner {
-  font-size: 15px;
-}
-.site-header .desktop-nav,
-.site-header .login-link,
-.site-header .solutions-toggle {
-  font-size: 15px;
-  white-space: nowrap;
-}
-.header-actions .button {
-  white-space: nowrap;
-}
-.site-header .menu-feature a {
-  color: white;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-}
-.site-header .menu-feature a:hover {
-  background: transparent;
-  color: white;
-}
-.site-header .menu-feature {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-.site-header .locale-switch a {
-  font-size: 12px;
-  min-width: 30px;
-  min-height: 32px;
-}
-.site-header .mega-grid .menu-utility {
-  row-gap: 6px;
-}
-.site-header .mega-grid a {
-  min-height: 40px;
-}
-@media (min-width: 901px) and (max-width: 1190px) {
-  .site-header .desktop-nav[href$="/tools"] {
-    display: none;
-  }
-  .site-header .header-inner {
-    gap: 20px;
-  }
-  .site-header .header-actions {
-    gap: 15px;
-  }
-  .site-header .brand {
-    margin-inline-end: 0;
-  }
-}
-@media (max-width: 990px) {
-  .site-header .login-link {
-    display: none;
-  }
-}
-@media (max-width: 700px) {
-  .site-header .solutions-toggle {
-    font-size: 14px;
-  }
-  .site-header .locale-switch a {
-    font-size: 11px;
-    min-width: 26px;
-    padding: 8px 4px;
-  }
-  .site-header .header-inner {
-    gap: 11px;
-  }
-  .site-header .menu-feature {
-    padding: 16px 20px;
-  }
-  .site-header .mega-grid {
-    gap: 20px 18px;
-  }
-  .site-header .mega-grid a {
-    overflow-wrap: anywhere;
-  }
-  .site-header .menu-utility {
-    column-gap: 22px;
-  }
-}
-@media (max-width: 360px) {
-  .site-header .header-inner {
-    gap: 6px;
-  }
-  .site-header .brand-lockup {
-    gap: 5px;
-  }
-  .site-header .brand-lockup > .brand-symbol {
-    width: 22px;
-    height: 22px;
-  }
-  .site-header .brand-lockup > .brand-wordmark {
-    height: 20px;
-  }
+  --sheet: #f5f5f5;
+  --coal: #171717;
+  --reading: #333333;
 }
 @media screen {
   .section-space {
@@ -142,11 +46,11 @@
   .feature-columns > div > .icon {
     width: 27px;
     height: 27px;
-    color: #242824;
+    color: #222222;
   }
   .home-products .feature-columns > div,
   .solution-features .feature-columns > div {
-    border-block-start: 1px solid #cbd1cc;
+    border-block-start: 1px solid #cccccc;
     padding-block-start: 26px;
   }
   .sector-photo,
@@ -165,7 +69,7 @@
     color: var(--text);
   }
   .workflow-section .workflow-steps li {
-    border-top: 1px solid #b7c1bd;
+    border-top: 1px solid #bebebe;
     padding-block-start: 22px;
   }
   .workflow-steps li::marker {
@@ -216,7 +120,7 @@
     line-height: 1.1;
   }
   .closing-inner p {
-    color: #d6dbd6;
+    color: #d8d8d8;
     margin-top: 17px;
     line-height: 1.6;
     max-width: 54ch;
@@ -340,13 +244,13 @@
   padding: clamp(22px, 3vw, 54px);
 }
 .product-features .experience > figcaption {
-  color: #4f554f;
+  color: #555555;
   font-size: 13px;
   margin: 0;
   padding: 22px 0 0;
 }
 .model-gallery {
-  background: #f6f7f6;
+  background: #f7f7f7;
 }
 .model-gallery .hardware-display {
   margin: 0 auto;
@@ -374,13 +278,13 @@
   line-height: 1.55;
 }
 .product-features .experience-ordering {
-  background: #e4efe9;
+  background: #ededed;
 }
 .product-features .experience-recipe {
-  background: #f6f0e7;
+  background: #f2f2f2;
 }
 .product-features .experience-companion {
-  background: #e7eef1;
+  background: #ededed;
 }
 .tool-feature {
   display: grid;
@@ -491,7 +395,7 @@
   .pricing-overview .plan {
     --plan-inset: clamp(18px, 2.1vw, 32px);
     padding: var(--plan-inset);
-    border-color: #dfe3df;
+    border-color: #e0e0e0;
     border-radius: 10px;
   }
   .plan-scene {
@@ -522,7 +426,7 @@
     font-size: clamp(24px, 2vw, 30px);
     letter-spacing: var(--heading-tracking);
   }
-  .pricing-overview .plan > .pricing-module-intro {
+  .pricing-overview .plan h2 .pricing-module-intro {
     font-size: 16px;
   }
   .pricing-support {
@@ -548,7 +452,7 @@
     background: var(--coal);
   }
   .pricing-payment-card {
-    background: #f5f6f5;
+    background: #f5f5f5;
   }
   .guide-cover {
     width: 100%;
@@ -649,7 +553,7 @@
   .lead-form input,
   .lead-form select,
   .lead-form textarea {
-    border-color: #bfc5c0;
+    border-color: #bebebe;
   }
   .contact-details > img {
     aspect-ratio: 2.3;
@@ -775,13 +679,6 @@
   text-align: center;
   margin-top: 14px;
 }
-.pricing-overview .plan .plan-initial {
-  margin: 12px 0 0;
-  color: #434a45;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.plan-initial strong { white-space: nowrap }
 .contact-layout .lead-form { gap: 16px; align-self: start }
 .contact-layout .lead-form label { display: block; font-size: 15px; line-height: 1.45; color: var(--text) }
 .contact-layout .lead-form input,.contact-layout .lead-form select { font-size: 16px; padding: 11px 12px; height: 48px }
@@ -789,29 +686,29 @@
 .contact-layout .lead-selection select { font-weight: 560 }
 .lead-more summary { font-size: 15px; cursor:pointer; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px }
 .lead-more[open] label { margin-top: 12px }
-.contact-layout .form-consent,.contact-layout .contact-email > span,.contact-layout .fine-print { color:#404943; font-size:14px }
+.contact-layout .form-consent,.contact-layout .contact-email > span,.contact-layout .fine-print { color:#444444; font-size:14px }
 .contact-intro h1 { text-wrap:balance }
 .contact-layout .contact-official-details { margin-top:1.75rem }
 .contact-layout .contact-details { align-self:start }
 .contact-layout .contact-official-details a { display:inline-block; padding-block:4px }
 .contact-layout .form-submit { min-height:48px }
-.analytics-choice { width:min(430px,calc(100% - 2rem));padding:18px 20px;border:1px solid #c6cbc7;box-shadow:0 5px 24px #19201e12 }
+.analytics-choice { width:min(430px,calc(100% - 2rem));padding:18px 20px;border:1px solid #cccccc;box-shadow:0 5px 24px #22222212 }
 .analytics-choice h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .analytics-choice p { font-size:15px; line-height:1.45 }
 .analytics-choice .analytics-choice-actions { gap:10px;margin-top:12px }
 .analytics-choice .analytics-choice-actions button { font-size:15px;line-height:1.3 }
-.voice-section .voice-layout p { color:#343b39 }
-.voice-section .voice-layout .fine-print { color:#464d4a;font-size:14px }
-.voice-section .voice-examples li { border-color: #cad0cc }
-.demo-frame .demo-topbar > div > span,.demo-frame .preview-service { color:#3d4945 }
-.demo-frame .preview-pay { background-color:#191918; color:#fff }
-.legal-inner a,.help-article-body a,.help-sidebar-link-active {color:#9f3503;text-decoration:underline;text-underline-offset:.2em}
-.help-article-body pre:focus-visible { outline:2px solid #a93800;outline-offset:4px }
-.site-footer .footer-bottom {font-size:14px;line-height:1.6;color:#515954;gap:14px;flex-wrap:wrap}
+.voice-section .voice-layout p { color:#333333 }
+.voice-section .voice-layout .fine-print { color:#444444;font-size:14px }
+.voice-section .voice-examples li { border-color: #cccccc }
+.demo-frame .demo-topbar > div > span,.demo-frame .preview-service { color:#444444 }
+.demo-frame .preview-pay { background-color:#171717; color:#fff }
+.legal-inner a,.help-article-body a,.help-sidebar-link-active {color:#171717;text-decoration:underline;text-underline-offset:.2em}
+.help-article-body pre:focus-visible { outline:2px solid #171717;outline-offset:4px }
+.site-footer .footer-bottom {font-size:14px;line-height:1.6;color:#555555;gap:14px;flex-wrap:wrap}
 .site-footer .footer-bottom > div {flex-wrap:wrap;gap:12px 24px}
 .site-footer .footer-bottom a,.site-footer .footer-preferences { font-size:inherit;color:inherit;padding:4px 0 }
 .site-footer .footer-direct {display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin:15px 0; text-decoration:underline; text-underline-offset:4px}
-.site-footer .footer-top .footer-group > div > a {display:block;color:#363e39;font-size:14px;line-height:1.45;padding-block:6px}
+.site-footer .footer-top .footer-group > div > a {display:block;color:#444444;font-size:14px;line-height:1.45;padding-block:6px}
 .footer-group summary {font-size:16px;font-weight:600;cursor:pointer;padding-bottom:12px}
 .footer-group summary:hover, .footer-group a:hover {text-decoration:underline;text-underline-offset:4px}
 .footer-group h2 {margin:16px 0 4px}
@@ -852,13 +749,10 @@
   .analytics-choice .analytics-choice-actions button { border-radius:4px; min-height:44px; padding:5px 9px }
 }
 @media (max-width:840px),(max-height:620px) {
- .opening .opening-copy>p {margin-top:10px}
- .opening .module-menu {margin-top:14px}
- .opening .button-row {margin-top:14px}
 }
 @media (max-width:700px) {
  .site-footer .footer-top {display:block}
- .footer-group {border-block-start:1px solid #d5dbd6;padding:0}
+ .footer-group {border-block-start:1px solid #d8d8d8;padding:0}
  .footer-group summary {padding-block:15px;display:flex;align-items:center;justify-content:space-between;font-weight:520;list-style:none}
  .footer-group summary::-webkit-details-marker {display:none}
  .footer-group summary::after {content:"+";font-size:21px;line-height:1}
@@ -872,23 +766,19 @@
  .site-footer .footer-partner {font-size:14px}
  .pricing-overview .plan .pricing-module-intro,.pricing-overview .plan .check-list li {font-size:16px}
  .pricing-page .pricing-payment-list > div {gap:8px}
- .solution-hero-copy .standalone-price,.solution-hero-copy .pos-budget, .opening .pos-budget p {font-size:14px}
+ .solution-hero-copy .standalone-price,.solution-hero-copy .pos-budget, .home-modules .pos-budget p {font-size:14px}
  .solution-actions .button,.solution-actions .text-link {min-height:44px}
 }
 @media (max-width:480px) {
  .pricing-page .pricing-payment-list > div {grid-template-columns:minmax(0,1fr)}
  .pricing-page .pricing-payment-list dd,.pricing-page .pricing-payment-list .cost-amount {text-align:start;justify-items:start;align-items:start}
  .demo-frame .pos-preview {grid-template-columns:minmax(0,1fr);gap:14px}
- .demo-frame .product-tile {min-height:76px;grid-template-columns:1fr;background:#f3f5f3}
+ .demo-frame .product-tile {min-height:76px;grid-template-columns:1fr;background:#f5f5f5}
  .demo-frame .order-preview {padding:12px}
  .demo-frame,.demo-frame .demo-panel,.demo-frame .demo-workspace {min-width:0;height:auto}
  .demo-frame :is(.order-line,.order-heading strong,.product-tile strong,.product-tile span:not(.food-shape),.preview-service,.demo-topbar>div span,.preview-pay) {font-size:13px}
  .demo-frame .order-line {gap:8px;flex-wrap:wrap}
  .demo-frame .preview-service {gap:20px}
-}
-@media (max-width:390px) {
- .opening.shell {padding-top:19px}
- .opening-copy h1 span {font-size:clamp(31px,9.2vw,36px)}
 }
 @media print {.analytics-choice,.site-footer{display:none!important}}
 /* Register and order demos use the space available in the product column. */
@@ -899,36 +789,36 @@
 }
 .solution-pos .demo-frame {
   background: #fff;
-  border: 1px solid #d6dbd5;
+  border: 1px solid #d8d8d8;
   border-radius: 16px;
   min-height: 0;
-  box-shadow: 0 14px 46px #15221b14;
+  box-shadow: 0 14px 46px #22222214;
 }
 .solution-pos .demo-frame .demo-workspace { min-width: 0; padding: clamp(12px,3cqw,24px); flex: 1 }
 .solution-pos .demo-topbar strong { font-size: 16px; line-height: 1.35 }
 .solution-pos .demo-frame .pos-preview { grid-template-columns: minmax(0,1.14fr) minmax(0,1fr); gap: 14px }
 .solution-pos .preview-service { margin: 0 0 10px; gap: 16px }
-.solution-pos .demo-frame button { background: none; border: none; color: #242a25; font: inherit; padding: 0; cursor: pointer; min-height: 36px }
+.solution-pos .demo-frame button { background: none; border: none; color: #222222; font: inherit; padding: 0; cursor: pointer; min-height: 36px }
 .solution-pos .demo-frame button:disabled { cursor: default }
 .solution-pos .preview-service button { font-size: 14px; border-bottom: 2px solid transparent }
 .solution-pos .preview-service button[aria-pressed="true"] { border-color: currentColor; font-weight: 600 }
 .solution-pos .demo-frame .product-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px }
-.solution-pos .demo-frame button.product-tile { display: grid; text-align: start; padding: 10px; align-content: space-between; background: #dfece1; min-height: 108px; grid-template-columns: 1fr }
-.solution-pos .demo-frame button.tile-1 { background: #f6e9d9 }
-.solution-pos .demo-frame button.tile-2 { background: #eee9e6 }
-.solution-pos .demo-frame button.tile-3 { background: #fce9cf }
+.solution-pos .demo-frame button.product-tile { display: grid; text-align: start; padding: 10px; align-content: space-between; background: #e8e8e8; min-height: 108px; grid-template-columns: 1fr }
+.solution-pos .demo-frame button.tile-1 { background: #ededed }
+.solution-pos .demo-frame button.tile-2 { background: #e8e8e8 }
+.solution-pos .demo-frame button.tile-3 { background: #ededed }
 .solution-pos .product-tile .tile-plus { line-height: 1; justify-self: end; font-size: 21px }
 .solution-pos .demo-frame .product-tile strong,
-.solution-pos .demo-frame .product-tile span:last-child { font-size: 13px; overflow-wrap: anywhere; color: #202522 }
+.solution-pos .demo-frame .product-tile span:last-child { font-size: 13px; overflow-wrap: anywhere; color: #222222 }
 .solution-pos .demo-frame .order-heading { flex-wrap: wrap; font-size: 14px; gap: 6px }
-.solution-pos .demo-frame .order-heading > span { font-size: 13px; color: #47544e }
+.solution-pos .demo-frame .order-heading > span { font-size: 13px; color: #555555 }
 .solution-pos .demo-frame .order-line { font-size: 13px; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 4px 0 }
-.solution-pos .order-line button { border-radius: 25px; font-size: 18px; min-height: 29px; flex: 0 0 29px; background: #eef0ed }
+.solution-pos .order-line button { border-radius: 25px; font-size: 18px; min-height: 29px; flex: 0 0 29px; background: #ededed }
 .solution-pos .order-line span { flex: 1; overflow-wrap: anywhere }
-.solution-pos .demo-frame button.preview-pay { color: #fff; background: #181a19; font-size: 14px; padding: 10px 4px; gap: 6px; min-height: 43px }
-.solution-pos .demo-frame button.preview-pay:disabled { background:#5a625b }
+.solution-pos .demo-frame button.preview-pay { color: #fff; background: #171717; font-size: 14px; padding: 10px 4px; gap: 6px; min-height: 43px }
+.solution-pos .demo-frame button.preview-pay:disabled { background:#666666 }
 .solution-pos .demo-frame button:not(:disabled):hover { box-shadow: inset 0 0 0 1px currentColor }
-.solution-pos .demo-caption { font-size: 13px; color: #455249 }
+.solution-pos .demo-caption { font-size: 13px; color: #555555 }
 @container (max-width: 588px) {
   .solution-pos .demo-sidebar { display: none }
 }
@@ -939,20 +829,20 @@
   .solution-pos .demo-frame .product-tile .tile-plus { grid-column: 2; grid-row: 1; align-self: start; font-size: 20px }
 }
 .solution-ordering .experience-ordering {
-  background: #e9efea;
+  background: #ededed;
   border-radius: var(--radius-card);
   margin: 0;
   padding: clamp(20px,2.3vw,38px) clamp(10px,2vw,34px) 16px;
 }
 .solution-ordering .guest-cover {
-  background: linear-gradient(0deg,#09170bcc,#09170b66),url("/assets/marketing/cafe-israel.webp") 50% 55%/cover;
+  background: linear-gradient(0deg,#111111cc,#11111166),url("/assets/marketing/cafe-israel.webp") 50% 55%/cover;
   color: #fff;
   padding: 18px 20px;
 }
 .solution-ordering .guest-cover h3 { color: inherit; font-size: 22px }
-.solution-ordering .experience-ordering figcaption { text-align:center; color:#364b40; margin: 19px 0 0; font-size:13px }
+.solution-ordering .experience-ordering figcaption { text-align:center; color:#444444; margin: 19px 0 0; font-size:13px }
 .product-features .ordering-counter { width: 100%; height: auto; border-radius: var(--radius-card) }
-.service-directory .restaurant-entry { display: grid; grid-template-columns: 45% 1fr; align-items: center; background: #f5f5f2; border-radius: var(--radius-card); overflow: hidden; margin-block-end: 54px }
+.service-directory .restaurant-entry { display: grid; grid-template-columns: 45% 1fr; align-items: center; background: #f5f5f5; border-radius: var(--radius-card); overflow: hidden; margin-block-end: 54px }
 .restaurant-entry img { width:100%; height:100%; object-fit:cover; min-height: 220px }
 .restaurant-entry > div { padding: clamp(24px,4vw,56px) }
 .service-directory .restaurant-entry h2 { font-size: clamp(28px,3.4vw,48px); margin:0; line-height:1.1 }
@@ -964,7 +854,7 @@
   .restaurant-entry img { min-height:0; aspect-ratio: 1.9 }
 }
 
-.help-article-body .help-outline { background:#f3f5f2; padding:16px 20px; margin-block:22px; border-radius:8px }
+.help-article-body .help-outline { background:#f5f5f5; padding:16px 20px; margin-block:22px; border-radius:8px }
 .help-outline summary { font-weight:600; cursor:pointer; line-height:1.6 }
 .help-article-body .help-outline ol { margin-block:12px 0; padding-inline-start:21px }
 .help-article-body .help-outline li { padding-block:4px }
@@ -982,7 +872,7 @@
   .quick-result {
     display:flex; align-items:center; justify-content:space-between; gap:14px;
     padding:12px 16px; font-size:14px; line-height:1.35;
-    background:#203c32; color:white; border-radius:8px;
+    background:#333333; color:white; border-radius:8px;
     position: sticky; top: 74px; z-index: 6;
   }
   .quick-result bdi { font-size:clamp(16px,4.6vw,21px); font-weight:600; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; min-width: 0 }

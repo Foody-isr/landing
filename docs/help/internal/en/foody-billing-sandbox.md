@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-15'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -71,7 +71,7 @@ In the development Backoffice open **Restaurants → Onboard New**. Enter the re
 
 ## Activate a trial or pay from the invitation
 
-Follow the invitation to confirm the account and open Billing for the specified restaurant. For a public offer, choose modules and review the monthly amount. For a private offer, review the agreed terms. Choose **Start my trial** when offered; the displayed end date starts from that confirmation and a retry keeps the original date. Billing remains available after expiry. Without a trial, the owner confirms the available payment cycle and terms to open hosted sandbox checkout. The application activates the paid scope after server verification. If the payment is pending, use the existing verification action. Monthly checkout requires the sandbox merchant’s recurring contract. Setup and equipment are quoted separately.
+Follow the invitation to confirm the account and open Billing for the specified restaurant. For a public offer, choose modules and review the monthly amount. For a private offer, review the agreed terms. Choose **Start my trial** when offered; the displayed end date starts from that confirmation and a retry keeps the original date. Billing remains available after expiry. Without a trial, the owner confirms the available payment cycle and terms to open hosted sandbox checkout. The application activates the paid scope after server verification. If the payment is pending, use the existing verification action. Monthly checkout requires the sandbox merchant’s recurring contract. New public subscriptions include setup and training. Hardware is billed separately.
 
 Standard monthly software has no minimum term. Annual prepayment covers 12 months for the price of 11 on software modules and plans: ILS 490/month becomes ILS 5,390/year excluding VAT, saving ILS 490. Additional licences, hardware, options and payment services do not receive this discount. Accepted offers, saved invitations and negotiated prices retain their agreed terms.
 

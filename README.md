@@ -27,9 +27,9 @@ npm run test:marketing
 Every module and bundle on Pricing links to a localized contact form with an
 offer ID. Visitors may change the selection or ask for advice. The form requires
 a name, business and phone number. Email, sector and volume are optional.
-Monthly and annual comparisons include known one-time setup costs in the
-starting amount. The monthly option links to the cancellation notice in the
-terms. Setup on request has no calculated starting amount.
+All three modules and both bundles include setup and training for new subscriptions.
+The monthly option links to the cancellation notice in the terms. Optional premium
+support, custom menu design, hardware, integrations and payment services remain separate.
 
 Publish the compatible contact API before enabling the new form. A request
 with no email requires server support for callbacks. The contact alert includes
@@ -78,7 +78,7 @@ articles and the support corpus are retained.
 - `src/lib/marketing/pricing.ts`: approved public launch prices and localized plan, setup, payment and cancellation details.
 - `src/lib/marketing/solutions.ts`: editorial content for restaurants, chains, retail, POS, kitchen, online orders, payments and Verifone.
 - `src/lib/marketing/ecosystem.ts`: cloud, Star/Epson, table service, companion and Siri content.
-- `src/components/marketing/ServiceShowcase.tsx` shows simulated POS and counter receipts separately from demo Kitchen captures. English inventory and food cost views use English captures of isolated Admin test scenarios. No payment, order or data request is sent.
+- `src/components/marketing/ServiceShowcase.tsx` shows the retail and table service examples separately from demo Kitchen captures. English inventory and food cost views use English captures of isolated Admin test scenarios. No payment, order or data request is sent.
 - `src/components/marketing/Experience.tsx`: distinct illustrations for each product; interactive examples only, with no live operations.
 - `src/lib/marketing/ui.ts`: navigation labels and shared route map.
 - `src/components/marketing/`: reusable product illustrations, page sections, accessible tabs and contact form.
@@ -96,7 +96,7 @@ searches, including Hebrew `קופה למסעדה` and `קופות למסעדו�
 primary heading and opening describe table service, devices and the included ordering
 offer. Homepage category cards and both restaurant guides link to that same page;
 no keyword-variant URL is created. Order, table, checkout and recipe-mapping claims
-link to the published help corpus. The Restaurant subscription and setup fee use the shared price grid.
+link to the published help corpus. The shared price grid includes setup and training for all three modules.
 The kitchen display belongs to the separate Kitchen offer. `audit:discovery` checks Restaurant among 24 localized
 priority targets. These HTTP and content checks do not establish Google indexing,
 organic position or LLM recommendation gains. Editorial impact evidence is recorded
@@ -105,7 +105,7 @@ in `docs/help/reviews/restaurant-search-intent.json`.
 The 2 November organic-search update makes Israel explicit in the visible home
 and Restaurant headings in all three languages. The home hero now links directly
 to the existing Restaurant destination. Its buying FAQ describes on-site setup
-and optional training with the shared approved prices and separate hardware and
+and training included with each module and separate hardware and
 payment costs. No customer testimonial or ranking gain is fabricated.
 Only these six updated URLs receive a fixed, reviewed `lastmod` date in the
 sitemap. Do not replace it with build time or date untouched guides. Update this
@@ -128,8 +128,8 @@ in `docs/help/reviews/restaurant-hero-priority.json`.
 The existing Pricing, Kitchen, inventory guide and food-cost calculator pages answer
 distinct Hebrew searches for restaurant POS prices, kitchen software, ingredient
 inventory and food cost. French and English carry the same scope explanations.
-Pricing answers use the shared approved rates, including a first-month Restaurant
-and standard-setup example with hardware and optional training separated. Kitchen
+Pricing answers use the shared approved rates and include setup and training
+with every new subscription. Hardware is priced separately. Kitchen
 answers distinguish order displays, configured recipe consumption, supplier receipts
 and standalone versus combined offers, with direct links to their procedures.
 Kitchen's structured software offer describes the same visible standalone plan
@@ -145,11 +145,14 @@ The delivery section describes dispatch and route planning with Google Maps.
 
 ## Design and editorial decisions
 
+The homepage leads with the founders’ message and keeps Foody POS and Israel in the visible H1. HomeScenes cycles vertically every five seconds while in view. Four pagination dots select the corresponding photographs. Keyboard focus pauses rotation. Arrow keys and horizontal swipes browse the photos, including in Hebrew. Reduced motion disables automatic rotation and transitions. The page keeps the request for a demo and a direct link to the founders’ story beside the photographs.
+
+The localized WebP files in public/assets/marketing/service show the Foody Restaurant register alongside a Verifone Victa Mini on its round pedestal, a server taking an order with the payment action available on a Verifone Victa Portable, kitchen order tickets and the Online menu. The tablet and handheld show the tablet and compact layouts of Foody POS captured with Flutter fixtures. Localized interfaces are rendered into illustrative restaurant scenes using synthetic data from the Foody demos and the localized kitchen-displays/tickets examples. These images illustrate use cases and do not identify clients or founders. The change adds no restaurant workflow, data collection or payment action. Help procedures for restaurant operations remain unchanged.
+
 The homepage uses the full Foody POS name in its localized search title, primary
 heading, introduction and Organization entity, consistently with the existing
 WebSite name and official publisher page. Its restaurant category and Israeli
-service context stay explicit; the wider retail offering is retained in the
-introduction. Apple's verified iPad listing (6758894756) links to this domain;
+service context stay explicit; the retail link follows the three module prices. Apple's verified iPad listing (6758894756) links to this domain;
 the publisher page links back and the POS SoftwareApplication identifies that
 same listing. The app is not an unrelated business profile or an Android download.
 These identity signals address the observed homonym confusion without asserting
@@ -158,17 +161,17 @@ unchanged approved logo, sharing images, locale URLs, prices, procedures and
 analytics remain authoritative. Exact editorial impact evidence is recorded in
 `docs/help/reviews/official-brand-home.json`.
 
-Square-inspired navigation by business and product, large merchant photography, real hardware images, specific use cases and a consistent demo CTA. Palette: white `#ffffff`, ink `#171717`, Foody orange `#eb5204`, campaign orange `#ff7b45`, light blue `#dceaff`, navy `#153b5b`. Heebo serves Hebrew. DM Sans serves French and English. Both are self-hosted with their OFL licenses.
+Square-inspired navigation by business and product, large merchant photography, real hardware images, specific use cases and a consistent demo CTA. Use white, black and neutral greys for site surfaces, controls and text. Keep the original colors in photography and application screenshots. Heebo serves Hebrew. DM Sans serves French and English. Both are self-hosted with their OFL licenses.
 
 The official Verifone partner/reseller status is supplied by Foody's owner in the redesign brief. No external certification, customer endorsement, revenue statistic, testimonial or guaranteed saving is invented. Software capabilities were checked against the workspace's payment resolver and kitchen/help implementation. Illustrative product panels are labelled as sample data; they are not screenshots or customer performance claims. Food cost examples exclude VAT consistently and do not present ingredient margin as net profit.
 
-The public price grid is defined in `src/lib/marketing/offer-grid.json` and overridden by the published API catalogue on Pricing. The Monthly/Annual selector compares monthly billing with no minimum term against twelve months paid upfront. Monthly cards explicitly say No commitment and do not display a twelve-month total as an amount owed. Annual payment is upfront for 12 months at the price of 11; it displays the full yearly amount and the exact saving against twelve monthly payments. `src/lib/marketing/pricing-billing.ts` performs integer-agorot calculations from the current catalogue, without applying the rounded 8.33% label as a formula. Additional licences, optional services, hardware, setup, training and payments remain separately priced. Existing accepted contracts are unchanged. The API billing policy provides the same rule to Landing, new Backoffice quotes and new sandbox onboarding offers. Existing contracts and negotiated amounts retain their snapshots. Commercial documents are available to superadmins in production; live subscription charging is not activated. Run `npm run test:pricing-billing` for the calculation checks; confirm the commercial terms and coordinate the help corpus before publication.
+The public price grid is defined in `src/lib/marketing/offer-grid.json` and overridden by the published API catalogue on Pricing. The Monthly/Annual selector compares monthly billing with no minimum term against twelve months paid upfront. Monthly cards explicitly say No commitment and do not display a twelve-month total as an amount owed. Annual payment is upfront for 12 months at the price of 11; it displays the full yearly amount and the exact saving against twelve monthly payments. `src/lib/marketing/pricing-billing.ts` performs integer-agorot calculations from the current catalogue, without applying the rounded 8.33% label as a formula. Setup and training are included for both billing periods. Additional licences, optional services, hardware and payments remain separately priced. Existing accepted contracts are unchanged. The API billing policy provides the same rule to Landing, new Backoffice quotes and new sandbox onboarding offers. Existing contracts and negotiated amounts retain their snapshots. Commercial documents are available to superadmins in production; live subscription charging is not activated. Run `npm run test:pricing-billing` for the calculation checks; confirm the commercial terms and coordinate the help corpus before publication.
 
 The pricing page presents three independent modules per establishment: Foody Restaurant for POS and table service, Foody Online for a branded ordering site, and Foody Kitchen for recipes, costs, stock, suppliers and prep. Companion is included in Kitchen. Each module can be purchased on its own or combined with the others. Connecting an external POS or website requires a compatibility check and a quote.
 
 Navigation and the footer expose Foody Restaurant, Foody Online and Foody Kitchen in pricing order. The POS feature sits under Restaurant and Companion sits under Kitchen. The POS feature page links to the Restaurant pricing card. The three cards link to their product pages, and Foody Online keeps its shared URL at `/solutions/online-ordering`.
 
-The current Restaurant offer covers two active registers. Employees sign in with their personal accounts and may share an active register. Additional active registers cost 149 ILS per month excluding VAT. Older named-user agreements keep their own conditions. The page lists one-time setup and optional on-site training separately. Its hardware and payments section distinguishes the Victa purchase, monthly physical EMV service, virtual terminal activation and monthly allowance, and 3D Secure when enabled. Card processing fees depend on the acquiring agreement.
+The current Restaurant offer covers two active registers. Employees sign in with their personal accounts and may share an active register. Additional active registers cost 149 ILS per month excluding VAT. Older named-user agreements keep their own conditions. The page describes the included setup and training for each module. Its hardware and payments section distinguishes the Victa purchase, monthly physical EMV service, virtual terminal activation and monthly allowance, and 3D Secure when enabled. Card processing fees depend on the acquiring agreement.
 
 The online-ordering page covers same-day pickup/delivery and batch preorders with an ordering window, cutoff and fulfilment date. The weekly Sunday-to-Wednesday/Friday example is illustrative, not a fixed product schedule. Preparation quantities, portions and customer packing belong to this order-fulfilment workflow. Kitchen ticket printing is explicitly a paid add-on, with hardware and configuration quoted separately and compatibility checked; no unapproved amount or recurring billing period is implied. The standard preparation step uses a kitchen icon, with printing presented separately. Order fulfilment includes delivery management, distinct from external courier charges. The initial Restaurant offer counts active devices. The standalone Online module uses the reviewed 390 ILS monthly price and one canonical ordering page per locale.
 
@@ -185,11 +188,13 @@ Verifone, PayPlus and SUMIT integrations are presented with market/contract qual
 - Hardware copy checked against [Victa Portable](https://www.verifone.com/hardware-product/verifone-victa-portable) and [Victa Mini](https://www.verifone.com/hardware-product/verifone-victa-mini). No speculative PCI version, biometric availability, Israeli certification or universal processor compatibility is claimed.
 - Integration references: [PayPlus](https://www.payplus.co.il/), [SUMIT](https://www.sumit.co.il/), [Stancer](https://www.stancer.com/), and the Foody server's existing provider integrations.
 - `social-card-{fr,he,en}-v1.png`: localized sharing cards generated with `npm run social:generate`, using the approved C2 symbol/wordmark and bundled Manrope/Heebo fonts. Logo and headlines stay inside the central 630 px square of the 1200 × 630 image for centered compact crops. `src/lib/marketing/social.json` supplies the image copy and concise homepage Open Graph/Twitter titles and descriptions; search titles remain separate. Supporting and product pages retain their own search titles and receive resource-specific sharing imagery. `scripts/social-fonts.conf` makes text rendering independent of system fonts. Versioned filenames distinguish the new cards from cached previews; the historical `social-card.png` is retained for existing references. Actual messaging-app layouts and cache refresh timing remain platform-controlled.
-- Approved C2 Foody identity: shared path-based `FoodyLogo` component, with the monochrome symbol and wordmark together in both the header and footer. Header dimensions keep the symbol-to-wordmark proportions measured on Square France, scaled for the thinner Foody lettering: a 30 px symbol, 24.8 px full wordmark height and 8 px gap, on desktop and mobile. Both drawings keep their own aspect ratios without stretching. The header and footer share an optical alignment: the wordmark is lowered by 2.5 px to center the letter body with the symbol while allowing the y descender below it. Product demos retain the compact color lockup. That lockup shares one vertical center across symbol and full wordmark, including the descender; the cloud diagram uses a white monochrome symbol above the white wordmark. The browser favicon uses the monochrome C2 symbol: black in light mode and white in dark mode, with a black-on-white PNG fallback. Its versioned URL refreshes cached favicons. Orange remains the accent for product-demo lockups, application/home-screen icons and campaign assets. Landing sharing cards use the black symbol to continue the site’s monochrome identity. The sharing-card generator consumes `public/assets/brand/foody-symbol-black.svg`, copied from the approved black-symbol master. Masters, export commands, archived originals and usage rules: `../brand/foody/identity/v1/README.md`. Device photographs retain the manufacturer's own example currency and interface.
+- Every public page, including help, uses the shared `Navbar` with the same black `FoodyLogo` lockup, localized menus, account, support and language controls. Use the same lockup in the footer. The desktop navigation opens full-width sections on hover, click or keyboard activation. On small screens, the menu shows one level at a time with a back arrow, persistent language selector, pricing and demo links. Escape steps back, and reduced motion disables transitions. The product demo UI uses monochrome marks. The browser favicon uses the monochrome C2 symbol: black in light mode and white in dark mode, with a black-on-white PNG fallback. Its versioned URL refreshes cached favicons. Application icons and independent campaign artwork keep their original colors. Landing sharing cards use the black symbol to continue the site’s monochrome identity. The sharing-card generator consumes `public/assets/brand/foody-symbol-black.svg`, copied from the approved black-symbol master. Masters, export commands, archived originals and usage rules: `../brand/foody/identity/v1/README.md`. Device photographs retain the manufacturer's own example currency and interface.
 
 Never commit/push or deploy production without the authorization required by the workspace `AGENTS.md`.
 
 ## Israel search growth follow-up
+
+See [the December Israel search and AI measurement plan](docs/marketing/israel-growth/release-checks-2026-12-16.md). The homepage targets restaurant management. The restaurant sector page targets restaurant POS. Its subscription and the tablet page share one `#restaurant-software` identifier while retaining distinct canonical URLs. The retired `/support` route respects the selected language, defaulting to Hebrew. Locale-prefixed support links redirect permanently to the corresponding help centre.
 
 The buying guide lives at `/{he,fr,en}/guides/restaurant-pos-israel` and is linked from the three relevant product pages, the footer and sitemap. Public identity consistently distinguishes Foody POS, the restaurant software, while preserving the Foody brand. `npm run audit:discovery -- --output <file.json>` checks direct HTTP accessibility, metadata, language alternates, robots and sitemap; it does not establish search-engine indexing. Search Console verification, Bing access, local business eligibility, external corrections and the measurement protocol are tracked in `docs/marketing/israel-growth/README.md`.
 
@@ -289,7 +294,9 @@ with 2 active POS devices, Online 390 standalone, and Kitchen 690 with 1 chef an
 All prices exclude VAT and are per site. Personal POS accounts are not charged
 per employee on these offers; historical named-user grants keep their rules.
 Restaurant includes the table-QR web interface; Foody Online handles remote orders.
-Restaurant setup (ILS 1,290) and website setup (ILS 1,090) are one-time charges.
+New subscriptions include Restaurant, Online and Kitchen setup and team training.
+The four onboarding tariffs are zero, including on the active view of a previously
+published catalogue. Stored revisions and already agreed terms retain their original amounts.
 Premium support is optional and quoted separately. Its scope, hours and response
 terms depend on the written quote. Hardware and payment services are separate.
 

@@ -55,13 +55,7 @@ export default function Footer() {
               dir="ltr"
               aria-label="Foody"
             >
-              <FoodyLogo
-                variant="symbol"
-                width={30}
-                className="brand-symbol"
-                decorative
-              />
-              <FoodyLogo width={67.5} className="brand-wordmark" decorative />
+              <FoodyLogo variant="lockup" monochrome width={90} decorative />
             </Link>
             <p>{t.footer}</p>
             <nav className="footer-direct">

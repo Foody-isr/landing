@@ -94,7 +94,7 @@ export default function ProductDemo({
       <div className="demo-frame">
         <div className="demo-sidebar" aria-hidden="true">
           <span className="demo-monogram">
-            <FoodyLogo variant="symbol" width={26} decorative />
+            <FoodyLogo variant="symbol" monochrome width={26} decorative />
           </span>
           <Icon name="pos" />
           <Icon name="restaurant" />

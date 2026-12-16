@@ -8,6 +8,7 @@ import {
   FoundersStory,
   ModuleMenu,
 } from "@/components/marketing/RestaurantSections";
+import HomeScenes from "@/components/marketing/HomeScenes";
 import ServiceShowcase from "@/components/marketing/ServiceShowcase";
 import { CompanionTeaser } from "@/components/marketing/EcosystemSections";
 import Icon from "@/components/marketing/Icon";
@@ -79,32 +80,41 @@ export default async function Home({
             publisher: { "@id": `${SITE_URL}/#organization` },
           }}
         />
-        <section className="shell opening">
-          <div className="opening-copy">
-            <h1>
-              Foody POS <span>{t.title}</span>
-            </h1>
-            <p data-module-choice>{t.description}</p>
-            <ModuleMenu lang={lang} />
-            <div className="button-row">
-              <Link className="button button-dark" href={`/${lang}/contact`}>
-                {u.demo}
-                <Icon name="arrow" className="directional" />
-              </Link>
-              <Link
-                className="text-link"
-                href={`/${lang}${routes.retail}`}
-                data-home-retail-link
-              >
-                {t.retailLink}
+        <section className="home-opening" aria-labelledby="home-title">
+          <div className="home-lead">
+            <div className="home-intro">
+              <p className="founders-line">
+                <span>{t.founders[0]}</span>{" "}
+                <span>{t.founders[1]}</span>
+              </p>
+              <h1 id="home-title">Foody POS {t.title}</h1>{" "}
+              <p data-module-choice>{t.description}</p>
+              <div className="home-actions">
+                <Link className="button button-dark" href={`/${lang}/contact`}>
+                  {u.demo}
+                </Link>
+                <a className="hero-story" href="#story">
+                  {t.storyLink}
+                  <Icon name="arrow" />
+                </a>
+              </div>
+              <Link className="home-included" href={`/${lang}/pricing#setup-fees`}>
+                {t.included}
               </Link>
             </div>
-            <a className="hero-story" href="#story">
-              {t.photoLabel}
-              <Icon name="arrow" className="directional" />
-            </a>
+            <HomeScenes lang={lang} />
           </div>
-          <ServiceShowcase journey="cafe" lang={lang} priority />
+          <div id="modules" className="shell home-modules">
+            <ModuleMenu lang={lang} />
+            <Link
+              className="text-link"
+              href={`/${lang}${routes.retail}`}
+              data-home-retail-link
+            >
+              {t.retailLink}
+              <Icon name="arrow" className="directional" />
+            </Link>
+          </div>
         </section>
         <FoundersStory lang={lang} />
         <section className="home-products section-space" id="cloud">
