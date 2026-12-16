@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - communications
   - email-templates
-updatedAt: '2026-12-15'
+updatedAt: '2026-12-16'
 featureId: email-templates
 audience: public
 releaseStatus: local-release-unverified
@@ -50,6 +50,8 @@ Search for a template or trigger. Start from a suggested layout, duplicate an ex
 ## Insert a variable into the text
 
 Place the cursor in the subject, preview text or a block’s text. Open Insert a variable, search by name, then select the field with its sample. For an order, try `Hello {{prenom}} {{nom}}, your order #{{numero_commande}} is confirmed.` When only a full name is stored, the first word is used as the first name and the rest as the family name. Use `{{client}}` to preserve the full name. Examples are fictitious. Available fields depend on the selected message.
+
+In compatible versions, preview an order confirmation and check the restaurant’s local order date, scheduled delivery or pickup day and order currency. The items block supplies the dates when the template does not already include those details.
 
 <span id="missing-data" />
 

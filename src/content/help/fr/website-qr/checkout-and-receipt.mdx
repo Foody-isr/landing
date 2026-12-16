@@ -7,7 +7,7 @@ apps: foodyadmin
 tags:
   - website-qr
   - website-journey
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-16'
 featureId: website-journey
 audience: public
 releaseStatus: available
@@ -18,7 +18,7 @@ Dans Site web, ouvrez les écrans du parcours de commande. Leur apparence est di
 
 ## Prévisualiser paiement et confirmation
 
-Sélectionnez paiement puis confirmation, réglez couleurs et textes proposés, puis vérifiez la lisibilité mobile. Les champs client, remise et paiement obligatoires dépendent des règles du restaurant. Un aperçu ne passe pas de commande et ne vérifie pas une connexion de paiement réelle. Lorsque le calendrier s’affiche au paiement, utilisez le menu des mois pour aller directement à un autre mois, puis choisissez un jour disponible et son horaire. Si la page impose de choisir le mode avant la carte, le panier et la finalisation gardent ce mode. Revenez à la carte puis choisissez Retour au choix du mode pour le changer. L’ajout depuis une story et la reprise des achats depuis le panier ouvrent directement la carte. Si le mode reste à choisir, sélectionnez retrait ou livraison sur la carte ou dans le panier avant le paiement. Le bouton Retour depuis le prestataire rouvre le récapitulatif de la commande, y compris pour les invités sans compte. Il affiche les articles, les coordonnées et la possibilité de reprendre un paiement encore dû.
+Sélectionnez paiement puis confirmation, réglez couleurs et textes proposés, puis vérifiez la lisibilité mobile. Les champs client, remise et paiement obligatoires dépendent des règles du restaurant. Un aperçu ne passe pas de commande et ne vérifie pas une connexion de paiement réelle. Lorsque le calendrier s’affiche au paiement, utilisez le menu des mois pour aller directement à un autre mois, puis choisissez un jour disponible et un horaire si proposé. Si la page impose de choisir le mode avant la carte, le panier et la finalisation gardent ce mode. Revenez à la carte puis choisissez Retour au choix du mode pour le changer. L’ajout depuis une story et la reprise des achats depuis le panier ouvrent directement la carte. Si le mode reste à choisir, sélectionnez retrait ou livraison sur la carte ou dans le panier avant le paiement. Le bouton Retour depuis le prestataire rouvre le récapitulatif de la commande, y compris pour les invités sans compte. Il affiche les articles, les coordonnées et la possibilité de reprendre un paiement encore dû.
 
 <span id="contact-fields" />
 
@@ -47,3 +47,15 @@ Pour changer le visuel, ouvrez **Design du site → Paramètres du site → Imag
 ## Choisir si la connexion est proposée avant la commande
 
 Dans Site web → Page de commande → Mode de commande, réglez Afficher l’invitation à se connecter à l’arrivée. Le réglage s’applique à tout le site, dans la fenêtre classique et sur les écrans À emporter et Livraison. Oui affiche Me connecter et Commander sans compte. Non ouvre directement les détails avec un lien Se connecter. Fermer la connexion conserve les informations déjà saisies. Dans le format Choix du mode, sélectionnez À emporter ou Livraison sous Écran à personnaliser pour vérifier le résultat. Choisissez Fenêtre classique pour prévisualiser ce format. L’aperçu simule un client déconnecté. Sur le site publié, un client déjà connecté voit son statut et peut se déconnecter pour commander sans compte, même lorsque l’invitation est désactivée. Publiez le brouillon pour appliquer le changement au site. Sans choix explicite, l’invitation est activée. Les vérifications obligatoires au paiement suivent les règles du restaurant.
+
+<span id="delivery-day" />
+
+## Proposer une livraison à la journée
+
+Dans Parcours de commande → Coordonnées et paiement, sélectionnez Livraison. Si l’option est disponible, activez **Jour de livraison sans horaire** pour masquer le choix de l’heure tous les jours, y compris aujourd’hui. Le client peut toujours choisir parmi les jours proposés par le calendrier. Les zones, les délais de préparation et les réglages du retrait restent en vigueur. Dans Champs du formulaire, désactivez Appartement si besoin. Ouvrez Code immeuble et modifiez le libellé dans chaque langue, par exemple « Code/interphone ». Vérifiez l’aperçu, publiez et rouvrez le formulaire sur mobile.
+
+<span id="confirmation-email" />
+
+## Demander une adresse de confirmation
+
+Dans Coordonnées et paiement, activez **E-mail de confirmation** si disponible. Si le champ manque, cherchez-le sous Ajouter un champ intégré. Choisissez Obligatoire pour demander une adresse à chaque invité sans imposer de compte. Un champ texte personnalisé ne définit pas le destinataire. Répétez pour le retrait si nécessaire. Dans Confirmation, réglez **Afficher le jour de la commande** et vérifiez l’aperçu mobile. Publiez pour appliquer ces réglages.

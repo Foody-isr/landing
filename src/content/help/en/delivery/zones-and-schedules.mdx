@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - delivery
   - delivery-zones
-updatedAt: '2026-11-19'
+updatedAt: '2026-12-16'
 featureId: delivery-zones
 audience: public
 releaseStatus: available
@@ -45,6 +45,8 @@ Set the offered fee and minimum-order rules for the zone. Test an address and ba
 ## Configure delivery days and windows
 
 With compatible API, Admin and guest-site versions, open Settings → Ordering & delivery → Delivery zones, then create or edit a zone. Choose the booking mode and select only the weekdays served, for example Friday and Sunday for 94000. Set the fee and minimum, then save. Zone settings no longer ask for hours. In Orders & availability, configure Delivery service hours, preparation time and its clock, slot duration and booking horizon. Guests see only restaurant slots on covered weekdays that satisfy their basket and exceptional closures. Ready products do not make other weekdays deliverable. Legacy zones retain the weekdays of saved windows, while their hours no longer define new bookings. Existing orders retain their promised calendar. Weekly preorders keep their batch receiving windows and cutoff. Automatic mode assigns the next slot; restaurant confirmation announces the next eligible day and leaves its time pending. Verify the address, fee and a slot before enabling delivery. If no slot is available, check Delivery hours and preparation in Orders & availability first. The advance-order time choice is configured separately from Same-day delivery inside the zone.
+
+If customers can select a day but no time in a zone with customer choice, check **Delivery day only** in the website editor under Order journey → Contact and payment → Delivery. When available, this setting applies across delivery zones. It keeps the days and deadlines of each zone.
 
 <span id="same-day" />
 

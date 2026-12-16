@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-10-18.
+Révision du relevé : 2026-12-16.
 
-127 fiches de fonctionnalités, 1240 procédures/sous-fonctionnalités, dont 112 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3048 fichiers applicatifs et 2572 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+127 fiches de fonctionnalités, 1244 procédures/sous-fonctionnalités, dont 112 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3069 fichiers applicatifs et 2579 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 890 | 887 | 71da81dc2244 ; versioned |
-| foodybackoffice | 63 | 57 | 9f357d8832f8 ; versioned |
-| foodyserver | 1019 | 1164 | 2381f4829efd ; versioned |
-| foodyweb | 411 | 216 | 02e3d685d11c ; versioned |
+| foodyadmin | 893 | 888 | 89200aca53a7 ; versioned |
+| foodybackoffice | 65 | 58 | b07de7980498 ; versioned |
+| foodyserver | 1019 | 1165 | 9d35b7a62706 ; versioned |
+| foodyweb | 411 | 216 | 8c281cc56769 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 158 | 31 | 00d4ac8603a8 ; versioned |
+| foodylanding | 174 | 35 | 59159666f9a8 ; versioned |
 | foodyowner | 52 | 25 | f85c7fb9f9be ; local-release-unverified |
 
 ## getting-started
@@ -1169,6 +1169,7 @@ Identifiant : `website-sections`. Public : public. Disponibilité : available. S
 - [Vérifier l’entrée de commande sur mobile](../../src/content/help/fr/website-qr/sections-and-media.mdx#mobile-fulfillment-review)
 - [Accès aux nouveaux réglages](../../src/content/help/fr/website-qr/sections-and-media.mdx#related-service-controls)
 - [Conserver les choix des articles mis en avant](../../src/content/help/fr/website-qr/sections-and-media.mdx#featured-variant-choices)
+- [Importer des avis clients](../../src/content/help/fr/website-qr/sections-and-media.mdx#import-testimonials)
 
 ### [Concevoir la page de commande](../../src/content/help/fr/website-qr/order-page.mdx)
 
@@ -1195,6 +1196,8 @@ Identifiant : `website-journey`. Public : public. Disponibilité : available. Se
 - [Régler contenu et actions du reçu](../../src/content/help/fr/website-qr/checkout-and-receipt.mdx#receipt)
 - [Vérifier l’aperçu des liens de reçu, de confirmation et de suivi](../../src/content/help/fr/website-qr/checkout-and-receipt.mdx#link-preview)
 - [Choisir si la connexion est proposée avant la commande](../../src/content/help/fr/website-qr/checkout-and-receipt.mdx#optional-entry-sign-in)
+- [Proposer une livraison à la journée](../../src/content/help/fr/website-qr/checkout-and-receipt.mdx#delivery-day)
+- [Demander une adresse de confirmation](../../src/content/help/fr/website-qr/checkout-and-receipt.mdx#confirmation-email)
 
 ### [Pages catering et entrée de chaîne](../../src/content/help/fr/website-qr/catering-and-chain-pages.mdx)
 
@@ -1717,6 +1720,7 @@ Identifiant : `guest-account-tracking`. Public : public. Disponibilité : availa
 - [Ouvrir un panier préparé pour Sumit](../../src/content/help/fr/guest/tracking-and-account.mdx#prepared-sumit-basket)
 - [Vérifier les confirmations indépendantes](../../src/content/help/fr/guest/tracking-and-account.mdx#independent-lifecycle-confirmations)
 - [Panier préparé et présentation du restaurant](../../src/content/help/fr/guest/tracking-and-account.mdx#prepared-order-existing-cart)
+- [Retrouver sa confirmation](../../src/content/help/fr/guest/tracking-and-account.mdx#order-email)
 
 ### [Commander avec le QR de table](../../src/content/help/fr/guest/table-qr.mdx)
 
