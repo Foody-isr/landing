@@ -35,11 +35,11 @@ test("invalid or overflowing catalogue money cannot become an advertised offer",
 });
 
 
-test("reviewed prices distinguish software from one-time implementation and training", async () => {
+test("reviewed prices include onboarding and training for every module", async () => {
   const grid = JSON.parse(await readFile(new URL("../src/lib/marketing/offer-grid.json", import.meta.url), "utf8"));
   assert.deepEqual([grid.rates.restaurant, grid.rates.ordering, grid.rates.kitchen], [490, 390, 690]);
   assert.deepEqual(Object.fromEntries(grid.bundles.map(b => [b.id, b.monthly_minor])), {
     "restaurant-orders": 79000, integral: 129000,
   });
-  assert.deepEqual([grid.rates.setup, grid.rates.orderingSetup, grid.rates.training], [1290, 1090, 990]);
+  assert.deepEqual([grid.rates.setup, grid.rates.orderingSetup, grid.rates.kitchenSetup, grid.rates.training], [0, 0, 0, 0]);
 });

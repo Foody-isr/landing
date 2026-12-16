@@ -76,7 +76,7 @@ export const worksheets: Record<Worksheet, Model> = {
     fields: [
       money("software", 500),
       money("recurring", 50),
-      money("setup", 1000),
+      money("setup", 0),
       money("hardware", 1500),
       money("support", 0),
     ],

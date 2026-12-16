@@ -7,7 +7,7 @@ apps: both
 tags:
   - internal
   - backoffice-entitlements
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-15'
 featureId: backoffice-entitlements
 audience: internal
 releaseStatus: available
@@ -101,6 +101,8 @@ Pour préparer la grille du 16 novembre, choisissez **Load reviewed software off
 La publication en production met à jour les tarifs publics et les nouvelles offres après renouvellement du cache du site, environ une minute. Elle ne débite aucun client, ne crée aucune facture et ne modifie ni les prix ni les droits des contrats déjà acceptés. La revue et la publication restent deux actions distinctes ; une version concurrente bloque la sauvegarde obsolète.
 
 Le prix mensuel standard est sans engagement minimum. L’aperçu annuel du module ou de la formule est calculé automatiquement à 11 mensualités pour 12 mois payés d’avance. Les licences supplémentaires et services restent au tarif complet. Cette règle figure dans les nouveaux devis ; les anciens documents et prix négociés ne sont pas modifiés.
+
+Pour les nouvelles offres publiques, le paramétrage de Restaurant, Online et Kitchen et la formation sont inclus. Leurs quatre lignes restent à zéro. Vérifiez séparément les tarifs du matériel et des services de paiement. Les contrats déjà acceptés restent inchangés.
 
 <span id="commercial-documents-entry" />
 

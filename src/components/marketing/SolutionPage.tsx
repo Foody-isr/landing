@@ -250,40 +250,35 @@ export default function SolutionPage({
   const product = productNavigation.find((item) => item.href === routes[page]);
   const pageLabel = product ? u[product.key] : u[page];
   const offer = page === "companion" ? "kitchen" : page === "retail" ? "retail" : productNavigation.find(m=>m.href===routes[page] || (m.detail && routes[m.detail]===routes[page]))?.plan;
+  // The device page and the restaurant page describe the same subscription.
+  const softwarePage = page === "pos" ? "restaurants" : page;
+  const softwareCopy = page === "pos" ? getSolution(lang, softwarePage) : t;
   const softwareOffer =
-    page === "restaurants"
+    softwarePage === "restaurants"
       ? {
           plan: "restaurant",
           entity: "restaurant-software",
           rate: pricingRates.restaurant,
-          description: t.faq[1].a,
+          description: softwareCopy.faq[1].a,
           operatingSystem: "iPadOS, Android",
         }
-      : page === "pos"
+      : softwarePage === "ordering"
         ? {
-            plan: "restaurant",
-            entity: "pos-software",
-            rate: pricingRates.restaurant,
-            description: t.faq[2].a,
-            operatingSystem: "iPadOS, Android",
+            plan: "ordering",
+            entity: "ordering-software",
+            rate: pricingRates.ordering,
+            description: softwareCopy.faq[4].a,
+            operatingSystem: "Web browser",
           }
-        : page === "ordering"
+        : softwarePage === "kitchen"
           ? {
-              plan: "ordering",
-              entity: "ordering-software",
-              rate: pricingRates.ordering,
-              description: t.faq[4].a,
+              plan: "kitchen",
+              entity: "kitchen-software",
+              rate: pricingRates.kitchen,
+              description: softwareCopy.faq[3].a,
               operatingSystem: "Web browser",
             }
-          : page === "kitchen"
-            ? {
-                plan: "kitchen",
-                entity: "kitchen-software",
-                rate: pricingRates.kitchen,
-                description: t.faq[3].a,
-                operatingSystem: "Web browser",
-              }
-            : null;
+          : null;
   return (
     <main id="main-content">
       {softwareOffer && (
@@ -292,21 +287,13 @@ export default function SolutionPage({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             "@id": `${SITE_URL}/#${softwareOffer.entity}`,
-            name: page === "pos" ? "Foody POS" : pageLabel,
-            url: `${SITE_URL}/${lang}${routes[page]}`,
-            description: t.description,
+            name: softwarePage === "restaurants" ? u.restaurantPlan : pageLabel,
+            url: `${SITE_URL}/${lang}${routes[softwarePage]}`,
+            description: softwareCopy.description,
             applicationCategory: "BusinessApplication",
             operatingSystem: softwareOffer.operatingSystem,
             inLanguage: ["he", "fr", "en"],
-            ...(page === "pos"
-              ? {
-                  sameAs: [POS_APP_STORE_URL],
-                  isPartOf: {
-                    "@id": `${SITE_URL}/#restaurant-software`,
-                    name: u.restaurantPlan,
-                  },
-                }
-              : {}),
+            ...(softwarePage === "restaurants" ? { sameAs: [POS_APP_STORE_URL] } : {}),
             publisher: {
               "@type": "Organization",
               "@id": `${SITE_URL}/#organization`,
@@ -378,6 +365,7 @@ export default function SolutionPage({
               data-module-choice
               data-ordering-included={page === "ordering" ? true : undefined}
             >
+              {page === "ordering" && <><strong>{moduleChoice[lang].orderingQuestion}</strong>{" "}</>}
               <ProductMentions lang={lang} currentHref={routes[page]}>
                 {moduleChoice[lang][page]}
               </ProductMentions>

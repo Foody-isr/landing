@@ -5,7 +5,7 @@ type BuyingGuide = {
   sections: { title: string; text: string; path: string; link: string }[];
   checklistTitle: string; checklist: string[];
   budgetTitle: string; budgetIntro: string; budgetHeaders: [string, string];
-  budgetRows: [string, "restaurant" | "extraPos" | "setup" | "training"][];
+  budgetRows: [string, "restaurant" | "extraPos"][];
   monthly: string; firstYear: string; budgetNote: string; pricesLink: string;
   compareLink: string;
 };
@@ -28,9 +28,9 @@ export const buyingGuide: Record<Lang, BuyingGuide> = {
     budgetTitle: "דוגמת תקציב למסעדה עם שלוש עמדות קופה",
     budgetIntro: "שלוש עמדות קופה פעילות: שתיים כלולות ב־Foody Restaurant, והשלישית עולה 149 ₪ לחודש לפני מע״מ. מספר העובדים אינו משנה את החישוב.",
     budgetHeaders: ["רכיב", "מחיר בשקלים לפני מע״מ"],
-    budgetRows: [["Foody Restaurant, כולל 2 עמדות קופה, לחודש", "restaurant"], ["עמדת קופה נוספת, לחודש", "extraPos"], ["הקמה סטנדרטית, חד־פעמי", "setup"], ["הדרכה באתר הלקוח, ליום, אם נבחרה", "training"]],
-    monthly: "סך דמי המנוי לחודש", firstYear: "12 חודשי מנוי והקמה סטנדרטית",
-    budgetNote: "לעסק אחד, לפני מע״מ. חומרה, הדרכה, EMV, סליקה, הדפסת בוני מטבח ושירותים חיצוניים אינם כלולים בסכומים הכוללים. אין כאן אומדן של כלל הוצאות העסק. מחיר ההשקה קבוע ל־12 החודשים הראשונים; תנאי הביטול וההחרגות מפורטים במחירון.",
+    budgetRows: [["Foody Restaurant, כולל 2 עמדות קופה, לחודש", "restaurant"], ["עמדת קופה נוספת, לחודש", "extraPos"]],
+    monthly: "סך דמי המנוי לחודש", firstYear: "12 חודשי מנוי בתשלום חודשי",
+    budgetNote: "לעסק אחד, לפני מע״מ. הקמה והדרכה כלולות במנוי. חומרה, EMV, סליקה, הדפסת בוני מטבח ושירותים חיצוניים אינם כלולים בסכומים הכוללים. אין כאן אומדן של כלל הוצאות העסק. מחיר ההשקה קבוע ל־12 החודשים הראשונים; תנאי הביטול וההחרגות מפורטים במחירון.",
     pricesLink: "למחירון ולתנאים המלאים", compareLink: "השוואת Foody ו־Tabit לפי היקף התכונות",
   },
   fr: {
@@ -49,9 +49,9 @@ export const buyingGuide: Record<Lang, BuyingGuide> = {
     budgetTitle: "Exemple de budget pour trois postes de caisse",
     budgetIntro: "Trois postes de caisse sont utilisés : deux sont inclus avec Foody Restaurant et le troisième coûte 149 ₪ HT par mois. Le nombre d’employés ne change pas ce calcul.",
     budgetHeaders: ["Poste", "Prix en shekels HT"],
-    budgetRows: [["Foody Restaurant, 2 postes de caisse inclus, par mois", "restaurant"], ["Poste de caisse supplémentaire, par mois", "extraPos"], ["Installation standard, une fois", "setup"], ["Formation sur place, par jour, si retenue", "training"]],
-    monthly: "Total de l’abonnement mensuel", firstYear: "12 mois d’abonnement et installation standard",
-    budgetNote: "Pour un établissement, hors TVA. Matériel, formation, EMV, slika, impression des bons en cuisine et services externes sont exclus des totaux. Il ne s’agit pas du coût complet d’exploitation. Le prix de lancement est fixe les 12 premiers mois ; préavis de résiliation et exclusions figurent dans les tarifs.",
+    budgetRows: [["Foody Restaurant, 2 postes de caisse inclus, par mois", "restaurant"], ["Poste de caisse supplémentaire, par mois", "extraPos"]],
+    monthly: "Total de l’abonnement mensuel", firstYear: "12 mois de facturation mensuelle",
+    budgetNote: "Pour un établissement, hors TVA. Mise en service et formation incluses. Matériel, EMV, slika, impression des bons en cuisine et services externes sont exclus des totaux. Il ne s’agit pas du coût complet d’exploitation. Le prix de lancement est fixe les 12 premiers mois ; préavis de résiliation et exclusions figurent dans les tarifs.",
     pricesLink: "Consulter les tarifs et conditions", compareLink: "Comparer le périmètre des fonctionnalités Foody et Tabit",
   },
   en: {
@@ -70,9 +70,9 @@ export const buyingGuide: Record<Lang, BuyingGuide> = {
     budgetTitle: "Budget example for three POS devices",
     budgetIntro: "Three POS devices are used: two are included with Foody Restaurant and the third costs ILS 149 per month excluding VAT. The number of employees does not change this calculation.",
     budgetHeaders: ["Component", "Price in ILS excluding VAT"],
-    budgetRows: [["Foody Restaurant, 2 POS devices included, per month", "restaurant"], ["Additional POS device, per month", "extraPos"], ["Standard setup, once", "setup"], ["On-site training, per day, if selected", "training"]],
-    monthly: "Total monthly subscription", firstYear: "12 months of subscription and standard setup",
-    budgetNote: "For one location, excluding VAT. Hardware, training, EMV, processing, kitchen ticket printing and external services are excluded from the totals. This is not the restaurant’s full operating cost. The launch price is fixed for the first 12 months; cancellation notice and exclusions are detailed in pricing.",
+    budgetRows: [["Foody Restaurant, 2 POS devices included, per month", "restaurant"], ["Additional POS device, per month", "extraPos"]],
+    monthly: "Total monthly subscription", firstYear: "12 monthly payments",
+    budgetNote: "For one location, excluding VAT. Setup and training are included. Hardware, EMV, processing, kitchen ticket printing and external services are excluded from the totals. This is not the restaurant’s full operating cost. The launch price is fixed for the first 12 months; cancellation notice and exclusions are detailed in pricing.",
     pricesLink: "Read full pricing and conditions", compareLink: "Compare Foody and Tabit feature scope",
   },
 };

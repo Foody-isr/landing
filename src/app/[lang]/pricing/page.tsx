@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Icon from "@/components/marketing/Icon";
 import ProductMentions from "@/components/marketing/ProductMentions";
-import { PricingBilling, SoftwarePrice, InitialCost } from "@/components/marketing/PricingBilling";
+import { PricingBilling, SoftwarePrice } from "@/components/marketing/PricingBilling";
 import { billingCopy } from "@/lib/marketing/pricing-billing";
 import { CallToAction, FaqSection } from "@/components/marketing/Shared";
 import { marketing } from "@/lib/marketing/content";
@@ -38,7 +38,7 @@ type PaymentRow = {
   charges?: { amount: number | null; unit: string }[];
 };
 
-/** Shows the independent Foody modules and their setup, equipment and payment fees. */
+/** Shows the independent Foody modules with onboarding included and separate equipment and payment fees. */
 export default async function PricingPage({
   params,
 }: {
@@ -225,7 +225,7 @@ export default async function PricingPage({
               <div className="pricing-glance">
                 {modules.map(({ key }) => (
                   <a key={key} href={`#plan-${key}`}>
-                    <span>{services.modules[key]}</span>
+                    <span>{moduleChoice[lang].links[key]}</span>
                     <strong>{price(pricingRates[key])}</strong>
                   </a>
                 ))}
@@ -235,7 +235,7 @@ export default async function PricingPage({
             <nav className="pricing-index" aria-label={services.navigation}>
               {[
                 ["subscriptions", services.subscription, services.schedule],
-                ["setup-fees", services.setup, services.once],
+                ["setup-fees", services.setup, services.included],
                 ["premium-support", services.premium, services.optional],
               ].map(([id, name, detail]) => (
                 <a key={id} href={`#${id}`}>
@@ -254,16 +254,17 @@ export default async function PricingPage({
               {modules.map(({ key, label, href }) => {
                 const plan = t.plans[key];
                 const commercial = editable?.products.find(p => p.id === key);
-                const setup = key === "restaurant" ? rate("setup", initialPricingRates.setup)
-                  : key === "ordering" ? rate("orderingSetup", initialPricingRates.orderingSetup)
-                  : rate("kitchenSetup", null);
 
                 return (
                   <article key={key} id={`plan-${key}`} data-pricing-plan={key} className="plan">
                     {key === "restaurant" && <span id="plan-pos" className="pricing-anchor" aria-hidden="true" />}
                     <Image className="plan-scene" src={`/assets/marketing/${{restaurant:"service-tel-aviv",ordering:"service-comptoir",kitchen:"cuisine-service"}[key]}.webp`} width={1536} height={1024} alt="" sizes="(max-width:800px) 92vw, 32vw" />
-                    <h2><Link href={`/${lang}${href}`}>{commercial?.name[lang] ?? u[label]}</Link></h2>
-                    <p className="pricing-module-intro">{plan.text}</p>
+                    <h2>
+                      <Link href={`/${lang}${href}`}>
+                        <bdi dir="ltr">{commercial?.name[lang] ?? u[label]}</bdi>{" "}
+                        <span className="pricing-module-intro">{plan.text}</span>
+                      </Link>
+                    </h2>
                     <SoftwarePrice lang={lang} monthlyMinor={commercial?.monthly_minor ?? Math.round(pricingRates[key] * 100)} />
                     {commercial?.capabilities ? featureList(commercial.capabilities, key) : <ul className="check-list">
                       {plan.items.map((item) => (
@@ -275,9 +276,8 @@ export default async function PricingPage({
                     </ul>}
                     <p className="pricing-module-note">{commercial && key !== "ordering" ? included(commercial.included) : plan.note}</p>
                     <a className="pricing-setup-link" href="#setup-fees">
-                      {services.setup} <strong>{price(setup)}</strong>
+                      <Icon name="check" />{t.costsTitle}
                     </a>
-                    <InitialCost lang={lang} monthlyMinor={commercial?.monthly_minor ?? Math.round(pricingRates[key]*100)} setup={setup} />
                     <Link className="button button-dark plan-request" href={`/${lang}/contact?offer=${key}`}>{({he:"לתיאום הדגמה של",fr:"Démo de",en:"Demo for"})[lang]}{" "}<bdi>{commercial?.name[lang] ?? u[label]}</bdi></Link>
                   </article>
                 );
@@ -292,6 +292,9 @@ export default async function PricingPage({
                   <p>{plan.id === 'integral' ? b.integral : plan.id === 'restaurant-orders' ? b.duo : plan.modules?.map(id => catalog?.products.find(p => p.id === id)?.name[lang] ?? id).join(' + ')}</p>
                   <SoftwarePrice lang={lang} monthlyMinor={plan.monthly_minor} />
                   <p className="pricing-bundle-inclusions">{included(plan.included)}</p>
+                  <a className="pricing-setup-link" href="#setup-fees">
+                    <Icon name="check" />{t.costsTitle}
+                  </a>
                   {'capabilities' in plan && !['integral', 'restaurant-orders'].includes(plan.id) && featureList(plan.capabilities)}
                   {plan.included.pos_users_unlimited && <p>{b.accounts}</p>}
                   <Link className="pricing-bundle-cta" href={`/${lang}/contact?offer=${encodeURIComponent(plan.id)}`}>{b.cta}</Link>
@@ -317,17 +320,17 @@ export default async function PricingPage({
             <h2 id="setup-fees-title">{t.costsTitle}</h2>
             <p>{t.costsText}</p>
           </header>
-          <dl className="pricing-setup-list">
-            {t.costs.map((cost) => (
-              <div key={cost.key} data-pricing-cost={cost.key}>
-                <dt>{cost.title}<span className="cost-description">{cost.text}</span></dt>
-                <dd className="cost-amount">
-                  <strong>{price(rate(cost.key, cost.key === "kitchenSetup" ? null : initialPricingRates[cost.key]))}</strong>
-                  {cost.unit && <span>{cost.unit}</span>}
-                </dd>
-              </div>
+          <ul className="onboarding-included">
+            {t.costs.map((item) => (
+              <li key={item.key} data-included={item.key}>
+                <Icon name="check" />
+                <div>
+                  <strong>{item.title}</strong>
+                  <p>{item.text}</p>
+                </div>
+              </li>
             ))}
-          </dl>
+          </ul>
           <p className="pricing-detail">{t.menuNote}</p>
         </section>
 
