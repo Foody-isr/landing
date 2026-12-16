@@ -264,9 +264,12 @@ export default function Navbar({ selectedOffer = "" }: { selectedOffer?: string 
         <div className="nav-scrim" aria-hidden="true" data-visible={!!panel}
           onPointerEnter={(e) => schedule(null, e.pointerType)} onClick={close} />
         <nav className="foody-nav" aria-label={t.menu} data-open={open} data-panel={panel || ""} data-branch={!!branch}>
-          <Link href={localePath("/")} className="nav-brand" aria-label="Foody" dir="ltr"
+          <Link href={localePath("/")} className="nav-brand" aria-label="Foody"
             onPointerEnter={(e) => schedule(null, e.pointerType)}>
-            <FoodyLogo variant="lockup" monochrome width={90} decorative />
+            <span dir="ltr">
+              <FoodyLogo variant="symbol" monochrome width={22} decorative />
+              <FoodyLogo variant="wordmark" monochrome width={60} decorative />
+            </span>
           </Link>
           <button type="button" className="nav-back" aria-label={nav.back} onClick={back}>
             <Icon name="arrow" />

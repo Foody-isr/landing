@@ -332,8 +332,9 @@ html[dir="rtl"] .directional {
 .foody-nav :is(button, a):focus-visible { outline: 2px solid; outline-offset: 2px; }
 .nav-brand, .brand-lockup { display: inline-flex; align-items: center; color: #000; }
 .brand-lockup svg { width: clamp(85px, 6.26vw, 112px); }
-.nav-brand { height: 100%; margin-inline-end: 14px; }
-.nav-brand svg { width: 90px; height: auto; }
+.nav-brand { height: 100%; margin-inline-end: 16px; }
+/* The link follows the page direction. Only the artwork stays left-to-right. */
+.nav-brand > span { display: flex; align-items: center; gap: 6px; }
 .nav-links { flex: 1; }
 .nav-main, .nav-account { display: flex; align-items: center; }
 .nav-account { margin-inline-start: auto; }
