@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-entitlements
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-15'
 featureId: backoffice-entitlements
 audience: internal
 releaseStatus: available
@@ -99,6 +99,8 @@ To prepare the November 16 grid, choose **Load reviewed software offers**. This 
 Production publication updates public prices and new offers after the website cache refreshes, about one minute. It does not charge a customer, issue an invoice or alter the prices or rights of accepted contracts. Review and publication remain separate actions; a concurrent revision blocks a stale save.
 
 Standard monthly prices have no minimum term. Each module or plan automatically previews an annual amount of 11 monthly prices for 12 months paid upfront. Additional licences and services keep their full cost. New quotes use this rule; historical documents and negotiated prices are not changed.
+
+New public offers include Restaurant, Online and Kitchen setup and staff training. These four rates remain zero. Check equipment and payment service rates separately. Existing agreements remain unchanged.
 
 <span id="commercial-documents-entry" />
 

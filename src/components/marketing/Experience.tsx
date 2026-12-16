@@ -49,7 +49,7 @@ export default function Experience({
             <div className="handheld-shell">
               <div className="handheld-screen">
                 <div className="mini-brand">
-                  <FoodyLogo variant="lockup" width={104} />
+                  <FoodyLogo variant="lockup" monochrome width={104} />
                   <Icon
                     name={
                       step === 0
@@ -116,7 +116,7 @@ export default function Experience({
       {kind === "companion" && (
         <div className="companion-demo">
           <div className="companion-top">
-            <span className="mini-brand"><FoodyLogo variant="lockup" width={104} /></span>
+            <span className="mini-brand"><FoodyLogo variant="lockup" monochrome width={104} /></span>
             <Icon name="kitchen" />
           </div>
           <div
@@ -199,7 +199,7 @@ export default function Experience({
       {kind === "retail" && (
         <div className="retail-demo">
           <div className="mock-toolbar">
-            <span className="mini-brand"><FoodyLogo variant="lockup" width={104} /></span>
+            <span className="mini-brand"><FoodyLogo variant="lockup" monochrome width={104} /></span>
             <span>{t.counter}</span>
             <Icon name="shop" />
           </div>
@@ -233,7 +233,7 @@ export default function Experience({
       {kind === "chains" && (
         <div className="chain-demo">
           <div className="mock-toolbar">
-            <span className="mini-brand"><FoodyLogo variant="lockup" width={104} /></span>
+            <span className="mini-brand"><FoodyLogo variant="lockup" monochrome width={104} /></span>
             <Icon name="chain" />
           </div>
           <div className="chain-body">
@@ -273,7 +273,7 @@ export default function Experience({
       {kind === "recipe" && (
         <div className="recipe-demo">
           <div className="mock-toolbar">
-            <span className="mini-brand"><FoodyLogo variant="lockup" width={104} /></span>
+            <span className="mini-brand"><FoodyLogo variant="lockup" monochrome width={104} /></span>
             <span>{t.recipe}</span>
             <Icon name="chart" />
           </div>

@@ -47,7 +47,7 @@ export const toolCopy: Record<Lang, Record<Worksheet, Copy>> = {
       how: "מכפילים את מספר ההזמנות בסכום ההזמנה הממוצע ובשיעור העמלה. מהתוצאה מפחיתים את המנוי החודשי ואת סך העלויות הנוספות להזמנות ישירות. תוצאה שלילית פירושה שהאתר יקר יותר.",
       example:
         "ב־200 הזמנות של 100 ₪ עם עמלה לדוגמה של 20%, העמלות מסתכמות ב־4,000 ₪. מנוי של 400 ₪ ועוד 5 ₪ להזמנה עולים יחד 1,400 ₪. ההפרש הוא 2,600 ₪.",
-      note: "הדוגמה אינה הצעת מחיר. הזינו את העמלה שלכם ואת העלויות שיש רק באתר הישיר, למשל שליח או סליקה. חשוב להביא בחשבון גם הקמה, פרסום ושינויים בכמות ההזמנות.",
+      note: "הדוגמה אינה הצעת מחיר. הזינו את העמלה שלכם ואת העלויות שיש רק באתר הישיר, למשל שליח או סליקה. חשוב להביא בחשבון גם פרסום ושינויים בכמות ההזמנות.",
     },
     "pos-cost": {
       title: "מחשבון עלות שנתית של קופה למסעדה",
@@ -58,9 +58,9 @@ export const toolCopy: Record<Lang, Record<Worksheet, Copy>> = {
         "החודש הראשון כולל רכישות",
         "עלות חודשית שוטפת",
       ],
-      how: "מחברים את דמי התוכנה, הרישיונות והתמיכה החודשית, מכפילים ב־12 ומוסיפים פעם אחת את עלות הציוד וההקמה. החישוב מניח חיוב חודשי.",
+      how: "מחברים את דמי התוכנה, הרישיונות והתמיכה החודשית, מכפילים ב־12 ומוסיפים את עלות הציוד. בהשוואה לספק אחר אפשר להזין דמי הקמה אם יש כאלה. החישוב מניח חיוב חודשי.",
       example:
-        "בדוגמה, תוכנה ב־500 ₪ ועוד 50 ₪ לחודש לשירותים עולות 6,600 ₪ בשנה. עם הקמה ב־1,000 ₪ וציוד ב־1,500 ₪, השנה הראשונה עולה 9,100 ₪.",
+        "בדוגמה, תוכנה ב־500 ₪ ועוד 50 ₪ לחודש לשירותים עולות 6,600 ₪ בשנה. עם ציוד ב־1,500 ₪ וללא דמי הקמה, העלות בשנה הראשונה היא 8,100 ₪.",
       note: "החליפו את נתוני הדוגמה בהצעה שקיבלתם. אם יש ציוד תואם או שהתמיכה כלולה, הזינו 0 במקום המתאים. הנחות בתשלום מראש ועמלות סליקה לפי מחזור אינן נכללות.",
     },
   },
@@ -105,7 +105,7 @@ export const toolCopy: Record<Lang, Record<Worksheet, Copy>> = {
       how: "Multipliez les commandes par le panier moyen et le taux de commission. Retranchez le forfait du site et la somme des frais propres au canal direct. Un résultat négatif signifie que le site coûte plus cher.",
       example:
         "Pour 200 paniers de 100 ₪, un taux fictif de 20 % représente 4 000 ₪. Un site à 400 ₪ par mois avec 5 ₪ par commande coûte 1 400 ₪. L’écart atteint 2 600 ₪.",
-      note: "Cet exemple ne constitue pas un devis. Renseignez votre commission et les frais supplémentaires du site comme la livraison ou le paiement. Évaluez séparément installation, publicité et variation du volume.",
+      note: "Cet exemple ne constitue pas un devis. Renseignez votre commission et les frais supplémentaires du site comme la livraison ou le paiement. Pensez aussi au budget publicitaire et aux variations du nombre de commandes.",
     },
     "pos-cost": {
       title: "Calculateur du coût annuel d’une caisse de restaurant",
@@ -116,9 +116,9 @@ export const toolCopy: Record<Lang, Record<Worksheet, Copy>> = {
         "Premier mois avec achats",
         "Coût mensuel récurrent",
       ],
-      how: "Additionnez le logiciel, les licences et le support mensuels. Multipliez par douze puis ajoutez une fois l’installation et le matériel. Le calcul suppose une facturation mensuelle.",
+      how: "Additionnez le logiciel, les licences et le support mensuels. Multipliez par douze puis ajoutez le matériel. Pour comparer une autre offre, ajoutez ses éventuels frais de mise en service. Le calcul suppose une facturation mensuelle.",
       example:
-        "Un logiciel à 500 ₪ et 50 ₪ de services mensuels coûtent 6 600 ₪ sur douze mois. Avec 1 000 ₪ de mise en service et 1 500 ₪ de matériel, le total atteint 9 100 ₪.",
+        "Avec 500 ₪ de logiciel et 50 ₪ de services par mois, vous payez 6 600 ₪ sur douze mois. Ajoutez 1 500 ₪ de matériel et la première année revient à 8 100 ₪, sans frais de mise en service.",
       note: "Remplacez les valeurs par celles de votre devis. Saisissez 0 pour le matériel réutilisé ou le support déjà inclus. Les remises de prépaiement et les commissions sur le chiffre d’affaires sont exclues.",
     },
   },
@@ -163,7 +163,7 @@ export const toolCopy: Record<Lang, Record<Worksheet, Copy>> = {
       how: "Multiply orders by average order value and the commission rate. Deduct the monthly subscription and total extra direct order costs. A negative difference means the direct site costs more.",
       example:
         "At a sample 20% commission, 200 orders of ₪100 cost ₪4,000 in fees. A ₪400 subscription plus ₪5 per order costs ₪1,400. The difference is ₪2,600.",
-      note: "This example is illustrative. Enter your actual commission and additional costs specific to direct orders, such as delivery or processing. Consider setup, advertising and sales volume changes separately.",
+      note: "This example is illustrative. Enter your actual commission and additional costs specific to direct orders, such as delivery or processing. Consider advertising costs and changes in order volume separately.",
     },
     "pos-cost": {
       title: "Annual restaurant POS cost calculator",
@@ -174,9 +174,9 @@ export const toolCopy: Record<Lang, Record<Worksheet, Copy>> = {
         "First month including purchases",
         "Recurring monthly cost",
       ],
-      how: "Add the monthly software, licence and support fees. Multiply by 12 and add hardware and setup once. This assumes monthly billing.",
+      how: "Add the monthly software, licence and support fees. Multiply by 12 and add hardware. When comparing other providers, add any setup charge they quote. This assumes monthly billing.",
       example:
-        "Software at ₪500 and additional services at ₪50 per month cost ₪6,600 over twelve months. With ₪1,000 setup and ₪1,500 equipment, the year costs ₪9,100.",
+        "Software at ₪500 and services at ₪50 per month cost ₪6,600 over twelve months. With ₪1,500 for hardware and no setup fee, the first year comes to ₪8,100.",
       note: "Use the amounts in your quote. Enter zero for equipment you are reusing or support that is already included. Prepayment discounts and percentage processing fees are excluded.",
     },
   },
@@ -196,7 +196,7 @@ export const fieldLabels: Record<Lang, Record<string, string>> = {
     direct: "עלות נוספת להזמנה ישירה",
     software: "מנוי תוכנה חודשי",
     recurring: "רישיונות ושירותים חודשיים",
-    setup: "דמי הקמה חד־פעמיים",
+    setup: "דמי הקמה (כלול ב־Foody)",
     hardware: "ציוד ברכישה חד־פעמית",
     support: "תמיכה נוספת בחודש",
   },
@@ -214,7 +214,7 @@ export const fieldLabels: Record<Lang, Record<string, string>> = {
     direct: "Extra cost per direct order",
     software: "Monthly software subscription",
     recurring: "Monthly licences and services",
-    setup: "One-time setup",
+    setup: "Setup (included with Foody)",
     hardware: "Hardware purchase",
     support: "Monthly premium support",
   },
@@ -232,7 +232,7 @@ export const fieldLabels: Record<Lang, Record<string, string>> = {
     direct: "Surcoût par commande directe",
     software: "Abonnement logiciel mensuel",
     recurring: "Licences et services mensuels",
-    setup: "Mise en service ponctuelle",
+    setup: "Mise en service (incluse chez Foody)",
     hardware: "Achat de matériel",
     support: "Support premium mensuel",
   },

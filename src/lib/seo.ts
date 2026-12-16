@@ -26,28 +26,23 @@ const PATHS: Record<MarketingPage, string> = {
 };
 const TITLES = {
   he: {
-    home: "Foody POS | קופה וניהול מסעדות בישראל",
+    home: social.he.title,
     pricing: "מחיר קופה למסעדה בישראל | מסלולי Foody POS",
     contact: "תיאום הדגמה והצעת מחיר לקופה וסליקה | Foody",
     food: "פתרונות למסעדות, בתי קפה ורשתות בישראל | Foody",
   },
   fr: {
-    home: "Foody POS | Caisse et gestion de restaurant en Israël",
+    home: social.fr.title,
     pricing: "Prix d’une caisse restaurant en Israël | Foody POS",
     contact: "Démo et devis caisse et slika en Israël | Foody",
     food: "Solutions pour restaurants et cafés en Israël | Foody",
   },
   en: {
-    home: "Foody POS | Restaurant POS and Management in Israel",
+    home: social.en.title,
     pricing: "Restaurant POS Pricing in Israel | Foody POS",
     contact: "Book a POS & Payments Demo in Israel | Foody",
     food: "Restaurant & Café Solutions in Israel | Foody",
   },
-};
-const HOME_DESCRIPTIONS = {
-  he: "האתר הרשמי של Foody POS בישראל. קופה ל־iPad ולאנדרואיד, שולחנות, הזמנות אונליין וניהול מטבח. ממשקי עבודה בעברית, בצרפתית ובאנגלית, והתקנה והדרכה בבית העסק.",
-  fr: "Site officiel de Foody POS en Israël. Caisse iPad et Android, tables, commandes en ligne et gestion de cuisine. Interfaces en français, hébreu et anglais, installation et formation sur place.",
-  en: "Official Foody POS website in Israel. iPad and Android POS, tables, online ordering and kitchen management. Hebrew, French and English interfaces, with on-site setup and training.",
 };
 
 /** Returns the localized, versioned sharing image and its accessible description. */
@@ -96,7 +91,7 @@ export function getMarketingMetadata(
     description =
       page === "pricing" || page === "contact"
         ? marketing[lang][page].description
-        : page === "food" ? foodDescriptions[lang] : HOME_DESCRIPTIONS[lang];
+        : page === "food" ? foodDescriptions[lang] : social[lang].description;
   } else {
     const content = getSolution(lang, page);
     title = `${content.title} | ${page === "restaurants" ? "Foody POS" : "Foody"}`;
@@ -104,15 +99,13 @@ export function getMarketingMetadata(
   }
   const canonical = `${SITE_URL}/${lang}${path}`;
   const image = socialImage(lang, path, title);
-  const shareTitle = page === "home" ? social[lang].title : title;
-  const shareDescription = page === "home" ? social[lang].description : description;
   return {
     title,
     description,
     alternates: { canonical, languages: languageAlternates(path) },
     openGraph: {
-      title: shareTitle,
-      description: shareDescription,
+      title,
+      description,
       siteName: "Foody POS",
       type: "website",
       url: canonical,
@@ -124,8 +117,8 @@ export function getMarketingMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: shareTitle,
-      description: shareDescription,
+      title,
+      description,
       images: [image],
     },
     robots: { index: true, follow: true },

@@ -9,9 +9,6 @@ import Icon from "./Icon";
 
 const copy = {
   he: {
-    counter: "בדלפק",
-    cappuccino: "קפוצ׳ינו",
-    croissant: "קרואסון",
     shop: "בקופה",
     cup: "ספל קרמיקה",
     coffee: "פולי קפה",
@@ -49,9 +46,6 @@ const copy = {
     stock: "רשימת חומרי הגלם במלאי ב־Foody Kitchen",
   },
   fr: {
-    counter: "Au comptoir",
-    cappuccino: "Cappuccino",
-    croissant: "Croissant",
     shop: "Boutique",
     cup: "Tasse",
     coffee: "Café en grains",
@@ -89,9 +83,6 @@ const copy = {
     stock: "Inventaire des ingrédients dans Foody Kitchen sur mobile",
   },
   en: {
-    counter: "Counter",
-    cappuccino: "Cappuccino",
-    croissant: "Croissant",
     shop: "Shop",
     cup: "Mug",
     coffee: "Coffee beans",
@@ -140,13 +131,7 @@ const scenes = {
   cost: "kitchen-israel",
   stock: "service-comptoir",
 };
-const cafePhotos = [
-  "cafe-israel",
-  "paiement-terrasse",
-  "comptoir-cafe",
-] as const;
 const journeys = {
-  cafe: ["cart", "checkout", "report"],
   counter: ["cart", "checkout", "report"],
   service: ["order", "pass", "paid"],
   management: ["cost", "pass", "stock"],
@@ -171,31 +156,29 @@ function capture(view: View, lang: Lang) {
 /** A fixed counter sale can be replayed without sending a transaction. */
 function CounterSale({
   lang,
-  cafe,
   step,
   advance,
 }: {
   lang: Lang;
-  cafe: boolean;
   step: number;
   advance: () => void;
 }) {
   const t = copy[lang];
   const report = step === 2;
-  const [first, second] = cafe ? [16, 14] : [45, 38];
+  const [first, second] = [45, 38];
   const total = first + second;
   return (
     <div className="showcase-bill">
       <div>
-        <strong>{report ? t.today : cafe ? t.counter : t.shop}</strong>
-        <FoodyLogo variant="lockup" width={68} decorative />
+        <strong>{report ? t.today : t.shop}</strong>
+        <FoodyLogo variant="lockup" monochrome width={68} decorative />
       </div>
       <div>
-        <span>{report ? t.sales : cafe ? t.cappuccino : t.cup}</span>
+        <span>{report ? t.sales : t.cup}</span>
         <bdi>{report ? "1" : first + " ₪"}</bdi>
       </div>
       <div>
-        <span>{report ? t.items : cafe ? t.croissant : t.coffee}</span>
+        <span>{report ? t.items : t.coffee}</span>
         <bdi>{report ? "2" : second + " ₪"}</bdi>
       </div>
       <div>
@@ -232,14 +215,8 @@ export default function ServiceShowcase({
   const [index, setIndex] = useState(0);
   const choices = journeys[journey];
   const view = choices[index];
-  const label = (key: View) =>
-    journey === "cafe" && key === "cart" ? t.counter : t.labels[key];
   const photo =
-    journey === "cafe"
-      ? cafePhotos[index]
-      : journey === "management" && view === "pass"
-        ? "kitchen-israel"
-        : scenes[view];
+    journey === "management" && view === "pass" ? "kitchen-israel" : scenes[view];
   const dialog = useRef<HTMLDialogElement>(null);
   const focusKitchen = useRef(false);
   const counter = view === "cart" || view === "checkout" || view === "report";
@@ -277,7 +254,6 @@ export default function ServiceShowcase({
         {counter ? (
           <CounterSale
             lang={lang}
-            cafe={journey === "cafe"}
             step={index}
             advance={() => setIndex((index + 1) % choices.length)}
           />
@@ -285,7 +261,7 @@ export default function ServiceShowcase({
           <div className="showcase-bill" key={view}>
             <div>
               <strong>{t.table}</strong>
-              <FoodyLogo variant="lockup" width={68} decorative />
+              <FoodyLogo variant="lockup" monochrome width={68} decorative />
             </div>
             <div>
               <span>{paid ? t.guest1 : t.burger}</span>
@@ -385,7 +361,7 @@ export default function ServiceShowcase({
           aria-live="polite"
           aria-atomic="true"
         >
-          <span className="visually-hidden">{label(view)} · </span>
+          <span className="visually-hidden">{t.labels[view]} · </span>
           {note}
         </span>
       </div>
@@ -397,7 +373,7 @@ export default function ServiceShowcase({
             aria-pressed={index === i}
             onClick={() => setIndex(i)}
           >
-            {label(key)}
+            {t.labels[key]}
           </button>
         ))}
       </figcaption>

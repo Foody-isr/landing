@@ -132,7 +132,7 @@ export const ecosystem = {
     printingText:
       "Ajoutez une imprimante à bons compatible pour transmettre les commandes en cuisine. Nous configurons la connexion et le routage selon votre organisation.",
     printingNote:
-      "L’option d’impression, le matériel et la configuration font l’objet d’un devis séparé. La connexion au cloud nécessite un modèle compatible ou une passerelle adaptée.",
+      "L’option d’impression et le matériel font l’objet d’un devis séparé. La configuration est incluse. La connexion au cloud nécessite un modèle compatible ou une passerelle adaptée.",
     printingLink: "Prévoir mon installation",
     guest: "Votre restaurant",
     pickup: "À emporter",
@@ -305,7 +305,7 @@ export const ecosystem = {
     printingText:
       "Add a compatible ticket printer to send orders to the kitchen. We configure the connection and routing around your workflow.",
     printingNote:
-      "The printing add-on, hardware and setup are quoted separately. Cloud printing requires a compatible model or a suitable gateway.",
+      "The printing add-on and hardware are quoted separately. Setup is included. Cloud printing requires a compatible model or a suitable gateway.",
     printingLink: "Plan my setup",
     guest: "Your restaurant",
     pickup: "Pickup",
@@ -462,7 +462,7 @@ export const ecosystem = {
     printingText:
       "הוסיפו מדפסת פתקים תואמת להעברת ההזמנות למטבח. נגדיר את החיבור ואת ניתוב ההדפסות לפי אופן העבודה שלכם.",
     printingNote:
-      "תוספת ההדפסה, הציוד וההגדרה מתומחרים בהצעה נפרדת. הדפסה מהענן דורשת דגם תואם או שער תקשורת מתאים.",
+      "תוספת ההדפסה והציוד מתומחרים בהצעה נפרדת. ההגדרה כלולה. הדפסה מהענן דורשת דגם תואם או שער תקשורת מתאים.",
     printingLink: "לתכנון ההתקנה שלי",
     guest: "המסעדה שלכם",
     pickup: "איסוף עצמי",

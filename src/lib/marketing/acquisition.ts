@@ -25,7 +25,7 @@ export const acquisitionContent: Record<Lang, {
           { title: "שולחים לפי קצב השירות", text: "כשהפרופיל והגרסאות התואמות מאפשרים זאת, משייכים מנות לשירות ושולחים או משחררים אותן במפורש. הוספת מנה לסל אינה משגרת או מדפיסה אותה. הדפסת בוני מטבח היא אפשרות בתשלום, עם מדפסת ופרופיל מוגדרים.", guide: "/help/orders/courses-and-kitchen-release" },
           { title: "בודקים את החשבון ואת אישור התשלום", text: "בחרו את החשבון והסכום הנכונים ושלמו באמצעות ההגדרה התואמת. טאבלט עם Foody אינו הופך בעצמו למסוף כרטיסים. תוצאה לא ברורה דורשת בדיקת העסקה הקיימת לפני ניסיון נוסף; אישור תשלום אינו אישור שהקבלה הודפסה.", guide: "/help/payments/pos-checkout" },
         ],
-        offer: `Foody Restaurant כולל את הקופה ו־2 עמדות קופה פעילות ב־${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ. כל עמדת קופה נוספת עולה ${pricingRates.extraPos} ₪ לחודש לפני מע״מ. ציוד, הקמה ושירותי תשלום מתומחרים בנפרד.`,
+        offer: `Foody Restaurant כולל את הקופה ו־2 עמדות קופה פעילות ב־${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ. כל עמדת קופה נוספת עולה ${pricingRates.extraPos} ₪ לחודש לפני מע״מ. הקמה והדרכה כלולות במנוי. ציוד ושירותי תשלום בתשלום נפרד.`,
       },
       restaurants: {
         title: "קופה למסעדה: בדקו הזמנה, שירות ותשלום",
@@ -45,7 +45,7 @@ export const acquisitionContent: Record<Lang, {
           { title: "בודקים קבלות סחורה והפרשי ספקים", text: "משווים את הכמויות שהתקבלו להזמנת הרכש ומיישבים פערים. בייבוא תעודת משלוח בודקים התאמות, יחידות, כמויות ומחירים לפני אישור קבלה.", guide: "/help/kitchen/suppliers-and-purchases" },
           { title: "מתכננים הכנות ועוקבים במהלך היום", text: "Foody Companion מציג הכנות, תחזית ומעקב לקראת הסרוויס ובמהלכו. תחזית היא הערכה; ייצור דורש אישור. בסגירה בודקים ספירות, פחת וסטיות. טיוטות ספק דורשות שליחה מפורשת.", guide: "/help/kitchen/daily-operations" },
         ],
-        offer: `Foody Kitchen עצמאי: ${pricingRates.kitchen} ₪ לחודש לעסק. Foody Companion כלול ללא תוספת תשלום. חיבור לקופה חיצונית דורש בדיקה טכנית והצעת מחיר. לפני מע״מ; הקמה והדרכה בנפרד.`,
+        offer: `Foody Kitchen עצמאי: ${pricingRates.kitchen} ₪ לחודש לעסק. Foody Companion כלול ללא תוספת תשלום. חיבור לקופה חיצונית דורש בדיקה טכנית והצעת מחיר. המחיר לפני מע״מ וכולל הקמה והדרכה.`,
       },
       ordering: {
         title: "מערכת הזמנות למסעדה, מהאתר ועד למסירה",
@@ -75,7 +75,7 @@ export const acquisitionContent: Record<Lang, {
           { title: "Envoyer au rythme du service", text: "Avec un profil et des versions compatibles, affectez les plats aux services, puis envoyez ou lancez-les explicitement. Ajouter un plat au panier ne l’envoie ni ne l’imprime. L’impression des bons cuisine est une option payante, avec imprimante et profil configurés.", guide: "/help/orders/courses-and-kitchen-release" },
           { title: "Vérifier l’addition et le paiement confirmé", text: "Sélectionnez la bonne addition et son montant, puis utilisez le parcours de paiement compatible. Une tablette avec Foody ne devient pas elle-même un terminal carte. Un résultat incertain demande de vérifier la transaction existante avant toute nouvelle tentative ; un paiement confirmé ne prouve pas la sortie du reçu papier.", guide: "/help/payments/pos-checkout" },
         ],
-        offer: `Foody Restaurant comprend la caisse et 2 postes actifs pour ${pricingRates.restaurant} ₪ HT par mois et par établissement. Chaque poste de caisse supplémentaire coûte ${pricingRates.extraPos} ₪ HT par mois. Matériel, mise en service et paiements sont chiffrés séparément.`,
+        offer: `Foody Restaurant comprend la caisse et 2 postes actifs pour ${pricingRates.restaurant} ₪ HT par mois et par établissement. Chaque poste de caisse supplémentaire coûte ${pricingRates.extraPos} ₪ HT par mois. Mise en service et formation incluses. Matériel et paiements en supplément.`,
       },
       restaurants: {
         title: "Caisse restaurant : vérifiez commande, service et paiement",
@@ -95,7 +95,7 @@ export const acquisitionContent: Record<Lang, {
           { title: "Contrôler les réceptions et les écarts fournisseurs", text: "Comparez les quantités reçues à la commande fournisseur et rapprochez les différences. Lors de l’import d’un bon de livraison, vérifiez correspondances, unités, quantités et prix avant de confirmer la réception.", guide: "/help/kitchen/suppliers-and-purchases" },
           { title: "Préparer le service et suivre la journée", text: "Foody Compagnon présente préparations, prévisions et suivi avant et pendant le service. Une prévision reste une estimation ; la production demande confirmation. À la clôture, vérifiez comptages, pertes et écarts. Les brouillons fournisseurs demandent un envoi explicite.", guide: "/help/kitchen/daily-operations" },
         ],
-        offer: `Foody Kitchen seul : ${pricingRates.kitchen} ₪ HT par établissement et par mois. Foody Compagnon est inclus sans supplément. Une connexion à une caisse externe demande une validation technique et un devis. Installation et formation séparées.`,
+        offer: `Foody Kitchen seul : ${pricingRates.kitchen} ₪ HT par établissement et par mois. Foody Compagnon est inclus sans supplément. Une connexion à une caisse externe demande une validation technique et un devis. Mise en service et formation incluses.`,
       },
       ordering: {
         title: "Les commandes en ligne, du site à la remise au client",
@@ -125,7 +125,7 @@ export const acquisitionContent: Record<Lang, {
           { title: "Send dishes at the service’s pace", text: "With a compatible profile and versions, assign courses and explicitly send or release dishes. Adding a dish to the basket does not send or print it. Kitchen ticket printing is a paid option requiring a configured printer and profile.", guide: "/help/orders/courses-and-kitchen-release" },
           { title: "Check the bill and confirmed payment", text: "Select the correct bill and amount, then use the compatible payment flow. A tablet running Foody does not itself become a card terminal. An uncertain result requires checking the existing transaction before another attempt; confirmed payment does not prove a paper receipt was printed.", guide: "/help/payments/pos-checkout" },
         ],
-        offer: `Foody Restaurant includes POS and 2 active devices for ILS ${pricingRates.restaurant} per location/month excluding VAT. Each additional POS device costs ILS ${pricingRates.extraPos} per month excluding VAT. Hardware, setup and payment services are priced separately.`,
+        offer: `Foody Restaurant includes POS and 2 active devices for ILS ${pricingRates.restaurant} per location/month excluding VAT. Each additional POS device costs ILS ${pricingRates.extraPos} per month excluding VAT. Setup and training are included. Hardware and payment services cost extra.`,
       },
       restaurants: {
         title: "Restaurant POS: check ordering, service and payment",
@@ -145,7 +145,7 @@ export const acquisitionContent: Record<Lang, {
           { title: "Check receipts and supplier discrepancies", text: "Compare delivered quantities with the purchase order and reconcile differences. When importing a delivery note, review matches, units, quantities and prices before confirming receipt.", guide: "/help/kitchen/suppliers-and-purchases" },
           { title: "Prepare for service and follow the day", text: "Foody Companion brings together preparations, forecasts and tracking before and during service. Forecasts are estimates; production requires confirmation. At closing, review counts, waste and variances. Supplier drafts require explicit sending.", guide: "/help/kitchen/daily-operations" },
         ],
-        offer: `Standalone Foody Kitchen: ${pricingRates.kitchen} ILS per location/month, including Foody Companion at no extra charge. Connecting an external POS requires technical validation and a quote. Excluding VAT; setup and training are separate.`,
+        offer: `Standalone Foody Kitchen: ${pricingRates.kitchen} ILS per location/month, including Foody Companion at no extra charge. Connecting an external POS requires technical validation and a quote. Prices exclude VAT. Setup and training are included.`,
       },
       ordering: {
         title: "Online restaurant orders, from your website to handoff",

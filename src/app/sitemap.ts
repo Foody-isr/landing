@@ -1,4 +1,4 @@
-import { discoveryPaths } from "@/lib/marketing/discovery";
+import { discoveryPaths, servicePath } from "@/lib/marketing/discovery";
 import type { MetadataRoute } from "next";
 import { getAllArticlePaths, getTopics } from "@/lib/help/content";
 import { ABOUT_PATH, FOOD_COST_PATH, PRODUCT_DEMOS_PATH, SUPPLIER_VARIANCE_PATH } from "@/lib/marketing/resources";
@@ -32,14 +32,14 @@ const PAGES: MarketingPage[] = [
 
 // Update only after a meaningful content change; never use build time as freshness.
 const CONTENT_MODIFIED: Partial<Record<MarketingPage, string>> = {
-  home: "2026-12-15",
+  home: "2026-12-16",
   food: "2026-12-14",
-  pricing: "2026-12-15",
-  pos: "2026-12-15",
-  kitchen: "2026-12-15",
-  restaurants: "2026-12-15",
+  pricing: "2026-12-16",
+  pos: "2026-12-16",
+  kitchen: "2026-12-16",
+  restaurants: "2026-12-16",
   retail: "2026-12-15",
-  ordering: "2026-12-15",
+  ordering: "2026-12-16",
   hardware: "2026-12-15",
   equipment: "2026-12-15",
 };
@@ -77,7 +77,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const resources = [...discoveryPaths, ABOUT_PATH, FOOD_COST_PATH, SUPPLIER_VARIANCE_PATH, PRODUCT_DEMOS_PATH].flatMap(path =>
     SUPPORTED_LANGS.map(lang => ({
       url: `${SITE_URL}/${lang}${path}`,
-      lastModified: path === PRODUCT_DEMOS_PATH ? undefined : path === ABOUT_PATH ? "2026-12-15" : "2026-12-14",
+      lastModified: path === PRODUCT_DEMOS_PATH ? undefined
+        : path === FOOD_COST_PATH || path === servicePath("coffee-shop") ? "2026-12-16"
+        : path === ABOUT_PATH ? "2026-12-15" : "2026-12-14",
       priority: 0.7,
       alternates: { languages: languageAlternates(path) },
     })),

@@ -1,6 +1,12 @@
 import type { Lang } from "@/lib/seo";
 import offerGrid from "./offer-grid.json";
 
+export const moduleLabels = {
+  he: {restaurant: "קופה למסעדה", ordering: "הזמנות אונליין", kitchen: "ניהול מטבח ומלאי"},
+  fr: {restaurant: "Caisse restaurant", ordering: "Commandes en ligne", kitchen: "Gestion de cuisine"},
+  en: {restaurant: "Restaurant POS", ordering: "Online ordering", kitchen: "Kitchen management"},
+} as const;
+
 export const routes = {
   restaurants: "/sectors/food-beverage/restaurants",
   chains: "/sectors/chains",

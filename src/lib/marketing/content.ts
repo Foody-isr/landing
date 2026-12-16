@@ -26,16 +26,17 @@ export type Solution = {
 
 const he = {
   home: {
-    title: "קופה וניהול למסעדות ולחנויות בישראל.",
+    title: "היא מערכת לניהול מסעדה בישראל.",
+    included: "הקמה והדרכה כלולות במנוי",
     description:
-      "בוחרים רק מה שצריך. כל מודול עובד בנפרד, בלי חבילת בסיס.",
+      "קופה למסעדה, הזמנות אונליין וניהול מטבח ומלאי. כל מודול זמין בנפרד, ללא חבילת בסיס.",
     retailLink: "קופה לחנות",
     management: "ניהול מסעדה",
     dishCost: "כמה באמת עולה לכם כל מנה?",
     costText:
       "מחיר חומר גלם עלה? ב־Foody Kitchen רואים איך השינוי משפיע על עלות המנה, בודקים מה נשאר במלאי ומתכננים את הרכישה הבאה.",
     calculate: "למחשבון פוד קוסט חינם",
-    photoLabel: "קופה שמסעדנים פיתחו בשביל מסעדנים.",
+    founders: ["ממסעדנים,", "למסעדנים."],
     storyLink: "הסיפור שלנו",
     storyTitle: "הסיפור של Foody",
     intro: "איך אתם עובדים?",
@@ -139,7 +140,7 @@ const he = {
   pricing: pricing.he,
   contact: {
     title: "נתאם הדגמה?",
-    description: "נחזור אליכם כדי להציג את הכלים שמתאימים לעסק שלכם ולפרט את עלויות המנוי, ההקמה והתמיכה.",
+    description: "נחזור אליכם כדי להציג את הכלים שמתאימים לעסק שלכם ולפרט את מחירי המנוי ותמיכת הפרימיום. הקמה והדרכה כלולות במנוי.",
     firstName: "שם פרטי",
     lastName: "שם משפחה",
     email: "כתובת אימייל",
@@ -172,16 +173,17 @@ type Copy = typeof he;
 
 const fr: Copy = {
   home: {
-    title: "Caisse et gestion pour restaurants et commerces en Israël.",
+    title: "est un logiciel de gestion de restaurant en Israël.",
+    included: "Mise en service et formation incluses",
     description:
-      "Choisissez un seul module ou combinez-les, sans abonnement de base.",
+      "Caisse, commandes en ligne et gestion de cuisine. Choisissez vos modules à la carte, sans abonnement de base.",
     retailLink: "Caisse boutique",
     management: "Gestion de restaurant",
     dishCost: "Combien coûte vraiment ce plat ?",
     costText:
       "Le prix d’un ingrédient augmente ? Avec Foody Kitchen, vérifiez son effet sur le coût de la recette, consultez vos stocks et préparez vos prochains achats.",
     calculate: "Calculer mon coût matière",
-    photoLabel: "Par des restaurateurs, pour des restaurateurs.",
+    founders: ["Par des restaurateurs,", "pour des restaurateurs."],
     storyLink: "Notre histoire",
     storyTitle: "L’histoire de Foody",
     intro: "Comment servez-vous vos clients ?",
@@ -295,7 +297,7 @@ const fr: Copy = {
   pricing: pricing.fr,
   contact: {
     title: "Planifions votre démo.",
-    description: "Nous vous rappellerons pour vous montrer les outils adaptés à votre établissement et détailler le prix de l’abonnement, de la mise en service et du support.",
+    description: "Nous vous rappellerons pour vous montrer les outils adaptés à votre établissement et détailler le prix de l’abonnement et du support premium. La mise en service et la formation sont incluses.",
     firstName: "Prénom",
     lastName: "Nom",
     email: "Adresse e-mail",
@@ -333,16 +335,17 @@ const fr: Copy = {
 
 const en: Copy = {
   home: {
-    title: "POS and management for restaurants and shops in Israel.",
+    title: "is restaurant management software built for Israel.",
+    included: "Setup and training included",
     description:
-      "Start with one module or combine them. No base subscription required.",
+      "Choose restaurant POS, online ordering or kitchen management. Each works on its own, with no base subscription.",
     retailLink: "Retail POS",
     management: "Restaurant management",
     dishCost: "What does each dish really cost?",
     costText:
       "When an ingredient price rises, use Foody Kitchen to see how it affects the cost of a dish. Check stock levels and plan your next order.",
     calculate: "Calculate my food cost",
-    photoLabel: "Built by restaurateurs, for restaurateurs.",
+    founders: ["Built by restaurateurs,", "for restaurateurs."],
     storyLink: "Our story",
     storyTitle: "The story of Foody",
     intro: "How do you serve your customers?",
@@ -456,7 +459,7 @@ const en: Copy = {
   pricing: pricing.en,
   contact: {
     title: "Let’s plan your demo.",
-    description: "We’ll call to show you the tools that fit your business and explain subscription, setup and support costs.",
+    description: "We’ll call to show you the tools that fit your business and explain subscription and premium support costs. Setup and training are included.",
     firstName: "First name",
     lastName: "Last name",
     email: "Email address",

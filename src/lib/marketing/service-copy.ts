@@ -39,7 +39,7 @@ export const serviceCopy: Record<Lang, Record<Service, ServiceCopy>> = {
       heading: "קופה לבית קפה, מהדלפק עד השולחן",
       label: "Foody POS לבתי קפה",
       description:
-        "הזמנת קפה עם חלב שיבולת שועל בדלפק, חשבון פתוח במרפסת ואיסוף מהאתר. כך עובדים עם Foody בבית קפה בישראל.",
+        "איך מנהלים את עומס הבוקר בבית קפה? עם Foody Restaurant מקלידים תוספות בדלפק ומשאירים חשבון פתוח לשולחן במרפסת. לאיסוף הזמנות מהאתר בוחרים ב־Foody Online.",
       alt: "מסירת כוס קפה בדלפק, קפוצ׳ינו ובריסטה ליד מכונת קפה",
       story: "איך מתמודדים עם התור של הבוקר?",
       steps: [
@@ -178,7 +178,7 @@ export const serviceCopy: Record<Lang, Record<Service, ServiceCopy>> = {
       ],
       example: "כמה תעלה הקופה בשנה הראשונה?",
       detail:
-        "חשבו בנפרד את עלות הקופה והאתר, עמדות נוספות, ציוד והקמה. השוו בין פתיחת מאפייה חדשה למעבר עם ציוד שכבר יש לכם.",
+        "חשבו בנפרד את עלות הקופה והאתר, עמדות נוספות וציוד. ההקמה וההדרכה כלולות במנוי Foody. השוו בין פתיחת מאפייה חדשה למעבר עם ציוד שכבר יש לכם.",
       faq: [
         {
           q: "אפשר לקבל הזמנות לעוגות מראש בלי להחליף את הקופה?",
@@ -197,7 +197,7 @@ export const serviceCopy: Record<Lang, Record<Service, ServiceCopy>> = {
       heading: "Une caisse pour le comptoir et la terrasse",
       label: "Foody POS pour les cafés",
       description:
-        "Un latte à l’avoine au comptoir, une table ouverte en terrasse et un retrait sur le site. Découvrez comment organiser le service d’un café en Israël.",
+        "Avec Foody Restaurant, précisez le lait choisi au comptoir et gardez une addition ouverte en terrasse. Pour les commandes à retirer au café, choisissez Foody Online.",
       alt: "Service au comptoir, cappuccino et barista à la machine",
       story: "Comment passer le coup de feu du matin ?",
       steps: [
@@ -337,7 +337,7 @@ export const serviceCopy: Record<Lang, Record<Service, ServiceCopy>> = {
       ],
       example: "Combien coûtera la caisse la première année ?",
       detail:
-        "Distinguez logiciel, site, postes supplémentaires, équipement et installation. Comparez une boutique neuve à une reprise de matériel existant.",
+        "Distinguez logiciel, site, postes supplémentaires et équipement. La mise en service et la formation sont incluses chez Foody. Comparez une boutique neuve à une reprise de matériel existant.",
       faq: [
         {
           q: "Puis-je prendre les commandes de gâteaux sans changer de caisse ?",
@@ -356,7 +356,7 @@ export const serviceCopy: Record<Lang, Record<Service, ServiceCopy>> = {
       heading: "One café POS for the counter and the terrace",
       label: "Foody POS for coffee shops",
       description:
-        "An oat latte at the counter, a running tab on the terrace and a pickup order from your website. See how Foody fits a coffee shop in Israel.",
+        "Use Foody Restaurant to record milk preferences at the counter and keep a table open on the terrace. Choose Foody Online to take pickup orders on your café website.",
       alt: "Counter service, a cappuccino and a barista using an espresso machine",
       story: "Ready for the morning rush?",
       steps: [
@@ -495,7 +495,7 @@ export const serviceCopy: Record<Lang, Record<Service, ServiceCopy>> = {
       ],
       example: "What will your POS cost in year one?",
       detail:
-        "Separate software, website, extra devices, hardware and setup. Compare fitting out a new bakery with keeping your current equipment.",
+        "Separate software, website, extra devices, and hardware. Foody includes setup and training. Compare fitting out a new bakery with keeping your current equipment.",
       faq: [
         {
           q: "Can I take cake orders without changing my POS?",
@@ -524,7 +524,7 @@ export const budgetCopy = {
       "Foody Restaurant כולל שתי עמדות קופה פעילות לסניף. להזמנות באתר מוסיפים את Foody Online. הציוד מתומחר בנפרד.",
     ],
     setup: [
-      "הקמה חד־פעמית",
+      "הקמה והדרכה כלולות במנוי",
       "ההקמה כוללת יבוא של תפריט שסיפקתם. בניית תפריט וארוחות קומבו מאפס מתומחרת בנפרד.",
     ],
     support: [
@@ -544,8 +544,8 @@ export const budgetCopy = {
       "Foody Restaurant inclut deux postes actifs par établissement. Ajoutez Foody Online pour les commandes sur votre site. Le matériel est facturé séparément.",
     ],
     setup: [
-      "Mise en service",
-      "Ce coût ponctuel inclut l’import du menu fourni. La création complète de la carte et des formules fait l’objet d’un devis distinct.",
+      "Mise en service et formation incluses",
+      "Nous importons le menu que vous fournissez. La création complète de la carte et des formules fait l’objet d’un devis distinct.",
     ],
     support: [
       "Support premium",
@@ -564,7 +564,7 @@ export const budgetCopy = {
       "Foody Restaurant includes two active POS stations per location. Add Foody Online for website orders. Hardware is priced separately.",
     ],
     setup: [
-      "One-time setup",
+      "Setup and training included",
       "Setup includes importing the menu you provide. Building a menu and meal deals from scratch requires a separate quote.",
     ],
     support: [

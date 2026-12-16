@@ -19,7 +19,7 @@ test("per-order contribution, fees for each channel and first year totals", () =
   for (const [key, expected] of Object.entries({
     "delivery-profit": [28, 5600, 20],
     "order-commission": [2600, 4000, 1400],
-    "pos-cost": [9100, 3050, 550],
+    "pos-cost": [8100, 2050, 550],
   })) {
     assert.deepEqual(
       calculate(
@@ -33,6 +33,11 @@ test("per-order contribution, fees for each channel and first year totals", () =
     calculate("order-commission", ["1", "100", "0", "400", "0"]).results,
     [-400, 0, 400],
   );
+  assert.deepEqual(
+    calculate("pos-cost", ["490", "0", "0", "0", "0"]).results,
+    [5880, 490, 490],
+  );
+  // Other suppliers may charge setup. Keep the field editable for comparisons.
   assert.deepEqual(
     calculate("pos-cost", ["490", "0", "1290", "0", "0"]).results,
     [7170, 1780, 490],

@@ -43,7 +43,7 @@ const entries: Record<
         ],
         [
           "כמה עולה Foody Restaurant ומה כלול?",
-          `Foody Restaurant עולה ${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ, כולל קופה, מפת שולחנות, הזמנות ב־QR ושתי עמדות קופה פעילות. כל עמדה נוספת עולה ${pricingRates.extraPos} ₪ לחודש לפני מע״מ. אפשר להוסיף את Foody Online ואת Foody Kitchen בנפרד. הקמה, חומרה ושירותי תשלום מפורטים במחירון.`,
+          `Foody Restaurant עולה ${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ, כולל קופה, מפת שולחנות, הזמנות ב־QR ושתי עמדות קופה פעילות. כל עמדה נוספת עולה ${pricingRates.extraPos} ₪ לחודש לפני מע״מ. אפשר להוסיף את Foody Online ואת Foody Kitchen בנפרד. הקמה והדרכה כלולות במנוי. מחירי הציוד ושירותי התשלום מופיעים במחירון.`,
         ],
         [
           "איך ההזמנות מגיעות למטבח?",
@@ -59,7 +59,7 @@ const entries: Record<
         ],
         [
           "האם יש התקנה והדרכה במסעדה בישראל?",
-          `כן. Foody מגיעים למסעדה להתקנה ולהדרכת הצוות. לפני ההפעלה בודקים מכשירים תואמים, חיבור אינטרנט, מדפסות וספק סליקה. הקמה סטנדרטית עולה ${pricingRates.setup} ₪ חד־פעמי; הדרכה במקום, אם נבחרה, עולה ${pricingRates.training} ₪ ליום. המחירים לפני מע״מ. חומרה ושירותי תשלום מתומחרים בנפרד.`,
+          "כן. ההקמה וההדרכה לצוות כלולות במנוי ללא תשלום נוסף. לפני ההתקנה נבדוק את המכשירים, החיבור לאינטרנט, המדפסות וספק הסליקה. ציוד ושירותי תשלום מתומחרים בנפרד.",
         ],
       ],
     ],
@@ -97,7 +97,7 @@ const entries: Record<
       "קופה ממוחשבת לחנויות ולעסקים קטנים בישראל",
       "בוחרים פריטים מהקטלוג, גובים תשלום בדלפק ובודקים את המכירות בסוף היום. בהדגמה נבדוק אם אפשר להמשיך לעבוד עם הציוד וספק הסליקה שלכם.",
       "קופה לחנות בישראל.",
-      "כדאי להכין כמה פריטים מהקטלוג ואת דגמי המכשירים שלכם. נעבור יחד על מכירה לדוגמה ונכין הצעת מחיר להקמה.",
+      "כדאי להכין כמה פריטים מהקטלוג ואת דגמי המכשירים שלכם. נעבור יחד על מכירה לדוגמה ונכין הצעת מחיר לתוכנה ולציוד.",
       [
         [
           "הדלפק שלכם, מסודר יותר.",
@@ -115,7 +115,7 @@ const entries: Record<
       [
         [
           "מתאים לעסק חדש?",
-          "כן. נתחיל ממספר עמדות המכירה, סוג המוצרים ואופן קבלת התשלום, ונבנה הצעה לתוכנה, לציוד ולהקמה.",
+          "כן. נתחיל ממספר עמדות המכירה, סוג המוצרים ואופן קבלת התשלום, ונבנה הצעה לתוכנה ולציוד. ההקמה וההדרכה כלולות במנוי.",
         ],
         [
           "אפשר להשתמש בציוד שכבר יש לי?",
@@ -153,7 +153,7 @@ const entries: Record<
         ],
         [
           "האם הקופה כלולה ב־Foody Restaurant?",
-          `מסלול Foody Restaurant עולה ${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ וכולל 2 עמדות קופה פעילות. לכל עובד חשבון אישי ללא חיוב לפי מספר העובדים. כל עמדת קופה נוספת עולה ${pricingRates.extraPos} ₪ לחודש לפני מע״מ. פרטים על הקמה, הדרכה, ציוד ושירותי תשלום מופיעים במחירון.`,
+          `מסלול Foody Restaurant עולה ${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ וכולל 2 עמדות קופה פעילות. לכל עובד חשבון אישי ללא חיוב לפי מספר העובדים. כל עמדת קופה נוספת עולה ${pricingRates.extraPos} ₪ לחודש לפני מע״מ. הקמה והדרכה כלולות במנוי. ציוד ושירותי תשלום בתשלום נפרד.`,
         ],
         [
           "האם כל טאבלט יכול לגבות תשלום בכרטיס?",
@@ -249,7 +249,7 @@ const entries: Record<
         ],
         [
           "כמה עולה Foody Online?",
-          `Foody Online עולה ${pricingRates.ordering} ₪ לחודש לסניף לפני מע״מ. אפשר לרכוש אותו בנפרד או לשלב אותו עם Foody Restaurant. הקמת האתר, שירותי תשלום והדפסת בוני מטבח מתומחרים בנפרד.`,
+          `Foody Online עולה ${pricingRates.ordering} ₪ לחודש לסניף לפני מע״מ. אפשר לרכוש אותו בנפרד או לשלב אותו עם Foody Restaurant. הקמת האתר והדרכה כלולות במנוי. שירותי תשלום והדפסת בוני מטבח בתשלום נפרד.`,
         ],
         [
           "האם Foody גובה אחוז מההזמנות הישירות?",
@@ -345,7 +345,7 @@ const entries: Record<
         ],
         [
           "Combien coûte Foody Restaurant et que comprend l’offre ?",
-          `Foody Restaurant coûte ${pricingRates.restaurant} ₪ HT par mois et par établissement, avec la caisse, le plan de salle, les commandes par QR à table et 2 postes de caisse actifs. Chaque poste supplémentaire coûte ${pricingRates.extraPos} ₪ HT par mois. Foody Online et Foody Kitchen s’ajoutent séparément. La mise en service, le matériel et les paiements sont détaillés dans les tarifs.`,
+          `Foody Restaurant coûte ${pricingRates.restaurant} ₪ HT par mois et par établissement, avec la caisse, le plan de salle, les commandes par QR à table et 2 postes de caisse actifs. Chaque poste supplémentaire coûte ${pricingRates.extraPos} ₪ HT par mois. Foody Online et Foody Kitchen s’ajoutent séparément. Mise en service et formation incluses. Consultez les tarifs du matériel et des services de paiement.`,
         ],
         [
           "Comment les commandes arrivent-elles en cuisine ?",
@@ -361,7 +361,7 @@ const entries: Record<
         ],
         [
           "L’installation et la formation sont-elles proposées en Israël ?",
-          `Oui. Foody intervient sur place pour l’installation et la formation de l’équipe. Avant la mise en service, nous vérifions les appareils compatibles, la connexion Internet, les imprimantes et le prestataire de slika. L’installation standard coûte ${pricingRates.setup} ₪ HT une fois ; la formation sur place, si retenue, ${pricingRates.training} ₪ HT par jour. Le matériel et les services de paiement sont chiffrés séparément.`,
+          "Oui. La mise en service et la formation sur place sont incluses dans votre abonnement. Avant le démarrage, nous vérifions les appareils, la connexion Internet, les imprimantes et le prestataire de paiement. Le matériel et les services de paiement sont facturés séparément.",
         ],
       ],
     ],
@@ -399,7 +399,7 @@ const entries: Record<
       "Caisse pour boutiques et commerces en Israël",
       "Choisissez les articles, encaissez au comptoir et retrouvez les ventes de la journée. Pendant la démo, nous vérifions si vous pouvez garder votre équipement et votre prestataire de paiement.",
       "Une caisse pour votre boutique en Israël.",
-      "Apportez quelques références de votre catalogue et les modèles de vos appareils. Nous pourrons parcourir une vente ensemble et chiffrer votre installation.",
+      "Apportez quelques références de votre catalogue et les modèles de vos appareils. Nous pourrons parcourir une vente ensemble et chiffrer le logiciel et le matériel adaptés à votre boutique.",
       [
         [
           "Un comptoir mieux organisé.",
@@ -417,7 +417,7 @@ const entries: Record<
       [
         [
           "Pour une nouvelle ouverture ?",
-          "Oui. Nous partons du nombre de caisses, de votre catalogue et des moyens de paiement pour chiffrer logiciel, matériel et installation.",
+          "Oui. Nous partons du nombre de caisses, de votre catalogue et des moyens de paiement pour chiffrer le logiciel et le matériel. Mise en service et formation incluses.",
         ],
         [
           "Puis-je garder mon matériel ?",
@@ -455,7 +455,7 @@ const entries: Record<
         ],
         [
           "La caisse est-elle incluse dans Foody Restaurant ?",
-          `La caisse fait partie de Foody Restaurant à ${pricingRates.restaurant} ₪ HT par mois et par établissement. 2 postes de caisse actifs sont inclus, avec un compte personnel par employé. Chaque poste supplémentaire coûte ${pricingRates.extraPos} ₪ HT par mois. La page Tarifs détaille la mise en service, la formation, le matériel et les paiements.`,
+          `La caisse fait partie de Foody Restaurant à ${pricingRates.restaurant} ₪ HT par mois et par établissement. 2 postes de caisse actifs sont inclus, avec un compte personnel par employé. Chaque poste supplémentaire coûte ${pricingRates.extraPos} ₪ HT par mois. La mise en service et la formation sont incluses. Le matériel et les paiements sont facturés séparément.`,
         ],
         [
           "Une tablette peut-elle encaisser une carte bancaire ?",
@@ -551,7 +551,7 @@ const entries: Record<
         ],
         [
           "Combien coûte Foody Online ?",
-          `Foody Online coûte ${pricingRates.ordering} ₪ HT par mois et par établissement. Vous pouvez le prendre seul ou l’associer à Foody Restaurant. La création du site, les paiements et l’impression des bons en cuisine sont chiffrés séparément.`,
+          `Foody Online coûte ${pricingRates.ordering} ₪ HT par mois et par établissement. Vous pouvez le prendre seul ou l’associer à Foody Restaurant. La mise en service du site et la formation sont incluses. Les paiements et l’impression des bons en cuisine sont facturés séparément.`,
         ],
         [
           "Foody prend-il un pourcentage sur les commandes directes ?",
@@ -647,7 +647,7 @@ const entries: Record<
         ],
         [
           "How much is Foody Restaurant and what is included?",
-          `Foody Restaurant costs ILS ${pricingRates.restaurant} per location/month excluding VAT, with POS, floor plans, table QR ordering and 2 active POS devices. Each additional device costs ILS ${pricingRates.extraPos} per month excluding VAT. Foody Online and Foody Kitchen are available separately. Setup, hardware and payment fees are listed on the pricing page.`,
+          `Foody Restaurant costs ILS ${pricingRates.restaurant} per location/month excluding VAT, with POS, floor plans, table QR ordering and 2 active POS devices. Each additional device costs ILS ${pricingRates.extraPos} per month excluding VAT. Foody Online and Foody Kitchen are available separately. Setup and training are included. See pricing for hardware and payment services.`,
         ],
         [
           "How do orders reach the kitchen?",
@@ -663,7 +663,7 @@ const entries: Record<
         ],
         [
           "Can Foody install the system and train my team in Israel?",
-          `Yes. Foody visits the restaurant for installation and staff training. Before launch, we check compatible devices, Internet access, printers and the payment provider. Standard setup costs ILS ${pricingRates.setup} once; on-site training, if selected, costs ILS ${pricingRates.training} per day. Prices exclude VAT. Hardware and payment services are quoted separately.`,
+          "Yes. Setup and on-site team training are included in your subscription. Before launch, we check device compatibility, your internet connection, printers and payment provider. Hardware and payment services cost extra.",
         ],
       ],
     ],
@@ -701,7 +701,7 @@ const entries: Record<
       "POS for shops and small businesses in Israel",
       "Pick items from your catalogue, take payment at the counter and review the day’s sales. During the demo we check whether you can keep your hardware and payment provider.",
       "A point of sale for your shop in Israel.",
-      "Bring a few products from your catalogue and your device model numbers. We can walk through a sale together and quote your setup.",
+      "Bring a few products from your catalogue and your device model numbers. We can walk through a sale together and quote the software and equipment you need.",
       [
         [
           "A better-organized counter.",
@@ -719,7 +719,7 @@ const entries: Record<
       [
         [
           "Is it suitable for a new business?",
-          "Yes. We start with your checkout count, product catalogue and payment needs to quote software, hardware and setup.",
+          "Yes. We start with your checkout count, product catalogue and payment needs to quote software and hardware. Setup and training are included.",
         ],
         [
           "Can I keep my existing hardware?",
@@ -757,7 +757,7 @@ const entries: Record<
         ],
         [
           "Is the POS included in Foody Restaurant?",
-          `POS is part of Foody Restaurant at ILS ${pricingRates.restaurant} per location/month excluding VAT. It includes 2 active POS devices with personal staff accounts. Each additional device costs ILS ${pricingRates.extraPos} per month excluding VAT. The pricing page details setup, training, hardware and payment fees.`,
+          `POS is part of Foody Restaurant at ILS ${pricingRates.restaurant} per location/month excluding VAT. It includes 2 active POS devices with personal staff accounts. Each additional device costs ILS ${pricingRates.extraPos} per month excluding VAT. Setup and training are included. Hardware and payment services cost extra.`,
         ],
         [
           "Can any tablet accept a card payment?",
@@ -853,7 +853,7 @@ const entries: Record<
         ],
         [
           "How much does Foody Online cost?",
-          `Foody Online costs ILS ${pricingRates.ordering} per location/month excluding VAT. Buy it on its own or pair it with Foody Restaurant. Website setup, payment services and kitchen ticket printing are priced separately.`,
+          `Foody Online costs ILS ${pricingRates.ordering} per location/month excluding VAT. Buy it on its own or pair it with Foody Restaurant. Website setup and training are included. Payment services and kitchen ticket printing cost extra.`,
         ],
         [
           "Does Foody take a percentage of direct orders?",
