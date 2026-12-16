@@ -79,8 +79,16 @@ function checkNavigation(html, lang, url) {
   assert.equal(headers.length, 1, `Single shared header: ${url}`);
   const header = headers[0][1];
   const logo = header.match(/<a class="nav-brand"[\s\S]*?<\/a>/)?.[0];
-  assert.ok(logo?.includes(`href="/${lang}"`) && logo.includes('viewBox="0 0 451 128"'), `Foody home lockup: ${url}`);
-  assert.match(logo, /fill="currentColor"/, `Monochrome lockup: ${url}`);
+  assert.ok(logo?.includes(`href="/${lang}"`) && logo.includes('aria-label="Foody"'), `Foody home link: ${url}`);
+  assert.match(logo, /<a [^>]*><span dir="ltr">/, `Left-to-right artwork: ${url}`);
+  const marks = logo.match(/<svg\b[\s\S]*?<\/svg>/g) ?? [];
+  assert.equal(marks.length, 2, `Symbol and wordmark: ${url}`);
+  assert.match(marks[0], /viewBox="0 0 100 100"[^>]*width="22"/, `Navigation symbol: ${url}`);
+  assert.match(marks[1], /viewBox="0 0 348 128"[^>]*width="60"/, `Navigation wordmark: ${url}`);
+  for (const mark of marks) {
+    assert.match(mark, /aria-hidden="true"/, `Decorative artwork inside named home link: ${url}`);
+    assert.match(mark, /fill="currentColor"/, `Monochrome artwork: ${url}`);
+  }
   assert.doesNotMatch(logo, /fill="#/i, `No hardcoded logo colors: ${url}`);
   for (const target of ["pricing", "help"]) {
     assert.ok(header.includes(`href="/${lang}/${target}"`), `Localized ${target} link: ${url}`);
