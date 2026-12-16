@@ -2120,3 +2120,18 @@ l’administration. Les trois contrats référencent la révision documentaire
 contrôlée. L’inventaire reprend les preuves inchangées de Backoffice, POS
 et Owner de la révision 3453d21e. Les tests Wallet utilisent des données
 de test et ne valident pas l’installation sur un appareil.
+
+## 2026-12-16 · Website delivery and confirmation
+
+Release the API before the storefront and the website editor. Publish the
+matching guides and support corpus with those versions. The day-only setting
+is opt-in per delivery form. It leaves pickup unchanged. The confirmation
+address must be the built-in field, including for guests. The page date is
+independent of the scheduled delivery or pickup date. Imported reviews replace
+the draft list only and remain editable until publication.
+
+Review covered the mobile guest form, the day and zone rules, order details,
+confirmation rendering and the storefront carousel. The affected steps have no
+embedded screenshots. Browser and mail tests use local fixtures. These checks
+do not establish delivery to a live mailbox. Pin the resulting Landing commit
+in the service contracts before release.
