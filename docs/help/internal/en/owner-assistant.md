@@ -1,5 +1,5 @@
 ---
-title: Use Foody Assistant on iPhone
+title: Use Foody on iPhone
 description: >-
   This guide accompanies the iPhone chat pilot for restaurant owners and managers. The restaurant name appears at the
   top of the conversation.
@@ -7,25 +7,43 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-12'
+updatedAt: '2026-12-17'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
 ---
-The iPhone chat shows reports for the selected restaurant according to the signed-in account’s Foody Admin permissions. Its name appears at the top of the conversation.
+Foody opens the dashboard for the selected restaurant. Home, Orders, Foody AI and Manage use your account permissions for that restaurant. Use Foody POS for checkout and payments.
 
 > **Release availability must be confirmed**
 > This application exists in the source workspace. This guide does not confirm public distribution or availability in your installed release.
 
 ## Availability and access
 
-Sign in with your Foody account and choose the restaurant. Its AI Assistant feature must be enabled. Reports require analytics access. Marking an item sold out requires menu editing access.
+Sign in with your Foody account and choose the restaurant. The Foody AI tab works at restaurants where the feature is enabled. Reports require analytics access. Marking an item sold out requires menu editing access.
+
+<span id="navigate-foody-mobile" />
+
+## Use the four mobile tabs
+
+In **Home**, use the date filter for Today, the last 7 or 30 days, or the current series when available. Pinned reports appear below the dashboard. In **Orders**, filter by status and search by name or order number. Tap a row to open its details. **Ask Foody AI** drafts a message with its number. **New order** opens the catalog and cart for manual entry. **Manage** shows areas you can access for the selected restaurant. Menus, kitchen operations, suppliers, customers and team open their Foody Admin pages inside the app. Tap **Settings** for appearance, languages and notifications.
 
 <span id="sales-report" />
 
 ## View and export today’s sales
 
 Tap the sales suggestion and open Sales report for revenue, order count and average ticket. The report shows the date, time zone and date basis. The chart compares the two displayed days. Export PDF opens the iOS share sheet with the saved figures.
+
+<span id="pin-and-refresh-reports" />
+
+## View, export and pin a report
+
+Ask for “Daily sales for the last 7 days”, then say “as a table” to change the view. Open the report and choose **Table**, **Bars**, or **Line** for time series. Use **Export CSV** to share the data. **Pin report** adds it to **Business overview** and **Pinned reports** on **Home**, where figures are recalculated for the selected restaurant on opening and refresh. Use **Unpin report** to remove it. Account permissions apply to every read.
+
+<span id="owner-ai-tools" />
+
+## Open Foody AI tools
+
+Tap **Chat tools** next to the message box. View collections and recorded returns if you have transaction access. **View team activity** shows orders entered by team member. For local events or weather, complete the city in the prompt. Add details to a description, campaign or team announcement prompt, then copy the draft for review. **Import a menu** opens the Foody Admin tool under your account permissions. **Create an item image** opens the Foody Admin catalogue. Choose an item and open its image tool. **Contact Foody** gives the contact form link. Use the buttons below an answer to mark whether it helped.
 
 <span id="current-series-sales" />
 
@@ -67,13 +85,13 @@ In chat, ask “Open order number 120”, then “Mark it as ready”. You can a
 
 ## Read or stop a live answer
 
-Type a request and tap the send arrow. Order results appear as they arrive. When the restaurant’s AI account responds, summaries of free-form searches appear as text is generated. Tap the square to stop the response. After scrolling up, use the down arrow to return to the latest message. History keeps the answer recorded by Foody. A confirmed order keeps its number.
+Enter your request and tap Send. An indicator under your message shows what Foody is doing while it looks up restaurant data, guides or information on the web. Lists and text appear as the response arrives. Tap the square Stop button when available. With reduced motion enabled, the progress label stays visible. After scrolling up, tap the latest message arrow to return to the bottom.
 
 <span id="create-internal-order" />
 
 ## Place an internal order
 
-Write “I want to place an order for a customer”. Give the name, phone, service date or “now”, and pickup or delivery. You can give several details together. Add items such as “2 Tiramisu, 1 Lunch combo”. The chat asks for missing quantities, sizes, options and each combo choice from your catalog. For delivery, give the address, city and fee. Specify cash or card at handover and whether to add it to the production plan. Check the summary and reply “Confirm”. Foody returns the order number. Creating an order requires order management permission.
+In **Foody AI**, describe the order with the details you know. Chat asks for missing details, including the customer, phone, pickup or delivery, service date, quantities and variations or combo choices. For delivery, specify the address, city, access details and fee. Tap a suggested choice or type your answer. In the summary, **Edit cart** helps you correct the items. **Confirm order** records the order and opens its details. For an immediate order, **Send to kitchen** starts preparation. Scheduled orders keep their service window. This workflow requires order management permission.
 
 <span id="choose-languages" />
 
