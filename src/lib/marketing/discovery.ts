@@ -86,7 +86,7 @@ export const discoveryPaths = [
 ];
 
 export const foodDescriptions = {
-  he: "קופה למסעדה עם שירות לשולחן, לבית קפה, לפיצרייה, לדלפק מזון מהיר או למאפייה בישראל. בחרו לפי אופן קבלת ההזמנות, ניהול התוספות והמסירה ללקוח.",
-  fr: "Café, pizzeria, boulangerie ou service à table en Israël. Choisissez votre caisse selon la prise de commande, les suppléments et le retrait des commandes.",
-  en: "Compare POS workflows for cafés, pizzerias, counter service, bakeries and sit-down restaurants in Israel. Explore ordering, customizations and pickup.",
+  he: "פתרונות לניהול מסעדות, בתי קפה, פיצריות ומאפיות בישראל. השוו בין קופה, הזמנות אונליין וניהול מטבח, בדקו איזה ציוד צריך ומה כלול במחיר לכל סניף.",
+  fr: "Comparez les solutions Foody pour restaurants, cafés, pizzerias et boulangeries en Israël. Caisse, commandes en ligne, écran cuisine, matériel et tarifs par établissement.",
+  en: "Explore Foody for restaurants, cafés, pizzerias and bakeries in Israel. Compare POS, online orders, kitchen displays, equipment and monthly pricing per location.",
 };

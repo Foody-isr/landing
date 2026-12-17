@@ -34,11 +34,11 @@ const PAGES: MarketingPage[] = [
 // Update only after a meaningful content change; never use build time as freshness.
 const CONTENT_MODIFIED: Partial<Record<MarketingPage, string>> = {
   home: "2026-12-16",
-  food: "2026-12-14",
+  food: "2026-12-17",
   pricing: "2026-12-16",
   pos: "2026-12-16",
   kitchen: "2026-12-16",
-  restaurants: "2026-12-16",
+  restaurants: "2026-12-17",
   retail: "2026-12-15",
   ordering: "2026-12-16",
   hardware: "2026-12-15",

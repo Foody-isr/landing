@@ -28,11 +28,11 @@ export const acquisitionContent: Record<Lang, {
         offer: `Foody Restaurant כולל את הקופה ו־2 עמדות קופה פעילות ב־${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ. כל עמדת קופה נוספת עולה ${pricingRates.extraPos} ₪ לחודש לפני מע״מ. הקמה והדרכה כלולות במנוי. ציוד ושירותי תשלום בתשלום נפרד.`,
       },
       restaurants: {
-        title: "קופה למסעדה: בדקו הזמנה, שירות ותשלום",
-        intro: "כשמשווים קופות למסעדות, בדקו פתיחת שולחן, בחירת מנות ותוספות, שליחה להכנה ואישור תשלום. המדריכים מציגים את הפעולות והתנאים בכל שלב; מעקב אחר חומרי הגלם דורש את מודול המטבח והגדרת הקישורים למתכונים.",
+        title: "מה כדאי לבדוק בהדגמה?",
+        intro: "בחרו הזמנה מוכרת מהתפריט שלכם. הנה שלוש בדיקות מעשיות שאפשר לעשות עם הצוות, עם קישור למדריך לכל פעולה.",
         steps: [
           { title: "פותחים שולחן ולוקחים הזמנה", text: "המלצר בוחר מנות, גדלים ותוספות בטאבלט תואם. הקופה והמשרד האחורי זמינים בעברית, בצרפתית ובאנגלית, עם תצוגה מימין לשמאל בעברית.", guide: "/help/orders/taking-an-order-pos" },
-          { title: "מארגנים את השירות והתשלום", text: "שולחים את המנות לפי הגדרות ההכנה ומנהלים את החשבון בשולחן. בודקים מראש התאמה למדפסות ולספק הסליקה; הדפסת בוני מטבח היא אפשרות בתשלום.", guide: "/help/orders/courses-and-kitchen-release" },
+          { title: "מתי לשלוח את המנה העיקרית?", text: "אם הקופה וההרשאות שלכם תומכות בכך, השאירו את המנה העיקרית בהמתנה עד לפינוי המנות הראשונות. בדקו מתי היא מופיעה במטבח.", guide: "/help/orders/courses-and-kitchen-release" },
           { title: "מחברים למתכונים ולמלאי עם מודול המטבח", text: "עם Foody Kitchen, מתכונים וקישורי מכירות שהוגדרו מאפשרים לעקוב אחר צריכת חומרי הגלם. בסיכום היום בודקים פערים בלי לנכות שוב צריכה שכבר נרשמה.", guide: "/help/kitchen/data-and-sales-links" },
         ],
         offer: `Foody Restaurant עולה ${pricingRates.restaurant} ₪ לחודש לסניף לפני מע״מ, כולל קופה, הזמנות ב־QR בשולחן ו־2 עמדות קופה פעילות. אפשר להוסיף את Foody Online ואת Foody Kitchen לפי הצורך.`,
@@ -78,11 +78,11 @@ export const acquisitionContent: Record<Lang, {
         offer: `Foody Restaurant comprend la caisse et 2 postes actifs pour ${pricingRates.restaurant} ₪ HT par mois et par établissement. Chaque poste de caisse supplémentaire coûte ${pricingRates.extraPos} ₪ HT par mois. Mise en service et formation incluses. Matériel et paiements en supplément.`,
       },
       restaurants: {
-        title: "Caisse restaurant : vérifiez commande, service et paiement",
-        intro: "Pour comparer les caisses restaurant, testez l’ouverture d’une table, les plats et suppléments, l’envoi en préparation et la confirmation du paiement. Les procédures détaillent chaque étape et ses conditions ; le suivi des ingrédients demande le module Cuisine et les liens entre ventes et recettes.",
+        title: "Que tester pendant la démo ?",
+        intro: "Choisissez une commande que votre équipe connaît bien. Voici trois points à vérifier ensemble, avec les guides à consulter après la démonstration.",
         steps: [
           { title: "Ouvrir la table et prendre la commande", text: "Le serveur choisit plats, tailles et suppléments sur une tablette compatible. La caisse et le back-office sont disponibles en français, hébreu et anglais, avec affichage de droite à gauche en hébreu.", guide: "/help/orders/taking-an-order-pos" },
-          { title: "Organiser le service et le paiement", text: "Envoyez les plats selon les règles de préparation et gérez l’addition à table. La compatibilité des imprimantes et du prestataire de slika se vérifie avant installation ; l’impression des bons en cuisine est une option payante.", guide: "/help/orders/courses-and-kitchen-release" },
+          { title: "Quand lancer le plat principal ?", text: "Si la configuration et vos droits le permettent, gardez le plat en attente le temps de débarrasser les entrées. Vérifiez à quel moment il arrive en cuisine.", guide: "/help/orders/courses-and-kitchen-release" },
           { title: "Relier recettes et stocks avec le module Cuisine", text: "Avec Foody Kitchen, les recettes et les correspondances de ventes configurées permettent de suivre la consommation des ingrédients. La clôture rapproche les écarts sans déduire une seconde fois les consommations déjà enregistrées.", guide: "/help/kitchen/data-and-sales-links" },
         ],
         offer: `Foody Restaurant coûte ${pricingRates.restaurant} ₪ HT par mois et par établissement, avec la caisse, le QR à table et 2 postes de caisse actifs. Foody Online et Foody Kitchen peuvent s’ajouter selon vos besoins.`,
@@ -128,11 +128,11 @@ export const acquisitionContent: Record<Lang, {
         offer: `Foody Restaurant includes POS and 2 active devices for ILS ${pricingRates.restaurant} per location/month excluding VAT. Each additional POS device costs ILS ${pricingRates.extraPos} per month excluding VAT. Setup and training are included. Hardware and payment services cost extra.`,
       },
       restaurants: {
-        title: "Restaurant POS: check ordering, service and payment",
-        intro: "When comparing restaurant POS systems, test opening a table, selecting dishes and modifiers, sending to preparation and confirming payment. The procedures explain each step and its conditions; ingredient tracking requires the Kitchen module and configured sales-to-recipe mappings.",
+        title: "What should you try in a demo?",
+        intro: "Pick an order your team knows well. Try these three checks together and use the guides below for a closer look after the demo.",
         steps: [
           { title: "Open the table and take the order", text: "The waiter selects dishes, sizes and extras on a compatible tablet. Both POS and back-office interfaces support English, Hebrew and French, with right-to-left display in Hebrew.", guide: "/help/orders/taking-an-order-pos" },
-          { title: "Organise service and payment", text: "Send dishes according to the preparation rules and manage the table’s bill. Check printer and processor compatibility before installation; kitchen ticket printing is a paid option.", guide: "/help/orders/courses-and-kitchen-release" },
+          { title: "When should the main course go out?", text: "If your setup and permissions allow it, hold the main course until the starters are cleared. Check when the kitchen receives the order.", guide: "/help/orders/courses-and-kitchen-release" },
           { title: "Connect recipes and stock with Kitchen", text: "With Foody Kitchen, configured recipes and sales mappings support ingredient consumption tracking. Day closing reconciles variances without deducting previously recorded consumption twice.", guide: "/help/kitchen/data-and-sales-links" },
         ],
         offer: `Foody Restaurant costs ILS ${pricingRates.restaurant} per location/month excluding VAT, with POS, table QR ordering and 2 active POS devices. Add Foody Online or Foody Kitchen as needed.`,

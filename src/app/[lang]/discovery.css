@@ -540,21 +540,21 @@
 .sector-navigation > div a { color: #535353; padding-block: 10px; }
 .sector-navigation > div a:hover { color: #000; text-decoration: underline; text-underline-offset: 4px; }
 .sector-navigation .button { font-size: 14px; min-height: 42px; padding: 10px 18px; border-radius: 24px; }
-#business-types, #features { scroll-margin-top: 82px; }
+/* The document already reserves 100px for sticky navigation. */
 @media (max-width: 1050px) {
   .sector-navigation { padding: 8px 5%; flex-wrap: wrap; gap: 2px 12px; font-size: 16px; }
   .sector-navigation > div { order: 1; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; font-size: 15px; }
   .sector-navigation .button { min-height: 38px; padding: 8px 14px; }
-  #business-types, #features { scroll-margin-top: 112px; }
+  :is(#business-types, #features, #plans, #opening, #service-payment) { scroll-margin-top: 12px; }
 }
 @media (max-width: 420px) {
   .sector-navigation { padding-inline: 4%; font-size: 15px; gap: 0 6px; }
   .sector-navigation .button { font-size: 13px; padding-inline: 10px; }
 }
 @media (max-width: 680px) {
-  .sector-navigation > div a:first-child, .sector-navigation > div a[href$="/payments"] { display: none; }
+  .sector-navigation > div a:first-child, .sector-navigation > div a[href$="/payments"], .sector-navigation > div a[href="#service-payment"] { display: none; }
   .sector-navigation > div { font-size: 14px; gap: 0 8px; }
 }
 @media (max-width: 370px) {
-  .sector-navigation > div a[href$="/pos"] { display: none; }
+  .sector-navigation > div a[href="#opening"] { display: none; }
 }
