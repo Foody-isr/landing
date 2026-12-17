@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { CallToAction } from "@/components/marketing/Shared";
+import { CounterEquipment, DayAtWork, HospitalityHero, HospitalityPlans } from "@/components/marketing/Hospitality";
+import { hospitality } from "@/lib/marketing/hospitality";
+import { moduleChoice } from "@/lib/marketing/pricing";
+import { CallToAction, FaqSection } from "@/components/marketing/Shared";
 import { SectorNavigation, ServiceDirectory } from "@/components/marketing/Discovery";
-import { discovery, foodDescriptions } from "@/lib/marketing/discovery";
+import { foodPath } from "@/lib/marketing/discovery";
 import { routes, ui } from "@/lib/marketing/ui";
 import { BUYING_GUIDE_PATH } from "@/lib/marketing/acquisition";
 import { PRODUCT_DEMOS_PATH } from "@/lib/marketing/resources";
@@ -15,15 +18,18 @@ export default async function FoodPage({
 }) {
   const lang = resolveLang((await params).lang),
     t = ui[lang],
+    choice = moduleChoice[lang],
     root = "/" + lang;
   return (
     <main id="main-content">
       <SectorNavigation lang={lang} />
-      <header className="shell resource-heading">
-        <h1>{discovery[lang].choose}</h1>
-        <p>{foodDescriptions[lang]}</p>
-      </header>
+      <HospitalityHero lang={lang} />
       <ServiceDirectory lang={lang} variant="hub" />
+      <DayAtWork lang={lang} />
+      <CounterEquipment lang={lang} />
+      <HospitalityPlans lang={lang} />
+      <FaqSection lang={lang} currentHref={foodPath}
+        items={[{ q: choice.q, a: choice.a }, ...hospitality[lang].questions]} />
       <section className="shell related-section">
         <h2>{t.resources}</h2>
         <div>

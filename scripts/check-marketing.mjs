@@ -222,6 +222,17 @@ for (const lang of ["he", "fr", "en"]) {
           ]);
         } else {
           assert.ok(main.includes('class="sector-navigation"') && main.includes('id="business-types"'), url);
+          for (const id of ["business-types", "features", "plans"]) {
+            assert.ok(main.includes(`href="#${id}"`) && main.includes(`id="${id}"`), `Local sector navigation: ${id} at ${url}`);
+          }
+          for (const slug of ["inventory", "promotions", "shifts"]) {
+            assert.ok(main.includes(`data-service-example="${slug}"`) && main.includes(`href="/${lang}/solutions/${slug}"`), `Service example links to the product: ${url}`);
+          }
+          assert.deepEqual([...main.matchAll(/data-sector-plan="([^"]+)"/g)].map(m => m[1]), ["restaurant", "ordering", "kitchen"]);
+          for (const key of ["restaurant", "ordering", "kitchen"]) {
+            assert.ok(main.includes(`href="/${lang}/pricing#plan-${key}"`), `Plan details: ${key} at ${url}`);
+          }
+          assert.equal(find("FAQPage")?.mainEntity?.length, 3, url);
         }
         for (const item of items) assert.ok(main.includes(`href="${new URL(item.url).pathname}"`), url);
       } else if (serviceSlugs.map(servicePath).includes(path)) {
@@ -852,6 +863,14 @@ for (const lang of ["he", "fr", "en"]) {
     }
     if (path === "/sectors/food-beverage/restaurants") {
       assert.ok(main.includes('data-showcase="service"'), `Table service sample: ${url}`);
+      for (const [id, destination] of [["table", "qr-ordering"], ["pass", "kitchen-display"], ["payment", "verifone"]]) {
+        const step = main.split(`id="service-${id}"`)[1]?.split("</article>")[0] || "";
+        assert.ok(step.includes("<img") && step.includes(`href="/${lang}/solutions/${destination}"`), `Service step shows the product: ${id} at ${url}`);
+      }
+      for (const path of [`features/qr-${lang}.png`, `kitchen-displays/tickets-${lang}.webp`]) {
+        assert.ok(main.includes(path), `Localized screenshot: ${path} at ${url}`);
+      }
+      assert.ok(main.includes('href="#opening"') && main.includes('id="opening"'), `Setup checklist: ${url}`);
       assert.ok(main.includes('id="story"') && main.includes(`href="/${lang}/about"`), `The restaurant landing page introduces the founders: ${url}`);
       const snippet = main.match(/<div class="restaurant-price">[\s\S]*?<\/div>/)?.[0] ?? "";
       assert.ok(snippet.includes("490") && snippet.includes("/pricing#setup-fees") && snippet.includes("/pricing#premium-support"), `Subscription, setup and support have distinct labels: ${url}`);
@@ -1025,7 +1044,7 @@ for (const lang of ["he", "fr", "en"]) {
   for (const path of ["", "/pricing", "/sectors/food-beverage/restaurants", "/solutions/pos", "/solutions/kitchen", "/solutions/online-ordering", "/tools/food-cost-calculator", servicePath("coffee-shop")]) {
     reviewedDates[`${canonicalBase}/${lang}${path}`] = "2026-12-16";
   }
-  for (const path of commercialPaths) {
+  for (const path of [...commercialPaths, foodPath, foodPath + "/restaurants"]) {
     reviewedDates[`${canonicalBase}/${lang}${path}`] = "2026-12-17";
   }
 }

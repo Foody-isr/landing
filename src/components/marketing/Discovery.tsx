@@ -9,6 +9,7 @@ import {
   serviceSlugs,
   toolsPath,
 } from "@/lib/marketing/discovery";
+import { hospitality } from "@/lib/marketing/hospitality";
 import { scenes, serviceCopy } from "@/lib/marketing/service-copy";
 import { calculatorGroups, calculatorLabels } from "@/lib/marketing/calculator-groups";
 import { sectorLabels } from "@/lib/marketing/navigation";
@@ -64,10 +65,10 @@ export function SectorNavigation({ lang, restaurant = false }: { lang: Lang; res
       <div>
         <a href="#main-content">{labels.overview}</a>
         {!restaurant && <a href="#business-types">{d.types}</a>}
-        <Link href={root + routes.restaurants + "#features"}>{labels.features}</Link>
-        {restaurant && <Link href={root + routes.pos}>{labels.tablets}</Link>}
-        <Link href={root + routes.payments}>{labels.payments}</Link>
-        <Link href={root + "/pricing" + (restaurant ? "#plan-restaurant" : "")}>{t.pricing}</Link>
+        <a href="#features">{labels.features}</a>
+        {restaurant ? <a href="#service-payment">{labels.payments}</a> : <Link href={root + routes.payments}>{labels.payments}</Link>}
+        {restaurant && <a href="#opening">{{ he: "הקמה", fr: "Démarrage", en: "Setup" }[lang]}</a>}
+        {restaurant ? <Link href={root + "/pricing#plan-restaurant"}>{t.pricing}</Link> : <a href="#plans">{t.pricing}</a>}
       </div>
       <Link className="button button-dark" href={root + "/contact" + (restaurant ? "?offer=restaurant" : "")}>{t.demo}</Link>
     </nav>
@@ -107,7 +108,7 @@ export function ServiceDirectory({
         <Collection
           lang={lang}
           path={foodPath}
-          title={d.choose}
+          title={hospitality[lang].headline}
           entries={[{ name: sectorLabels[lang].dining, href: routes.restaurants }, ...entries]}
         />
       ) : (
@@ -116,7 +117,7 @@ export function ServiceDirectory({
       {variant === "hub" && (
         <>
           <Link className="restaurant-entry" href={root + routes.restaurants}>
-            <Image src="/assets/marketing/service-tel-aviv.webp" alt="" width={1536} height={1024} priority sizes="(max-width:640px) 92vw, 44vw" />
+            <Image src="/assets/marketing/service-tel-aviv.webp" alt="" width={1536} height={1024} sizes="(max-width:640px) 92vw, 44vw" />
             <div>
               <h2>{sectorLabels[lang].dining}</h2>
               <p>{{ he: "פתחו שולחן, שלחו הזמנה למטבח ופצלו את החשבון בסוף הארוחה.", fr: "Ouvrez une table, envoyez les plats en cuisine et partagez l’addition en fin de repas.", en: "Open a table, send orders to the kitchen and split the bill at the end of the meal." }[lang]}</p>

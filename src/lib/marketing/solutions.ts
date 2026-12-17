@@ -21,19 +21,19 @@ const entries: Record<
       "קופה למסעדה בישראל באייפד ובאנדרואיד",
       "פותחים שולחן, שולחים הזמנה למטבח ומפצלים את החשבון. עם Foody Restaurant עובדים בעברית באייפד או באנדרואיד, והסועדים יכולים להזמין גם ב־QR בשולחן.",
       "קופה למסעדה בישראל.",
-      "Foody Restaurant מרכז קופה בדלפק, הזמנות מהטאבלט של המלצר, ניהול שולחנות והזמנות ב־QR באותה פלטפורמה. הקופה והמשרד האחורי זמינים בעברית, בצרפתית ובאנגלית. לניהול מתכונים, מלאי חומרי גלם ופוד קוסט מוסיפים את Foody Kitchen.",
+      "קחו הזמנות בדלפק ובשולחן עם Foody Restaurant. אם לקוחות מזמינים גם מהבית או שהשף רוצה לבדוק כמה עולה להכין כל מנה, אפשר להוסיף רק את המודול המתאים.",
       [
         [
           "הוסיפו את Foody Online.",
           "שלבו את הקופה עם מודול Foody Online כדי למכור באתר משלכם, עם הזמנות להיום, הזמנות מראש, איסוף ומשלוחים. הצוות מרכז את ההכנה במשרד האחורי.",
         ],
         [
-          "הזמנה ותשלום בשולחן.",
-          "אפליקציית Foody הרשמית על Victa Portable מחברת קבלת הזמנה, תשלום בשולחן וקבלה מודפסת במכשיר אחד, עם מסך 6.7 אינץ׳ ומדפסת מובנית.",
+          "לכל עובד גישה משלו.",
+          "בשעת חילופי משמרת אפשר להשתמש באותה קופה עם חשבונות אישיים. הגדירו מי יכול לעדכן את התפריט ומי צריך רק לקבל הזמנות.",
         ],
         [
-          "ליווי למטבח לאורך כל היום.",
-          "אפשר להוסיף את Foody Kitchen לניהול מתכונים, מלאי ועלויות. Foody Companion כלול במודול המטבח ומלווה את השף והצוות בהכנות, בשירות ובסגירה לקראת מחר.",
+          "עלות חומרי הגלם בכל מנה.",
+          "כשהספק משנה מחיר, בדקו את עלות המנה לפי המתכון ב־Foody Kitchen. עם Foody Companion שכלול במודול, הצוות יכול לעקוב אחרי ההכנות לאורך היום.",
         ],
       ],
       [
@@ -323,19 +323,19 @@ const entries: Record<
       "Caisse restaurant en Israël, sur iPad et Android",
       "Ouvrez une table, envoyez la commande en cuisine et partagez l’addition sur iPad ou Android. Avec Foody Restaurant, vos clients peuvent aussi commander par QR à table.",
       "Votre caisse restaurant en Israël.",
-      "Foody Restaurant réunit caisse au comptoir, commandes sur tablette serveur, tables et commandes par QR dans une même plateforme. La caisse et le back-office sont disponibles en français, hébreu et anglais. Ajoutez Foody Kitchen pour les recettes, les stocks d’ingrédients et le food cost.",
+      "Foody Restaurant couvre le comptoir et le service à table. Si vos clients commandent aussi de chez eux ou que le chef veut suivre le coût de chaque plat, ajoutez le module qui répond à ce besoin.",
       [
         [
           "Ajoutez Foody Online.",
           "Associez la caisse au module Foody Online pour vendre sur votre site, en retrait ou en livraison. Votre équipe centralise les ventes du jour et les précommandes dans le back-office.",
         ],
         [
-          "Commander et payer à table.",
-          "L’application officielle Foody sur Victa Portable réunit prise de commande, paiement à table et reçu imprimé sur un seul appareil, avec un écran de 6,7 pouces et une imprimante intégrée.",
+          "Un accès pour chaque rôle.",
+          "À la relève, chacun utilise son propre compte sur le même poste. Choisissez qui peut modifier la carte et qui prend les commandes.",
         ],
         [
-          "La cuisine accompagnée toute la journée.",
-          "Complétez Foody Restaurant avec Foody Kitchen pour gérer recettes, stocks et coûts. Foody Compagnon est inclus dans le module Cuisine et accompagne le chef et son équipe dans les préparations, le service et la clôture.",
+          "Le coût d’un plat, ingrédient par ingrédient.",
+          "Quand le fournisseur change ses prix, retrouvez le coût des ingrédients par recette avec Foody Kitchen. Foody Compagnon est inclus pour suivre les préparations de la journée.",
         ],
       ],
       [
@@ -625,19 +625,19 @@ const entries: Record<
       "Restaurant POS in Israel on iPad and Android",
       "Open a table, send the order to the kitchen and split the bill on iPad or Android. With Foody Restaurant, guests can also order by QR code at the table.",
       "Restaurant POS in Israel.",
-      "Foody Restaurant brings counter sales, waiter tablet orders, tables and QR orders into one platform. Both POS and back office support English, Hebrew and French. Add Foody Kitchen for recipes, ingredient inventory and food cost.",
+      "Foody Restaurant covers counter sales and table service. If guests also order from home or your chef wants to track the cost of each dish, add the module that fits the job.",
       [
         [
           "Add Foody Online.",
           "Pair your POS with Foody Online to sell through your own site for pickup or delivery. Your team manages same-day orders and preorders in the back office.",
         ],
         [
-          "Ordering and payment at the table.",
-          "The official Foody app on Victa Portable brings ordering, payment at the table and printed receipts into one device, with a 6.7-inch screen and integrated printer.",
+          "Access for each role.",
+          "At shift change, staff sign in to the same register with individual accounts. Choose who can edit the menu and who takes orders.",
         ],
         [
-          "Support for the kitchen, all day.",
-          "Add Foody Kitchen to manage recipes, stock and costs. Foody Companion is included in the Kitchen module and guides the chef and team through prep, service and closing.",
+          "Food cost by recipe.",
+          "When a supplier changes prices, check ingredient costs by recipe with Foody Kitchen. Use the included Foody Companion to follow the day’s prep.",
         ],
       ],
       [
@@ -926,19 +926,19 @@ const entries: Record<
 
 const sectionTitles: Record<Lang, Partial<Record<SolutionKey, string>>> = {
   fr: {
-    restaurants: "Le service en salle et les commandes en ligne réunis.",
+    restaurants: "Que peut-on associer à la caisse ?",
     pos: "Une caisse pour le comptoir et le service en salle.",
     kitchen: "Les préparations, les stocks et les coûts au même endroit.",
     ordering: "Pour les commandes du jour ou celles de la semaine.",
   },
   en: {
-    restaurants: "Table service and online orders, together.",
+    restaurants: "What works with your POS?",
     pos: "One POS for the counter and table service.",
     kitchen: "Prep, stock and costs in one place.",
     ordering: "For today’s orders or the week ahead.",
   },
   he: {
-    restaurants: "השירות במסעדה וההזמנות אונליין באותה מערכת.",
+    restaurants: "מה אפשר לשלב עם הקופה?",
     pos: "קופה לדלפק ולשירות בשולחן.",
     kitchen: "ההכנות, המלאי והעלויות במקום אחד.",
     ordering: "להזמנות של היום או להזמנות של השבוע.",

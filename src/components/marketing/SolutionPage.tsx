@@ -1,3 +1,4 @@
+import { OpeningChecklist, TableService } from "./Hospitality";
 import ServiceShowcase from "./ServiceShowcase";
 import {
   EquipmentLinks,
@@ -255,6 +256,9 @@ export default function SolutionPage({
   const t = getSolution(lang, page);
   const u = ui[lang];
   const e = ecosystem[lang];
+  const benefitIcons = page === "restaurants"
+    ? (["pos", "users", "kitchen"] as const)
+    : (["pos", "kitchen", "chart"] as const);
   const product = productNavigation.find((item) => item.href === routes[page]);
   const pageLabel = product ? u[product.key] : u[page];
   const offer = page === "companion" ? "kitchen" : page === "retail" ? "retail" : productNavigation.find(m=>m.href===routes[page] || (m.detail && routes[m.detail]===routes[page]))?.plan;
@@ -418,8 +422,13 @@ export default function SolutionPage({
         </div>
       </section>
 
-      {page === "restaurants" && <FoundersStory lang={lang} />}
-      <section id={page === "restaurants" ? "features" : undefined} className="shell section-space solution-features">
+      {page === "restaurants" && (
+        <>
+          <TableService lang={lang} />
+          <OpeningChecklist lang={lang} />
+        </>
+      )}
+      <section className="shell section-space solution-features">
         <div
           className={`solution-intro${t.intro === t.description ? " intro-single" : ""}`}
         >
@@ -443,7 +452,7 @@ export default function SolutionPage({
           {t.features.map((feature, i) => (
             <div key={feature.title} className="product-benefit">
               {(page === "restaurants" || page === "pos") && (
-                <Icon name={(["pos", "kitchen", "chart"] as const)[i % 3]} />
+                <Icon name={benefitIcons[i % benefitIcons.length]} />
               )}
               <h3>
                 <ProductMentions lang={lang} currentHref={routes[page]}>
@@ -460,17 +469,13 @@ export default function SolutionPage({
         </div>
       </section>
       <PageStory lang={lang} page={page} />
+      {page === "restaurants" && <FoundersStory lang={lang} />}
       {(page === "restaurants" ||
         page === "kitchen" ||
         page === "ordering" ||
         page === "pos") && <AcquisitionWorkflow lang={lang} page={page} />}
       {page === "kitchen" && <ProductScreenshots lang={lang} />}
-      {page === "restaurants" && (
-        <>
-          <ServiceDirectory lang={lang} />
-          <EquipmentLinks lang={lang} />
-        </>
-      )}
+      {page === "restaurants" && <ServiceDirectory lang={lang} />}
       <FaqSection lang={lang} items={t.faq} currentHref={routes[page]} />
       {page === "restaurants" && (
         <section className="shell related-section">
