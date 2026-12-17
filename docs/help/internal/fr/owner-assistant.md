@@ -1,5 +1,5 @@
 ---
-title: Utiliser Foody Assistant sur iPhone
+title: Utiliser Foody sur iPhone
 description: >-
   Ce guide accompagne le pilote iPhone du chat pour les propriétaires et gérants. Le nom du restaurant apparaît en haut
   de la conversation.
@@ -7,25 +7,43 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-12'
+updatedAt: '2026-12-17'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
 ---
-Le chat iPhone présente les rapports du restaurant choisi selon les droits du compte Foody Admin. Le nom du restaurant apparaît en haut de la conversation.
+Foody ouvre le tableau de bord du restaurant choisi. Les onglets Accueil, Commandes, Foody AI et Gestion utilisent les droits du compte pour ce restaurant. Foody POS sert à la caisse et aux encaissements.
 
 > **Disponibilité à confirmer**
 > Cette application existe dans les sources. Ce guide ne confirme ni sa distribution publique ni sa disponibilité dans votre version installée.
 
 ## Disponibilité et accès
 
-Connectez-vous avec votre compte Foody et choisissez le restaurant. L’option Assistant IA doit y être active. Le rapport utilise le droit de consultation des statistiques. La rupture utilise le droit de modification des articles.
+Connectez-vous avec votre compte Foody et choisissez le restaurant. La rubrique Foody AI s’ouvre pour les restaurants où l’option est activée. Pour les rapports, votre compte doit pouvoir consulter les statistiques. Pour mettre un article en rupture, il doit pouvoir modifier les articles.
+
+<span id="navigate-foody-mobile" />
+
+## Naviguer entre les quatre onglets
+
+Dans **Accueil**, touchez le filtre pour choisir Aujourd’hui, les 7 ou 30 derniers jours, ou la série actuelle si elle est disponible. Retrouvez les rapports épinglés sous le tableau de bord. Dans **Commandes**, filtrez par statut et cherchez par nom ou numéro. Touchez une ligne pour ouvrir la fiche. **Demander à Foody AI** prépare un message avec son numéro. **Nouvelle commande** ouvre le catalogue et le panier de saisie manuelle. **Gestion** affiche les rubriques autorisées pour ce restaurant. Les cartes, la cuisine, les fournisseurs, les clients et l’équipe ouvrent leurs pages Foody Admin dans l’application. Touchez **Réglages** pour changer l’apparence, les langues ou les notifications.
 
 <span id="sales-report" />
 
 ## Consulter et exporter les ventes du jour
 
 Touchez la suggestion sur le chiffre d’affaires du jour. Ouvrez Rapport de ventes pour voir le total, les commandes et le panier moyen. La date, le fuseau et la base de calcul accompagnent le rapport. Le graphique rapproche les deux journées indiquées. Exporter en PDF ouvre le partage iOS avec ces chiffres enregistrés.
+
+<span id="pin-and-refresh-reports" />
+
+## Afficher, exporter et épingler un rapport
+
+Demandez « Ventes des 7 derniers jours, par jour », puis « en tableau » pour changer l’affichage. Ouvrez le rapport pour choisir **Tableau**, **Barres** ou, pour une série chronologique, **Courbe**. **Exporter en CSV** partage les données. **Épingler** ajoute le rapport à **Pilotage** et à **Rapports épinglés** dans **Accueil**. Les données y sont recalculées pour le restaurant sélectionné à l’ouverture et à l’actualisation. Utilisez **Retirer du suivi** dans le rapport pour enlever l’épingle. Les droits du compte sont appliqués à chaque lecture.
+
+<span id="owner-ai-tools" />
+
+## Ouvrir les outils de Foody AI
+
+Touchez **Outils du chat** à gauche du champ de message. Consultez les encaissements et les retours enregistrés si vous avez accès aux transactions. **Suivre l’activité de l’équipe** montre les commandes saisies par membre. Pour rechercher des événements ou la météo, complétez la ville dans le message. Pour une description, une campagne ou une annonce d’équipe, complétez la demande puis copiez le brouillon à relire. **Importer une carte** ouvre l’outil Foody Admin selon les droits du compte. **Créer une image d’article** ouvre les articles de Foody Admin. Choisissez un article, puis son outil d’image. **Contacter Foody** donne le lien du formulaire. Utilisez les boutons sous une réponse pour indiquer si elle vous a aidé.
 
 <span id="current-series-sales" />
 
@@ -67,13 +85,13 @@ Dans le chat, demandez « Ouvre la commande numéro 120 », puis « Marque-la co
 
 ## Lire et interrompre une réponse
 
-Saisissez votre demande et touchez la flèche d’envoi. Les résultats arrivent au fil de la lecture des commandes et les synthèses des recherches libres apparaissent au fil du texte quand le compte IA du restaurant répond. Le carré interrompt la réponse. Utilisez le bouton vers le bas pour revenir au dernier message après avoir remonté le fil. L’historique conserve la réponse enregistrée par Foody. Une commande déjà confirmée garde son numéro.
+Saisissez votre demande et touchez la flèche d’envoi. Un indicateur apparaît sous votre message pendant que Foody consulte les données du restaurant ou cherche dans les guides et sur le web. Le libellé indique l’étape en cours. Les listes et le texte apparaissent à mesure que la réponse arrive. Touchez le carré pour arrêter une réponse lorsqu’il est proposé. Si les animations sont réduites sur votre appareil, le libellé de progression reste visible. Après avoir remonté la conversation, touchez la flèche du dernier message pour revenir en bas.
 
 <span id="create-internal-order" />
 
 ## Passer une commande interne
 
-Écrivez « Je veux passer une commande pour un client ». Indiquez le nom, le téléphone, le jour de service ou « maintenant », puis le retrait ou la livraison. Vous pouvez donner plusieurs informations ensemble. Ajoutez par exemple « 2 Tiramisu, 1 Formule midi ». Le chat demande les quantités manquantes, le format, les options et les choix de chaque formule d’après votre catalogue. Pour une livraison, précisez l’adresse, la ville et les frais. Indiquez le mode de paiement à la remise et si la commande entre au plan de production. Vérifiez le récapitulatif puis répondez « Confirme ». Foody attribue un numéro de commande. La création demande la gestion des commandes.
+Dans **Foody AI**, décrivez la commande avec les détails connus. Le chat vous demande les informations qui manquent, dont le client, le téléphone, le retrait ou la livraison, le jour, les quantités et les choix de variantes ou de formule. Pour une livraison, précisez l’adresse, la ville, les indications d’accès et les frais. Touchez les choix proposés ou écrivez votre réponse. Dans le récapitulatif, **Modifier le panier** vous aide à corriger les articles. **Confirmer la commande** enregistre la commande et ouvre sa fiche. Pour une commande immédiate, **Envoyer en cuisine** lance la préparation. Les commandes programmées gardent leur créneau. Ce parcours demande le droit de gestion des commandes.
 
 <span id="choose-languages" />
 
