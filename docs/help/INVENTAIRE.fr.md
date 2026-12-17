@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-12-16.
+Révision du relevé : 2026-12-17.
 
-127 fiches de fonctionnalités, 1244 procédures/sous-fonctionnalités, dont 112 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3069 fichiers applicatifs et 2580 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+127 fiches de fonctionnalités, 1245 procédures/sous-fonctionnalités, dont 112 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3069 fichiers applicatifs et 2580 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,10 +12,10 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 893 | 888 | 615fb29e66ba ; versioned |
 | foodybackoffice | 65 | 58 | b07de7980498 ; versioned |
-| foodyserver | 1019 | 1165 | c57caae0db61 ; versioned |
+| foodyserver | 1019 | 1165 | f839c44afe9b ; versioned |
 | foodyweb | 411 | 216 | f489d90d7af6 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 174 | 36 | ee51bc370163 ; versioned |
+| foodylanding | 174 | 36 | c3ab7b5a236c ; versioned |
 | foodyowner | 52 | 25 | f85c7fb9f9be ; local-release-unverified |
 
 ## getting-started
@@ -1474,6 +1474,7 @@ Identifiant : `delivery-zones`. Public : public. Disponibilité : available. Ser
 
 - [Créer une zone de livraison](../../src/content/help/fr/delivery/zones-and-schedules.mdx#zone)
 - [Cibler un code postal français précis](../../src/content/help/fr/delivery/zones-and-schedules.mdx#postal-codes)
+- [Tester une zone par département](../../src/content/help/fr/delivery/zones-and-schedules.mdx#department-coverage)
 - [Répartir les codes postaux par jours et tarif](../../src/content/help/fr/delivery/zones-and-schedules.mdx#postal-day-groups)
 - [Définir frais et minimums](../../src/content/help/fr/delivery/zones-and-schedules.mdx#fees)
 - [Configurer jours et créneaux](../../src/content/help/fr/delivery/zones-and-schedules.mdx#calendar)

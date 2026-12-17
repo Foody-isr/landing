@@ -8259,6 +8259,7 @@
         "internal/common/models.go",
         "internal/delivery/geocode.go",
         "internal/delivery/google_geocode.go",
+        "internal/delivery/google_provider.go",
         "internal/delivery/optimizer.go",
         "internal/delivery/postal_calendars.go",
         "internal/orders/delivery_schedule.go",
@@ -8296,6 +8297,19 @@
           "fr": "Cette option nécessite les versions compatibles de l’API et d’Admin ; sa présence dans ce guide ne confirme pas son déploiement. Avec l’autorisation de gérer les commandes et un établissement situé en France, ouvrez Livraisons → Zones → Ajouter une zone. Nommez la zone, choisissez Codes postaux (France), puis saisissez 75016 pour ce seul code postal. Pour plusieurs secteurs, collez les codes à 5 chiffres séparés par des espaces, des virgules ou des retours à la ligne (1 000 maximum) ; conservez les zéros initiaux, par exemple 01000. Réglez les frais, le minimum, les créneaux et l’état actif, puis Enregistrer. Rouvrez la zone pour vérifier les codes et testez des adresses de part et d’autre de sa limite avant la mise en service. 75016 est un code postal ; 75 est le département de Paris. Départements (France) accepte aussi 2A, 2B et les codes ultramarins à trois chiffres comme 971, mais couvre le département entier. Une zone par code postal est prioritaire sur les autres zones pour ses frais, son minimum et son calendrier ; si le code ne correspond pas, une autre zone active peut toujours couvrir l’adresse. Le code postal est vérifié à partir de l’adresse par le service de géocodage : un texte de ville ou des coordonnées saisis seuls ne suffisent pas. Sans code postal vérifiable, précisez l’adresse et réessayez. Une saisie invalide ne s’enregistre pas ; après une réponse d’enregistrement incertaine, utilisez Vérifier les données enregistrées avant de réessayer.",
           "en": "This option requires compatible API and Admin versions; its inclusion in this guide does not confirm deployment. With permission to manage orders and a restaurant located in France, open Deliveries → Zones → Add zone. Name the zone, choose Postal codes (France), and enter 75016 to cover that exact postal code only. Paste multiple five-digit codes separated by spaces, commas or line breaks (up to 1,000); keep leading zeros, for example 01000. Set the fee, minimum, calendar and active state, then Save. Reopen the zone to verify the codes and test addresses on both sides of its boundary before enabling it. 75016 is a postal code; 75 is the Paris department. Departments (France) also accepts 2A, 2B and three-digit overseas codes such as 971, but covers the entire department. Postal zones take precedence over other zones for fees, minimums and calendars; another active zone can still cover an address whose postal code does not match. The geocoding service verifies postal metadata from the address; city text or coordinates alone are insufficient. If a postal code cannot be verified, refine the address and try again. Invalid input is not saved; after an uncertain save response, use Verify saved data before retrying.",
           "he": "האפשרות דורשת גרסאות תואמות של ה-API וממשק הניהול; הופעתה במדריך אינה אישור שהגרסה נפרסה. עם הרשאה לניהול הזמנות ובעסק שמיקומו בצרפת, פתחו משלוחים ← אזורי חלוקה → הוסף אזור. תנו שם, בחרו מיקודים (צרפת) והזינו 75016 כדי לכלול רק את המיקוד הזה. לכמה אזורים הדביקו מיקודים בני חמש ספרות, מופרדים ברווחים, בפסיקים או בשורות חדשות (עד 1,000), ושמרו אפסים מובילים, למשל 01000. הגדירו תעריף, מינימום, לוח ומצב פעיל ולחצו שמור. פתחו שוב ובדקו את הקודים ואת הכתובות משני צדי הגבול לפני ההפעלה. 75016 הוא מיקוד; 75 הוא מחוז פריז. מחוזות (צרפת) מקבל גם 2A, 2B וקודים בני שלוש ספרות כמו 971, אך כולל את המחוז כולו. כללי המיקוד קודמים לאזורים אחרים לתעריף, מינימום ולוח; אזור פעיל אחר עדיין יכול לכלול כתובת שהמיקוד שלה שונה. שירות האיתור מאמת את המיקוד מהכתובת; טקסט עיר או קואורדינטות בלבד אינם מספיקים. אם לא ניתן לאמת מיקוד, דייקו את הכתובת ונסו שוב. קלט שגוי אינו נשמר; אחרי תשובת שמירה לא ודאית השתמשו באימות הנתונים השמורים לפני ניסיון נוסף."
+        }
+      },
+      {
+        "id": "department-coverage",
+        "title": {
+          "fr": "Tester une zone par département",
+          "en": "Test a delivery zone by French department",
+          "he": "בדיקת אזור משלוחים לפי מחוז בצרפת"
+        },
+        "instructions": {
+          "fr": "Dans Départements (France), enregistrez le code du département, par exemple 94 pour le Val-de-Marne. Sur le site client, testez deux adresses complètes avec numéro et rue, une dans la zone et une en dehors de toutes les zones actives. Vérifiez les frais et les jours proposés. Foody utilise le code du département fourni par le service de géocodage. Si ce code manque, le code postal vérifié du bâtiment peut permettre d’identifier le département. En Corse, le code postal seul ne permet pas de distinguer 2A et 2B. En cas de refus inattendu, vérifiez l’adresse et les zones actives avant de modifier le périmètre.",
+          "en": "Under Departments (France), save the department code, for example 94 for Val-de-Marne. On the customer site, test two full addresses with a house number and street, one in the zone and one outside all active zones. Check the fee and available days. Foody uses the department code returned by the geocoding service. If the code is missing, the verified postal code of the building can help identify the department. In Corsica, the postal code alone cannot distinguish 2A from 2B. If an address is unexpectedly rejected, check the address and active zones before changing the delivery area.",
+          "he": "בחרו מחוזות (צרפת) ושמרו את קוד המחוז, למשל 94 עבור Val-de-Marne. באתר הלקוחות בדקו שתי כתובות מלאות עם רחוב ומספר בית, אחת בתוך האזור ואחת מחוץ לכל האזורים הפעילים. בדקו את דמי המשלוח ואת הימים הזמינים. Foody משתמשת בקוד המחוז שמחזיר שירות איתור הכתובות. אם הקוד חסר, המיקוד המאומת של הבניין יכול לסייע בזיהוי המחוז. בקורסיקה אי אפשר להבחין בין 2A ל־2B לפי המיקוד בלבד. אם כתובת נדחית במפתיע, בדקו את הכתובת ואת האזורים הפעילים לפני שינוי גבולות האזור."
         }
       },
       {
@@ -8406,7 +8420,7 @@
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-12-16",
+    "procedureUpdatedAt": "2026-12-17",
     "description": {
       "en": "Foody Admin → Deliveries → Zones",
       "fr": "Foody Admin → Livraisons → Zones",
