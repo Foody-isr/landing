@@ -41,6 +41,7 @@ import {
 import { moduleChoice, pricingRates } from "@/lib/marketing/pricing";
 import { POS_APP_STORE_URL } from "@/lib/marketing/resources";
 import AcquisitionWorkflow from "./AcquisitionWorkflow";
+import { productLabel, productPath, type ProductSlug } from "@/lib/marketing/products";
 import ProductScreenshots from "./ProductScreenshots";
 
 function HeroVisual({ lang, page }: { lang: Lang; page: SolutionKey }) {
@@ -222,6 +223,13 @@ function PageStory({ lang, page }: { lang: Lang; page: SolutionKey }) {
       );
   }
 }
+
+const features: Partial<Record<SolutionKey, ProductSlug[]>> = {
+  restaurants: ["team", "shifts"],
+  ordering: ["customers", "loyalty", "promotions"],
+  payments: ["qr-ordering", "payment-links", "invoices"],
+  kitchen: ["kitchen-display", "recipe-costing", "inventory"],
+};
 
 const related: Record<SolutionKey, SolutionKey[]> = {
   restaurants: ["pos", "ordering", "hardware", "kitchen"],
@@ -483,6 +491,12 @@ export default function SolutionPage({
       <section className="shell related-section">
         <h2>{u.related}</h2>
         <div>
+          {features[page]?.map(slug => (
+            <Link href={`/${lang}${productPath(slug)}`} key={slug}>
+              {productLabel(lang, slug)}
+              <Icon name="arrow" className="directional" />
+            </Link>
+          ))}
           {related[page].map((key) => (
             <Link href={`/${lang}${routes[key]}`} key={key}>
               {u[key]}

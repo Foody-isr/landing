@@ -173,10 +173,10 @@ export default function Navbar({ selectedOffer = "" }: { selectedOffer?: string 
     };
   });
 
-  function group({ id: key, title, items, plan }: (typeof menus)[Panel][number]) {
+  function group({ id: key, title, items }: (typeof menus)[Panel][number]) {
     const active = branch === key;
     return (
-      <li className="nav-family" key={key} data-product={plan}>
+      <li className="nav-family" key={key}>
         <Link className="nav-direct" href={localePath(items[0].href)} {...rowEvents(key)}>{title}</Link>
         <button type="button" className="nav-deeper" aria-controls={`nav-${key}`}
           aria-expanded={active} onClick={() => { setBranch(key); focus(`#nav-${key} a`); }}>
@@ -184,8 +184,8 @@ export default function Navbar({ selectedOffer = "" }: { selectedOffer?: string 
         </button>
         <div id={`nav-${key}`} className="nav-detail" hidden={!active} onPointerEnter={cancelHover}>
           <span className="nav-caption">{open ? title : nav.explore}</span>
-          {items.map(({ href, label, icon, note }) => (
-            <Link key={href} href={localePath(href)} prefetch={false}>
+          {items.map(({ href, label, icon, note, plan }) => (
+            <Link key={href} data-product={plan} href={localePath(href)} prefetch={false}>
               {icon && <Icon name={icon} />}
               <span>{label}</span>
               {note && <small dir="auto">{note}</small>}

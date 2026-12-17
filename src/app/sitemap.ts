@@ -1,3 +1,4 @@
+import { productPath, productSlugs } from "@/lib/marketing/products";
 import { discoveryPaths, servicePath } from "@/lib/marketing/discovery";
 import type { MetadataRoute } from "next";
 import { getAllArticlePaths, getTopics } from "@/lib/help/content";
@@ -74,10 +75,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: languageAlternates(TABIT_COMPARISON_PATH) },
   }));
   const guides = [BUYING_GUIDE_PATH, INVENTORY_GUIDE_PATH].flatMap(path => SUPPORTED_LANGS.map(lang => ({ url: `${SITE_URL}/${lang}${path}`, lastModified: path === BUYING_GUIDE_PATH ? "2026-12-14" : undefined, priority: 0.7, alternates: { languages: languageAlternates(path) } })));
-  const resources = [...discoveryPaths, ABOUT_PATH, FOOD_COST_PATH, SUPPLIER_VARIANCE_PATH, PRODUCT_DEMOS_PATH].flatMap(path =>
+  const products = productSlugs.map(productPath);
+  const resources = [...products, ...discoveryPaths, ABOUT_PATH, FOOD_COST_PATH, SUPPLIER_VARIANCE_PATH, PRODUCT_DEMOS_PATH].flatMap(path =>
     SUPPORTED_LANGS.map(lang => ({
       url: `${SITE_URL}/${lang}${path}`,
-      lastModified: path === PRODUCT_DEMOS_PATH ? undefined
+      lastModified: products.includes(path) ? "2026-12-17"
+        : path === PRODUCT_DEMOS_PATH ? undefined
         : path === FOOD_COST_PATH || path === servicePath("coffee-shop") ? "2026-12-16"
         : path === ABOUT_PATH ? "2026-12-15" : "2026-12-14",
       priority: 0.7,

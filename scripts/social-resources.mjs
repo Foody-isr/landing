@@ -11,6 +11,8 @@ export function sharingResources() {
   const { serviceSlugs, servicePath, worksheetSlugs, worksheetPath, toolsPath } = loadLocalTypeScript('src/lib/marketing/discovery.ts');
   const { toolsUI, toolCopy } = loadLocalTypeScript('src/lib/marketing/tool-copy.ts');
   const { serviceCopy } = loadLocalTypeScript('src/lib/marketing/service-copy.ts');
+  const { productSlugs, productPath } = loadLocalTypeScript('src/lib/marketing/products.ts');
+  const { productPages } = loadLocalTypeScript('src/lib/marketing/product-pages.ts');
   const resources = [];
   const add = (lang, pathname, title, description = '') => resources.push({ lang, path: pathname, title, description, card: getShareCard(lang, pathname, title), metadata: getContentMetadata(lang, pathname, title, description) });
   const pages = ['pricing', 'contact', 'food', ...Object.keys(routes)];
@@ -27,6 +29,10 @@ export function sharingResources() {
   ];
   const corpus = readCorpus();
   for (const lang of SUPPORTED_LANGS) {
+    for (const key of productSlugs) {
+      const item = productPages[key][lang];
+      add(lang, productPath(key), item.title, item.description);
+    }
     add(lang, toolsPath, toolsUI[lang].title, toolsUI[lang].description);
     for (const key of serviceSlugs) {
       const item = serviceCopy[lang][key];
