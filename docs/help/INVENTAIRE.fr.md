@@ -16,7 +16,7 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 | foodyweb | 411 | 216 | f489d90d7af6 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
 | foodylanding | 186 | 36 | d4e2500e622a ; versioned |
-| foodyowner | 69 | 34 | 6754f8a2309a ; local-release-unverified |
+| foodyowner | 69 | 34 | 989d608b0a77 ; local-release-unverified |
 
 ## getting-started
 
