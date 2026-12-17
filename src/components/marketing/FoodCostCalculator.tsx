@@ -1,23 +1,33 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { calculateFoodCost, type IngredientUnit, type FoodCostError } from "@/lib/marketing/food-cost";
 import { foodCostCopy } from "@/lib/marketing/food-cost-copy";
 import type { Lang } from "@/lib/seo";
 
-type Row = { id: number; name: string; quantity: string; unitPrice: string; unit: IngredientUnit; usableYield: string };
+import { useCalculatorDrafts, type RecipeRow as Row } from "./CalculatorProvider";
 const parse = (value: string) => value.trim() === "" ? Number.NaN : Number(value);
 
 /** Local recipe calculator; ingredient inputs never enter the contact or analytics APIs. */
 export default function FoodCostCalculator({ lang }: { lang: Lang }) {
   const t = foodCostCopy[lang];
   const examples = (): Row[] => t.ingredients.map((name, index) => ({ id: index + 1, name, quantity: ["2000", "1000", "10"][index], unitPrice: ["16", "60", "2"][index], unit: index === 2 ? "piece" : "g", usableYield: "100" }));
-  const [rows, setRows] = useState<Row[]>(examples);
-  const [portions, setPortions] = useState("10");
-  const [sellingPrice, setSellingPrice] = useState("40");
-  const [targetPercent, setTargetPercent] = useState("30");
-  const nextId = useRef(4);
+  const [{ recipe, dish }, setDrafts] = useCalculatorDrafts();
+  const [rows, setRows] = useState<Row[]>(() => recipe?.rows ?? examples());
+  const [portions, setPortions] = useState(recipe?.portions ?? "10");
+  const [sellingPrice, setSellingPrice] = useState(dish.selling?.replace(",", ".") ?? "40");
+  const [targetPercent, setTargetPercent] = useState(recipe?.targetPercent ?? "30");
+  const nextId = useRef(Math.max(...rows.map(row => row.id), 3) + 1);
   const result = calculateFoodCost({ portions: parse(portions), sellingPrice: parse(sellingPrice), targetPercent: parse(targetPercent), ingredients: rows.map(row => ({ quantity: parse(row.quantity), unitPrice: parse(row.unitPrice), unit: row.unit, usableYield: parse(row.usableYield) })) });
+  // Blank invalid costs instead of carrying a stale portion cost into the margin.
+  const food = result.ok ? result.portionCost.toFixed(2) : "";
+  useEffect(() => {
+    setDrafts(previous => ({
+      ...previous,
+      recipe: { rows, portions, targetPercent },
+      dish: { ...previous.dish, food, selling: sellingPrice },
+    }));
+  }, [rows, portions, targetPercent, food, sellingPrice, setDrafts]);
   const errors = result.ok ? [] : result.errors;
   const errorText = { portions: t.invalidPortions, sellingPrice: t.invalidPrice, targetPercent: t.invalidTarget, quantity: t.invalidQuantity, unitPrice: t.invalidPurchase, usableYield: t.invalidYield, unit: t.invalidUnit, ingredients: t.invalidIngredients, overflow: t.overflow };
   const hasError = (field: FoodCostError["field"], ingredient?: number) => errors.some(error => error.field === field && error.ingredient === ingredient);

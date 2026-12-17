@@ -9,6 +9,8 @@ import { billingCopy } from "@/lib/marketing/pricing-billing";
 import { CallToAction, FaqSection } from "@/components/marketing/Shared";
 import { marketing } from "@/lib/marketing/content";
 import { moduleChoice, paymentRates as initialPaymentRates, pricingRates as initialPricingRates, bundleCopy, serviceCopy } from "@/lib/marketing/pricing";
+import { worksheetPath } from "@/lib/marketing/discovery";
+import { calculatorLabels } from "@/lib/marketing/calculator-groups";
 import { publicContact } from "@/lib/marketing/resources";
 import offerGrid from "@/lib/marketing/offer-grid.json";
 const deliveryCopy = {
@@ -244,6 +246,11 @@ export default async function PricingPage({
                   <Icon name="arrow" />
                 </a>
               ))}
+              <Link href={`/${lang}${worksheetPath("pos-cost")}`}>
+                <strong>{calculatorLabels[lang].budget}</strong>
+                <span>{calculatorLabels[lang].cost}</span>
+                <Icon name="arrow" className="directional" />
+              </Link>
             </nav>
           </header>
           {launchRates && <p className="pricing-launch-terms">{services.launch}</p>}

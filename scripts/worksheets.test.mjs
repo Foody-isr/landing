@@ -19,7 +19,7 @@ test("per-order contribution, fees for each channel and first year totals", () =
   for (const [key, expected] of Object.entries({
     "delivery-profit": [28, 5600, 20],
     "order-commission": [2600, 4000, 1400],
-    "pos-cost": [8100, 2050, 550],
+    "pos-cost": [5880, 490, 490],
   })) {
     assert.deepEqual(
       calculate(

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CallToAction } from "@/components/marketing/Shared";
-import { ServiceDirectory } from "@/components/marketing/Discovery";
+import { SectorNavigation, ServiceDirectory } from "@/components/marketing/Discovery";
 import { discovery, foodDescriptions } from "@/lib/marketing/discovery";
 import { routes, ui } from "@/lib/marketing/ui";
 import { BUYING_GUIDE_PATH } from "@/lib/marketing/acquisition";
@@ -18,6 +18,7 @@ export default async function FoodPage({
     root = "/" + lang;
   return (
     <main id="main-content">
+      <SectorNavigation lang={lang} />
       <header className="shell resource-heading">
         <h1>{discovery[lang].choose}</h1>
         <p>{foodDescriptions[lang]}</p>
