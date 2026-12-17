@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - delivery
   - delivery-zones
-updatedAt: '2026-12-16'
+updatedAt: '2026-12-17'
 featureId: delivery-zones
 audience: public
 releaseStatus: available
@@ -27,6 +27,12 @@ Herzliya, Herzlya and הרצליה match the same city zone, as do Givat Shmuel,
 ## Target an exact French postal code
 
 This option requires compatible API and Admin versions; its inclusion in this guide does not confirm deployment. With permission to manage orders and a restaurant located in France, open Deliveries → Zones → Add zone. Name the zone, choose Postal codes (France), and enter 75016 to cover that exact postal code only. Paste multiple five-digit codes separated by spaces, commas or line breaks (up to 1,000); keep leading zeros, for example 01000. Set the fee, minimum, calendar and active state, then Save. Reopen the zone to verify the codes and test addresses on both sides of its boundary before enabling it. 75016 is a postal code; 75 is the Paris department. Departments (France) also accepts 2A, 2B and three-digit overseas codes such as 971, but covers the entire department. Postal zones take precedence over other zones for fees, minimums and calendars; another active zone can still cover an address whose postal code does not match. The geocoding service verifies postal metadata from the address; city text or coordinates alone are insufficient. If a postal code cannot be verified, refine the address and try again. Invalid input is not saved; after an uncertain save response, use Verify saved data before retrying.
+
+<span id="department-coverage" />
+
+## Test a delivery zone by French department
+
+Under Departments (France), save the department code, for example 94 for Val-de-Marne. On the customer site, test two full addresses with a house number and street, one in the zone and one outside all active zones. Check the fee and available days. Foody uses the department code returned by the geocoding service. If the code is missing, the verified postal code of the building can help identify the department. In Corsica, the postal code alone cannot distinguish 2A from 2B. If an address is unexpectedly rejected, check the address and active zones before changing the delivery area.
 
 <span id="postal-day-groups" />
 
