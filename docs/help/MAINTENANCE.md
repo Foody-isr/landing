@@ -1,3 +1,26 @@
+## Aide publique et gestion des produits prêts par date (17 décembre 2026)
+
+La version publique reprend les consignes de la révision Landing
+`02bc20a89361c8966c545784a88a8846d32cc45d` intégrée à l’API `7d521ec6`.
+Les réglages de disponibilité déjà livrés restent documentés. Les consignes
+de programmation par jour sont en attente de la livraison coordonnée de
+l’API, de FoodyAdmin et de la commande en ligne.
+
+Les cinq procédures préparées dans les trois langues sont conservées dans
+`84ec0302512721f5fd4dfcf0d3053e1c4d5390f0`. Pour cette livraison, reprendre
+les changements de ce commit par rapport à `02bc20a8` dans le catalogue
+pour les opérations `scheduled-prepared-group`, `prepared-product-stock`
+(création d’article), `product-stock-and-zone-deadlines`, `same-day` et
+`ready-products-and-cutoffs`. Conserver les sélecteurs de code et vérifier les
+libellés de la nouvelle version d’Admin avec les preuves correspondantes.
+Rejouer les deux scénarios ci-dessous avant de publier ces consignes avec
+la même révision dans la recherche et l’assistance.
+
+Sur les pages Articles, Cartes et groupes et Victa Mini, un lien interne
+remplace le second exemplaire d’un paragraphe identique. Chaque procédure
+reste complète pour les clients de l’assistance. Contrôler le lien et les
+deux ancres dans les trois langues lors des prochaines mises à jour.
+
 ## Panier et changement du jour des produits prêts (17 décembre 2026)
 
 La vérification du passage du retrait à la livraison confirme la procédure

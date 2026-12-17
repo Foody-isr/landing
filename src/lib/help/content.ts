@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { readCorpus, localizedCorpus } from './corpus.mjs';
+import { articleMarkdown, readCorpus, localizedCorpus } from './corpus.mjs';
 import type { Lang, TopicMeta, TopicSummary, ArticleSummary, ArticleManifestEntry } from './types';
 
 const CONTENT_ROOT = path.join(process.cwd(), 'src/content/help');
@@ -34,7 +34,7 @@ export function getArticle(lang: Lang, topic: string, slug: string): {
   const entry = localizedCorpus(readCorpus(CONTENT_ROOT), lang).find((a: Entry) => a.id === `${topic}/${slug}`) as Entry | undefined;
   if (!entry) throw new Error('Help article not found');
   const { markdown, ...frontmatter } = entry;
-  return { frontmatter, rawContent: markdown, usedFallback: entry.lang !== lang };
+  return { frontmatter, rawContent: articleMarkdown({ id: entry.id, markdown }), usedFallback: entry.lang !== lang };
 }
 
 /** Lists original paths for SEO, optionally including fallback routes for static generation. */

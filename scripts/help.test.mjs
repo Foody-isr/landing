@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { readCorpus, localizedCorpus, validateCorpus } from '../src/lib/help/corpus.mjs';
+import { articleMarkdown, readCorpus, localizedCorpus, validateCorpus } from '../src/lib/help/corpus.mjs';
 import { boundedHistory } from '../src/lib/help/conversation.mjs';
 import { searchArticles, searchIndex } from '../src/lib/help/search.mjs';
 import { handleSupportRequest, validateQuestion } from '../src/lib/help/assistant.mjs';
@@ -158,5 +158,33 @@ test('product names and local purchase terms open a published starting guide in 
       const ids = items => searchArticles(items, q).map(article => article.id);
       assert.deepEqual(ids(index), ids(entries));
     }
+  }
+});
+
+test('the three localized guides link to shared steps without breaking existing anchors', () => {
+  const articles = readCorpus();
+  const cases = [
+    ['menu/categories-and-items', 'section-2'],
+    ['menu/menus-and-groups', 'contextual-availability'],
+    ['payments/victa-mini', 'explicit-terminal-selection'],
+  ];
+  for (const [id, anchor] of cases) for (const lang of ['he', 'fr', 'en']) {
+    const article = articles.find(a => a.id === id && a.lang === lang);
+    const text = articleMarkdown(article);
+    const original = article.markdown.split('<span id="' + anchor + '" />\n\n')[1];
+    const [heading, paragraph] = original.split('\n\n');
+    assert.ok(text.includes('[' + heading.replace(/^## /, '') + '](#' + anchor + ')'), article.url);
+    assert.equal(text.split(paragraph).length, 2, article.url);
+    assert.deepEqual(text.match(/<span id="[^"]+" \/>/g), article.markdown.match(/<span id="[^"]+" \/>/g));
+    assert.equal(articleMarkdown({ id, markdown: text }), text);
+  }
+});
+
+test('an edited instruction or missing destination keeps the original paragraph', () => {
+  const id = 'menu/categories-and-items';
+  const first = '<span id="section-2" />\n\n## Show items\n\nChoose a group.';
+  const second = '<span id="carte-series-stock" />\n\n## Draft\n\nChoose a group first.';
+  for (const markdown of [first + '\n\n' + second, second, first]) {
+    assert.equal(articleMarkdown({ id, markdown }), markdown);
   }
 });
