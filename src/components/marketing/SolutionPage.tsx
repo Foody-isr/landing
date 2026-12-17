@@ -6,7 +6,7 @@ import {
   StandalonePrice,
   ShopQuote,
 } from "./RestaurantSections";
-import { ServiceDirectory } from "@/components/marketing/Discovery";
+import { SectorNavigation, ServiceDirectory } from "@/components/marketing/Discovery";
 import Image from "next/image";
 import Link from "next/link";
 import type { Lang } from "@/lib/seo";
@@ -281,6 +281,7 @@ export default function SolutionPage({
           : null;
   return (
     <main id="main-content">
+      {page === "restaurants" && <SectorNavigation lang={lang} restaurant />}
       {softwareOffer && (
         <JsonLd
           data={{
@@ -410,7 +411,7 @@ export default function SolutionPage({
       </section>
 
       {page === "restaurants" && <FoundersStory lang={lang} />}
-      <section className="shell section-space solution-features">
+      <section id={page === "restaurants" ? "features" : undefined} className="shell section-space solution-features">
         <div
           className={`solution-intro${t.intro === t.description ? " intro-single" : ""}`}
         >

@@ -1,7 +1,3 @@
-import Image from "next/image";
-import Link from "next/link";
-import { FOOD_COST_PATH } from "@/lib/marketing/resources";
-import { ui } from "@/lib/marketing/ui";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CallToAction } from "@/components/marketing/Shared";
@@ -23,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
     SUPPORTED_LANGS,
   );
 }
-/** Browse all six restaurant calculators, without a login. */
+/** Browse four restaurant tasks without a login. */
 export default async function Tools({ params }: Props) {
   const lang = resolveLang((await params).lang),
     t = toolsUI[lang];
@@ -31,25 +27,9 @@ export default async function Tools({ params }: Props) {
     <>
       <Navbar />
       <main id="main-content">
-        <header className="shell tool-feature">
-          <div>
-            <h1>{t.title}</h1>
-            <p>{t.description}</p>
-            <Link
-              className="button button-dark"
-              href={`/${lang}${FOOD_COST_PATH}`}
-            >
-              {ui[lang].foodCostCalculator}
-            </Link>
-          </div>
-          <Image
-            src="/assets/marketing/cuisine-service.webp"
-            width={1536}
-            height={1024}
-            alt=""
-            priority
-            sizes="(max-width: 800px) 94vw, 48vw"
-          />
+        <header className="shell tools-heading">
+          <h1>{t.title}</h1>
+          <p>{t.description}</p>
         </header>
         <ToolLinks lang={lang} />
         <ServiceDirectory lang={lang} />

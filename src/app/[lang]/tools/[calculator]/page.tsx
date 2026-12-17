@@ -1,4 +1,4 @@
-import { ToolLinks } from "@/components/marketing/Discovery";
+import { CalculatorModes, ToolLinks } from "@/components/marketing/Discovery";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
@@ -89,6 +89,7 @@ export default async function Calculator(props: Props) {
             {discovery[lang].tools}
           </Link>
           <h1>{copy.title}</h1>
+          <CalculatorModes lang={lang} current={path} />
           <p>{copy.description}</p>
           <p className="fine-print">{t.notice}</p>
         </header>

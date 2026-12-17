@@ -103,7 +103,28 @@ function checkNavigation(html, lang, url) {
     assert.ok(header.includes(`href="/${lang}/contact?offer=${offer}"`), url);
   }
   assert.match(header, /class="nav-back" aria-label="[^"]+"/, url);
-  assert.match(header, /class="nav-equipment"/, url);
+  const families = {
+    sectors: ["food", "chains", "retail"],
+    products: ["restaurant", "payments", "ordering", "kitchen", "customers"],
+    hardware: ["tablets", "terminals", "printers"],
+    resources: ["calculators", "guides", "about"],
+  };
+  for (const [panel, groups] of Object.entries(families)) {
+    const markup = header.split(`id="nav-panel-${panel}"`)[1].split("</ul>")[0];
+    assert.deepEqual([...markup.matchAll(/class="nav-deeper" aria-controls="nav-([^"]+)"/g)].map(m => m[1]), groups, url);
+    for (const group of groups) assert.ok(markup.includes(`id="nav-${group}"`), url);
+    assert.equal(markup.includes(`href="/${lang}/solutions/pos"`), panel === "hardware", url);
+  }
+  for (const [group, paths] of Object.entries({
+    food: [foodPath, foodPath + "/restaurants", ...serviceSlugs.map(servicePath)],
+    payments: ["/solutions/payments", "/solutions/verifone", "/help/payments/payment-links-and-balance"],
+    customers: ["/help/customers/managing-customers", "/help/customers/loyalty-program", "/help/marketing/promotions"],
+    calculators: [toolsPath, toolsPath + "/food-cost-calculator", worksheetPath("delivery-profit")],
+    kitchen: [toolsPath + "/supplier-variance-calculator"],
+  })) {
+    const detail = header.split(`id="nav-${group}"`)[1].split("</li>")[0];
+    for (const path of paths) assert.ok(detail.includes(`href="/${lang}${path}"`), group + " " + path);
+  }
   return { logo, labels: header.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() };
 }
 
@@ -142,13 +163,35 @@ for (const lang of ["he", "fr", "en"]) {
     assert.ok(html.includes('class="footer-preferences"'), `Google preferences can be reopened from the footer: ${url}`);
     const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] || "";
     const schemas = [...main.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    for (const pair of [
+      ["/tools/food-cost-calculator", worksheetPath("dish-margin")],
+      [worksheetPath("delivery-profit"), worksheetPath("order-commission")],
+    ]) {
+      if (!pair.includes(path)) continue;
+      const modes = main.match(/<nav class="calculator-modes"[\s\S]*?<\/nav>/)?.[0];
+      for (const target of pair) assert.ok(modes?.includes(`href="/${lang}${target}"`), url);
+      assert.equal((modes.match(/aria-current="page"/g) || []).length, 1, url);
+    }
+    if (path === worksheetPath("pos-cost")) {
+      assert.match(main, /id="software"[^>]*value="490"/, url);
+      assert.doesNotMatch(main, /id="setup"/, url);
+    }
     if (discoveryPaths.includes(path) || path === foodPath) {
       const find = type => schemas.find(item => item["@type"] === type);
       assert.equal((main.match(/<h1\b/g) || []).length, 1, url);
       assert.ok(html.includes(`hrefLang="x-default" href="${canonicalBase}/he${path}"`), url);
       if (path === toolsPath || path === foodPath) {
         const items = find("CollectionPage")?.mainEntity?.itemListElement;
-        assert.equal(items?.length, path === toolsPath ? 6 : 4, url);
+        assert.equal(items?.length, path === toolsPath ? 6 : 5, url);
+        if (path === toolsPath) {
+          assert.deepEqual([...main.matchAll(/data-tool-group="([^"]+)"/g)].map(m => m[1]), ["dish", "delivery", "invoice", "budget"]);
+          assert.deepEqual(items.map(item => new URL(item.url).pathname.split("/").pop()), [
+            "food-cost-calculator", "dish-margin-calculator", "delivery-profit-calculator",
+            "order-commission-calculator", "supplier-variance-calculator", "pos-cost-calculator",
+          ]);
+        } else {
+          assert.ok(main.includes('class="sector-navigation"') && main.includes('id="business-types"'), url);
+        }
         for (const item of items) assert.ok(main.includes(`href="${new URL(item.url).pathname}"`), url);
       } else if (serviceSlugs.map(servicePath).includes(path)) {
         assert.equal(find("BreadcrumbList")?.itemListElement?.at(-1)?.item, canonicalBase+"/"+lang+path, url);
@@ -497,13 +540,15 @@ for (const lang of ["he", "fr", "en"]) {
             item?.includes(`href="/${lang}${route}"`),
             `Product destination: ${landmark}/${plan}/${lang}`,
           );
-          if (detail) {
+          if (detail && (landmark === "footer" || plan === "kitchen")) {
             assert.ok(
               item.includes(`href="/${lang}${detail}"`),
               `Included feature nested under ${plan}: ${url}`,
             );
           }
-          const title = item.match(/<a\b[^>]*>([\s\S]*?)<\/a>/)?.[1];
+          const title = landmark === "header"
+            ? item.match(/<small[^>]*>([^<]+)<\/small>/)?.[1]
+            : item.match(/<a\b[^>]*>([\s\S]*?)<\/a>/)?.[1];
           assert.equal(title, moduleNames[plan], `Official module name in ${landmark}: ${url}`);
           if (landmark === "header") {
             navigationTitles[plan] = title;
@@ -519,6 +564,7 @@ for (const lang of ["he", "fr", "en"]) {
       }
     }
     if (path === "/pricing") {
+      assert.ok(main.includes(`href="/${lang}${worksheetPath("pos-cost")}"`), url);
       const delivery = main.match(/<section\b[^>]*id="plan-delivery"[\s\S]*?<\/section>/)?.[0];
       assert.ok(delivery?.includes("Google Maps"), "Delivery identifies the mapping service: " + url);
       const licenceNote = main.match(

@@ -1,3 +1,4 @@
+import offerGrid from "./offer-grid.json";
 import type { Worksheet } from "./discovery";
 
 export type Measure = "money" | "percent" | "count";
@@ -74,10 +75,10 @@ export const worksheets: Record<Worksheet, Model> = {
   },
   "pos-cost": {
     fields: [
-      money("software", 500),
-      money("recurring", 50),
+      money("software", offerGrid.rates.restaurant),
+      money("recurring", 0),
       money("setup", 0),
-      money("hardware", 1500),
+      money("hardware", 0),
       money("support", 0),
     ],
     outputs: ["money", "money", "money"],

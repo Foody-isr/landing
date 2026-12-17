@@ -1,13 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { useI18n } from "@/lib/i18n/context";
-import { marketing } from "@/lib/marketing/content";
-import { discovery, foodPath, serviceNames, serviceSlugs, toolsPath } from "@/lib/marketing/discovery";
-import { moduleLabels, productNavigation, routes, ui } from "@/lib/marketing/ui";
+import { navigation, type MenuPanel as Panel } from "@/lib/marketing/navigation";
+import { productNavigation, routes, ui } from "@/lib/marketing/ui";
 import FoodyLogo from "./brand/FoodyLogo";
 import Icon from "./marketing/Icon";
 
@@ -15,40 +13,32 @@ const labels = {
   fr: {
     sectors: "Secteurs d’activité", products: "Produits", hardware: "Matériel",
     pricing: "Tarification", resources: "Ressources", login: "Se connecter",
-    support: "Assistance", restaurant: "Restaurants", retail: "Commerces",
+    support: "Assistance",
     back: "Retour", explore: "Découvrir",
   },
   en: {
     sectors: "Industries", products: "Products", hardware: "Hardware",
     pricing: "Pricing", resources: "Resources", login: "Sign in",
-    support: "Support", restaurant: "Restaurants", retail: "Retail",
+    support: "Support",
     back: "Back", explore: "Explore",
   },
   he: {
     sectors: "סוגי עסקים", products: "מוצרים", hardware: "ציוד",
     pricing: "מחירים", resources: "משאבים", login: "כניסה",
-    support: "תמיכה", restaurant: "מסעדות", retail: "חנויות",
+    support: "תמיכה",
     back: "חזרה", explore: "מידע נוסף",
   },
 };
-const serviceIcons = { "coffee-shop": "coffee", pizzeria: "pizza", "quick-service": "quick", bakery: "bread" } as const;
 const languages = { he: "עברית", en: "English", fr: "Français" };
 const sections = ["sectors", "products", "hardware", "pricing", "resources"] as const;
-type Panel = Exclude<(typeof sections)[number], "pricing">;
 const desktop = "(min-width: 1024px)";
-const equipment = [
-  ["victa-mini-v2", "Victa Mini", routes.hardware],
-  ["victa-portable-v2", "Victa Portable", routes.hardware + "#models"],
-  ["epson-tm-u220ii", "Epson TM-U220II", routes.equipment],
-  ["star-mc-print3", "Star mC-Print3", routes.equipment + "#models"],
-] as const;
-
 /** Shared navigation for the storefront, tools, pricing and help center. */
 export default function Navbar({ selectedOffer = "" }: { selectedOffer?: string }) {
   const { lang, localePath } = useI18n();
   const path = usePathname().slice(lang.length + 1);
   const t = ui[lang];
   const nav = labels[lang];
+  const menus = useMemo(() => navigation(lang), [lang]);
   const product = productNavigation.find(
     (n) => n.href === path || (n.detail && routes[n.detail] === path),
   );
@@ -70,9 +60,9 @@ export default function Navbar({ selectedOffer = "" }: { selectedOffer?: string 
   const show = useCallback((next: Panel | null) => {
     cancelHover();
     setPanel(next);
-    setBranch("");
+    setBranch(next && matchMedia(desktop).matches ? menus[next][0].id : "");
     setLanguage(false);
-  }, []);
+  }, [menus]);
   const close = useCallback(() => {
     show(null);
     setOpen(false);
@@ -134,12 +124,13 @@ export default function Navbar({ selectedOffer = "" }: { selectedOffer?: string 
       box.style.removeProperty("--panel-height");
       return;
     }
+    box.scrollTop = 0;
     const resize = () => box.style.setProperty("--panel-height", content.offsetHeight + "px");
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(content);
     return () => observer.disconnect();
-  }, [panel]);
+  }, [panel, branch]);
 
   useEffect(() => {
     const media = matchMedia(desktop);
@@ -182,78 +173,28 @@ export default function Navbar({ selectedOffer = "" }: { selectedOffer?: string 
     };
   });
 
-  function group(key: string, title: string, href: string, links: ReactNode) {
+  function group({ id: key, title, items, plan }: (typeof menus)[Panel][number]) {
     const active = branch === key;
     return (
-      <li className="nav-family" key={key} data-product={key === "food" ? undefined : key}>
-        <Link className="nav-direct" href={localePath(href)} {...rowEvents(key)}>{title}</Link>
+      <li className="nav-family" key={key} data-product={plan}>
+        <Link className="nav-direct" href={localePath(items[0].href)} {...rowEvents(key)}>{title}</Link>
         <button type="button" className="nav-deeper" aria-controls={`nav-${key}`}
           aria-expanded={active} onClick={() => { setBranch(key); focus(`#nav-${key} a`); }}>
           {title}
         </button>
         <div id={`nav-${key}`} className="nav-detail" hidden={!active} onPointerEnter={cancelHover}>
           <span className="nav-caption">{open ? title : nav.explore}</span>
-          {links}
+          {items.map(({ href, label, icon, note }) => (
+            <Link key={href} href={localePath(href)} prefetch={false}>
+              {icon && <Icon name={icon} />}
+              <span>{label}</span>
+              {note && <small dir="auto">{note}</small>}
+            </Link>
+          ))}
         </div>
       </li>
     );
   }
-
-  const menus = {
-    sectors: (
-      <ul className="nav-families">
-        {group("food", discovery[lang].sector, foodPath, <>
-          <Link href={localePath(foodPath)}>{discovery[lang].all}</Link>
-          <Link href={localePath(routes.restaurants)}><Icon name="restaurant" />{nav.restaurant}</Link>
-          {serviceSlugs.map((slug) => (
-            <Link key={slug} href={localePath(`${foodPath}/${slug}`)}>
-              <Icon name={serviceIcons[slug]} />
-              {serviceNames[lang][slug]}
-            </Link>
-          ))}
-        </>)}
-        {([["chains", t.chains], ["retail", nav.retail]] as const).map(([key, label]) =>
-          <li className="nav-family" key={key}>
-            <Link href={localePath(routes[key])} {...rowEvents("")}>{label}</Link>
-          </li>
-        )}
-      </ul>
-    ),
-    products: (
-      <ul className="nav-families">
-        {productNavigation.map(({key, plan: id, href, detail}) => group(id, t[key], href, <>
-          <Link href={localePath(href)}>
-            <Icon name={id === "restaurant" ? "pos" : id === "ordering" ? "globe" : "kitchen"} />
-            {moduleLabels[lang][id]}
-          </Link>
-          {detail && <Link href={localePath(routes[detail])}>
-            <Icon name="tablet" />{t[detail]}<small>{t.included}</small>
-          </Link>}
-          <Link href={localePath(`/pricing#plan-${id}`)}><Icon name="tag" />{t.viewPlan}</Link>
-          <Link href={localePath(`/contact?offer=${id}`)}><Icon name="chat" />{t.demo}</Link>
-        </>))}
-      </ul>
-    ),
-    hardware: (
-      <div className="nav-equipment">
-        {equipment.map(([image, label, href]) => (
-          <Link key={image} href={localePath(href)}>
-            <Image src={`/assets/marketing/${image}.webp`} alt="" width={88} height={68} />
-            <span dir="ltr">{label}</span>
-          </Link>
-        ))}
-        <Link href={localePath(routes.payments)}><Icon name="arrow" />{t.payments}</Link>
-      </div>
-    ),
-    resources: (
-      <div className="nav-resources">
-        <Link href={localePath(toolsPath)}>{discovery[lang].tools}</Link>
-        <Link href={localePath("/guides/restaurant-pos-israel")}>{t.buyingGuide}</Link>
-        <Link href={localePath("/about")}>{marketing[lang].home.storyLink}</Link>
-        <Link href={request}>{t.demo}</Link>
-      </div>
-    ),
-  };
 
   return (
     <>
@@ -314,7 +255,7 @@ export default function Navbar({ selectedOffer = "" }: { selectedOffer?: string 
                 <div id={`nav-panel-${key}`} key={key} className="nav-panel" hidden={key !== panel}
                   aria-labelledby={`nav-trigger-${key}`}>
                   <span className="nav-caption">{nav[key]}</span>
-                  {menus[key]}
+                  <ul className="nav-families">{menus[key].map(group)}</ul>
                 </div>
               ))}
             </div>

@@ -8,17 +8,11 @@ import {
   servicePath,
   serviceSlugs,
   toolsPath,
-  worksheetSlugs,
-  worksheetPath,
 } from "@/lib/marketing/discovery";
 import { scenes, serviceCopy } from "@/lib/marketing/service-copy";
-import { foodCostCopy } from "@/lib/marketing/food-cost-copy";
-import { supplierVarianceCopy } from "@/lib/marketing/supplier-variance-copy";
-import { toolCopy, toolsUI } from "@/lib/marketing/tool-copy";
-import {
-  FOOD_COST_PATH,
-  SUPPLIER_VARIANCE_PATH,
-} from "@/lib/marketing/resources";
+import { calculatorGroups, calculatorLabels } from "@/lib/marketing/calculator-groups";
+import { sectorLabels } from "@/lib/marketing/navigation";
+import { toolsUI } from "@/lib/marketing/tool-copy";
 import { routes, ui } from "@/lib/marketing/ui";
 import { JsonLd } from "./Shared";
 import Icon from "./Icon";
@@ -59,6 +53,27 @@ function Collection({
   );
 }
 
+/** Local navigation for the food-service overview and its full-service restaurant page. */
+export function SectorNavigation({ lang, restaurant = false }: { lang: Lang; restaurant?: boolean }) {
+  const d = discovery[lang], labels = sectorLabels[lang], t = ui[lang];
+  const root = "/" + lang;
+  const name = restaurant ? t.restaurantPlan : d.sector;
+  return (
+    <nav className="sector-navigation" aria-label={name}>
+      <strong className="sector-name">{name}</strong>
+      <div>
+        <a href="#main-content">{labels.overview}</a>
+        {!restaurant && <a href="#business-types">{d.types}</a>}
+        <Link href={root + routes.restaurants + "#features"}>{labels.features}</Link>
+        {restaurant && <Link href={root + routes.pos}>{labels.tablets}</Link>}
+        <Link href={root + routes.payments}>{labels.payments}</Link>
+        <Link href={root + "/pricing" + (restaurant ? "#plan-restaurant" : "")}>{t.pricing}</Link>
+      </div>
+      <Link className="button button-dark" href={root + "/contact" + (restaurant ? "?offer=restaurant" : "")}>{t.demo}</Link>
+    </nav>
+  );
+}
+
 /** Visible business directory with a compact variant for the homepage. */
 export function ServiceDirectory({
   lang,
@@ -87,13 +102,13 @@ export function ServiceDirectory({
       </nav>
     );
   return (
-    <section className="shell service-directory">
+    <section className="shell service-directory" id={variant === "hub" ? "business-types" : undefined}>
       {variant === "hub" ? (
         <Collection
           lang={lang}
           path={foodPath}
           title={d.choose}
-          entries={entries}
+          entries={[{ name: sectorLabels[lang].dining, href: routes.restaurants }, ...entries]}
         />
       ) : (
         <h2>{d.choose}</h2>
@@ -103,7 +118,7 @@ export function ServiceDirectory({
           <Link className="restaurant-entry" href={root + routes.restaurants}>
             <Image src="/assets/marketing/service-tel-aviv.webp" alt="" width={1536} height={1024} priority sizes="(max-width:640px) 92vw, 44vw" />
             <div>
-              <h2>{{ he: "מסעדות בשירות מלא", fr: "Restaurants avec service à table", en: "Full-service restaurants" }[lang]}</h2>
+              <h2>{sectorLabels[lang].dining}</h2>
               <p>{{ he: "פתחו שולחן, שלחו הזמנה למטבח ופצלו את החשבון בסוף הארוחה.", fr: "Ouvrez une table, envoyez les plats en cuisine et partagez l’addition en fin de repas.", en: "Open a table, send orders to the kitchen and split the bill at the end of the meal." }[lang]}</p>
               <span>{ui[lang].restaurantPlan} <Icon name="arrow" className="directional" /></span>
             </div>
@@ -148,51 +163,56 @@ export function ServiceDirectory({
   );
 }
 
-/** All calculator pages use the same public names as their linked worksheets. */
+/** Switch between paired calculators using their original, crawlable destinations. */
+export function CalculatorModes({ lang, current }: { lang: Lang; current: string }) {
+  const group = calculatorGroups(lang).find(g => g.links.some(link => link.href === current));
+  if (!group || group.links.length < 2) return null;
+  return (
+    <nav className="calculator-modes" aria-label={group.title}>
+      {group.links.map(({ href, name }) => (
+        <Link key={href} href={`/${lang}${href}`} aria-current={current === href ? "page" : undefined}>
+          {name}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/** Four tasks with direct, server-rendered links to all six calculators. */
 export function ToolLinks({ lang, current }: { lang: Lang; current?: string }) {
   const root = "/" + lang;
-  const tools = [
-    { href: FOOD_COST_PATH, copy: foodCostCopy[lang] },
-    ...worksheetSlugs.map((key) => ({
-      href: worksheetPath(key),
-      copy: toolCopy[lang][key],
-    })),
-    { href: SUPPLIER_VARIANCE_PATH, copy: supplierVarianceCopy[lang] },
-  ];
-  if (current)
-    return (
-      <section className="shell related-section">
-        <h2>{discovery[lang].tools}</h2>
-        <div>
-          <Link href={root + toolsPath}>
-            {discovery[lang].see} <Icon name="arrow" className="directional" />
+  const groups = calculatorGroups(lang);
+  if (current) return (
+    <section className="shell related-section">
+      <h2>{calculatorLabels[lang].other}</h2>
+      <div>
+        {groups.filter(g => !g.links.some(link => link.href === current)).map(group => (
+          <Link key={group.key} href={root + group.links[0].href}>
+            {group.title} <Icon name="arrow" className="directional" />
           </Link>
-          {tools
-            .filter((tool) => tool.href !== current)
-            .map(({ href, copy }) => (
-              <Link key={href} href={root + href}>
-                {copy.title}
-                <Icon name="arrow" className="directional" />
-              </Link>
-            ))}
-        </div>
-      </section>
-    );
+        ))}
+        <Link href={root + toolsPath}>
+          {discovery[lang].see} <Icon name="arrow" className="directional" />
+        </Link>
+      </div>
+    </section>
+  );
   return (
     <div className="shell tools-directory">
-      <Collection
-        lang={lang}
-        path={toolsPath}
-        title={toolsUI[lang].title}
-        entries={tools.map(({ href, copy }) => ({ name: copy.title, href }))}
-      />
-      {tools.map(({ href, copy }) => (
-        <Link href={root + href} key={href}>
-          <h2>
-            {copy.title} <Icon name="arrow" className="directional" />
-          </h2>
-          <p>{copy.description}</p>
-        </Link>
+      <Collection lang={lang} path={toolsPath} title={toolsUI[lang].title} entries={groups.flatMap(g => g.links)} />
+      {groups.map(group => (
+        <section key={group.key} data-tool-group={group.key}>
+          <h2>{group.title}</h2>
+          <div>
+            <p>{group.text}</p>
+            <div className="resource-inline-links">
+              {group.links.map(link => (
+                <Link className="text-link" key={link.href} href={root + link.href}>{link.name}</Link>
+              ))}
+              {group.key === "budget" && <Link className="text-link" href={root + "/pricing"}>{ui[lang].pricing}</Link>}
+            </div>
+          </div>
+        </section>
       ))}
     </div>
   );
