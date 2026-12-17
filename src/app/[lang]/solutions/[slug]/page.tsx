@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SolutionPage from "@/components/marketing/SolutionPage";
-import { getMarketingMetadata, resolveLang } from "@/lib/seo";
+import ProductLanding from "@/components/marketing/ProductLanding";
+import { productPages } from "@/lib/marketing/product-pages";
+import { isProductSlug, productPath, productSlugs } from "@/lib/marketing/products";
+import { getContentMetadata, getMarketingMetadata, resolveLang, SUPPORTED_LANGS } from "@/lib/seo";
 import type { SolutionKey } from "@/lib/marketing/content";
 
 const products: Record<string, SolutionKey> = {
@@ -23,7 +26,7 @@ function product(slug: string) {
 
 /** Pre-render all supported product paths. */
 export function generateStaticParams() {
-  return Object.keys(products).map((slug) => ({ slug }));
+  return [...Object.keys(products), ...productSlugs].map((slug) => ({ slug }));
 }
 
 /** Each product has its own canonical and localized search metadata. */
@@ -33,6 +36,11 @@ export async function generateMetadata({
   params: Promise<{ lang: string; slug: string }>;
 }): Promise<Metadata> {
   const { lang, slug } = await params;
+  if (isProductSlug(slug)) {
+    const locale = resolveLang(lang);
+    const copy = productPages[slug][locale];
+    return getContentMetadata(locale, productPath(slug), copy.title, copy.description, SUPPORTED_LANGS);
+  }
   return getMarketingMetadata(lang, product(slug));
 }
 
@@ -46,7 +54,9 @@ export default async function Page({
   return (
     <>
       <Navbar />
-      <SolutionPage lang={resolveLang(lang)} page={product(slug)} />
+      {isProductSlug(slug)
+        ? <ProductLanding lang={resolveLang(lang)} slug={slug} />
+        : <SolutionPage lang={resolveLang(lang)} page={product(slug)} />}
       <Footer />
     </>
   );

@@ -38,3 +38,17 @@ preuves concurrentes indépendantes.
 ## Captures anglaises du 15 décembre 2026
 
 Les quatre fichiers anglais sont de nouvelles captures du même instantané Admin du 4 octobre. Le scénario de calibration en anglais utilise des données de démonstration traduites, sur une instance isolée sans compte ni serveur réel. Les pixels proviennent directement du navigateur. La fiche de coût est celle de la salade, le suivi des réceptions utilise une commande fictive et les écrans de la journée et du stock utilisent les scénarios de test correspondants. Cette série remplace les écrans en français pour la version anglaise du site.
+
+## Pages commerciales du 17 décembre 2026
+
+Les 27 captures de `public/assets/product/features/` proviennent des écrans
+de Foody Admin (révision 3298fcbd) rendus localement dans Chromium à 1296 × 810,
+en hébreu, français et anglais. Les réponses API de démonstration reprennent
+les fixtures de test de l’application et des exemples fictifs du Café Flora.
+Les identités, montants, horaires, codes et avantages illustrent le produit.
+Aucun paiement, envoi de facture ou message n’a été effectué.
+
+Les vues montrent les codes QR des tables, le solde d’une réception, les actions
+de partage de facture, le fichier clients, le programme de fidélité, les remises,
+les stocks, les employés et le rapport de service. Les pages KDS et recettes
+réutilisent les captures localisées des tickets et du coût matière déjà publiées.

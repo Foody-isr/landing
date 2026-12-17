@@ -16,7 +16,11 @@ const canonicalBase = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://foody-pos.co.il"
 ).replace(/\/$/, "");
 const { discoveryPaths, foodPath, toolsPath, serviceSlugs, servicePath, worksheetSlugs, worksheetPath } = loadLocalTypeScript("src/lib/marketing/discovery.ts");
+const { productSlugs, productPath } = loadLocalTypeScript("src/lib/marketing/products.ts");
+const { productPages } = loadLocalTypeScript("src/lib/marketing/product-pages.ts");
+const commercialPaths = productSlugs.map(productPath);
 const paths = [
+  ...commercialPaths,
   ...discoveryPaths,
   "",
   "/pricing",
@@ -98,14 +102,15 @@ function checkNavigation(html, lang, url) {
     assert.ok(header.includes(`aria-controls="nav-panel-${section}"`), url);
     assert.ok(header.includes(`id="nav-panel-${section}"`), url);
   }
-  for (const offer of ["restaurant", "ordering", "kitchen"]) {
-    assert.ok(header.includes(`href="/${lang}/pricing#plan-${offer}"`), url);
-    assert.ok(header.includes(`href="/${lang}/contact?offer=${offer}"`), url);
-  }
+  assert.ok(header.includes(`href="/${lang}/contact"`), url);
+  const products = header.split('id="nav-panel-products"')[1].split("</ul>")[0];
+  const links = [...products.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(links.every(link => link.startsWith(`/${lang}/solutions/`) || link.startsWith(`/${lang}/sectors/`)), `Only commercial destinations in Products: ${url}`);
+  for (const path of commercialPaths) assert.ok(links.includes(`/${lang}${path}`), path);
   assert.match(header, /class="nav-back" aria-label="[^"]+"/, url);
   const families = {
     sectors: ["food", "chains", "retail"],
-    products: ["restaurant", "payments", "ordering", "kitchen", "customers"],
+    products: ["payments", "customers", "kitchen", "staff"],
     hardware: ["tablets", "terminals", "printers"],
     resources: ["calculators", "guides", "about"],
   };
@@ -117,10 +122,12 @@ function checkNavigation(html, lang, url) {
   }
   for (const [group, paths] of Object.entries({
     food: [foodPath, foodPath + "/restaurants", ...serviceSlugs.map(servicePath)],
-    payments: ["/solutions/payments", "/solutions/verifone", "/help/payments/payment-links-and-balance"],
-    customers: ["/help/customers/managing-customers", "/help/customers/loyalty-program", "/help/marketing/promotions"],
+    payments: ["/solutions/payments", "/solutions/verifone", "/solutions/payment-links", "/solutions/invoices", "/solutions/qr-ordering"],
+    customers: ["/solutions/customers", "/solutions/loyalty", "/solutions/promotions"],
     calculators: [toolsPath, toolsPath + "/food-cost-calculator", worksheetPath("delivery-profit")],
-    kitchen: [toolsPath + "/supplier-variance-calculator"],
+    kitchen: ["/solutions/kitchen-display", "/solutions/recipe-costing", "/solutions/inventory"],
+    staff: ["/solutions/team", "/solutions/shifts"],
+    guides: ["/help", "/guides/restaurant-pos-israel"],
   })) {
     const detail = header.split(`id="nav-${group}"`)[1].split("</li>")[0];
     for (const path of paths) assert.ok(detail.includes(`href="/${lang}${path}"`), group + " " + path);
@@ -136,6 +143,7 @@ for (const lang of ["he", "fr", "en"]) {
   const guestMain = guestHtml.match(/<main\b[\s\S]*?<\/main>/)?.[0] || "";
   assert.ok(guestMain.includes(`href="/${lang}/solutions/online-ordering"`), `Guest help directs restaurant owners to localized online ordering: ${lang}`);
   const navigationTitles = {};
+  const linkedProducts = new Set();
   const shortLabels = {
     he: { restaurant: "קופה למסעדה", ordering: "הזמנות אונליין", kitchen: "ניהול מטבח ומלאי" },
     fr: { restaurant: "Caisse restaurant", ordering: "Commandes en ligne", kitchen: "Gestion de cuisine" },
@@ -162,6 +170,29 @@ for (const lang of ["he", "fr", "en"]) {
     assert.doesNotMatch(html, /<script[^>]+src="https:\/\/www\.googletagmanager\.com/, `No Google library loaded before browser opt-in: ${url}`);
     assert.ok(html.includes('class="footer-preferences"'), `Google preferences can be reopened from the footer: ${url}`);
     const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] || "";
+    if (!commercialPaths.includes(path)) {
+      for (const target of commercialPaths) {
+        if (main.includes(`href="/${lang}${target}"`)) linkedProducts.add(target);
+      }
+    }
+    if (commercialPaths.includes(path)) {
+      const slug = path.split("/").pop();
+      const product = productPages[slug];
+      const screen = product.capture(lang);
+      assert.ok(main.includes(`data-solution="${slug}"`), url);
+      assert.doesNotMatch(main, /href="\/(he|fr|en)\/(help|guides)\//, url);
+      assert.ok(main.includes(`href="/${lang}/contact${product.offer ? "?offer=" + product.offer : ""}"`), url);
+      assert.ok(main.includes(`href="/${lang}/pricing"`), url);
+      assert.ok(main.includes(`src="${screen}"`) && main.includes(`href="${screen}"`), url);
+      const photo = product.photo(lang);
+      assert.ok(main.includes(photo) || main.includes(encodeURIComponent(photo)), url);
+      for (const asset of [screen, photo]) {
+        const response = await fetch(base + asset, { method: "HEAD" });
+        assert.equal(response.status, 200, asset);
+        assert.match(response.headers.get("content-type"), /^image\//, asset);
+      }
+      for (const key of product.related) assert.ok(main.includes(`href="/${lang}${productPath(key)}"`), url);
+    }
     const schemas = [...main.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
     for (const pair of [
       ["/tools/food-cost-calculator", worksheetPath("dish-margin")],
@@ -534,7 +565,7 @@ for (const lang of ["he", "fr", "en"]) {
           ["kitchen", "/solutions/kitchen", "/solutions/kitchen-companion"],
         ]) {
           const item = markup.match(
-            new RegExp(`data-product="${plan}"[\\s\\S]*?</li>`),
+            new RegExp(`data-product="${plan}"[\\s\\S]*?</${landmark === "header" ? "a" : "li"}>`),
           )?.[0];
           assert.ok(
             item?.includes(`href="/${lang}${route}"`),
@@ -542,7 +573,7 @@ for (const lang of ["he", "fr", "en"]) {
           );
           if (detail && (landmark === "footer" || plan === "kitchen")) {
             assert.ok(
-              item.includes(`href="/${lang}${detail}"`),
+              (landmark === "header" ? markup.split('id="nav-kitchen"')[1].split("</li>")[0] : item).includes(`href="/${lang}${detail}"`),
               `Included feature nested under ${plan}: ${url}`,
             );
           }
@@ -936,6 +967,7 @@ for (const lang of ["he", "fr", "en"]) {
     }
     checked++;
   }
+  assert.deepEqual(linkedProducts, new Set(commercialPaths), `Existing content links to all new product pages: ${lang}`);
 }
 for (const path of [
   "/he/help",
@@ -992,6 +1024,9 @@ for (const lang of ["he", "fr", "en"]) {
   }
   for (const path of ["", "/pricing", "/sectors/food-beverage/restaurants", "/solutions/pos", "/solutions/kitchen", "/solutions/online-ordering", "/tools/food-cost-calculator", servicePath("coffee-shop")]) {
     reviewedDates[`${canonicalBase}/${lang}${path}`] = "2026-12-16";
+  }
+  for (const path of commercialPaths) {
+    reviewedDates[`${canonicalBase}/${lang}${path}`] = "2026-12-17";
   }
 }
 assert.equal(datedEntries.length, Object.keys(reviewedDates).length);
