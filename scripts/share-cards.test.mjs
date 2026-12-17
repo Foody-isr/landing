@@ -34,6 +34,9 @@ test('home uses the same full-height photo and white caption treatment as the PO
   for (const lang of ['he', 'fr', 'en']) {
     const home = getShareCard(lang, '', 'Home');
     assert.ok(home.photo.subject.trim(), lang);
+    assert.equal(home.photo.scene, 'homeOrder');
+    assert.match(home.alt, /8/);
+    assert.equal(getShareCard(lang, '/solutions/online-ordering', '').photo.scene, 'online');
     const pos = getShareCard(lang, '/solutions/pos', 'POS');
     assert.notEqual(home.image, pos.image);
     // Both cards have the same register picture. A white footer would break this crop.

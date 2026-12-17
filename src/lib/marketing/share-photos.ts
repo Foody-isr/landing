@@ -192,7 +192,7 @@ const stories: Record<string, Story> = {
 export function sharePhoto(lang: Lang, path: string) {
   if (!path) {
     const { imageCaption, shareTitle, shareDescription, alt } = social[lang];
-    return { scene: "home", subject: imageCaption, title: shareTitle, description: shareDescription, alt };
+    return { scene: "homeOrder", subject: imageCaption, title: shareTitle, description: shareDescription, alt };
   }
   const story = stories[path];
   if (!story || !Object.hasOwn(stories, path)) return undefined;

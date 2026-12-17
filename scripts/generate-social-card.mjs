@@ -27,7 +27,7 @@ const shading = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200
 // Each square device picture is already localized. Neighbouring photos add
 // context on wide previews, while the centre still works as a standalone tile.
 const devices = {
-  home:     ['service/order-', 'register-victa-mini', 'kitchen-israel'],
+  homeOrder: ['service/victa-order-', 'register-victa-mini', 'kitchen-israel'],
   register: ['cafe-israel', 'register-victa-mini', 'service-pizzeria'],
   online:   ['panorama-bakery', 'order', 'panorama-cafe'],
   display:  ['cuisine-service', 'tickets', 'ticket-au-passe'],

@@ -4,8 +4,11 @@ Updated 17 December 2026.
 
 The homepage, sectors, solutions, pricing, company, contact and kitchen demo
 pages have photographic 1200 × 630 JPEGs in Hebrew, French and English. The
-homepage centres a full-height register photo between the localized mobile
-shop and the kitchen. All photographic cards place a white Foody logo and a
+homepage centres the full-height register between a handheld terminal and
+the kitchen. The localized `service/victa-order-{he,fr,en}.webp` photos show
+the Foody POS check for table 8 from the Flutter demo. Its six items total
+209 ILS, matching the register. The online ordering page and homepage carousel
+keep their storefront images. All photographic cards place a white Foody logo and a
 short localized caption on a dark gradient inside the central 630 px square.
 The homepage caption participates in its image key independently of the link
 title and description.
