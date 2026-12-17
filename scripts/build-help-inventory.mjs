@@ -100,6 +100,10 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
           ? ['menu-product-photos'] : matched.length ? matched : ['shared-runtime'];
     // The job catalogue is implemented in the restaurants package and belongs to the employee workflow.
     if (service === 'foodyserver' && file === 'internal/restaurants/staff_jobs.go') ids = ['staff-invitations'];
+    // The iPhone order-entry adapters use shared menu and order modules.
+    const iphoneOrderEntry = service === 'foodyowner' && /^lib\/features\/orders\/(?:data\/(?:order_entry(?:_repository)?|order_detail_policy)|presentation\/(?:new_order_page|order_entry_options|order_detail_sheets))\.dart$/.test(file)
+      || service === 'foodyserver' && ['internal/menu/order_entry.go', 'internal/orders/staff_order_request.go'].includes(file);
+    if (iphoneOrderEntry) ids = ['orders-create-on-iphone'];
     // The handoff calculator is used only by the signed-in dispatch flow.
     if (service === 'foodyserver' && file === 'internal/delivery/courier_handoff.go') ids = ['delivery-dispatch'];
     if (service === 'foodyserver' && file === 'internal/payment/verifone_iframe.go') {

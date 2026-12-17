@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-12-17.
 
-127 fiches de fonctionnalités, 1245 procédures/sous-fonctionnalités, dont 112 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3069 fichiers applicatifs et 2580 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+128 fiches de fonctionnalités, 1252 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3106 fichiers applicatifs et 2594 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,13 +10,13 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 893 | 888 | 615fb29e66ba ; versioned |
+| foodyadmin | 893 | 888 | bcee0e810756 ; versioned |
 | foodybackoffice | 65 | 58 | b07de7980498 ; versioned |
-| foodyserver | 1019 | 1165 | f839c44afe9b ; versioned |
-| foodyweb | 411 | 216 | f489d90d7af6 ; versioned |
+| foodyserver | 1027 | 1170 | 2fc83df616fb ; versioned |
+| foodyweb | 411 | 216 | f566d4442a57 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 174 | 36 | c3ab7b5a236c ; versioned |
-| foodyowner | 52 | 25 | f85c7fb9f9be ; local-release-unverified |
+| foodylanding | 186 | 36 | 638a04588d1b ; versioned |
+| foodyowner | 69 | 34 | 989d608b0a77 ; local-release-unverified |
 
 ## getting-started
 
@@ -286,11 +286,14 @@ Identifiant : `business-ai`. Public : public. Disponibilité : available. Servic
 - [Interroger les données métier](../../src/content/help/fr/analytics/business-assistant.mdx#question)
 - [Comprendre le périmètre du panneau](../../src/content/help/fr/analytics/business-assistant.mdx#limits)
 
-### [Utiliser Foody Assistant sur iPhone](internal/fr/owner-assistant.md)
+### [Utiliser Foody sur iPhone](internal/fr/owner-assistant.md)
 
 Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-release-unverified. Services : foodyserver, foodyowner.
 
+- [Naviguer entre les quatre onglets](internal/fr/owner-assistant.md#navigate-foody-mobile)
 - [Consulter et exporter les ventes du jour](internal/fr/owner-assistant.md#sales-report)
+- [Afficher, exporter et épingler un rapport](internal/fr/owner-assistant.md#pin-and-refresh-reports)
+- [Ouvrir les outils de Foody AI](internal/fr/owner-assistant.md#owner-ai-tools)
 - [Consulter les ventes de la série en cours](internal/fr/owner-assistant.md#current-series-sales)
 - [Classer les séries par ventes](internal/fr/owner-assistant.md#rank-sales-series)
 - [Interroger les rapports de ventes](internal/fr/owner-assistant.md#ask-sales-reports)
@@ -333,6 +336,7 @@ Identifiant : `kitchen-availability`. Public : public. Disponibilité : availabl
 - [Gérer les produits déjà préparés](../../src/content/help/fr/kitchen/availability.mdx#prepared-product-stock)
 - [Suivre la disponibilité d’un lot](../../src/content/help/fr/kitchen/availability.mdx#series-stock-after-date-change)
 - [Consulter les disponibilités au poste cuisine](../../src/content/help/fr/kitchen/availability.mdx#kitchen-station-view)
+- [Programmer un groupe de produits prêts](../../src/content/help/fr/kitchen/availability.mdx#scheduled-prepared-group)
 
 ### [Operations Quotidiennes](../../src/content/help/fr/kitchen/daily-operations.mdx)
 
@@ -669,6 +673,14 @@ Identifiant : `orders-managing-orders`. Public : public. Disponibilité : availa
 - [Terminal carte par défaut](../../src/content/help/fr/orders/managing-orders.mdx#physical-card-destination)
 - [Accès commercial en développement](../../src/content/help/fr/orders/managing-orders.mdx#versioned-commercial-access)
 - [Retrouver une ancienne commande de tournée de vente](../../src/content/help/fr/orders/managing-orders.mdx#retired-sales-tour-filter)
+
+### [Créer une commande sur iPhone](../../src/content/help/fr/orders/create-on-iphone.mdx)
+
+Identifiant : `orders-create-on-iphone`. Public : public. Disponibilité : published. Services : foodyserver, foodyowner.
+
+- [Créer une commande à la main sur iPhone](../../src/content/help/fr/orders/create-on-iphone.mdx#iphone-create-internal-order)
+- [Passer une commande interne](../../src/content/help/fr/orders/create-on-iphone.mdx#iphone-order-in-chat)
+- [Modifier et suivre une commande sur iPhone](../../src/content/help/fr/orders/create-on-iphone.mdx#iphone-manage-order)
 
 ### [Types de commandes et remise](../../src/content/help/fr/orders/order-types.mdx)
 

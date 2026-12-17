@@ -1,3 +1,27 @@
+## Panier et changement du jour des produits prêts (17 décembre 2026)
+
+La vérification du passage du retrait à la livraison confirme la procédure
+`ready-products-and-cutoffs` dans les trois langues. Quand le premier jour
+n’est plus proposé, le panier présente aussi l’avertissement déjà traduit
+du paiement. Le client peut rétablir sa sélection ou retirer le produit.
+Les instructions, les traductions et le corpus d’assistance restent valides.
+Contrôler que la reprise est expliquée près du bouton bloqué.
+
+## Retrait des produits prêts après la clôture de fabrication (17 décembre 2026)
+
+La revue des guides Commande en ligne, Disponibilité et Précommandes en français,
+anglais et hébreu confirme que le correctif du calendrier ne demande aucune
+nouvelle action. Il rétablit le parcours décrit dans la rubrique
+`ready-products-and-cutoffs` pour un panier vide. La date du groupe et le
+créneau de retrait se choisissent dans les contrôles existants. L’alerte de
+changement de disponibilité attend la résolution du calendrier. Les règles
+de livraison, les réglages du stock et le paiement restent identiques.
+Conserver les traductions et le corpus de cette version des guides.
+
+Pour la vérification, proposer un article prêt aujourd’hui après l’heure
+limite de fabrication. Contrôler sa date de retrait avant tout ajout au panier,
+puis vérifier qu’une ville desservie un autre jour conserve sa tournée.
+
 ## Reprise automatique de FoodyAdmin (4 décembre 2026)
 
 Appliquer la migration 373 avant la version FoodyAdmin correspondante.
