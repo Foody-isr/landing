@@ -11,7 +11,7 @@
     "test:marketing-links": "node --test scripts/marketing-help-links.test.mjs",
     "test:measurement": "node --test scripts/marketing-measurement.test.mjs",
     "audit:discovery": "node scripts/audit-discovery.mjs",
-    "social:generate": "node scripts/generate-social-card.mjs && node scripts/generate-page-social-cards.mjs",
+    "social:generate": "node scripts/generate-page-social-cards.mjs",
     "prebuild": "npm run check:help && npm run social:generate",
     "predev": "npm run check:help && npm run social:generate",
     "check:help": "node scripts/render-help-guides.mjs --check && node scripts/check-help.mjs && node scripts/export-help-release.mjs && node scripts/check-help-ui.mjs",

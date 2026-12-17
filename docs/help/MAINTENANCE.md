@@ -2135,3 +2135,11 @@ confirmation rendering and the storefront carousel. The affected steps have no
 embedded screenshots. Browser and mail tests use local fixtures. These checks
 do not establish delivery to a live mailbox. Pin the resulting Landing commit
 in the service contracts before release.
+
+## Aperçus de partage du site Foody (17 décembre 2026)
+
+Les visuels et les textes de partage des pages commerciales sont localisés
+en hébreu, français et anglais. Les guides, les calculateurs et les procédures
+des applications conservent leur contenu et leurs liens. Aucune traduction
+de procédure à modifier. Vérifier les aperçus avec `npm run social:generate`
+et `npm run test:social`, puis contrôler les balises du HTML après le build.
