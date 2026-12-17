@@ -30,6 +30,21 @@ test('content changes version the image URL and encoded route segments cannot es
   assert.ok(path.resolve('public','.'+unusual.image).startsWith(path.resolve('public/assets/sharing')+path.sep));
 });
 
+test('home uses the same full-height photo and white caption treatment as the POS card', async () => {
+  for (const lang of ['he', 'fr', 'en']) {
+    const home = getShareCard(lang, '', 'Home');
+    assert.ok(home.photo.subject.trim(), lang);
+    const pos = getShareCard(lang, '/solutions/pos', 'POS');
+    assert.notEqual(home.image, pos.image);
+    // Both cards have the same register picture. A white footer would break this crop.
+    const crop = { left: 312, top: 490, width: 80, height: 32 };
+    const sample = card => sharp(path.join('public', card.image)).extract(crop).greyscale().raw().toBuffer();
+    const [a, b] = await Promise.all([sample(home), sample(pos)]);
+    const mean = bytes => bytes.reduce((sum, value) => sum + value, 0) / bytes.length;
+    assert.ok(mean(a) < 100 && Math.abs(mean(a) - mean(b)) < 10, lang);
+  }
+});
+
 test('the supplier worksheet has its own localized sharing images and subject', () => {
   for (const lang of ['fr', 'he', 'en']) {
     const supplier = getShareCard(lang, '/tools/supplier-variance-calculator', 'Supplier calculator');

@@ -10,10 +10,10 @@ const square = (width - height) / 2;
 const panelWidth = square - 9;
 
 // Use the same logo proportions and optical alignment as the site header.
-function brand(white) {
+function brand() {
   const place = (source, x, y, w, h) => source
     .replace('<svg ', '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" ')
-    .replaceAll(/fill="#(?:171717|000000)"/g, white ? 'fill="#ffffff"' : 'fill="#000000"');
+    .replaceAll(/fill="#(?:171717|000000)"/g, 'fill="#ffffff"');
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="352" height="102">' +
     place(mark, 0, 4, 88, 88) + place(word, 112, 48 - 240 * 51 / 348, 240, 240 * 128 / 348) +
     '</svg>';
@@ -44,7 +44,6 @@ const focus = {
 
 export async function renderSocialPhoto(sharp, card) {
   const { scene, subject } = card.photo;
-  const home = scene === 'home';
   const layers = [];
   async function shot(name, left, w, h) {
     const filename = name.endsWith('-') ? name + card.lang : name;
@@ -62,33 +61,30 @@ export async function renderSocialPhoto(sharp, card) {
   if (devices[scene]) {
     const [start, device, end] = devices[scene];
     await shot(start, 0, panelWidth, height);
-    await shot('service/' + device + '-', square, height, home ? 474 : height);
+    await shot('service/' + device + '-', square, height, height);
     await shot(end, width - panelWidth, panelWidth, height);
   } else {
     await shot(scene, 0, width, height);
   }
-  if (home) {
-    layers.push({ input: brand(false), left: 424, top: 502 });
-  } else {
-    layers.push({ input: shading, left: 0, top: 0 });
-    const family = card.lang === 'he' ? 'Heebo' : 'Manrope';
-    const fontfile = path.join(publicRoot, 'fonts', family.toLowerCase() + '-600.ttf');
-    const text = subject.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-    // Measure the complete localized line so acronyms stay with their labels.
-    let title;
-    for (let size = 56; size >= 38; size -= 2) {
-      title = await sharp({ text: {
-        text: '<span foreground="#ffffff">' + text + '</span>',
-        font: family + ' SemiBold ' + size, fontfile, dpi: 72, rgba: true,
-      } }).png().toBuffer({ resolveWithObject: true });
-      if (title.info.width <= 550) break;
-    }
-    const { width: w, height: h } = title.info;
-    if (w > 550 || h > 80) throw new Error('Headline outside square: ' + card.image);
-    const top = height - 52 - h;
-    layers.push({ input: brand(true), left: 424, top: top - 132 });
-    layers.push({ input: title.data, left: Math.round((width - w) / 2), top });
+
+  layers.push({ input: shading, left: 0, top: 0 });
+  const family = card.lang === 'he' ? 'Heebo' : 'Manrope';
+  const fontfile = path.join(publicRoot, 'fonts', family.toLowerCase() + '-600.ttf');
+  const text = subject.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  // Measure the complete localized line so acronyms stay with their labels.
+  let title;
+  for (let size = 56; size >= 38; size -= 2) {
+    title = await sharp({ text: {
+      text: '<span foreground="#ffffff">' + text + '</span>',
+      font: family + ' SemiBold ' + size, fontfile, dpi: 72, rgba: true,
+    } }).png().toBuffer({ resolveWithObject: true });
+    if (title.info.width <= 550) break;
   }
+  const { width: w, height: h } = title.info;
+  if (w > 550 || h > 80) throw new Error('Headline outside square: ' + card.image);
+  const top = height - 52 - h;
+  layers.push({ input: brand(), left: 424, top: top - 132 });
+  layers.push({ input: title.data, left: Math.round((width - w) / 2), top });
   const jpeg = await sharp({ create: { width, height, channels: 3, background: '#fff' } })
     .composite(layers).jpeg({ quality: 85, chromaSubsampling: '4:4:4', mozjpeg: true }).toBuffer();
   if (jpeg.length > 300_000) throw new Error('Oversize preview: ' + card.image);

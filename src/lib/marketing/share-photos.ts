@@ -191,8 +191,8 @@ const stories: Record<string, Story> = {
 /** A commercial link has its own preview. Help and reference pages keep their document titles. */
 export function sharePhoto(lang: Lang, path: string) {
   if (!path) {
-    const { shareTitle, shareDescription, alt } = social[lang];
-    return { scene: "home", subject: "", title: shareTitle, description: shareDescription, alt };
+    const { imageCaption, shareTitle, shareDescription, alt } = social[lang];
+    return { scene: "home", subject: imageCaption, title: shareTitle, description: shareDescription, alt };
   }
   const story = stories[path];
   if (!story || !Object.hasOwn(stories, path)) return undefined;

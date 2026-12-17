@@ -4,9 +4,11 @@ Updated 17 December 2026.
 
 The homepage, sectors, solutions, pricing, company, contact and kitchen demo
 pages have photographic 1200 × 630 JPEGs in Hebrew, French and English. The
-homepage centres the register and Foody logo, with a localized mobile shop
-and a kitchen scene on the sides. Inside pages show their subject above the
-bottom edge. Both layouts keep the brand within a centred 630 px square.
+homepage centres a full-height register photo between the localized mobile
+shop and the kitchen. All photographic cards place a white Foody logo and a
+short localized caption on a dark gradient inside the central 630 px square.
+The homepage caption participates in its image key independently of the link
+title and description.
 The generator uses the site’s marketing photos, table QR photo, localized
 sample device images, symbol, wordmark and bundled Heebo and Manrope fonts.
 Each JPEG must stay at or below 300,000 bytes.
