@@ -187,8 +187,8 @@ Verifone, PayPlus and SUMIT integrations are presented with market/contract qual
 - `victa-mini-v2.webp`: optimized manufacturer asset from the same family page, source `https://cdn.prod.website-files.com/69dff366f2242bfb12942d5a/6aac33796034f3715a4064d4_ID%20Render_Victa%20Mini_r0035_1024x1024_300dpi%20(1).png`.
 - Hardware copy checked against [Victa Portable](https://www.verifone.com/hardware-product/verifone-victa-portable) and [Victa Mini](https://www.verifone.com/hardware-product/verifone-victa-mini). No speculative PCI version, biometric availability, Israeli certification or universal processor compatibility is claimed.
 - Integration references: [PayPlus](https://www.payplus.co.il/), [SUMIT](https://www.sumit.co.il/), [Stancer](https://www.stancer.com/), and the Foody server's existing provider integrations.
-- `social-card-{fr,he,en}-v1.png`: localized sharing cards generated with `npm run social:generate`, using the approved C2 symbol/wordmark and bundled Manrope/Heebo fonts. Logo and headlines stay inside the central 630 px square of the 1200 × 630 image for centered compact crops. `src/lib/marketing/social.json` supplies the image copy and concise homepage Open Graph/Twitter titles and descriptions; search titles remain separate. Supporting and product pages retain their own search titles and receive resource-specific sharing imagery. `scripts/social-fonts.conf` makes text rendering independent of system fonts. Versioned filenames distinguish the new cards from cached previews; the historical `social-card.png` is retained for existing references. Actual messaging-app layouts and cache refresh timing remain platform-controlled.
-- Every public page, including help, uses the shared `Navbar` with the black `FoodyLogo`, localized menus, account, support and language controls. The navigation pairs a 22 px symbol and a 60 px wordmark with a 6 px gap. The artwork stays left-to-right while the link follows the page direction. The footer uses the standard black lockup. The desktop navigation opens full-width sections on hover, click or keyboard activation. On small screens, the menu shows one level at a time with a back arrow, persistent language selector, pricing and demo links. Escape steps back, and reduced motion disables transitions. The product demo UI uses monochrome marks. The browser favicon uses the monochrome C2 symbol: black in light mode and white in dark mode, with a black-on-white PNG fallback. Its versioned URL refreshes cached favicons. Application icons and independent campaign artwork keep their original colors. Landing sharing cards use the black symbol to continue the site’s monochrome identity. The sharing-card generator consumes `public/assets/brand/foody-symbol-black.svg`, copied from the approved black-symbol master. Masters, export commands, archived originals and usage rules: `../brand/foody/identity/v1/README.md`. Device photographs retain the manufacturer's own example currency and interface.
+- Keep `social-card.png` and `social-card-{fr,he,en}-v1.png` available for old links. For new page-specific image files see [Resource-specific sharing images](#resource-specific-sharing-images).
+- Every public page, including help, uses the shared `Navbar` with the black `FoodyLogo`, localized menus, account, support and language controls. The navigation pairs a 22 px symbol and a 60 px wordmark with a 6 px gap. The artwork stays left-to-right while the link follows the page direction. The footer uses the standard black lockup. The desktop navigation opens full-width sections on hover, click or keyboard activation. On small screens, the menu shows one level at a time with a back arrow, persistent language selector, pricing and demo links. Escape steps back, and reduced motion disables transitions. The product demo UI uses monochrome marks. The browser favicon uses the monochrome C2 symbol: black in light mode and white in dark mode, with a black-on-white PNG fallback. Its versioned URL refreshes cached favicons. Application icons and independent campaign artwork keep their original colors. Sharing cards use the black Foody logo on light backgrounds and its white version over darkened photographs. The sharing-card generator consumes `public/assets/brand/foody-symbol-black.svg`, copied from the approved black-symbol master. Masters, export commands, archived originals and usage rules: `../brand/foody/identity/v1/README.md`. Device photographs retain the manufacturer's own example currency and interface.
 
 Never commit/push or deploy production without the authorization required by the workspace `AGENTS.md`.
 
@@ -254,13 +254,16 @@ CSP adds only `www.googletagmanager.com` for scripts and `www.google-analytics.c
 
 ## Resource-specific sharing images
 
-`npm run social:generate` retains the three approved homepage cards and derives
-411 resource/language PNGs from the marketing copy and published help corpus.
-`predev` and `prebuild` run it automatically. `public/assets/sharing/` is generated
-and ignored by Git; the deployment artifact includes these static assets.
-`src/lib/marketing/share-cards.ts` supplies page-specific editorial image copy,
-subject, alt text and versioned addresses. English fallback guides retain their
-source-language image. No search title or guide procedure is rewritten for a card.
+`npm run social:generate` builds 1200 × 630 images in Hebrew, French and English.
+The homepage and commercial pages use localized photographic JPEGs. Guides,
+calculators, legal and help pages keep their own illustrated PNGs. The scripts
+run during `predev` and `prebuild`. The generated `public/assets/sharing/`
+directory is ignored by Git and included in the deployment.
+
+`src/lib/marketing/social.json` holds separate search and sharing text for the
+homepage. `share-photos.ts` supplies short commercial titles, descriptions and
+photo choices. `share-cards.ts` selects image versions and cache keys. English
+fallback guides keep their English image.
 
 Run `npm run social:generate && npm run test:social`. The `postbuild` hook validates
 sharing images referenced by the actual prerendered HTML, including every help

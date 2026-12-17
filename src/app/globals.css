@@ -1293,6 +1293,7 @@ html[dir="rtl"] .directional {
   color: #737373;
 }
 .providers > .fine-print {
+  font-size: 13px;
   margin-top: 18px;
   text-align: center;
   max-width: 780px;
@@ -2668,9 +2669,6 @@ html[dir="rtl"] .directional {
   .provider-grid > div > span:last-child {
     font-size: 10px;
   }
-  .providers > .fine-print {
-    font-size: 10px;
-  }
   .faq-section {
     display: block;
   }
@@ -3594,7 +3592,7 @@ html[dir="rtl"] .help-breadcrumb-sep {
   margin: 0;
 }
 .experience > figcaption {
-  font-size: 11px;
+  font-size: 13px;
   color: #737373;
   text-align: center;
   padding: 15px 10px 0;
@@ -3919,7 +3917,16 @@ html[dir="rtl"] .help-breadcrumb-sep {
   padding: 29px 20px;
   color: #444444;
 }
-.guest-cover h3 {
+.guest-name,
+.guest-menu {
+  display: block;
+  font-weight: var(--display-weight);
+  letter-spacing: var(--heading-tracking);
+  text-wrap: balance;
+}
+.guest-name {
+  font-size: 24px;
+  line-height: 1.25;
   margin-top: 12px;
 }
 .guest-body {
@@ -3945,11 +3952,13 @@ html[dir="rtl"] .help-breadcrumb-sep {
   color: white;
 }
 .experience .guest-mode {
-  font-size: 11px;
+  font-size: 13px;
   min-height: 42px;
   padding-top: 10px;
 }
-.guest-body h4 {
+.guest-menu {
+  font-size: 16px;
+  line-height: 1.4;
   margin: 15px 0;
 }
 .guest-dish {
@@ -4185,7 +4194,7 @@ html[dir="rtl"] .help-breadcrumb-sep {
   padding: 11px 0;
 }
 .experience .recipe-body > p {
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 18px;
 }
 .voice-layout,
@@ -4262,7 +4271,7 @@ html[dir="rtl"] .help-breadcrumb-sep {
 .printer-detail .fine-print,
 .voice-layout .fine-print,
 .service-section .fine-print {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.75;
   margin-top: 22px;
 }
@@ -4693,10 +4702,6 @@ html[dir="rtl"] .help-breadcrumb-sep {
   .voice-examples li {
     font-size: 14px;
   }
-  .voice-layout .fine-print,
-  .printer-detail .fine-print {
-    font-size: 11px;
-  }
   .companion-quote {
     inset: auto 15px 15px;
     padding: 16px;
@@ -4911,8 +4916,8 @@ html[dir="rtl"] .help-breadcrumb-sep {
 .supplier-receipt-check { padding: .75rem; background: #f2f2f2; margin-block: .75rem 1rem; }
 .supplier-receipt-check > span { font-size: .8rem; display: block; }
 .supplier-receipt-check > strong { display: block; font-size: 1.3rem; margin-block: .3rem; }
-.supplier-receipt-check > p { font-size: .72rem; line-height: 1.7; margin: 0; }
-.supplier-document-note { margin-block: auto 0; padding-block-start: 1.25rem; font-size: .72rem; line-height: 1.8; color: #555555; }
+.supplier-receipt-check > p { font-size: .8125rem; line-height: 1.7; margin: 0; }
+.supplier-document-note { margin-block: auto 0; padding-block-start: 1.25rem; font-size: .8125rem; line-height: 1.8; color: #555555; }
 .supplier-calculation-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: 3rem; padding-block: 3.5rem; }
 .supplier-inputs h2 { scroll-margin-top: 7rem; }
 .supplier-inputs h2, .supplier-results h2 { font-size: 1.55rem; line-height: 1.4; margin-block-end: 1rem; }

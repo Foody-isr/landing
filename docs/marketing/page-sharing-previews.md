@@ -1,24 +1,30 @@
 # Page-specific sharing previews
 
-Prepared 1 November 2026 against develop
-6dda096f44f5a4b79b954ddb9fbf7c5386063bf5.
+Updated 17 December 2026.
 
-Each marketing resource, help topic and published help article has its own
-1200 × 630 PNG, matching its actual language and subject. The approved home
-images remain unchanged. Search titles, descriptions, canonical URLs, language
-alternates and public guide contents remain unchanged.
+The homepage, sectors, solutions, pricing, company, contact and kitchen demo
+pages have photographic 1200 × 630 JPEGs in Hebrew, French and English. The
+homepage centres the full-height register between a handheld terminal and
+the kitchen. The localized `service/victa-order-{he,fr,en}.webp` photos show
+the Foody POS check for table 8 from the Flutter demo. Its six items total
+209 ILS, matching the register. The online ordering page and homepage carousel
+keep their storefront images. All photographic cards place a white Foody logo and a
+short localized caption on a dark gradient inside the central 630 px square.
+The homepage caption participates in its image key independently of the link
+title and description.
+The generator uses the site’s marketing photos, table QR photo, localized
+sample device images, symbol, wordmark and bundled Heebo and Manrope fonts.
+Each JPEG must stay at or below 300,000 bytes.
 
-`share-cards.ts` provides editorial image headlines for principal products and
-resources, with the actual document title for other content. Hebrew is shaped
-with the bundled Heebo font; French and English use Manrope. The Foody symbol,
-wordmark, subject illustration and all text stay inside the central square for
-compact crops. The illustrations are native vector drawings, without customer
-data, invented testimonials, product screenshots or implied video playback.
+Commercial Open Graph and Twitter titles and descriptions are separate from
+search metadata. Document pages, calculators and help resources retain their
+illustrated PNGs and existing titles. Search titles, descriptions, canonical
+URLs, language alternates and published help text stay independent of the cards.
 
 The page path, locale, visible image copy, subject and style version determine
 the file address under `/assets/sharing/`. Text changes generate a new image
-address. Increment the style version when changing the renderer, brand assets
-or fonts. Hashed assets have immutable cache headers; the original homepage
+address. Increment the relevant style version when changing photo sources, the
+renderer, brand assets or fonts. Hashed assets have immutable cache headers; the original homepage
 and historical sharing assets are retained. This does not guarantee the refresh
 timing or appearance chosen by a messaging application for an already shared URL.
 
@@ -28,13 +34,15 @@ English canonical image. Draft and internal documentation are excluded. The loca
 TypeScript loader is a build/test utility for trusted repository modules and
 uses the existing compiler; it does not execute visitor text or run in the browser.
 
-PNG files are derived build output, ignored by Git and included in the deployment
+The JPEG and PNG files under `/assets/sharing/` are derived build output, ignored by Git and included in the deployment
 artifact. Both `predev` and `prebuild` generate missing files. `test:social` checks
 resource/locale separation, content-address changes, metadata consistency and
 complete published help-source coverage. `postbuild` scans the actual prerendered
 HTML and fails if an image is missing, has the wrong format/dimensions, differs
 between Open Graph and Twitter, or is shared by unrelated canonical resources.
-The HTTP smoke checks fetch resource PNGs without JavaScript.
+The HTTP smoke checks fetch images and verify the metadata served to sharing
+clients without JavaScript. With protected Vercel previews, check the asset path
+on the authenticated deployment. Canonical image URLs still use the public host.
 
 The Open Graph protocol identifies `og:image` as an image representing the page:
 https://ogp.me/. Website HTML/image checks establish what Foody serves; a local

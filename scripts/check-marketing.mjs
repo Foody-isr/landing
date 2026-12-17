@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 import { readCorpus } from "../src/lib/help/corpus.mjs";
 import { marketingHelpReferences } from "./marketing-help-links.mjs";
 
+import sharp from "sharp";
+const { getShareCard } = loadLocalTypeScript("src/lib/marketing/share-cards.ts");
 const social = JSON.parse(await readFile(
   new URL("../src/lib/marketing/social.json", import.meta.url), "utf8",
 ));
@@ -527,27 +529,28 @@ for (const lang of ["he", "fr", "en"]) {
     const imageAlt = /<meta property="og:image:alt" content="([^"]+)"/.exec(html)?.[1];
     assert.equal(ogImage, twitterImage, `Same resource image for Open Graph and Twitter: ${url}`);
     if (path === "") {
-      assert.equal(ogImage, `${canonicalBase}${social[lang].image}`, `Approved home sharing image: ${url}`);
+      assert.equal(ogImage, `${canonicalBase}${getShareCard(lang, "", social[lang].title).image}`, `Approved home sharing image: ${url}`);
       assert.equal(imageAlt, social[lang].alt, `Home sharing description: ${url}`);
     } else {
       assert.ok(ogImage?.startsWith(`${canonicalBase}/assets/sharing/${lang}/`), `Image matches the resource language: ${url}`);
       assert.notEqual(imageAlt,social[lang].alt, `Resource-specific image description: ${url}`);
       const imageResponse = await fetch(`${base}${new URL(ogImage).pathname}`);
       assert.equal(imageResponse.status,200, `Resource sharing image can be fetched without JavaScript: ${url}`);
-      assert.ok(imageResponse.headers.get('content-type')?.startsWith('image/png'));
+      const mime = ogImage.endsWith('.jpg') ? 'image/jpeg' : 'image/png';
+      assert.ok(imageResponse.headers.get('content-type')?.startsWith(mime));
     }
     if (path === "") {
       for (const [attribute, prefix] of [["property", "og"], ["name", "twitter"]]) {
         for (const field of ["title", "description"]) {
           assert.ok(
-            html.includes(`${attribute}="${prefix}:${field}" content="${social[lang][field]}"`),
+            html.includes(`${attribute}="${prefix}:${field}" content="${social[lang][field === "title" ? "shareTitle" : "shareDescription"]}"`),
             `Concise localized sharing ${field}: ${url}`,
           );
         }
       }
       assert.equal(
         html.match(/<title>([^<]+)<\/title>/)?.[1], social[lang].title,
-        `Search and sharing identify the same service: ${url}`,
+        `Search title stays independent of sharing: ${url}`,
       );
     }
     assert.ok(
@@ -1068,21 +1071,21 @@ assert.equal(
   308,
 );
 for (const [lang, content] of Object.entries(social)) {
-  const image = await fetch(base + content.image);
+  const image = await fetch(base + getShareCard(lang, "", content.title).image);
   assert.equal(image.status, 200, `Sharing image exists: ${lang}`);
-  assert.ok(image.headers.get("content-type")?.includes("image/png"));
+  assert.ok(image.headers.get("content-type")?.includes("image/jpeg"));
   const bytes = Buffer.from(await image.arrayBuffer());
-  assert.deepEqual(bytes.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
-  assert.equal(bytes.readUInt32BE(16), 1200, `Sharing image width: ${lang}`);
-  assert.equal(bytes.readUInt32BE(20), 630, `Sharing image height: ${lang}`);
+  assert.ok(bytes.length <= 300_000);
+  const { format, width, height } = await sharp(bytes).metadata();
+  assert.deepEqual([format, width, height], ["jpeg", 1200, 630]);
 }
 // Preview consumers must receive complete sharing metadata in HTML, without executing JavaScript.
 for (const userAgent of ["WhatsApp", "facebookexternalhit/1.1", "Twitterbot/1.0"]) {
-  for (const pathname of ["/fr/demos/kitchen", "/he/tools/food-cost-calculator", "/en/solutions/online-ordering"]) {
+  for (const pathname of ["/he", "/fr", "/en", "/he/sectors/food-beverage/restaurants", "/fr/demos/kitchen", "/he/tools/food-cost-calculator", "/en/solutions/online-ordering"]) {
     const response = await fetch(base+pathname,{headers:{"User-Agent":userAgent}});
     assert.equal(response.status,200, `Preview consumer can fetch page: ${userAgent} ${pathname}`);
     const html=await response.text(),head=html.slice(0,html.indexOf("</head>"));
-    for (const field of ["og:title","og:description","og:url","og:image"]) assert.ok(head.includes(`property="${field}"`), `Sharing metadata in head: ${userAgent} ${pathname} ${field}`);
+    for (const field of ["og:title","og:description","og:url","og:image","og:image:type","og:image:alt"]) assert.ok(head.includes(`property="${field}"`), `Sharing metadata in head: ${userAgent} ${pathname} ${field}`);
     assert.ok(head.includes('/assets/sharing/'), `Resource image served to preview consumer: ${userAgent} ${pathname}`);
   }
 }

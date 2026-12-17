@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderSocialPhoto } from './generate-social-card.mjs';
 import { sharingResources } from './social-resources.mjs';
 
 process.env.FONTCONFIG_FILE ??= fileURLToPath(new URL('./social-fonts.conf', import.meta.url));
@@ -46,6 +47,12 @@ const footer = await textImage('foody-pos.co.il', 'en', 26, 40, '#52575b');
 for (const { card } of resources) {
   const filename = path.join(publicRoot, card.image);
   if (!process.argv.includes('--force')) { try { await access(filename); continue; } catch { /* A missing derived asset is generated below. */ } }
+  if (card.photo) {
+    await mkdir(path.dirname(filename), { recursive: true });
+    await writeFile(filename, await renderSocialPhoto(sharp, card));
+    generated++;
+    continue;
+  }
   const icon = icons[card.kind];
   if (!icon) throw new Error(`Missing sharing illustration: ${card.kind}`);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="${backgrounds[card.kind] || '#f4f6f8'}"/>${placed(symbol,497,53,50,50)}${placed(wordmark,559,78-145*51/348,145,145*128/348)}<g transform="translate(554 152) scale(.92)" fill="none" stroke="#153b5b" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">${icon}</g></svg>`;

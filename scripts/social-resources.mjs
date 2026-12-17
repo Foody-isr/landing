@@ -15,7 +15,7 @@ export function sharingResources() {
   const { productPages } = loadLocalTypeScript('src/lib/marketing/product-pages.ts');
   const resources = [];
   const add = (lang, pathname, title, description = '') => resources.push({ lang, path: pathname, title, description, card: getShareCard(lang, pathname, title), metadata: getContentMetadata(lang, pathname, title, description) });
-  const pages = ['pricing', 'contact', 'food', ...Object.keys(routes)];
+  const pages = ['home', 'pricing', 'contact', 'food', ...Object.keys(routes)];
   const extras = [
     ['/privacy', 'legal.ts', 'privacyCopy'],
     ['/terms', 'legal.ts', 'termsCopy'],

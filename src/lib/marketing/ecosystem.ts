@@ -547,7 +547,11 @@ export const additionalSolutions: Record<
                   : lang === "fr"
                     ? "Toutes les Epson se connectent-elles directement au cloud ?"
                     : "Does every Epson printer connect directly to the cloud?",
-              a: t.epsonNote,
+              a: {
+                he: "לא. לחיבור ישיר לענן צריך דגם שתומך ב־Server Direct Print או שער Epson תואם.",
+                fr: "Non. Pour imprimer depuis le cloud, il faut un modèle compatible avec Server Direct Print ou une passerelle Epson adaptée.",
+                en: "No. Cloud printing requires a model that supports Server Direct Print or a compatible Epson gateway.",
+              }[lang],
             },
           ],
         },
@@ -577,7 +581,11 @@ export const additionalSolutions: Record<
                   : lang === "fr"
                     ? "Que faut-il pour utiliser Siri ?"
                     : "What do I need to use Siri?",
-              a: t.voiceNote,
+              a: {
+                he: "צריך iPad עם iPadOS 18 ומעלה והרשאות מתאימות בחשבון. אחרי ההפעלה ב־Foody, פעולות רגישות עדיין דורשות אישור.",
+                fr: "Il vous faut un iPad sous iPadOS 18 ou une version ultérieure et les droits nécessaires sur votre compte. Même après l’activation dans Foody, vous devez confirmer les actions sensibles.",
+                en: "You need an iPad running iPadOS 18 or later and the right account permissions. After activation in Foody, sensitive actions still require confirmation.",
+              }[lang],
             },
           ],
         },

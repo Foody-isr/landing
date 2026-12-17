@@ -45,15 +45,19 @@ const TITLES = {
   },
 };
 
-/** Returns the localized, versioned sharing image and its accessible description. */
-function socialImage(lang: Lang, path = "", title = "") {
-  const card = path ? getShareCard(lang, path, title) : null;
+/** Keep link previews separate from search snippets and language alternates. */
+function sharing(lang: Lang, path: string, title: string, description: string, imageTitle = title) {
+  const card = getShareCard(lang, path, imageTitle);
   return {
-    url: card?.image || social[lang].image,
-    width: 1200,
-    height: 630,
-    type: "image/png",
-    alt: card?.alt || social[lang].alt,
+    title: card.photo?.title ?? title,
+    description: card.photo?.description ?? description,
+    images: [{
+      url: card.image,
+      width: 1200,
+      height: 630,
+      type: card.photo ? "image/jpeg" : "image/png",
+      alt: card.alt,
+    }],
   };
 }
 
@@ -98,14 +102,13 @@ export function getMarketingMetadata(
     description = content.description;
   }
   const canonical = `${SITE_URL}/${lang}${path}`;
-  const image = socialImage(lang, path, title);
+  const preview = sharing(lang, path, title, description);
   return {
     title,
     description,
     alternates: { canonical, languages: languageAlternates(path) },
     openGraph: {
-      title,
-      description,
+      ...preview,
       siteName: "Foody POS",
       type: "website",
       url: canonical,
@@ -113,13 +116,10 @@ export function getMarketingMetadata(
       alternateLocale: SUPPORTED_LANGS.filter((l) => l !== lang).map(
         (l) => `${l}_IL`,
       ),
-      images: [image],
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
-      images: [image],
+      ...preview,
     },
     robots: { index: true, follow: true },
   };
@@ -139,8 +139,8 @@ export function getContentMetadata(
   translatedLanguages: Lang[] = [lang],
 ): Metadata {
   const canonical = `${SITE_URL}/${lang}${path}`;
-  const image = socialImage(lang, path, title);
   const brandedTitle = `${title} | ${discoveryPaths.includes(path) ? "Foody POS" : "Foody"}`;
+  const preview = sharing(lang, path, brandedTitle, description, title);
   return {
     title: brandedTitle,
     description,
@@ -152,19 +152,15 @@ export function getContentMetadata(
       },
     },
     openGraph: {
-      title: brandedTitle,
-      description,
+      ...preview,
       siteName: "Foody POS",
       url: canonical,
       type: "website",
       locale: `${lang}_IL`,
-      images: [image],
     },
     twitter: {
       card: "summary_large_image",
-      title: brandedTitle,
-      description,
-      images: [image],
+      ...preview,
     },
   };
 }

@@ -161,7 +161,7 @@ function PageStory({ lang, page }: { lang: Lang; page: SolutionKey }) {
             </div>
             <Image
               src="/assets/marketing/epicerie-marche.webp"
-              alt={ui[lang].retail}
+              alt=""
               width={1536}
               height={1024}
               sizes="(max-width:800px) 92vw, 45vw"
@@ -193,7 +193,7 @@ function PageStory({ lang, page }: { lang: Lang; page: SolutionKey }) {
           </div>
           <Image
             src="/assets/marketing/cuisine-service.webp"
-            alt={ui[lang].chains}
+            alt=""
             width={1536}
             height={1024}
             sizes="(max-width:800px) 92vw, 45vw"
@@ -206,11 +206,7 @@ function PageStory({ lang, page }: { lang: Lang; page: SolutionKey }) {
           <section className="platform-section section-space">
             <div className="shell pos-focus">
               <div className="section-heading split-heading">
-                <h2>
-                  {ui[lang].pos}
-                  <br />
-                  <span dir="ltr">iPad + Android</span>
-                </h2>
+                <h2>{t.cloudTitle}</h2>
                 <div>
                   <p>{t.cloudText}</p>
                   <p className="fine-print">{t.cloudNote}</p>

@@ -5,6 +5,39 @@ import matter from 'gray-matter';
 export const languages = ['en', 'fr', 'he'];
 const segment = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+// Standalone procedures can share instructions. On a single page, keep the
+// complete paragraph under its primary heading and link to it from the other.
+const sharedSteps = new Map([
+  ['menu/categories-and-items', ['carte-series-stock', 'section-2']],
+  ['menu/menus-and-groups', ['library-availability', 'contextual-availability']],
+  ['payments/victa-mini', ['connection', 'explicit-terminal-selection']],
+]);
+
+/** Cross-reference only identical paragraphs, preserving translated headings and deep links. */
+export function articleMarkdown({ id, markdown }) {
+  const pair = sharedSteps.get(id);
+  if (!pair) return markdown;
+  const [secondary, primary] = pair;
+  const blocks = markdown.split('\n\n');
+  const anchor = name => '<span id="' + name + '" />';
+  const target = blocks.indexOf(anchor(primary));
+  const source = blocks.indexOf(anchor(secondary));
+  if (target < 0 || source < 0) return markdown;
+  const title = blocks[target + 1]?.match(/^## (.+)$/)?.[1];
+  const instructions = blocks[target + 2];
+  if (!title || !instructions) return markdown;
+
+  for (let i = source + 2; i < blocks.length; i++) {
+    if (/^(?:<span id=|#{1,6} )/.test(blocks[i])) break;
+    if (blocks[i] === instructions) {
+      blocks[i] = '[' + title + '](#' + primary + ')';
+      break;
+    }
+  }
+  return blocks.join('\n\n');
+}
+
+
 /** Removes Markdown presentation while retaining the words used by search and the assistant. */
 export function plainText(markdown) {
   return markdown.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
