@@ -5253,6 +5253,84 @@
     "updatedAt": "2026-11-19"
   },
   {
+    "id": "orders-create-on-iphone",
+    "module": "orders",
+    "article": "orders/create-on-iphone",
+    "title": {
+      "fr": "Créer une commande sur iPhone",
+      "en": "Create an order on iPhone",
+      "he": "יצירת הזמנה ב־iPhone"
+    },
+    "entry": {
+      "fr": "Dans une version compatible de Foody sur iPhone, ouvrez Commandes pour saisir une commande à la main ou Foody AI pour la décrire dans le chat. Les deux parcours exigent le droit de gestion des commandes.",
+      "en": "In a compatible iPhone version of Foody, open Orders to enter an order manually or Foody AI to describe it in chat. Both workflows require order management permission.",
+      "he": "בגרסה תואמת של Foody ב־iPhone פתחו את הזמנות למילוי ידני, או את Foody AI לתיאור ההזמנה בצ׳אט. לשני התהליכים נדרשת הרשאת ניהול הזמנות."
+    },
+    "audience": "public",
+    "status": "published",
+    "selectors": {
+      "foodyowner": [
+        "lib/features/orders/data/order_entry*.dart",
+        "lib/features/orders/presentation/new_order_page.dart",
+        "lib/features/orders/presentation/order_entry_options.dart",
+        "lib/features/orders/presentation/orders_page.dart",
+        "lib/features/orders/presentation/order_detail_page.dart",
+        "lib/features/orders/presentation/order_detail_sheets.dart",
+        "lib/features/orders/data/order_detail_policy.dart",
+        "lib/features/orders/data/orders_repository.dart",
+        "lib/features/assistant/presentation/assistant_order_choices.dart"
+      ],
+      "foodyserver": [
+        "internal/common/staff_order_request.go",
+        "internal/ai/owner_order_dialogue.go",
+        "internal/menu/order_entry.go",
+        "migrations/389_staff_order_requests.sql",
+        "internal/orders/staff_order_request.go"
+      ]
+    },
+    "operations": [
+      {
+        "id": "iphone-create-internal-order",
+        "title": {
+          "fr": "Créer une commande à la main sur iPhone",
+          "en": "Create an order manually on iPhone",
+          "he": "יצירת הזמנה ידנית ב־iPhone"
+        },
+        "instructions": {
+          "fr": "Dans une version compatible de Foody sur iPhone, ouvrez **Commandes → Nouvelle commande**. Choisissez le retrait ou la livraison, pour maintenant ou un créneau. Pour une série, choisissez le jour et le créneau proposés. Recherchez les articles, sélectionnez les variantes, suppléments ou choix de formule, puis vérifiez le panier. Renseignez le nom et le téléphone, et pour une livraison, l’adresse, la ville, les indications d’accès et les frais. Choisissez le paiement à la remise et l’ajout éventuel au plan de production. **Créer la commande** ouvre sa fiche. Pour une commande immédiate, touchez **Envoyer en cuisine** quand la préparation doit commencer. Une commande programmée conserve son créneau.",
+          "en": "In a compatible iPhone version of Foody, open **Orders → New order**. Choose pickup or delivery, for now or for a scheduled slot. For a series, select a service day and window. Search for items, pick variations, extras or combo choices, then review the cart. Enter the customer name and phone, and for delivery add the address, city, access details and fee. Record the payment method at handover and choose whether to include the order in the production plan. **Create order** opens its details. For an immediate order, tap **Send to kitchen** when preparation should begin. A scheduled order keeps its service window.",
+          "he": "בגרסה תואמת של Foody ב־iPhone פתחו **הזמנות → הזמנה חדשה**. בחרו איסוף או משלוח, עכשיו או במועד מתוזמן. בסדרה, בחרו יום וחלון שירות. חפשו פריטים, בחרו וריאציות, תוספות או רכיבי ארוחה ובדקו את הסל. הזינו את שם הלקוח והטלפון. במשלוח הוסיפו כתובת, עיר, פרטי גישה ודמי משלוח. בחרו אמצעי תשלום במסירה והאם להוסיף לתוכנית הייצור. **ליצור הזמנה** פותח את פרטי ההזמנה. בהזמנה מיידית לחצו על **שליחה למטבח** כשצריך להתחיל בהכנה. הזמנה מתוזמנת נשמרת בחלון השירות שנבחר."
+        }
+      },
+      {
+        "id": "iphone-order-in-chat",
+        "title": {
+          "fr": "Passer une commande interne",
+          "en": "Place an internal order",
+          "he": "יצירת הזמנה פנימית"
+        },
+        "instructions": {
+          "fr": "Dans **Foody AI**, décrivez la commande avec les détails connus. Le chat vous demande les informations qui manquent, dont le client, le téléphone, le retrait ou la livraison, le jour, les quantités et les choix de variantes ou de formule. Si le jour demandé est indisponible pour ce service, choisissez une autre date proposée. Les choix des formules à carte tournante suivent la série sélectionnée, y compris quand la livraison a lieu un autre jour de cette série. Pour une livraison, précisez l’adresse, la ville, les indications d’accès et les frais. Touchez les choix proposés ou écrivez votre réponse. Dans le récapitulatif, **Modifier le panier** vous aide à corriger les articles. **Confirmer la commande** enregistre la commande et ouvre sa fiche. Pour une commande immédiate, **Envoyer en cuisine** lance la préparation. Les commandes programmées gardent leur créneau. Ce parcours demande le droit de gestion des commandes.",
+          "en": "In **Foody AI**, describe the order with the details you know. Chat asks for missing details, including the customer, phone, pickup or delivery, service date, quantities and variations or combo choices. If the requested day is unavailable for that service, choose another suggested date. Rotating menu combos use the selected series, including deliveries on another day in that series. For delivery, specify the address, city, access details and fee. Tap a suggested choice or type your answer. In the summary, **Edit cart** helps you correct the items. **Confirm order** records the order and opens its details. For an immediate order, **Send to kitchen** starts preparation. Scheduled orders keep their service window. This workflow requires order management permission.",
+          "he": "ב־**Foody AI** תארו את ההזמנה עם הפרטים הידועים. הצ׳אט יבקש פרטים חסרים, כולל לקוח, טלפון, איסוף או משלוח, מועד, כמויות ווריאציות או רכיבי ארוחה. אם היום המבוקש אינו זמין לשירות, בחרו תאריך אחר מהרשימה. רכיבי ארוחה מהתפריט המתחלף נקבעים לפי הסדרה שנבחרה, גם כשהמשלוח מתקיים ביום אחר באותה סדרה. למשלוח ציינו כתובת, עיר, פרטי גישה ודמי משלוח. בחרו מהאפשרויות המוצגות או כתבו תשובה. בסיכום תוכלו לתקן פריטים עם **עריכת הסל**. **אישור ההזמנה** שומר את ההזמנה ופותח את פרטיה. בהזמנה מיידית, **שליחה למטבח** מתחילה הכנה. הזמנות מתוזמנות שומרות על חלון השירות שלהן. לתהליך זה נדרשת הרשאת ניהול הזמנות."
+        }
+      },
+      {
+        "id": "iphone-manage-order",
+        "title": {
+          "fr": "Modifier et suivre une commande sur iPhone",
+          "en": "Edit and track an order on iPhone",
+          "he": "עריכה ומעקב אחר הזמנה ב־iPhone"
+        },
+        "instructions": {
+          "fr": "Ouvrez une commande pour voir le client, le créneau et la série, les variantes et formules, le total, le paiement et l’activité. Le bouton en bas suit l’étape disponible, de l’acceptation à la préparation, au retrait, au service ou à la livraison. Avec le droit de gestion, touchez un article ou une formule pour modifier sa sélection, ou **+** pour ajouter un article disponible. Dans **⋯**, modifiez les coordonnées de la commande ou choisissez un nouveau créneau. Indiquez un motif lorsque vous changez le jour d’un service programmé. Un propriétaire ou manager peut corriger une étape ou un paiement manuel selon les règles de Foody Admin. Pour déclarer un règlement déjà reçu, utilisez **Enregistrer le paiement** et choisissez son mode. Les paiements traités par un prestataire suivent les procédures de paiement de Foody Admin.",
+          "en": "Open an order to see its customer, service slot and series, variations and combos, total, payment and activity. The bottom button follows the available step from acceptance to preparation, pickup, service or delivery. With order management permission, tap an item or combo to edit its selection, or tap **+** to add an available item. In **⋯**, edit the order's customer details or select a new service slot. Give a reason when you move an existing scheduled service to another day. An owner or manager can correct an order stage or a manual payment under Foody Admin rules. To record money you already received, choose **Record payment** and select its method. Use Foody Admin's payment procedures for provider-processed payments.",
+          "he": "פתחו הזמנה כדי לראות את הלקוח, מועד המסירה והסדרה, וריאציות וארוחות, סכום, תשלום ופעילות. הכפתור בתחתית מציג את השלב הזמין מאישור ועד הכנה, איסוף, הגשה או משלוח. בעל הרשאת ניהול הזמנות יכול לבחור פריט או ארוחה לעריכה, או ללחוץ **+** להוספת פריט זמין. בתפריט **⋯** אפשר לערוך את פרטי הלקוח בהזמנה או לבחור מועד חדש. במעבר ליום אחר של שירות מתוזמן יש לציין סיבה. בעלים או מנהל יכולים לתקן שלב בהזמנה או תשלום ידני לפי כללי Foody Admin. לדיווח על סכום שכבר התקבל, בחרו **רישום תשלום** ובחרו אמצעי תשלום. לתשלומים דרך ספק תשלום השתמשו בתהליכי התשלום של Foody Admin."
+        }
+      }
+    ]
+  },
+  {
     "id": "payments-how-payments-work",
     "module": "payments",
     "article": "payments/how-payments-work",
@@ -19102,9 +19180,9 @@
       "he": "עוזר עסקי למסעדה"
     },
     "entry": {
-      "fr": "Si votre restaurant participe au pilote iPhone Foody Assistant, connectez-vous avec votre compte de propriétaire ou de responsable et choisissez le restaurant.",
-      "en": "If your restaurant participates in the Foody Assistant iPhone pilot, sign in with your owner or manager account and select the restaurant.",
-      "he": "אם המסעדה משתתפת בפיילוט Foody Assistant לאייפון, היכנסו בחשבון הבעלים או המנהל ובחרו את המסעדה."
+      "fr": "Si votre restaurant participe au pilote iPhone Foody AI, connectez-vous avec votre compte de propriétaire ou de responsable et choisissez le restaurant.",
+      "en": "If your restaurant participates in the Foody AI iPhone pilot, sign in with your owner or manager account and select the restaurant.",
+      "he": "אם המסעדה משתתפת בפיילוט Foody AI לאייפון, היכנסו בחשבון הבעלים או המנהל ובחרו את המסעדה."
     },
     "selectors": {
       "foodyadmin": [
@@ -21526,19 +21604,19 @@
     "module": "analytics",
     "article": "internal/owner-assistant",
     "title": {
-      "fr": "Utiliser Foody Assistant sur iPhone",
-      "en": "Use Foody Assistant on iPhone",
-      "he": "שימוש ב-Foody Assistant ב-iPhone"
+      "fr": "Utiliser Foody sur iPhone",
+      "en": "Use Foody on iPhone",
+      "he": "שימוש ב-Foody ב-iPhone"
     },
     "entry": {
-      "fr": "Le chat iPhone présente les rapports du restaurant choisi selon les droits du compte Foody Admin. Le nom du restaurant apparaît en haut de la conversation.",
-      "en": "The iPhone chat shows reports for the selected restaurant according to the signed-in account’s Foody Admin permissions. Its name appears at the top of the conversation.",
-      "he": "הצ׳אט באייפון מציג דוחות למסעדה שנבחרה בהתאם להרשאות החשבון ב־Foody Admin. שם המסעדה מוצג בראש השיחה."
+      "fr": "Foody ouvre le tableau de bord du restaurant choisi. Les onglets Accueil, Commandes, Foody AI et Gestion utilisent les droits du compte pour ce restaurant. Foody POS sert à la caisse et aux encaissements.",
+      "en": "Foody opens the dashboard for the selected restaurant. Home, Orders, Foody AI and Manage use your account permissions for that restaurant. Use Foody POS for checkout and payments.",
+      "he": "Foody נפתחת בלוח הבקרה של המסעדה שנבחרה. בית, הזמנות, Foody AI וניהול משתמשים בהרשאות החשבון במסעדה זו. לעבודה בקופה ולגבייה השתמשו ב־Foody POS."
     },
     "access": {
-      "fr": "Connectez-vous avec votre compte Foody et choisissez le restaurant. L’option Assistant IA doit y être active. Le rapport utilise le droit de consultation des statistiques. La rupture utilise le droit de modification des articles.",
-      "en": "Sign in with your Foody account and choose the restaurant. Its AI Assistant feature must be enabled. Reports require analytics access. Marking an item sold out requires menu editing access.",
-      "he": "יש להתחבר באמצעות חשבון Foody ולבחור מסעדה שבה העוזר מופעל. לצפייה בדוח נדרשת הרשאת נתוני מכירות. סימון חוסר במלאי דורש הרשאת עריכת תפריט."
+      "fr": "Connectez-vous avec votre compte Foody et choisissez le restaurant. La rubrique Foody AI s’ouvre pour les restaurants où l’option est activée. Pour les rapports, votre compte doit pouvoir consulter les statistiques. Pour mettre un article en rupture, il doit pouvoir modifier les articles.",
+      "en": "Sign in with your Foody account and choose the restaurant. The Foody AI tab works at restaurants where the feature is enabled. Reports require analytics access. Marking an item sold out requires menu editing access.",
+      "he": "התחברו עם חשבון Foody ובחרו מסעדה. השיחה ב־Foody AI זמינה במסעדה שהאפשרות מופעלת בה. לצפייה בדוח נדרשת הרשאת נתוני מכירות. סימון חוסר במלאי דורש הרשאת עריכת תפריט."
     },
     "selectors": {
       "foodyserver": [
@@ -21553,7 +21631,9 @@
         "internal/analytics/sales_history.go",
         "internal/orders/staff_item_prices.go",
         "internal/ai/stream.go",
-        "internal/orders/order_lifecycle_v2_ready.go"
+        "internal/orders/order_lifecycle_v2_ready.go",
+        "migrations/388_owner_ai_workspace.sql",
+        "internal/analytics/service.go"
       ],
       "foodyowner": [
         "lib/features/assistant/**",
@@ -21569,10 +21649,33 @@
         "lib/core/language/**",
         "lib/features/settings/presentation/language_settings.dart",
         "lib/services/network/api_service.dart",
-        "ios/Runner/KitchenWorkspace.swift"
+        "ios/Runner/KitchenWorkspace.swift",
+        "lib/core/routing/foody_shell.dart",
+        "lib/core/ui/foody_section_message.dart",
+        "lib/core/ui/restaurant_workspace.dart",
+        "lib/features/auth/presentation/login_page.dart",
+        "lib/features/auth/presentation/restaurant_header.dart",
+        "lib/features/auth/providers/restaurant_access.dart",
+        "lib/features/home/**",
+        "lib/features/manage/**",
+        "lib/features/orders/**",
+        "ios/Runner/Info.plist"
       ]
     },
     "operations": [
+      {
+        "id": "navigate-foody-mobile",
+        "title": {
+          "fr": "Naviguer entre les quatre onglets",
+          "en": "Use the four mobile tabs",
+          "he": "ניווט בין ארבע הלשוניות באייפון"
+        },
+        "instructions": {
+          "fr": "Dans **Accueil**, touchez le filtre pour choisir Aujourd’hui, les 7 ou 30 derniers jours, ou la série actuelle si elle est disponible. Retrouvez les rapports épinglés sous le tableau de bord. Dans **Commandes**, filtrez par statut et cherchez par nom ou numéro. Touchez une ligne pour ouvrir la fiche. **Demander à Foody AI** prépare un message avec son numéro. **Nouvelle commande** ouvre le catalogue et le panier de saisie manuelle. **Gestion** affiche les rubriques autorisées pour ce restaurant. Les cartes, la cuisine, les fournisseurs, les clients et l’équipe ouvrent leurs pages Foody Admin dans l’application. Touchez **Réglages** pour changer l’apparence, les langues ou les notifications.",
+          "en": "In **Home**, use the date filter for Today, the last 7 or 30 days, or the current series when available. Pinned reports appear below the dashboard. In **Orders**, filter by status and search by name or order number. Tap a row to open its details. **Ask Foody AI** drafts a message with its number. **New order** opens the catalog and cart for manual entry. **Manage** shows areas you can access for the selected restaurant. Menus, kitchen operations, suppliers, customers and team open their Foody Admin pages inside the app. Tap **Settings** for appearance, languages and notifications.",
+          "he": "ב־**בית** השתמשו במסנן כדי לבחור היום, 7 או 30 הימים האחרונים, או את הסדרה הנוכחית אם היא זמינה. דוחות מוצמדים מופיעים מתחת ללוח הבקרה. ב־**הזמנות** סננו לפי מצב וחפשו לפי שם או מספר. לחצו על שורה לפתיחת פרטי ההזמנה. **לשאול את Foody AI** מכין הודעה עם מספר ההזמנה. **הזמנה חדשה** פותחת את הקטלוג ואת הסל למילוי ידני. ב־**ניהול** מוצגים המסכים שהחשבון יכול לפתוח במסעדה שנבחרה. תפריטים, תפעול המטבח, ספקים, לקוחות וצוות נפתחים ב־Foody Admin בתוך האפליקציה. לחצו על **הגדרות** לשינוי מראה, שפות והתראות."
+        }
+      },
       {
         "id": "sales-report",
         "title": {
@@ -21584,6 +21687,32 @@
           "fr": "Touchez la suggestion sur le chiffre d’affaires du jour. Ouvrez Rapport de ventes pour voir le total, les commandes et le panier moyen. La date, le fuseau et la base de calcul accompagnent le rapport. Le graphique rapproche les deux journées indiquées. Exporter en PDF ouvre le partage iOS avec ces chiffres enregistrés.",
           "en": "Tap the sales suggestion and open Sales report for revenue, order count and average ticket. The report shows the date, time zone and date basis. The chart compares the two displayed days. Export PDF opens the iOS share sheet with the saved figures.",
           "he": "לחצו על הצעת המכירות ופתחו את דוח המכירות להצגת ההכנסות, מספר ההזמנות והממוצע להזמנה. בדוח מוצגים התאריך, אזור הזמן ובסיס התאריך. התרשים משווה בין שני הימים המוצגים. ייצוא ל-PDF פותח את אפשרויות השיתוף של iOS עם הנתונים השמורים."
+        }
+      },
+      {
+        "id": "pin-and-refresh-reports",
+        "title": {
+          "fr": "Afficher, exporter et épingler un rapport",
+          "en": "View, export and pin a report",
+          "he": "הצגה, ייצוא והצמדה של דוח"
+        },
+        "instructions": {
+          "fr": "Demandez « Ventes des 7 derniers jours, par jour », puis « en tableau » pour changer l’affichage. Ouvrez le rapport pour choisir **Tableau**, **Barres** ou, pour une série chronologique, **Courbe**. **Exporter en CSV** partage les données. **Épingler** ajoute le rapport à **Pilotage** et à **Rapports épinglés** dans **Accueil**. Les données y sont recalculées pour le restaurant sélectionné à l’ouverture et à l’actualisation. Utilisez **Retirer du suivi** dans le rapport pour enlever l’épingle. Les droits du compte sont appliqués à chaque lecture.",
+          "en": "Ask for “Daily sales for the last 7 days”, then say “as a table” to change the view. Open the report and choose **Table**, **Bars**, or **Line** for time series. Use **Export CSV** to share the data. **Pin report** adds it to **Business overview** and **Pinned reports** on **Home**, where figures are recalculated for the selected restaurant on opening and refresh. Use **Unpin report** to remove it. Account permissions apply to every read.",
+          "he": "בקשו ״מכירות יומיות בשבעת הימים האחרונים״ ואז ״בטבלה״ לשינוי התצוגה. פתחו את הדוח ובחרו **טבלה**, **עמודות**, או **קו** לסדרת זמן. לחצו על **ייצוא CSV** לשיתוף הנתונים ועל **הצמדת דוח** להצגתו ב־**סקירת העסק** וב־**דוחות מוצמדים** בלשונית **בית**. בפתיחה וברענון החישוב מתבצע מחדש עבור המסעדה שנבחרה. להסרה לחצו על **הסרת הצמדה**. ההרשאות נבדקות בכל קריאה."
+        }
+      },
+      {
+        "id": "owner-ai-tools",
+        "title": {
+          "fr": "Ouvrir les outils de Foody AI",
+          "en": "Open Foody AI tools",
+          "he": "פתיחת הכלים של Foody AI"
+        },
+        "instructions": {
+          "fr": "Touchez **Outils du chat** à gauche du champ de message. Consultez les encaissements et les retours enregistrés si vous avez accès aux transactions. **Suivre l’activité de l’équipe** montre les commandes saisies par membre. Pour rechercher des événements ou la météo, complétez la ville dans le message. Pour une description, une campagne ou une annonce d’équipe, complétez la demande puis copiez le brouillon à relire. **Importer une carte** ouvre l’outil Foody Admin selon les droits du compte. **Créer une image d’article** ouvre les articles de Foody Admin. Choisissez un article, puis son outil d’image. **Contacter Foody** donne le lien du formulaire. Utilisez les boutons sous une réponse pour indiquer si elle vous a aidé.",
+          "en": "Tap **Chat tools** next to the message box. View collections and recorded returns if you have transaction access. **View team activity** shows orders entered by team member. For local events or weather, complete the city in the prompt. Add details to a description, campaign or team announcement prompt, then copy the draft for review. **Import a menu** opens the Foody Admin tool under your account permissions. **Create an item image** opens the Foody Admin catalogue. Choose an item and open its image tool. **Contact Foody** gives the contact form link. Use the buttons below an answer to mark whether it helped.",
+          "he": "לחצו על **כלי צ׳אט** ליד שדה ההודעה. בעלי הרשאות לעסקאות יכולים לבדוק תקבולים והחזרים שנרשמו. **מעקב אחר פעילות הצוות** מציג הזמנות שנקלטו לפי עובד. להשלמת חיפוש מזג אוויר או אירועים הזינו את שם העיר. הוסיפו פרטים לבקשת תיאור מנה, קמפיין או הודעה לצוות ואז העתיקו את הטיוטה לבדיקה. **ייבוא תפריט** פותח את הכלי ב־Foody Admin לפי הרשאות החשבון. **יצירת תמונה לפריט** פותחת את הקטלוג של Foody Admin. בחרו פריט ופתחו את כלי התמונות שלו. **יצירת קשר עם Foody** מספקת קישור לטופס. השתמשו בכפתורים מתחת לתשובה כדי לסמן אם עזרה לכם."
         }
       },
       {
@@ -21672,9 +21801,9 @@
           "he": "קריאת תשובה בזמן אמת ועצירתה"
         },
         "instructions": {
-          "fr": "Saisissez votre demande et touchez la flèche d’envoi. Les résultats arrivent au fil de la lecture des commandes et les synthèses des recherches libres apparaissent au fil du texte quand le compte IA du restaurant répond. Le carré interrompt la réponse. Utilisez le bouton vers le bas pour revenir au dernier message après avoir remonté le fil. L’historique conserve la réponse enregistrée par Foody. Une commande déjà confirmée garde son numéro.",
-          "en": "Type a request and tap the send arrow. Order results appear as they arrive. When the restaurant’s AI account responds, summaries of free-form searches appear as text is generated. Tap the square to stop the response. After scrolling up, use the down arrow to return to the latest message. History keeps the answer recorded by Foody. A confirmed order keeps its number.",
-          "he": "כתבו בקשה ולחצו על חץ השליחה. תוצאות ההזמנות מוצגות עם הגעתן. כשחשבון הבינה המלאכותית של המסעדה זמין, הסיכום של חיפוש בניסוח חופשי מוצג תוך כדי כתיבה. לחצו על הריבוע לעצירת התשובה. אחרי גלילה כלפי מעלה אפשר לחזור להודעה האחרונה בעזרת החץ למטה. ההיסטוריה שומרת את התשובה שנרשמה, והזמנה שאושרה שומרת על המספר שלה."
+          "fr": "Saisissez votre demande et touchez la flèche d’envoi. Un indicateur apparaît sous votre message pendant que Foody consulte les données du restaurant ou cherche dans les guides et sur le web. Le libellé indique l’étape en cours. Les listes et le texte apparaissent à mesure que la réponse arrive. Touchez le carré pour arrêter une réponse lorsqu’il est proposé. Si les animations sont réduites sur votre appareil, le libellé de progression reste visible. Après avoir remonté la conversation, touchez la flèche du dernier message pour revenir en bas.",
+          "en": "Enter your request and tap Send. An indicator under your message shows what Foody is doing while it looks up restaurant data, guides or information on the web. Lists and text appear as the response arrives. Tap the square Stop button when available. With reduced motion enabled, the progress label stays visible. After scrolling up, tap the latest message arrow to return to the bottom.",
+          "he": "כתבו את הבקשה ולחצו על חץ השליחה. מתחת להודעה מוצג השלב שבו Foody בודקת את נתוני המסעדה או מחפשת במדריכים ובאינטרנט. הרשימות והטקסט מופיעים ככל שהתשובה מתקבלת. כשהכפתור המרובע מופיע, אפשר ללחוץ עליו כדי לעצור את התשובה. כשהנפשות מופחתות במכשיר, תווית ההתקדמות נשארת גלויה. אחרי גלילה למעלה לחצו על החץ כדי לחזור להודעה האחרונה."
         }
       },
       {
@@ -21685,9 +21814,9 @@
           "he": "יצירת הזמנה פנימית"
         },
         "instructions": {
-          "fr": "Écrivez « Je veux passer une commande pour un client ». Indiquez le nom, le téléphone, le jour de service ou « maintenant », puis le retrait ou la livraison. Vous pouvez donner plusieurs informations ensemble. Ajoutez par exemple « 2 Tiramisu, 1 Formule midi ». Le chat demande les quantités manquantes, le format, les options et les choix de chaque formule d’après votre catalogue. Pour une livraison, précisez l’adresse, la ville et les frais. Indiquez le mode de paiement à la remise et si la commande entre au plan de production. Vérifiez le récapitulatif puis répondez « Confirme ». Foody attribue un numéro de commande. La création demande la gestion des commandes.",
-          "en": "Write “I want to place an order for a customer”. Give the name, phone, service date or “now”, and pickup or delivery. You can give several details together. Add items such as “2 Tiramisu, 1 Lunch combo”. The chat asks for missing quantities, sizes, options and each combo choice from your catalog. For delivery, give the address, city and fee. Specify cash or card at handover and whether to add it to the production plan. Check the summary and reply “Confirm”. Foody returns the order number. Creating an order requires order management permission.",
-          "he": "כתבו ״אני רוצה ליצור הזמנה עבור לקוח״. הזינו שם, טלפון, תאריך שירות או ״עכשיו״ ואיסוף או משלוח. אפשר למסור כמה פרטים יחד. הוסיפו לדוגמה ״2 טירמיסו, 1 ארוחת צהריים״. הצ׳אט ישלים כמויות, גדלים, אפשרויות ובחירות בכל שלב של הארוחה מתוך הקטלוג. במשלוח יש למסור כתובת, עיר ודמי משלוח. בחרו אמצעי תשלום במסירה והאם להוסיף לתוכנית הייצור. בדקו את הסיכום ואשרו. Foody מחזירה מספר הזמנה. נדרשת הרשאת ניהול הזמנות."
+          "fr": "Dans **Foody AI**, décrivez la commande avec les détails connus. Le chat vous demande les informations qui manquent, dont le client, le téléphone, le retrait ou la livraison, le jour, les quantités et les choix de variantes ou de formule. Pour une livraison, précisez l’adresse, la ville, les indications d’accès et les frais. Touchez les choix proposés ou écrivez votre réponse. Dans le récapitulatif, **Modifier le panier** vous aide à corriger les articles. **Confirmer la commande** enregistre la commande et ouvre sa fiche. Pour une commande immédiate, **Envoyer en cuisine** lance la préparation. Les commandes programmées gardent leur créneau. Ce parcours demande le droit de gestion des commandes.",
+          "en": "In **Foody AI**, describe the order with the details you know. Chat asks for missing details, including the customer, phone, pickup or delivery, service date, quantities and variations or combo choices. For delivery, specify the address, city, access details and fee. Tap a suggested choice or type your answer. In the summary, **Edit cart** helps you correct the items. **Confirm order** records the order and opens its details. For an immediate order, **Send to kitchen** starts preparation. Scheduled orders keep their service window. This workflow requires order management permission.",
+          "he": "ב־**Foody AI** תארו את ההזמנה עם הפרטים הידועים. הצ׳אט יבקש פרטים חסרים, כולל לקוח, טלפון, איסוף או משלוח, מועד, כמויות ווריאציות או רכיבי ארוחה. למשלוח ציינו כתובת, עיר, פרטי גישה ודמי משלוח. בחרו מהאפשרויות המוצגות או כתבו תשובה. בסיכום תוכלו לתקן פריטים עם **עריכת הסל**. **אישור ההזמנה** שומר את ההזמנה ופותח את פרטיה. בהזמנה מיידית, **שליחה למטבח** מתחילה הכנה. הזמנות מתוזמנות שומרות על חלון השירות שלהן. לתהליך זה נדרשת הרשאת ניהול הזמנות."
         }
       },
       {
@@ -21823,7 +21952,7 @@
     ],
     "audience": "internal",
     "status": "local-release-unverified",
-    "procedureUpdatedAt": "2026-12-12"
+    "procedureUpdatedAt": "2026-12-17"
   },
   {
     "id": "email-templates",

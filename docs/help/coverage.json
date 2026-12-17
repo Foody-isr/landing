@@ -674,6 +674,31 @@
       }
     },
     {
+      "id": "orders-create-on-iphone",
+      "article": "orders/create-on-iphone",
+      "audience": "public",
+      "selectors": {
+        "foodyowner": [
+          "lib/features/orders/data/order_entry*.dart",
+          "lib/features/orders/presentation/new_order_page.dart",
+          "lib/features/orders/presentation/order_entry_options.dart",
+          "lib/features/orders/presentation/orders_page.dart",
+          "lib/features/orders/presentation/order_detail_page.dart",
+          "lib/features/orders/presentation/order_detail_sheets.dart",
+          "lib/features/orders/data/order_detail_policy.dart",
+          "lib/features/orders/data/orders_repository.dart",
+          "lib/features/assistant/presentation/assistant_order_choices.dart"
+        ],
+        "foodyserver": [
+          "internal/common/staff_order_request.go",
+          "internal/ai/owner_order_dialogue.go",
+          "internal/menu/order_entry.go",
+          "migrations/389_staff_order_requests.sql",
+          "internal/orders/staff_order_request.go"
+        ]
+      }
+    },
+    {
       "id": "payments-how-payments-work",
       "article": "payments/how-payments-work",
       "audience": "public",
@@ -3324,7 +3349,9 @@
           "internal/analytics/sales_history.go",
           "internal/orders/staff_item_prices.go",
           "internal/ai/stream.go",
-          "internal/orders/order_lifecycle_v2_ready.go"
+          "internal/orders/order_lifecycle_v2_ready.go",
+          "migrations/388_owner_ai_workspace.sql",
+          "internal/analytics/service.go"
         ],
         "foodyowner": [
           "lib/features/assistant/**",
@@ -3340,7 +3367,17 @@
           "lib/core/language/**",
           "lib/features/settings/presentation/language_settings.dart",
           "lib/services/network/api_service.dart",
-          "ios/Runner/KitchenWorkspace.swift"
+          "ios/Runner/KitchenWorkspace.swift",
+          "lib/core/routing/foody_shell.dart",
+          "lib/core/ui/foody_section_message.dart",
+          "lib/core/ui/restaurant_workspace.dart",
+          "lib/features/auth/presentation/login_page.dart",
+          "lib/features/auth/presentation/restaurant_header.dart",
+          "lib/features/auth/providers/restaurant_access.dart",
+          "lib/features/home/**",
+          "lib/features/manage/**",
+          "lib/features/orders/**",
+          "ios/Runner/Info.plist"
         ]
       }
     },
