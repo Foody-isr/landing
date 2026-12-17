@@ -5,7 +5,7 @@ apps: both
 tags:
   - orders
   - preorders
-updatedAt: '2026-12-06'
+updatedAt: '2026-12-17'
 featureId: preorders
 audience: public
 releaseStatus: available
@@ -65,6 +65,8 @@ Le simulateur utilise aussi le réglage historique stock prédéfini compté + v
 ## Combiner préparation, stock prêt et livraison
 
 Avec les versions compatibles, réglez la préparation générale dans Commandes et disponibilité, les exceptions par article sur sa fiche, puis les jours, livraisons du jour même et échéances dans chaque zone. Sans panier, l’aperçu utilise le délai général ; la simulation avec articles et quantités vérifie le panier réel sans réserver de stock. Les échéances produit peuvent être évitées par un stock prêt suffisant dans sa validité ; les échéances de livraison, fermetures et règles de série restent applicables. Une date exclue ne doit pas être rétablie en allongeant artificiellement un créneau. Consultez [les échéances par zone](/fr/help/delivery/zones-and-schedules#order-deadlines) et [les produits prêts](/fr/help/kitchen/availability#prepared-product-stock). Ces réglages sont propres à chaque restaurant ; sans activation, le comportement existant est conservé.
+
+Un [groupe de produits prêts](/fr/help/kitchen/availability#scheduled-prepared-group) peut ouvrir avant le jour de réception. Il ne rouvre aucune date fermée. En commandes planifiées uniquement, le client doit toujours sélectionner une date autorisée. Le stock est revérifié pour la quantité totale du panier.
 
 <span id="move-one-series-day" />
 
