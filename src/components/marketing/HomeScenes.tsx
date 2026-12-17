@@ -7,6 +7,8 @@ import type { Lang } from "@/lib/seo";
 const intervalMs = 5000;
 const copy = {
   he: {
+    pause: "השהיית המצגת",
+    resume: "המשך המצגת",
     title: "יום במסעדה עם Foody",
     scenes: [
       "קופת Foody Restaurant לצד מסוף Verifone Victa Mini על מעמד בדלפק הפיצרייה",
@@ -16,6 +18,8 @@ const copy = {
     ],
   },
   fr: {
+    pause: "Mettre le diaporama en pause",
+    resume: "Reprendre le diaporama",
     title: "Un service avec Foody",
     scenes: [
       "La caisse Foody Restaurant et le Verifone Victa Mini sur pied au comptoir",
@@ -25,6 +29,8 @@ const copy = {
     ],
   },
   en: {
+    pause: "Pause slideshow",
+    resume: "Resume slideshow",
     title: "A shift with Foody",
     scenes: [
       "Foody Restaurant POS beside a Verifone Victa Mini on its counter stand",
@@ -52,6 +58,7 @@ export default function HomeScenes({ lang }: { lang: Lang }) {
     previous: -1,
   });
   const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [status, setStatus] = useState<Record<number, "loaded" | "error">>({});
 
@@ -104,12 +111,12 @@ export default function HomeScenes({ lang }: { lang: Lang }) {
       setFrame({ current: next, previous: -1 });
       return;
     }
-    if (!playing || !visible || focused) return;
+    if (!playing || paused || !visible || focused) return;
     const timer = window.setTimeout(() => {
       setFrame({ current: next, previous: current });
     }, intervalMs);
     return () => window.clearTimeout(timer);
-  }, [playing, visible, focused, ready, next, current, unavailable]);
+  }, [playing, paused, visible, focused, ready, next, current, unavailable]);
 
   return (
     <div
@@ -157,17 +164,34 @@ export default function HomeScenes({ lang }: { lang: Lang }) {
           onError={() => setStatus((s) => ({ ...s, [index]: "error" }))}
         />
       ))}
-      <div className="scene-controls">
-        {t.scenes.map((label, index) => (
+      <div className="scene-toolbar">
+        {playing && (
           <button
-            key={label}
             type="button"
-            aria-label={label}
-            aria-pressed={index === current}
-            disabled={status[index] !== "loaded"}
-            onClick={() => select(index)}
-          />
-        ))}
+            className="scene-toggle"
+            aria-label={paused ? t.resume : t.pause}
+            onClick={() => {
+              setPaused(!paused);
+              setFocused(false);
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+              <path d={paused ? "M4 2v12l10-6z" : "M3 2h3v12H3zM10 2h3v12h-3z"} />
+            </svg>
+          </button>
+        )}
+        <div className="scene-controls">
+          {t.scenes.map((label, index) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              aria-pressed={index === current}
+              disabled={status[index] !== "loaded"}
+              onClick={() => select(index)}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -158,7 +158,7 @@ export default function Experience({
           <div className="phone-speaker" />
           <div className="guest-cover">
             <Icon name="restaurant" />
-            <h3>{t.guest}</h3>
+            <span className="guest-name">{t.guest}</span>
           </div>
           <div className="guest-body">
             <div
@@ -179,7 +179,7 @@ export default function Experience({
             <p className="guest-mode" aria-live="polite">
               {delivery ? t.deliveryNote : t.pickupNote}
             </p>
-            <h4>{t.menu}</h4>
+            <span className="guest-menu">{t.menu}</span>
             {t.dishes.map((dish, i) => (
               <div className="guest-dish" key={dish}>
                 <span className={`dish-mark dish-mark-${i}`} aria-hidden="true">
