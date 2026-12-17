@@ -208,6 +208,61 @@
 .dinner .pair { margin-block-start: var(--space); }
 .dinner .pair:nth-of-type(even) .photo { order: 1; }
 .dinner article p.detail { font-size: clamp(16px, 1.18vw, 18px); }
+.tableScreens {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  align-content: center;
+  align-items: end;
+  aspect-ratio: 1.12;
+  padding: 6% 4%;
+  gap: 3%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #544634;
+}
+.tableScreens > img {
+  object-fit: cover;
+  filter: blur(3px) brightness(.78);
+  transform: scale(1.04);
+  z-index: -1;
+}
+.tableScreen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: clamp(12px, 1.4vw, 22px);
+  cursor: zoom-in;
+}
+.tableScreen img {
+  width: 100%;
+  height: auto;
+  border: clamp(5px, .75vw, 12px) solid #161616;
+  border-radius: 6% / 8%;
+  box-shadow: 0 0 0 1px #b3b0aa, 0 0 0 2px #363535, 0 15px 34px #0005;
+}
+.tableScreen:last-of-type img {
+  border-width: clamp(3px, .4vw, 7px);
+  border-radius: 13% / 6.6%;
+}
+.tableScreen span {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 550;
+  line-height: 1.2;
+  background: white;
+  color: #171717;
+  padding: 8px 12px;
+  border-radius: 99px;
+  box-shadow: 0 2px 12px #0002;
+}
+.tableScreen svg { width: 1em; height: 1em; flex: none; }
+.tableScreen:hover span, .tableScreen:focus-visible span { color: white; background: #171717; }
 .inset {
   position: absolute;
   background: white;
@@ -228,6 +283,7 @@
   .strip a { aspect-ratio: .77; }
   .strip span { padding: 15px; font-size: 17px; gap: 6px; }
   .photo { aspect-ratio: .87; }
+  .tableScreen span { gap: 4px; padding: 8px 6px; }
   .columns h3, .columns h3 a { font-size: 22px; }
 }
 @media (max-width: 760px) {
@@ -257,7 +313,7 @@
   .dark .actions { margin-block-start: 30px; }
 }
 @media (max-width: 370px) {
-  .strip span svg { display: none; }
+  .strip span svg, .tableScreen svg { display: none; }
   .strip a { aspect-ratio: .8; }
   .moment label { font-size: 14px; }
   .inset { width: 64%; }

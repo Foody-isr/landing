@@ -21,7 +21,11 @@ type HospitalityCopy = {
   questions: { q: string; a: string }[];
   dinner: string;
   dinnerIntro: string;
-  scenes: Record<"table" | "pass" | "payment", Scene>;
+  scenes: {
+    table: Scene & { guestAlt: string; guestLabel: string };
+    pass: Scene;
+    payment: Scene;
+  };
   start: string;
   preparation: string;
   checks: Record<"pos" | "equipment" | "payments", Example>;
@@ -78,9 +82,11 @@ export const hospitality: Record<Lang, HospitalityCopy> = {
       table: {
         when: "קבלת הזמנה",
         title: "המלצר בטאבלט, הסועד בטלפון.",
-        body: "המלצר בוחר את שולחן 12 במפת השולחנות ומוסיף למנה את השינויים שהוגדרו בתפריט. הסועד השני סורק את הקוד שעל השולחן ומזמין לימונדה.",
-        detail: "מספר השולחן מופיע בהזמנה. ההזמנה בקוד QR כלולה במנוי הקופה.",
-        alt: "סועד סורק קוד QR שמזהה את השולחן שלו",
+        body: "ב־Foody POS המלצר פותח את שולחן 12 ומוסיף לדניאל המבורגר בלי בצל. נועם סורק את קוד ה־QR שעל השולחן ומזמין לימונדה מהטלפון.",
+        detail: "נועם רואה מי יושב בשולחן, מה כל אחד הזמין ומה הסכום הכולל לתשלום. הזמנה בקוד QR כלולה במנוי הקופה.",
+        alt: "שולחן 12 בטאבלט עם Foody POS. שני סועדים, המבורגר בלי בצל ולימונדה, בסך 84 ₪",
+        guestAlt: "שולחן 12 בטלפון אחרי סריקת הקוד. ההמבורגר של דניאל בהכנה והלימונדה של נועם מוכנה. סך הכול 84 ₪",
+        guestLabel: "מסך הסועד",
       },
       pass: {
         when: "הכנה במטבח",
@@ -154,9 +160,11 @@ export const hospitality: Record<Lang, HospitalityCopy> = {
       table: {
         when: "Prise de commande",
         title: "Le serveur sur tablette, le client sur son téléphone.",
-        body: "Sur le plan de salle, le serveur ouvre la table 12 et sélectionne l’option « sans oignons » prévue dans la carte. Le deuxième client scanne le QR code et commande une limonade.",
-        detail: "Le numéro de table accompagne la commande. Le QR code à table est compris dans l’abonnement à la caisse.",
-        alt: "Un client scanne le QR code qui identifie sa table",
+        body: "Sur sa tablette, le serveur ouvre la table 12 dans Foody POS et ajoute le burger de Daniel, sans oignons. Noam scanne le QR code de la table et commande une limonade.",
+        detail: "Sur son téléphone, Noam voit qui est à table, ce que chacun a commandé et le total de l’addition. La commande par QR code est incluse dans l’abonnement à la caisse.",
+        alt: "Table 12 dans Foody POS sur tablette. Deux couverts, un burger sans oignons et une limonade pour 84 ₪.",
+        guestAlt: "Table 12 après le scan. Le burger de Daniel est en cuisine, la limonade de Noam est prête. Total de 84 ₪.",
+        guestLabel: "Vue client",
       },
       pass: {
         when: "En cuisine",
@@ -230,9 +238,11 @@ export const hospitality: Record<Lang, HospitalityCopy> = {
       table: {
         when: "Taking the order",
         title: "The server has a tablet. The guest has a phone.",
-        body: "The server opens table 12 on the floor plan and selects the “no onions” option set up on the menu. The second guest scans the table’s QR code and orders a lemonade.",
-        detail: "The order carries the table number. QR ordering at the table is part of the POS subscription.",
-        alt: "A guest scanning the QR code for their table",
+        body: "On the tablet, the server opens table 12 in Foody POS and adds Daniel’s burger without onions. Noam scans the QR code on the table and orders a lemonade.",
+        detail: "On the phone, Noam can see who’s at the table, what each guest ordered and the total bill. QR ordering is included in the POS subscription.",
+        alt: "Table 12 in Foody POS on a tablet. Two guests, a burger without onions and a lemonade for ₪84.",
+        guestAlt: "Table 12 after scanning the QR code. Daniel’s burger is in the kitchen and Noam’s lemonade is ready. The total is ₪84.",
+        guestLabel: "Guest view",
       },
       pass: {
         when: "In the kitchen",

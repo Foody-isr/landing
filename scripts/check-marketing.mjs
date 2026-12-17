@@ -867,9 +867,13 @@ for (const lang of ["he", "fr", "en"]) {
         const step = main.split(`id="service-${id}"`)[1]?.split("</article>")[0] || "";
         assert.ok(step.includes("<img") && step.includes(`href="/${lang}/solutions/${destination}"`), `Service step shows the product: ${id} at ${url}`);
       }
-      for (const path of [`features/qr-${lang}.png`, `kitchen-displays/tickets-${lang}.webp`]) {
-        assert.ok(main.includes(path), `Localized screenshot: ${path} at ${url}`);
+      const table = main.split('id="service-table"')[1].split("</article>")[0];
+      for (const device of ["pos", "guest"]) {
+        const path = `/assets/product/table-service/${device}-${lang}.png`;
+        assert.ok(table.includes(`src="${path}"`) && table.includes(`href="${path}"`), `Expandable table screen: ${path} at ${url}`);
       }
+      assert.doesNotMatch(table, /features\/qr-|carousel-qr\.png/, `Show the live table, not QR setup or scanning: ${url}`);
+      assert.ok(main.includes(`kitchen-displays/tickets-${lang}.webp`), `Localized kitchen display at ${url}`);
       assert.ok(main.includes('href="#opening"') && main.includes('id="opening"'), `Setup checklist: ${url}`);
       assert.ok(main.includes('id="story"') && main.includes(`href="/${lang}/about"`), `The restaurant landing page introduces the founders: ${url}`);
       const snippet = main.match(/<div class="restaurant-price">[\s\S]*?<\/div>/)?.[0] ?? "";

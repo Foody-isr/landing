@@ -9,6 +9,7 @@ import { productLabel, productPath } from "@/lib/marketing/products";
 import { moduleLabels, productNavigation, routes, ui } from "@/lib/marketing/ui";
 import Icon from "./Icon";
 import ProductMentions from "./ProductMentions";
+import TableScreens from "./TableScreens";
 import styles from "./Hospitality.module.css";
 
 type Props = { lang: Lang };
@@ -147,7 +148,7 @@ export function TableService({ lang }: Props) {
   const copy = hospitality[lang];
   const root = "/" + lang;
   const shots = {
-    table: { src: "/assets/img/sectors/carousel-qr.png", href: productPath("qr-ordering"), label: productLabel(lang, "qr-ordering") },
+    table: { src: "/assets/marketing/bistrot-france.webp", href: productPath("qr-ordering"), label: productLabel(lang, "qr-ordering") },
     pass: { src: "/assets/marketing/service/tickets-" + lang + ".webp", href: productPath("kitchen-display"), label: productLabel(lang, "kitchen-display") },
     payment: { src: "/assets/marketing/service/victa-portable-" + lang + ".webp", href: routes.hardware, label: ui[lang].hardware },
   };
@@ -159,19 +160,32 @@ export function TableService({ lang }: Props) {
       </div>
       {(["table", "pass", "payment"] as const).map(key => {
         const shot = shots[key], scene = copy.scenes[key];
-        const screen = key === "payment" ? null : productPages[key === "pass" ? "kitchen-display" : "qr-ordering"];
+        const screen = key === "pass" ? productPages["kitchen-display"] : null;
         return (
           <article className={styles.pair} key={key} id={"service-" + key}>
-            <div className={styles.photo}>
-              <Image fill src={shot.src} alt={scene.alt} sizes="(max-width:760px) 92vw, 45vw" />
-              {screen && (
-                <a href={screen.capture(lang)} className={styles.inset} target="_blank" rel="noopener noreferrer">
-                  <Image width={key === "pass" ? 1536 : 1296} height={key === "pass" ? 930 : 810}
-                    src={screen.capture(lang)} alt={screen[lang].caption} unoptimized />
-                  <span>{copy.enlarge}<Icon name="search" /></span>
-                </a>
-              )}
-            </div>
+            {key === "table" ? (
+              <div className={styles.tableScreens}>
+                <Image fill src={shot.src} alt="" sizes="(max-width:760px) 92vw, 45vw" />
+                <TableScreens
+                  lang={lang}
+                  tabletAlt={scene.alt}
+                  guestAlt={copy.scenes.table.guestAlt}
+                  guestLabel={copy.scenes.table.guestLabel}
+                  enlarge={copy.enlarge}
+                  close={ui[lang].close}
+                />
+              </div>
+            ) : (
+              <div className={styles.photo}>
+                <Image fill src={shot.src} alt={scene.alt} sizes="(max-width:760px) 92vw, 45vw" />
+                {screen && (
+                  <a href={screen.capture(lang)} className={styles.inset} target="_blank" rel="noopener noreferrer">
+                    <Image width={1536} height={930} src={screen.capture(lang)} alt={screen[lang].caption} unoptimized />
+                    <span>{copy.enlarge}<Icon name="search" /></span>
+                  </a>
+                )}
+              </div>
+            )}
             <div>
               <p className={styles.eyebrow}>{scene.when}</p>
               <h3>{scene.title}</h3>
