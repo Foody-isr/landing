@@ -33,6 +33,14 @@ In **Home**, use the date filter for Today, the last 7 or 30 days, or the curren
 
 In **More → Items**, tap an item to view its photo, description, price and availability. With menu editing permission, change the photo, details, category, base price or visibility, then tap **Save**. If Foody AI is available, **Draft with Foody AI** suggests a description. Review it, tap **Use description** to insert it, then tap **Save**. **Menus and channels** opens menus in Foody. Inspect variations, modifiers and combo steps on the item. Under **Manage item stock**, select **Sold out** or **Automatic** and check the date. **Apply now** changes availability immediately for the current series or the catalog if series are disabled. Advanced settings for variations, modifiers and stock are available in Foody Admin.
 
+<span id="iphone-recipe-cards" />
+
+## View product and preparation recipes
+
+In **More → Recipe cards**, choose **Products** or **Preparations** according to your access. Search by name and open the recipe. **Recipe and food cost** on the item page opens the same screen. If ingredient quantities vary by size, select the variant first. Tap a preparation to see batch quantities, yield, steps and notes when available. Return to the product to resume the same variant.
+
+In **Foody AI**, ask for “Recipe for the product Pizza Napoli” or “Recipe for the preparation Pizza dough” using your recipe name. Tap **Open recipe card** or choose a name in the results.
+
 <span id="iphone-menus" />
 
 ## Prepare and publish a menu
@@ -43,7 +51,7 @@ In **More → Menus**, select a menu or tap **+** to create one. New menus start
 
 ## Check customers, team, purchases and service
 
-In **More → Customers**, search for a customer and tap the name. Depending on permissions, open previous orders or tap **New order** to use the name and phone number. **Team** lists staff contact details. **Suppliers and purchases** shows suppliers and purchase lines. **Kitchen operations** includes service reports and scheduled production. For advanced tools, tap **…** then **Advanced tools in Foody Admin**. In **Stock**, search for an ingredient or filter by **Low stock**.
+In **More → Customers**, search for a customer and tap the name. Depending on permissions, open previous orders or tap **New order** to use the name and phone number. **Team** lists staff contact details. **Suppliers and purchases** shows suppliers and purchase lines. **Kitchen operations** includes service reports and scheduled production. For advanced tools, tap **…** then **Advanced tools in Foody Admin**. In **Stock**, search for an ingredient or filter by **Low stock**. Tap the row to enlarge the photo. With stock management permission, tap **Add photo** or **Edit photo** to select an image. To clear the photo, tap **Remove photo**. Tap **Save** to finish. Quantities stay the same. Series stock uses the catalog item photo.
 
 <span id="sales-report" />
 
@@ -145,7 +153,7 @@ The owner manages the account under Foody Admin → Settings → Account → AI 
 
 ## Run the kitchen from chat
 
-Select a restaurant and choose “Kitchen service” to see its briefing and browse the areas available to your account. Try “Low stock”, “Recipe for Tiramisu”, “Purchase orders”, “Service reports” or “Food cost”. Reads and changes use the account’s permissions and the restaurant’s modules. Open the workspace from a reply to use the detailed Foody Admin forms.
+Select a restaurant and choose “Kitchen service” to see its briefing and browse the areas available to your account. Try “Low stock”, “Recipe for Tiramisu”, “Purchase orders”, “Service reports” or “Food cost”. Reads and changes use the account’s permissions and the restaurant’s modules.
 
 <span id="kitchen-receiving-production" />
 
@@ -176,5 +184,11 @@ Ask a general question such as “What is the difference between food cost and g
 ## Use the same reports on iPhone and in Foody Admin
 
 In **Home**, tap the dashboard name. Choose a saved view, a new dashboard or the **Friday series** template. In **Foody AI**, ask “Create a Friday series dashboard with sales and remaining stock”, then “Add the average ticket and a warning at 80% capacity”. Tap **Customize**, check the preview and save. On supported reports, **Add to dashboard** keeps the original reporting period.
+
+In **Customize**, choose **Current series** to follow the restaurant schedule, or pick a date to keep it fixed. With **Friday** and **4** previous series, the chart shows the selected series and up to four earlier Fridays with sales. The weekday comes from the original series date, even when someone ordered on a different day.
+
+Use **Compare with** to choose the last Friday with sales or the average of the previous Fridays. Select the change to see the dates and calculation. A zero reference has no percentage change. The information icons explain each setting.
+
+At an 80% threshold, **Low stock** appears once reservations reach 80% of an item’s or variation’s starting stock. Reserving 20 of 23 units shows 87%. **Sold out** includes items manually marked unavailable. The threshold alone does not block sales or send notifications. In stock and capacity rows, each variant uses the item photo when available.
 
 Sign in to Foody Admin with the same account and restaurant to see your views. Pull down on Home to refresh. Thresholds appear on the dashboard for configured series stock. Use the three-dot menu for CSV or PDF. Deleting a dashboard removes it on all your devices.
