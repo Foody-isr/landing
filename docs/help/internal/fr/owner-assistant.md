@@ -33,6 +33,14 @@ Dans **Accueil**, touchez le filtre pour choisir Aujourd’hui, les 7 ou 30 dern
 
 Dans **Plus → Articles**, touchez un article pour voir sa photo, sa description, son prix et sa disponibilité. Avec le droit de modifier les articles, changez la photo, les informations, la catégorie, le prix de base ou la visibilité, puis touchez **Enregistrer**. Si Foody AI est disponible, **Rédiger avec Foody AI** prépare une description. Relisez-la et touchez **Utiliser la description** pour l’insérer dans la fiche, puis **Enregistrer**. **Cartes et canaux de vente** ouvre les cartes dans Foody. Consultez les formats, les suppléments et les étapes des formules dans la fiche. Dans **Gérer le stock**, sélectionnez **En rupture** ou **Automatique** et vérifiez la date. **Appliquer maintenant** modifie aussitôt la disponibilité de la série en cours ou du catalogue si les séries sont désactivées. Les réglages avancés des variantes, des suppléments et du stock restent accessibles dans Foody Admin.
 
+<span id="iphone-recipe-cards" />
+
+## Lire les recettes des produits et des préparations
+
+Dans **Plus → Fiches recettes**, choisissez **Produits** ou **Préparations** selon vos droits. Recherchez le nom et ouvrez sa fiche. Sur la fiche d’un article, le raccourci **Recette et coût matière** mène au même écran. Si les quantités varient selon le format, sélectionnez la variante avant de lire les ingrédients. Touchez une préparation pour voir les quantités par lot, le rendement, les étapes et les notes disponibles. Revenez au produit pour retrouver votre variante.
+
+Dans **Foody AI**, demandez « Fiche recette du produit Pizza Napoli » ou « Fiche recette de la préparation Pâte du jour » avec le nom de votre recette. Touchez **Ouvrir la fiche recette** ou choisissez un nom dans les résultats.
+
 <span id="iphone-menus" />
 
 ## Préparer et publier une carte
@@ -43,7 +51,7 @@ Dans **Plus → Cartes**, ouvrez une carte ou touchez **+** pour la créer. Une 
 
 ## Consulter les clients, l’équipe, les achats et le service
 
-Dans **Plus → Clients**, recherchez un client et touchez son nom. Selon vos droits, consultez ses commandes précédentes ou touchez **Nouvelle commande** pour reprendre son nom et son téléphone. **Équipe** affiche les coordonnées du personnel. **Fournisseurs et achats** permet de consulter les fournisseurs et les lignes de chaque achat. **Service cuisine** regroupe les rapports de service et la production programmée. Pour les outils avancés de ces rubriques, ouvrez **…** puis **Outils avancés dans Foody Admin**. Dans **Stock**, recherchez un ingrédient ou filtrez sur **Stock bas**.
+Dans **Plus → Clients**, recherchez un client et touchez son nom. Selon vos droits, consultez ses commandes précédentes ou touchez **Nouvelle commande** pour reprendre son nom et son téléphone. **Équipe** affiche les coordonnées du personnel. **Fournisseurs et achats** permet de consulter les fournisseurs et les lignes de chaque achat. **Service cuisine** regroupe les rapports de service et la production programmée. Pour les outils avancés de ces rubriques, ouvrez **…** puis **Outils avancés dans Foody Admin**. Dans **Stock**, recherchez un ingrédient ou filtrez sur **Stock bas**. Touchez la ligne pour agrandir la photo. Avec les droits de gestion du stock, choisissez **Ajouter une photo** ou **Modifier la photo** pour sélectionner une image. Pour ôter la photo, touchez **Retirer la photo**. Validez avec **Enregistrer**. Cette action conserve les quantités. Dans les stocks par série, la photo provient de l’article du catalogue.
 
 <span id="sales-report" />
 
@@ -145,7 +153,7 @@ Le propriétaire règle le compte dans Foody Admin → Paramètres → Compte �
 
 ## Travailler en cuisine depuis le chat
 
-Choisissez le restaurant puis « Service cuisine » pour afficher son briefing et parcourir les rubriques accessibles. Demandez « Stock à réapprovisionner », « Fiche recette de Tiramisu », « Commandes fournisseurs », « Rapports de service » ou « Food cost ». La consultation et les modifications utilisent les droits du compte et les modules du restaurant. Ouvrez la rubrique depuis la réponse pour les formulaires détaillés de Foody Admin.
+Choisissez le restaurant puis « Service cuisine » pour afficher son briefing et parcourir les rubriques accessibles. Demandez « Stock à réapprovisionner », « Fiche recette de Tiramisu », « Commandes fournisseurs », « Rapports de service » ou « Food cost ». La consultation et les modifications utilisent les droits du compte et les modules du restaurant.
 
 <span id="kitchen-receiving-production" />
 
@@ -176,5 +184,11 @@ Posez une question générale, par exemple « Quelle est la différence entre fo
 ## Retrouver ses rapports sur iPhone et dans Foody Admin
 
 Dans **Accueil**, touchez le nom du tableau. Choisissez une vue enregistrée, un nouveau tableau ou le modèle **Séries du vendredi**. Depuis **Foody AI**, demandez « Crée un tableau de bord des séries du vendredi avec les ventes et le stock restant », puis « Ajoute le panier moyen et une alerte à 80 % de capacité ». Touchez **Personnaliser**, vérifiez l’aperçu et enregistrez. Sur un rapport compatible, **Ajouter à un tableau** conserve la période du rapport d’origine.
+
+Dans **Personnaliser**, choisissez **Série en cours** pour suivre le calendrier du restaurant ou une date précise pour la conserver. Avec **Vendredi** et **4** séries précédentes, le graphique montre la série sélectionnée et jusqu’à quatre vendredis antérieurs avec des ventes. Le jour suit la date d’origine de la série, même si la commande a été passée un autre jour.
+
+**Comparer à** permet de choisir le dernier vendredi avec des ventes ou la moyenne des vendredis précédents. Sélectionnez la variation pour voir les dates et le calcul. Une référence à zéro ne donne aucun pourcentage. Les icônes d’information expliquent chaque réglage.
+
+À 80 %, **Stock faible** apparaît dès que les réservations atteignent ce seuil pour un article ou une variante. Avec 20 unités réservées sur 23, la jauge affiche 87 %. **Épuisé** indique une rupture ou une indisponibilité manuelle. Le seuil seul ne bloque aucune vente et ne déclenche aucune notification. Dans les lignes de stock et de capacité, chaque variante reprend la photo de l’article si elle existe.
 
 Le même compte retrouve ses vues sur le même restaurant dans Foody Admin. Tirez l’accueil vers le bas pour actualiser. Le seuil apparaît dans le tableau pour les stocks configurés par série. Utilisez le menu à trois points pour exporter en CSV ou PDF. Supprimer le tableau le retire sur tous vos appareils.
