@@ -7,12 +7,12 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-17'
+updatedAt: '2026-12-18'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
 ---
-Foody opens the dashboard for the selected restaurant. Home, Orders, Foody AI and Manage use your account permissions for that restaurant. Use Foody POS for checkout and payments.
+Foody opens the dashboard for the selected restaurant. Home, Orders, Foody AI and More use your account permissions for that restaurant. Use Foody POS for checkout and payments.
 
 > **Release availability must be confirmed**
 > This application exists in the source workspace. This guide does not confirm public distribution or availability in your installed release.
@@ -25,7 +25,25 @@ Sign in with your Foody account and choose the restaurant. The Foody AI tab work
 
 ## Use the four mobile tabs
 
-In **Home**, use the date filter for Today, the last 7 or 30 days, or the current series when available. Pinned reports appear below the dashboard. In **Orders**, filter by status and search by name or order number. Tap a row to open its details. **Ask Foody AI** drafts a message with its number. **New order** opens the catalog and cart for manual entry. **Manage** shows areas you can access for the selected restaurant. Menus, kitchen operations, suppliers, customers and team open their Foody Admin pages inside the app. Tap **Settings** for appearance, languages and notifications.
+In **Home**, use the date filter for Today, the last 7 or 30 days, or the current series when available. Pinned reports appear below the dashboard. In **Orders**, filter by status and search by name or order number. Tap a row to open its details. **Ask Foody AI** drafts a message with its number. **New order** opens the catalog and cart for manual entry. **More** lists the tools available at the selected restaurant. Tap the name to switch restaurants or the gear to open **Settings**.
+
+<span id="iphone-item-editor" />
+
+## Edit an item on iPhone
+
+In **More → Items**, tap an item to view its photo, description, price and availability. With menu editing permission, change the photo, details, category, base price or visibility, then tap **Save**. If Foody AI is available, **Draft with Foody AI** suggests a description. Review it, tap **Use description** to insert it, then tap **Save**. **Menus and channels** opens menus in Foody. Inspect variations, modifiers and combo steps on the item. Under **Manage item stock**, select **Sold out** or **Automatic** and check the date. **Apply now** changes availability immediately for the current series or the catalog if series are disabled. Advanced settings for variations, modifiers and stock are available in Foody Admin.
+
+<span id="iphone-menus" />
+
+## Prepare and publish a menu
+
+In **More → Menus**, select a menu or tap **+** to create one. New menus start with sales channels off. If you have editing permission, tap the pencil to select **Point of sale** or **Online**. For a rotating menu, check the series date before editing groups. In **Series stock**, select an item and enter its initial quantity or the quantity for each variant, including existing orders. These limits apply to all menus in this series when you publish. Tap **Choose items** in a group, make your selection and tap **Done**. Use **…** to move an item or remove it from that group. **Save** keeps a draft shared with Foody Admin. Tap the eye for a private preview, then tap **Publish** and confirm the menu and series. Read-only access lets you view and preview the menu.
+
+<span id="iphone-more" />
+
+## Check customers, team, purchases and service
+
+In **More → Customers**, search for a customer and tap the name. Depending on permissions, open previous orders or tap **New order** to use the name and phone number. **Team** lists staff contact details. **Suppliers and purchases** shows suppliers and purchase lines. **Kitchen operations** includes service reports and scheduled production. For advanced tools, tap **…** then **Advanced tools in Foody Admin**. In **Stock**, search for an ingredient or filter by **Low stock**.
 
 <span id="sales-report" />
 
@@ -97,7 +115,7 @@ In **Foody AI**, describe the order with the details you know. Chat asks for mis
 
 ## Choose the app and assistant languages
 
-Open Settings in the restaurant dashboard. App language can follow the device or use Français, English or עברית. Assistant language controls chat replies, reports and amounts. It can follow the app or use another language. Choices are saved on this device. Your original messages keep their wording.
+In **More**, tap the gear to open **Settings**. App language can follow the device or use Français, English or עברית. Assistant language controls chat replies, reports and amounts. It can follow the app or use another language. Choices are saved on this device. Your original messages keep their wording.
 
 <span id="current-series-stock" />
 
@@ -115,7 +133,7 @@ Reopen the app or tap Conversations to find your dated results for this restaura
 
 ## Choose the app appearance
 
-In the chat, open Restaurant dashboard at the top right, then tap the gear to open Settings. Under Appearance, choose Dark or Light to keep that appearance when you reopen the app. System follows the iPhone setting. The chat and onscreen reports use your choice. Exported PDFs have a white background.
+In **More**, tap the gear to open **Settings**. Under Appearance, choose Dark or Light to keep that appearance when you reopen the app. System follows the iPhone setting. The chat and onscreen reports use your choice. Exported PDFs have a white background.
 
 <span id="restaurant-model-account" />
 
@@ -152,3 +170,11 @@ Ask “What are the food costs of my products: Salads?”. Each recipe or size s
 ## Ask questions, read guides and check the web
 
 Ask a general question such as “What is the difference between food cost and gross margin?”. Ask “How do I invite a team member in Foody?” to find the relevant Foody guides. Ask normally about recent public information. The assistant searches the web when it needs to verify an answer. Tap a citation in the answer or a title under Sources to open the page. You can return to the order draft in the same conversation.
+
+<span id="iphone-personal-dashboards" />
+
+## Use the same reports on iPhone and in Foody Admin
+
+In **Home**, tap the dashboard name. Choose a saved view, a new dashboard or the **Friday series** template. In **Foody AI**, ask “Create a Friday series dashboard with sales and remaining stock”, then “Add the average ticket and a warning at 80% capacity”. Tap **Customize**, check the preview and save. On supported reports, **Add to dashboard** keeps the original reporting period.
+
+Sign in to Foody Admin with the same account and restaurant to see your views. Pull down on Home to refresh. Thresholds appear on the dashboard for configured series stock. Use the three-dot menu for CSV or PDF. Deleting a dashboard removes it on all your devices.

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-18",
+  "reviewedAt": "2026-10-18",
   "services": {
     "foodyadmin": {
       "repository": "https://github.com/Foody-isr/admin",
-      "sourceCommit": "2371917201beb7e48201364d4b75d8ef87d9d4e5",
+      "sourceCommit": "29f4e40baf9ffa64c752e6b443392482f48ce1d1",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "764b3372b3ff7bb8fa9d92263754c2c0995c0a18a78eda0a7bded7ae8823a4ed",
-      "workingTreeHasChanges": false,
+      "sourceSnapshot": "6251b2f5b6956a58bcb610e1706dd5c71cab375584a375444c0fdea89ccdcc58",
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "src/app/[restaurantId]/analytics/customers/CustomerDetailPanel.tsx": {
           "sha256": "13c58bc11284d66c7fb9c4d79c1b3e92c6e05539164f2147a5e966d9c17ac275",
@@ -214,6 +214,18 @@
             "analytics-dashboard"
           ]
         },
+        "src/app/[restaurantId]/dashboard/OwnerBoards.module.css": {
+          "sha256": "5dc9743fe369853ef2ff0a8449f31d02613f0661a54bcab47d2d87ddcee3c4df",
+          "features": [
+            "analytics-dashboard"
+          ]
+        },
+        "src/app/[restaurantId]/dashboard/OwnerBoards.tsx": {
+          "sha256": "e269fef4998a91c146c447729144aad0d86e68ad488def61fd3cd13b98837fcf",
+          "features": [
+            "analytics-dashboard"
+          ]
+        },
         "src/app/[restaurantId]/dashboard/PerformanceSection.tsx": {
           "sha256": "3a1752a41d5d5ba963bf17808cc01d937e06ba9276c83b52ddfe9b939dbb90b3",
           "features": [
@@ -227,7 +239,7 @@
           ]
         },
         "src/app/[restaurantId]/dashboard/page.tsx": {
-          "sha256": "2beed0435ee941fb2cda3ebac4252add248ec7d533c42bfa381d4b6eb1aa9829",
+          "sha256": "d44bba5f43eba9316179ebd256ae4c40067a15d142c2f7714cdbbe5f54eba689",
           "features": [
             "analytics-dashboard"
           ]
@@ -4887,7 +4899,7 @@
           ]
         },
         "src/lib/api.ts": {
-          "sha256": "f70cfea7386f0f31a4609f0ea06112d62a4bbd19d95671f65f9b986f0085f2ea",
+          "sha256": "6629d6660b33658e9c48189250e062112d7136e4f9b0304c577e91271ce4116b",
           "features": [
             "customers-profiles",
             "menu-subgroups",
@@ -5128,7 +5140,7 @@
           ]
         },
         "src/lib/i18n.tsx": {
-          "sha256": "5c265c5b78bdd4ca326038db412649ee2fff13cf848bcf8e3c641d2e35ecad10",
+          "sha256": "a18fed1d88dec23247b975e2d7ff8fb62a1804832e115f9fc66e20fbda6f1167",
           "features": [
             "account-access",
             "customers-profiles",
@@ -5618,6 +5630,13 @@
             "order-detail",
             "shared-runtime",
             "order-lifecycle"
+          ]
+        },
+        "src/lib/owner-boards-i18n.ts": {
+          "sha256": "34227e2bba9faa1ae16247c978d413f70ba9d26742f5121acc3c79457b46a925",
+          "features": [
+            "analytics-dashboard",
+            "shared-runtime"
           ]
         },
         "src/lib/page-state.ts": {
@@ -6795,10 +6814,10 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "759a106541483f8f3c7cbae1c5cbbc89bee62dc2",
+      "sourceCommit": "24b2550f661bdaf3ef5105dbb96bc665c9be058d",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "88de0707bf74a702f8a90730b02b504dc191ded5d1a262e8d741fb95a123a91b",
-      "workingTreeHasChanges": false,
+      "sourceSnapshot": "3b836f9fb7dc68d0b5264a0da1103afd11a66cabab1edd7a7e39c9fa19b4eef9",
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
           "sha256": "33cf30b683837b76977ed47c14d5d91ccb1b34bd60e9f62d124b8cc1079231aa",
@@ -6831,7 +6850,7 @@
           ]
         },
         "cmd/server/boot_models.go": {
-          "sha256": "a1a825777ea46b75ca08a6793d7cc14da194bd2677a0d944422ec52d289e4c96",
+          "sha256": "595536e919fa17c8646a9525c02fb52783992c55a63a3f64a8d9e147362527e9",
           "features": [
             "staff-invitations",
             "customers-profiles",
@@ -7095,8 +7114,36 @@
           ]
         },
         "internal/ai/owner_assistant.go": {
-          "sha256": "8367b6e293293c8b9d7734ad68380fb7f3439f60f57309123dc7f79a29f2373e",
+          "sha256": "e124234d4379d5f20206eedcad22985dd2691fabdfc7e69d106f6c7fee55eda3",
           "features": [
+            "owner-assistant"
+          ]
+        },
+        "internal/ai/owner_board_chart.go": {
+          "sha256": "9fec1fb0fdf469ab0854aa9916475db682c39f992a18f9b57ddb2f7082aa4d7c",
+          "features": [
+            "analytics-dashboard",
+            "owner-assistant"
+          ]
+        },
+        "internal/ai/owner_board_data.go": {
+          "sha256": "f7db14ebc2338ed4bb0bd8bc3652965006a80e84b64a1251aaf850f373be2569",
+          "features": [
+            "analytics-dashboard",
+            "owner-assistant"
+          ]
+        },
+        "internal/ai/owner_board_model.go": {
+          "sha256": "946d0827e14e088cdb0d6bca0f591e2fba39b54173e83eec2672be6b589b91d5",
+          "features": [
+            "analytics-dashboard",
+            "owner-assistant"
+          ]
+        },
+        "internal/ai/owner_board_plan.go": {
+          "sha256": "220cf25ed4386f1eac17a4673c76c0ee20ea021be84218aae2246425c5eecdfb",
+          "features": [
+            "analytics-dashboard",
             "owner-assistant"
           ]
         },
@@ -7118,6 +7165,13 @@
             "owner-assistant"
           ]
         },
+        "internal/ai/owner_dashboards.go": {
+          "sha256": "bd93df16fc8831dcefb2a1a5806b2145875482408c5382ca271b3d4cb405b29f",
+          "features": [
+            "analytics-dashboard",
+            "owner-assistant"
+          ]
+        },
         "internal/ai/owner_dialogue.go": {
           "sha256": "a86729ad72d23b89ea2f2a86b23d3eb5e3b734ea7a832218d1469632f2f61d82",
           "features": [
@@ -7125,13 +7179,13 @@
           ]
         },
         "internal/ai/owner_handler.go": {
-          "sha256": "173177d4d9a3c8d98c699a8abff948c021a4ad5cf5a3dcea226fc9f0c8ab2a13",
+          "sha256": "db6b89aa717937a2633f7d58ec84288529f79113088e3833375c2c550d8cd657",
           "features": [
             "owner-assistant"
           ]
         },
         "internal/ai/owner_intent.go": {
-          "sha256": "5bfc011575feba22020e9732b417b32fe008c1512b44b771b51c5fd4d6d11eed",
+          "sha256": "09abee1b178ecc80ae46fc74cc4783f1aa8b8debf3f81669318bcd477b1a19ec",
           "features": [
             "owner-assistant"
           ]
@@ -7227,7 +7281,7 @@
           ]
         },
         "internal/ai/owner_product_cost.go": {
-          "sha256": "241ecb87f3ff702f4f1b6967c02ddc174aca74b7edbad89f94e110164f8c393a",
+          "sha256": "5c57faba00eeedf9803314dbed84494f2b8f2f6f1e4ca7533747ef2af3f879db",
           "features": [
             "owner-assistant"
           ]
@@ -7433,6 +7487,13 @@
           "features": [
             "analytics-dashboard",
             "platform-api"
+          ]
+        },
+        "internal/analytics/previous_series.go": {
+          "sha256": "590842a68571104cfdc79ae4f56b5383665b9c60a828f1e7a1cf9baf7d58550f",
+          "features": [
+            "analytics-dashboard",
+            "owner-assistant"
           ]
         },
         "internal/analytics/sales_history.go": {
@@ -8222,6 +8283,13 @@
         "internal/common/owner_assistant.go": {
           "sha256": "7e9ad7bae2aebaa96886f79b8b3c879aa562463364dd4b7fcf49e820749574d3",
           "features": [
+            "owner-assistant"
+          ]
+        },
+        "internal/common/owner_dashboard.go": {
+          "sha256": "bb31dfec71105e4f619a0a2eea97deccc5fa90755d9cac0e95ed8419b78d05d5",
+          "features": [
+            "analytics-dashboard",
             "owner-assistant"
           ]
         },
@@ -13857,7 +13925,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "330e97f1277f3112f04a5bc81cd5c45229c817bdc9e3f180ab9629dff237ee9e",
+          "sha256": "863c43149b61dac8bb06ff03e670cae453a16b18d9c7ab41268492e4fff504ca",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -13972,7 +14040,7 @@
           ]
         },
         "internal/testutil/testutil.go": {
-          "sha256": "0aea4985130057d379759e556a9214ec0af6f1f34ce245aec098f1fb30b4854b",
+          "sha256": "809adc2e3f3b73dc6e5f8c518f862e67a4c94dbf85123f1449e51835db91682e",
           "features": [
             "delivery-dispatch",
             "platform-api"
@@ -14810,6 +14878,13 @@
           "sha256": "ec0fda8346535893526315e705c76dc4745f04bc2c29ef10185a6cb1db839ac1",
           "features": [
             "kitchen-availability"
+          ]
+        },
+        "migrations/391_owner_dashboards.sql": {
+          "sha256": "91683e85dc868fc46d2439583cdba19b423dd8ff1c67d111c1fe6cf162f0ada6",
+          "features": [
+            "analytics-dashboard",
+            "owner-assistant"
           ]
         }
       }
@@ -20899,7 +20974,7 @@
     },
     "foodylanding": {
       "repository": "https://github.com/Foody-isr/landing",
-      "sourceCommit": "def4501b1373471830b8aec56cfc18cfbf10335b",
+      "sourceCommit": "7c6bea632f25b09e4e8ce6761c59c4581ed81c0c",
       "releaseStatus": "versioned",
       "sourceSnapshot": "040778eb37fc534c28899fad29e012d89ba16394c9a20913db135dc5a2b9c0d4",
       "workingTreeHasChanges": true,
@@ -22078,13 +22153,13 @@
     },
     "foodyowner": {
       "repository": "",
-      "sourceCommit": "989d608b0a772d9403b0612c70998b350ba2c76b",
+      "sourceCommit": "0d2abc12d589c2af6ee7a85e2c96a9e2b14ccf0b",
       "releaseStatus": "local-release-unverified",
-      "sourceSnapshot": "f4ed33362e9724b31cb4d1b01ea8c47ee98d65e929b62b1efe1f1842dc617c16",
+      "sourceSnapshot": "a53a51e0176a0684738eb1d050a395e36b3b019bff26f79f5c1cef796e160679",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "ios/Runner/AppDelegate.swift": {
-          "sha256": "32a5ee3410437b8a9434406f39a0b72db8ab60a089e58c8f0613c65290cab602",
+          "sha256": "8e9b38387b39a009a7f4c135961e9dc30593260556ba52a515777b340b67ca90",
           "features": [
             "owner-assistant"
           ]
@@ -22108,7 +22183,7 @@
           ]
         },
         "ios/Runner/KitchenWorkspace.swift": {
-          "sha256": "8bd6eb709a9ded71bc2300555af3916a9e00e468a9003fb5cf9be284327db910",
+          "sha256": "75e086193b1912752dbe623578cd2a147718cb7b1512f9b341eb4aed02f27efb",
           "features": [
             "owner-assistant"
           ]
@@ -22138,7 +22213,7 @@
           ]
         },
         "lib/core/language/app_copy.dart": {
-          "sha256": "b6cb202b179a72f9dcd75c2755c250756a2ce971d0470389542c62b6ec6dafdb",
+          "sha256": "ff75beb6a0b3230d39a48661698890c48413f8d1a9c040c7433208a7437a6da8",
           "features": [
             "owner-assistant"
           ]
@@ -22150,25 +22225,25 @@
           ]
         },
         "lib/core/routing/app_router.dart": {
-          "sha256": "d779bd304948c3a044261fc55631232cf7a99eb4357dbb71a6930fdcc1efe072",
+          "sha256": "0781a27fd207a73f057e79a24a9bf1a6d7eb2c0227243c76bfd1cac5ae35143a",
           "features": [
             "owner-assistant"
           ]
         },
         "lib/core/routing/foody_shell.dart": {
-          "sha256": "61783d37d75af1986ec4f0da1d8262ea2f03f20b38e86da55ca20b0ee5c9cad6",
+          "sha256": "93ecf3863ae7bfb897c120f78fb1dec2e715a28de63aa716740fd12a5f9c8f2b",
           "features": [
             "owner-assistant"
           ]
         },
         "lib/core/theme/app_theme.dart": {
-          "sha256": "5d05540a83b21f73501a861d882c7a8b224aa82e39f52bdc32c2ac8fae72bfc2",
+          "sha256": "a4d3e4d1724df4eb3f77e59569425d5fe5914779b03ad7d16bc6b3324551cac6",
           "features": [
             "owner-assistant"
           ]
         },
         "lib/core/theme/foody_tokens.dart": {
-          "sha256": "1762d01a379a95e831dd3de1aaa141d4a4354a121bc8217ae363d608ef52d33b",
+          "sha256": "1bc6b2272d272ee8ab8f0e4d83e41cdb2b992634d2cee7818c6646e6dd7d607d",
           "features": [
             "owner-assistant"
           ]
@@ -22204,13 +22279,13 @@
           ]
         },
         "lib/core/ui/restaurant_workspace.dart": {
-          "sha256": "39f1322b044fc520767870b36d9900934aaf8db52fbfbc7f065b06a4549bf6e2",
+          "sha256": "db180af5733ca2448c7cda26f8029b806c9dd27718794779da8c8123d913f700",
           "features": [
             "owner-assistant"
           ]
         },
         "lib/features/assistant/data/assistant_repository.dart": {
-          "sha256": "5e9a7ee6748d048c8fc9fadb162083f3a2b36df3b36b3a503481eb02592bde5f",
+          "sha256": "a9d530a7ea0fcf5e422078e97c5cd2114c74a18e83f09d6f7a6b28f5909a4d53",
           "features": [
             "owner-assistant"
           ]
@@ -22235,7 +22310,7 @@
           ]
         },
         "lib/features/assistant/presentation/assistant_page.dart": {
-          "sha256": "79aa0fc312086b94d7e193f8f1d6bedf9207c39194d4053a20bbe42c0caab27e",
+          "sha256": "6f92c37d89ecd994d209b8dab4e8225dc302c81018757196645ce4f975f38918",
           "features": [
             "owner-assistant"
           ]
@@ -22247,7 +22322,7 @@
           ]
         },
         "lib/features/assistant/presentation/assistant_reply.dart": {
-          "sha256": "bc25e80f28542a21c15c97ab369297f0e0d3a69abb89c607c441104f6f6d1b42",
+          "sha256": "84750c27393b570eaad6f28ed329ffe9ded8dede0653a6d80f154e25f6469482",
           "features": [
             "owner-assistant"
           ]
@@ -22264,6 +22339,18 @@
             "owner-assistant"
           ]
         },
+        "lib/features/assistant/presentation/board_copy.dart": {
+          "sha256": "0842e429cad9ba385b5132c5016e2b80d452d9f7ad59b718dc43596f779b5440",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "lib/features/assistant/presentation/boards.dart": {
+          "sha256": "1bae51bd6a46a8526c0154faf4819b0ea77b3f3ff627a55a4a1747b0882f47aa",
+          "features": [
+            "owner-assistant"
+          ]
+        },
         "lib/features/assistant/presentation/insight_report.dart": {
           "sha256": "9b62c1e0ea39e039ed34b40a16d2e944d7594694aeb9e48773c3762f8bbb6a06",
           "features": [
@@ -22271,7 +22358,7 @@
           ]
         },
         "lib/features/assistant/presentation/kitchen_reply.dart": {
-          "sha256": "58ac264d7165c20c758fcca5165b3d15038df1b66500edc4eb30cfdfc8807df9",
+          "sha256": "505996856d2b8c76ade5233df3d478ca81021125a83a733d924d5d9442a89d94",
           "features": [
             "owner-assistant"
           ]
@@ -22339,14 +22426,14 @@
           ]
         },
         "lib/features/auth/providers/restaurant_access.dart": {
-          "sha256": "b1b4b9026d1c5bec82401bba74cc4493b2f12dca5e70e47ae81f7f9769293814",
+          "sha256": "9dc30e0482f23507cc0eb8d0d592cc48e6df648ca1c3b10f29a6920a210549ca",
           "features": [
             "account-access",
             "owner-assistant"
           ]
         },
         "lib/features/home/presentation/home_page.dart": {
-          "sha256": "b4d828add2be164a6ef3ff8390f9f53a2821c51e547d97f963b86af77af21c50",
+          "sha256": "80ecce739c08714e69181b958e251211315979f52b552f5d44e44c25a3ded4f3",
           "features": [
             "analytics-dashboard",
             "owner-assistant"
@@ -22362,29 +22449,93 @@
         "lib/features/items/data/item_recipe_repository.dart": {
           "sha256": "9623b5b02602db20ba9ad43352c11c17c94d55c02736a081bc01ac58867a7d86",
           "features": [
-            "menu-categories-and-items"
+            "menu-categories-and-items",
+            "owner-assistant"
           ]
         },
         "lib/features/items/data/items_repository.dart": {
-          "sha256": "5fe3ca239c7816cdf16b5f447917c4bbcbcdf324456216bd0408eacfbfc3f899",
+          "sha256": "7c0b40dcb88349563bf450ab56f7919c4639b72eeb4c1ff3b9fd68f72af4c901",
           "features": [
-            "menu-categories-and-items"
+            "menu-categories-and-items",
+            "owner-assistant"
+          ]
+        },
+        "lib/features/items/presentation/item_catalog_page.dart": {
+          "sha256": "bb19bb4fe92c0a2be0dbf45572127467bf81a63b7363be919f5f0f10d006f55f",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "lib/features/items/presentation/item_description_draft.dart": {
+          "sha256": "eb92d01bfdb332d7d2f587d0035e1cbf2f7c69d3f67da91cb1edd94e5190c591",
+          "features": [
+            "owner-assistant"
           ]
         },
         "lib/features/items/presentation/item_detail_page.dart": {
-          "sha256": "b768cc1c89fbcd85ad9f256a7affa7c8a89460af2b375288335d280a354b0932",
+          "sha256": "6fe533eb7c8116b3f3e34ecb0682c3a1f8aa6fcd4f48fdb3a46e7930f3a45fdb",
           "features": [
-            "menu-categories-and-items"
+            "menu-categories-and-items",
+            "owner-assistant"
+          ]
+        },
+        "lib/features/items/presentation/item_settings.dart": {
+          "sha256": "4b8dc0d1957cf3e3ec95eeb8594acde909be13185eef1f6315a0ca6b29562b72",
+          "features": [
+            "owner-assistant"
           ]
         },
         "lib/features/items/presentation/items_page.dart": {
-          "sha256": "f0a57b44893bbc37fcf6d203e0cd65a51d598d8a17ee535f716889855d912e2b",
+          "sha256": "651ce453c8f6857c3aea9636346ba5c82e17fc023a7879c7f88807bc33c612ac",
           "features": [
-            "menu-categories-and-items"
+            "menu-categories-and-items",
+            "owner-assistant"
+          ]
+        },
+        "lib/features/manage/data/restaurant_directory.dart": {
+          "sha256": "b998de1d7c228a5286fa839f81b013d3ec9a135a70daece4d4d4789a47586263",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "lib/features/manage/presentation/directory_page.dart": {
+          "sha256": "f74c7766fa7aebf9b89b45de750745aa19cae3ae9c61db8ae53b0dfb26d9aba2",
+          "features": [
+            "owner-assistant"
           ]
         },
         "lib/features/manage/presentation/manage_page.dart": {
-          "sha256": "bda1534d97daed474a2a7bb47580675cf6fa96f824b277a7478cb3a9cdc60fd6",
+          "sha256": "e618943f86b0ef5aa1872e6f442b94b062d35ae1ec98b5bb372cf8cb1608e369",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "lib/features/menus/data/menus_repository.dart": {
+          "sha256": "8b7ca3788d7122dc9f0728a1701670967deaeb19a7fee5533a69ee3f5cbe4125",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "lib/features/menus/presentation/menu_editor.dart": {
+          "sha256": "5a343740f9dd7a053fdfa87c5a9528014df98b609d3215d94b7f0ed4c094e6b5",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "lib/features/menus/presentation/menu_forms.dart": {
+          "sha256": "e31a0d71fee903bb505bf915fba38ab35c81d79d4a1c2bf01a319d894c57247a",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "lib/features/menus/presentation/menu_stock.dart": {
+          "sha256": "b2488173e932d0a7a975db60f96d78587e2f63220f8dd5b65bdec154affdf08d",
+          "features": [
+            "owner-assistant"
+          ]
+        },
+        "lib/features/menus/presentation/menus_page.dart": {
+          "sha256": "88ad619f72a8595afbd6030bd93cc99cf5f70af3543b417e6c1661100203b0bd",
           "features": [
             "owner-assistant"
           ]
@@ -22416,7 +22567,7 @@
           ]
         },
         "lib/features/orders/presentation/new_order_page.dart": {
-          "sha256": "e0a85934c3403d5c87402b15601a55df3983c8303f8376ba32d57ac199a27ec7",
+          "sha256": "10e2e180aa1d6b438fedcfee04b74ab8af83e6823618aaef97033b243f774715",
           "features": [
             "orders-create-on-iphone"
           ]
@@ -22442,7 +22593,7 @@
           ]
         },
         "lib/features/orders/presentation/orders_page.dart": {
-          "sha256": "eb1ebc0ca6d22dd7943d52d60d79c94913c98a9efdfb7697a057f0f6a7920cf7",
+          "sha256": "7ec78cac221bbd086dfb45fe0d0fb19950ff7ee6d034cde98fcd9c8f7e8f3737",
           "features": [
             "orders-managing-orders",
             "orders-create-on-iphone",
@@ -22450,21 +22601,24 @@
           ]
         },
         "lib/features/scan_delivery/data/scan_delivery_repository.dart": {
-          "sha256": "d460d6dfd078eaec873c662c3674c478f1ee58b24e45d8982af379f113f517fc",
+          "sha256": "6188e2c4e9bdfb05393629796e9f1d01cf02477b0a3a6583dccf326ee8d9535c",
           "features": [
-            "kitchen-stock-management"
+            "kitchen-stock-management",
+            "owner-assistant"
           ]
         },
         "lib/features/scan_delivery/presentation/pending_vouchers_page.dart": {
-          "sha256": "172cb8fcdd6c63f3e98810ed4ff2bc19d675b178a404462d0b899c518c540fad",
+          "sha256": "696e0eb667dfd51b5d35628dba3e08ab1a420b20991ff92d5e53c027d07d0e9e",
           "features": [
-            "kitchen-stock-management"
+            "kitchen-stock-management",
+            "owner-assistant"
           ]
         },
         "lib/features/scan_delivery/presentation/scan_delivery_page.dart": {
-          "sha256": "003657fb892b68b674457e4f029ced39c822f7cd0405616d518f3fa6ec2d0cbc",
+          "sha256": "c3c03db5b3f0ff67dbe32c1bde01b1ede127c15de704ada37ce81c1939b24060",
           "features": [
-            "kitchen-stock-management"
+            "kitchen-stock-management",
+            "owner-assistant"
           ]
         },
         "lib/features/settings/presentation/language_settings.dart": {
@@ -22480,16 +22634,17 @@
           ]
         },
         "lib/features/settings/presentation/settings_page.dart": {
-          "sha256": "a12a5648eb6e80366dff3d2f7a525de601bc0c8662f1a7d3a87ad4beecb91e00",
+          "sha256": "72838d5ea549668d7bcda1f6793c89ffddad5f277a1ee17061c0460f93e39ca6",
           "features": [
             "notifications-team",
             "owner-assistant"
           ]
         },
         "lib/features/stock/presentation/stock_page.dart": {
-          "sha256": "b00248266d1f0e3a7bae3d550cc9680b94e79b17a6e23b4863be5db0526782ec",
+          "sha256": "e212a6eae5dae6236e6a369137e253680d5e415ed956ba0c0cd9470fbe20b5e1",
           "features": [
-            "kitchen-stock-management"
+            "kitchen-stock-management",
+            "owner-assistant"
           ]
         },
         "lib/main.dart": {
@@ -22499,7 +22654,7 @@
           ]
         },
         "lib/services/network/api_service.dart": {
-          "sha256": "31c4eeda79109194ebf09386ccb298140e1dff3e326a2880f1a9f93ff8bd4806",
+          "sha256": "a8255451e782f45a6a7ef4df6a4a02854c36df15c7c48b24a122d65d1a83b699",
           "features": [
             "owner-assistant"
           ]
@@ -25173,10 +25328,15 @@
           "src/app/[restaurantId]/dashboard/**",
           "src/components/analytics/**",
           "src/components/DateRangePicker.tsx",
-          "src/lib/series.ts"
+          "src/lib/series.ts",
+          "src/lib/owner-boards-i18n.ts"
         ],
         "foodyserver": [
-          "internal/analytics/**"
+          "internal/analytics/**",
+          "internal/common/owner_dashboard.go",
+          "internal/ai/owner_board*.go",
+          "internal/ai/owner_dashboards.go",
+          "migrations/391_owner_dashboards.sql"
         ],
         "foodypos": [
           "lib/features/analytics/**"
@@ -25293,12 +25453,25 @@
             "en": "Choose a series in the **Home** or report date filter. Results follow the whole lot or the selected day. To compare series, open **Previous series** and choose a completed whole series with an earlier completed lot. On Home, payments needing attention and ready orders remain visible across performance filters. To choose the filter used when Home opens, open **Customize**, select the **Default date filter on this page**, then choose **Save**.",
             "he": "בחרו סדרה במסנן של **בית** או בדוח. התוצאות מתייחסות לכל הסדרה או ליום שנבחר. להשוואת סדרות, פתחו **סדרות קודמות** ובחרו סדרה מלאה שהסתיימה ויש לפניה סדרה נוספת שהסתיימה. במסך בית, תשלומים לטיפול והזמנות מוכנות מופיעים בכל טווח תוצאות. לבחירת המסנן שיופעל בפתיחת מסך בית, פתחו **התאמה אישית**, בחרו **מסנן תאריך כברירת מחדל בדף זה** ובחרו **שמור**."
           }
+        },
+        {
+          "id": "personal-ai-boards",
+          "title": {
+            "fr": "Créer et retrouver vos tableaux de bord Foody AI",
+            "en": "Create and reopen Foody AI dashboards",
+            "he": "יצירה ופתיחה של לוחות בקרה אישיים ב־Foody AI"
+          },
+          "instructions": {
+            "fr": "Avec Foody AI et l’accès aux rapports, ouvrez **Accueil → Créer avec Foody AI** dans Foody Admin. Essayez « Crée un tableau de bord des séries du vendredi avec les ventes et le stock restant ». Précisez ensuite « Ajoute une alerte à 80 % de capacité ». Vérifiez l’aperçu, choisissez un nom et cliquez sur **Enregistrer**. Le seuil signale les articles concernés dans le tableau.\n\nLe sélecteur en haut de l’accueil permet de retrouver vos tableaux pour ce restaurant. **Personnaliser** permet de changer de période, de réordonner les indicateurs et d’ajuster leur largeur ou leur graphique. Les chiffres sont recalculés selon vos accès. Les séries suivent la série affectée à la commande. Les prévisions sur 30 jours utilisent la moyenne de chaque jour de semaine sur les quatre semaines précédentes. Les marges utilisent les coûts actuels des recettes renseignées.\n\nPour partager un instantané, choisissez **CSV** ou **Imprimer / PDF**. Une suppression concerne tous vos appareils. En cas de modification concurrente, rouvrez la dernière version avant de reprendre vos changements.",
+            "en": "With Foody AI and reporting access, go to **Home → Create with Foody AI** in Foody Admin. Try “Create a Friday series dashboard with sales and remaining stock”. Follow up with “Flag items at 80% capacity”. Check the preview, name the dashboard and select **Save**. Capacity warnings appear on the dashboard.\n\nUse the selector at the top of Home to reopen your dashboards for this restaurant. Choose **Customize** to change the period, reorder metrics and change widths or charts. Figures refresh using your current permissions. Series follow each order’s assigned series. The 30-day forecast averages each weekday over the previous four weeks. Margins use current costs for recipes with known costs.\n\nChoose **CSV** or **Print / PDF** to share a snapshot. Deleting a dashboard removes it on all your devices. If another device saved changes, reopen the latest version before editing again.",
+            "he": "עם גישה לדוחות ול־Foody AI, פתחו ב־Foody Admin את **בית ← יצירה עם Foody AI**. נסו לבקש ״צור לוח בקרה לסדרות יום שישי עם מכירות ומלאי שנותר״. הוסיפו ״הוסף התראה ב־80% מהקיבולת״. בדקו את התצוגה המקדימה, תנו ללוח שם ובחרו **שמירה**. ההתראות מופיעות בלוח.\n\nבראש דף הבית אפשר לבחור לוחות אישיים של המסעדה. בחרו **התאמה אישית** לשינוי התקופה, סדר המדדים, הרוחב והתרשימים. הנתונים מתעדכנים לפי ההרשאות שלכם. כל הזמנה נספרת בסדרה שאליה שויכה. התחזית ל־30 יום מבוססת על הממוצע לכל יום בשבוע בארבעת השבועות הקודמים. המרווח למנה מחושב לפי עלויות מתכון עדכניות וזמינות.\n\nלשיתוף תמונת מצב בחרו **CSV** או **הדפסה / PDF**. מחיקה חלה על כל המכשירים. אם בוצע שינוי ממכשיר אחר, פתחו מחדש את הגרסה האחרונה לפני שתערכו אותה."
+          }
         }
       ],
       "audience": "public",
       "status": "available",
       "preserveExisting": true,
-      "procedureUpdatedAt": "2026-12-06",
+      "procedureUpdatedAt": "2026-12-18",
       "evidence": [
         {
           "service": "foodyadmin",
@@ -25354,6 +25527,14 @@
         },
         {
           "service": "foodyadmin",
+          "file": "src/app/[restaurantId]/dashboard/OwnerBoards.module.css"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/app/[restaurantId]/dashboard/OwnerBoards.tsx"
+        },
+        {
+          "service": "foodyadmin",
           "file": "src/app/[restaurantId]/dashboard/PerformanceSection.tsx"
         },
         {
@@ -25374,7 +25555,31 @@
         },
         {
           "service": "foodyadmin",
+          "file": "src/lib/owner-boards-i18n.ts"
+        },
+        {
+          "service": "foodyadmin",
           "file": "src/lib/series.ts"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/ai/owner_board_chart.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/ai/owner_board_data.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/ai/owner_board_model.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/ai/owner_board_plan.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/ai/owner_dashboards.go"
         },
         {
           "service": "foodyserver",
@@ -25394,7 +25599,19 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/analytics/previous_series.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/analytics/service.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/common/owner_dashboard.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "migrations/391_owner_dashboards.sql"
         },
         {
           "service": "foodypos",
@@ -29032,7 +29249,10 @@
           "components/ItemModal*"
         ],
         "foodyowner": [
-          "lib/features/items/**"
+          "lib/features/items/data/item_recipe_repository.dart",
+          "lib/features/items/data/items_repository.dart",
+          "lib/features/items/presentation/item_detail_page.dart",
+          "lib/features/items/presentation/items_page.dart"
         ]
       },
       "operations": [
@@ -64746,6 +64966,10 @@
         },
         {
           "service": "foodyadmin",
+          "file": "src/lib/owner-boards-i18n.ts"
+        },
+        {
+          "service": "foodyadmin",
           "file": "src/lib/page-state.ts"
         },
         {
@@ -71447,9 +71671,9 @@
         "he": "שימוש ב-Foody ב-iPhone"
       },
       "entry": {
-        "fr": "Foody ouvre le tableau de bord du restaurant choisi. Les onglets Accueil, Commandes, Foody AI et Gestion utilisent les droits du compte pour ce restaurant. Foody POS sert à la caisse et aux encaissements.",
-        "en": "Foody opens the dashboard for the selected restaurant. Home, Orders, Foody AI and Manage use your account permissions for that restaurant. Use Foody POS for checkout and payments.",
-        "he": "Foody נפתחת בלוח הבקרה של המסעדה שנבחרה. בית, הזמנות, Foody AI וניהול משתמשים בהרשאות החשבון במסעדה זו. לעבודה בקופה ולגבייה השתמשו ב־Foody POS."
+        "fr": "Foody ouvre le tableau de bord du restaurant choisi. Les onglets Accueil, Commandes, Foody AI et Plus utilisent les droits du compte pour ce restaurant. Foody POS sert à la caisse et aux encaissements.",
+        "en": "Foody opens the dashboard for the selected restaurant. Home, Orders, Foody AI and More use your account permissions for that restaurant. Use Foody POS for checkout and payments.",
+        "he": "Foody נפתחת בלוח הבקרה של המסעדה שנבחרה. בית, הזמנות, Foody AI ועוד משתמשים בהרשאות החשבון במסעדה זו. לעבודה בקופה ולגבייה השתמשו ב־Foody POS."
       },
       "access": {
         "fr": "Connectez-vous avec votre compte Foody et choisissez le restaurant. La rubrique Foody AI s’ouvre pour les restaurants où l’option est activée. Pour les rapports, votre compte doit pouvoir consulter les statistiques. Pour mettre un article en rupture, il doit pouvoir modifier les articles.",
@@ -71471,7 +71695,10 @@
           "internal/ai/stream.go",
           "internal/orders/order_lifecycle_v2_ready.go",
           "migrations/388_owner_ai_workspace.sql",
-          "internal/analytics/service.go"
+          "internal/analytics/service.go",
+          "internal/common/owner_dashboard.go",
+          "internal/analytics/previous_series.go",
+          "migrations/391_owner_dashboards.sql"
         ],
         "foodyowner": [
           "lib/features/assistant/**",
@@ -71496,8 +71723,12 @@
           "lib/features/auth/providers/restaurant_access.dart",
           "lib/features/home/**",
           "lib/features/manage/**",
+          "lib/features/items/**",
           "lib/features/orders/**",
-          "ios/Runner/Info.plist"
+          "ios/Runner/Info.plist",
+          "lib/features/menus/**",
+          "lib/features/stock/**",
+          "lib/features/scan_delivery/**"
         ]
       },
       "operations": [
@@ -71509,9 +71740,48 @@
             "he": "ניווט בין ארבע הלשוניות באייפון"
           },
           "instructions": {
-            "fr": "Dans **Accueil**, touchez le filtre pour choisir Aujourd’hui, les 7 ou 30 derniers jours, ou la série actuelle si elle est disponible. Retrouvez les rapports épinglés sous le tableau de bord. Dans **Commandes**, filtrez par statut et cherchez par nom ou numéro. Touchez une ligne pour ouvrir la fiche. **Demander à Foody AI** prépare un message avec son numéro. **Nouvelle commande** ouvre le catalogue et le panier de saisie manuelle. **Gestion** affiche les rubriques autorisées pour ce restaurant. Les cartes, la cuisine, les fournisseurs, les clients et l’équipe ouvrent leurs pages Foody Admin dans l’application. Touchez **Réglages** pour changer l’apparence, les langues ou les notifications.",
-            "en": "In **Home**, use the date filter for Today, the last 7 or 30 days, or the current series when available. Pinned reports appear below the dashboard. In **Orders**, filter by status and search by name or order number. Tap a row to open its details. **Ask Foody AI** drafts a message with its number. **New order** opens the catalog and cart for manual entry. **Manage** shows areas you can access for the selected restaurant. Menus, kitchen operations, suppliers, customers and team open their Foody Admin pages inside the app. Tap **Settings** for appearance, languages and notifications.",
-            "he": "ב־**בית** השתמשו במסנן כדי לבחור היום, 7 או 30 הימים האחרונים, או את הסדרה הנוכחית אם היא זמינה. דוחות מוצמדים מופיעים מתחת ללוח הבקרה. ב־**הזמנות** סננו לפי מצב וחפשו לפי שם או מספר. לחצו על שורה לפתיחת פרטי ההזמנה. **לשאול את Foody AI** מכין הודעה עם מספר ההזמנה. **הזמנה חדשה** פותחת את הקטלוג ואת הסל למילוי ידני. ב־**ניהול** מוצגים המסכים שהחשבון יכול לפתוח במסעדה שנבחרה. תפריטים, תפעול המטבח, ספקים, לקוחות וצוות נפתחים ב־Foody Admin בתוך האפליקציה. לחצו על **הגדרות** לשינוי מראה, שפות והתראות."
+            "fr": "Dans **Accueil**, touchez le filtre pour choisir Aujourd’hui, les 7 ou 30 derniers jours, ou la série actuelle si elle est disponible. Retrouvez les rapports épinglés sous le tableau de bord. Dans **Commandes**, filtrez par statut et cherchez par nom ou numéro. Touchez une ligne pour ouvrir la fiche. **Demander à Foody AI** prépare un message avec son numéro. **Nouvelle commande** ouvre le catalogue et le panier de saisie manuelle. **Plus** regroupe les outils autorisés pour le restaurant affiché. Touchez son nom pour changer de restaurant ou la roue dentée pour ouvrir **Réglages**.",
+            "en": "In **Home**, use the date filter for Today, the last 7 or 30 days, or the current series when available. Pinned reports appear below the dashboard. In **Orders**, filter by status and search by name or order number. Tap a row to open its details. **Ask Foody AI** drafts a message with its number. **New order** opens the catalog and cart for manual entry. **More** lists the tools available at the selected restaurant. Tap the name to switch restaurants or the gear to open **Settings**.",
+            "he": "ב־**בית** השתמשו במסנן כדי לבחור היום, 7 או 30 הימים האחרונים, או את הסדרה הנוכחית אם היא זמינה. דוחות מוצמדים מופיעים מתחת ללוח הבקרה. ב־**הזמנות** סננו לפי מצב וחפשו לפי שם או מספר. לחצו על שורה לפתיחת פרטי ההזמנה. **לשאול את Foody AI** מכין הודעה עם מספר ההזמנה. **הזמנה חדשה** פותחת את הקטלוג ואת הסל למילוי ידני. ב־**עוד** מוצגים הכלים הזמינים במסעדה שנבחרה. לחצו על השם כדי להחליף מסעדה או על גלגל השיניים כדי לפתוח את **הגדרות**."
+          }
+        },
+        {
+          "id": "iphone-item-editor",
+          "title": {
+            "fr": "Modifier un article sur iPhone",
+            "en": "Edit an item on iPhone",
+            "he": "עריכת פריט ב־iPhone"
+          },
+          "instructions": {
+            "fr": "Dans **Plus → Articles**, touchez un article pour voir sa photo, sa description, son prix et sa disponibilité. Avec le droit de modifier les articles, changez la photo, les informations, la catégorie, le prix de base ou la visibilité, puis touchez **Enregistrer**. Si Foody AI est disponible, **Rédiger avec Foody AI** prépare une description. Relisez-la et touchez **Utiliser la description** pour l’insérer dans la fiche, puis **Enregistrer**. **Cartes et canaux de vente** ouvre les cartes dans Foody. Consultez les formats, les suppléments et les étapes des formules dans la fiche. Dans **Gérer le stock**, sélectionnez **En rupture** ou **Automatique** et vérifiez la date. **Appliquer maintenant** modifie aussitôt la disponibilité de la série en cours ou du catalogue si les séries sont désactivées. Les réglages avancés des variantes, des suppléments et du stock restent accessibles dans Foody Admin.",
+            "en": "In **More → Items**, tap an item to view its photo, description, price and availability. With menu editing permission, change the photo, details, category, base price or visibility, then tap **Save**. If Foody AI is available, **Draft with Foody AI** suggests a description. Review it, tap **Use description** to insert it, then tap **Save**. **Menus and channels** opens menus in Foody. Inspect variations, modifiers and combo steps on the item. Under **Manage item stock**, select **Sold out** or **Automatic** and check the date. **Apply now** changes availability immediately for the current series or the catalog if series are disabled. Advanced settings for variations, modifiers and stock are available in Foody Admin.",
+            "he": "ב־**עוד ← פריטים** הקישו על פריט כדי לראות את התמונה, התיאור, המחיר והזמינות שלו. עם הרשאת עריכת תפריט אפשר לשנות תמונה, פרטים, קטגוריה, מחיר בסיס או נראות, ואז להקיש על **שמירה**. כאשר Foody AI זמין, אפשר לבקש הצעה לתיאור, לבדוק אותה, להשתמש בה ולשמור את הפריט. בחרו **תפריטים וערוצי מכירה** כדי לעבור לתפריטים באפליקציה. בכרטיס הפריט אפשר לראות וריאציות, תוספות ושלבי ארוחה. בחרו **ניהול מלאי הפריט**, בדקו את התאריך ובחרו **אזל מהמלאי** או **אוטומטי**. לחיצה על **החלה כעת** משנה את הזמינות מיד לסדרה הנוכחית או לקטלוג אם אין סדרות. ההגדרות המתקדמות לווריאציות, לתוספות ולמלאי זמינות ב־Foody Admin."
+          }
+        },
+        {
+          "id": "iphone-menus",
+          "title": {
+            "fr": "Préparer et publier une carte",
+            "en": "Prepare and publish a menu",
+            "he": "הכנת תפריט ופרסומו"
+          },
+          "instructions": {
+            "fr": "Dans **Plus → Cartes**, ouvrez une carte ou touchez **+** pour la créer. Une nouvelle carte démarre sans canal de vente. Avec le droit de modification, touchez le crayon pour choisir **Caisse** ou **En ligne**. Pour une carte par série, vérifiez la date avant de modifier les groupes. Dans **Stock de la série**, choisissez un article et saisissez sa quantité initiale ou celle de chaque variante, commandes déjà reçues comprises. Ces limites s’appliquent à toutes les cartes de la série au moment de la publication. Touchez **Choisir les articles** dans le groupe et validez avec **Terminé**. Le menu **…** permet de déplacer un article ou de le retirer du groupe. **Enregistrer** conserve le brouillon partagé avec Foody Admin. Touchez l’œil pour vérifier l’aperçu privé, puis **Publier** et confirmez la carte et la série. En lecture seule, vous pouvez consulter la carte et son aperçu.",
+            "en": "In **More → Menus**, select a menu or tap **+** to create one. New menus start with sales channels off. If you have editing permission, tap the pencil to select **Point of sale** or **Online**. For a rotating menu, check the series date before editing groups. In **Series stock**, select an item and enter its initial quantity or the quantity for each variant, including existing orders. These limits apply to all menus in this series when you publish. Tap **Choose items** in a group, make your selection and tap **Done**. Use **…** to move an item or remove it from that group. **Save** keeps a draft shared with Foody Admin. Tap the eye for a private preview, then tap **Publish** and confirm the menu and series. Read-only access lets you view and preview the menu.",
+            "he": "ב־**עוד ← תפריטים** בחרו תפריט או לחצו על **+** ליצירה. בתפריט חדש ערוצי המכירה כבויים. עם הרשאת עריכה לחצו על העיפרון ובחרו **קופה** או **אונליין**. בתפריט לפי סדרה בדקו את התאריך לפני עריכת הקבוצות. בחרו פריט ב־**מלאי לסדרה** והזינו את הכמות ההתחלתית לפריט או לכל וריאציה, כולל הזמנות שכבר התקבלו. הכמויות יחולו על כל התפריטים בסדרה עם הפרסום. בקבוצה לחצו על **בחירת פריטים**, בחרו פריטים ולחצו על **סיום**. בתפריט **…** אפשר להזיז פריט או להסיר אותו מהקבוצה. **שמירה** שומרת טיוטה משותפת עם Foody Admin. לחצו על העין לתצוגה מקדימה פרטית, ואז על **פרסום** ואשרו את התפריט והסדרה. בהרשאת צפייה אפשר לראות את התפריט ואת התצוגה המקדימה."
+          }
+        },
+        {
+          "id": "iphone-more",
+          "title": {
+            "fr": "Consulter les clients, l’équipe, les achats et le service",
+            "en": "Check customers, team, purchases and service",
+            "he": "לקוחות, צוות, רכש ושירות"
+          },
+          "instructions": {
+            "fr": "Dans **Plus → Clients**, recherchez un client et touchez son nom. Selon vos droits, consultez ses commandes précédentes ou touchez **Nouvelle commande** pour reprendre son nom et son téléphone. **Équipe** affiche les coordonnées du personnel. **Fournisseurs et achats** permet de consulter les fournisseurs et les lignes de chaque achat. **Service cuisine** regroupe les rapports de service et la production programmée. Pour les outils avancés de ces rubriques, ouvrez **…** puis **Outils avancés dans Foody Admin**. Dans **Stock**, recherchez un ingrédient ou filtrez sur **Stock bas**.",
+            "en": "In **More → Customers**, search for a customer and tap the name. Depending on permissions, open previous orders or tap **New order** to use the name and phone number. **Team** lists staff contact details. **Suppliers and purchases** shows suppliers and purchase lines. **Kitchen operations** includes service reports and scheduled production. For advanced tools, tap **…** then **Advanced tools in Foody Admin**. In **Stock**, search for an ingredient or filter by **Low stock**.",
+            "he": "ב־**עוד ← לקוחות** חפשו לקוח ולחצו על השם. לפי ההרשאות, פתחו הזמנות קודמות או לחצו על **הזמנה חדשה** כדי להשתמש בשם ובטלפון. ב־**צוות** תמצאו פרטי קשר, וב־**ספקים ורכש** ספקים ושורות הזמנות רכש. **תפעול המטבח** כולל דוחות שירות ותוכנית ייצור. לכלים מתקדמים בחרו **…** ואז **כלים מתקדמים ב־Foody Admin**. ב־**מלאי** חפשו חומר גלם או סננו לפי **מלאי נמוך**."
           }
         },
         {
@@ -71665,9 +71935,9 @@
             "he": "בחירת שפת היישום ושפת העוזר"
           },
           "instructions": {
-            "fr": "Dans l’espace restaurant, ouvrez Réglages. Langue de l’application permet de suivre la langue de l’appareil ou de choisir Français, English ou עברית. Langue de l’assistant règle la langue des réponses, des rapports et des montants du chat. Elle peut suivre celle de l’application ou utiliser un choix distinct. Les préférences se conservent sur cet appareil. Les messages que vous avez saisis gardent leur texte d’origine.",
-            "en": "Open Settings in the restaurant dashboard. App language can follow the device or use Français, English or עברית. Assistant language controls chat replies, reports and amounts. It can follow the app or use another language. Choices are saved on this device. Your original messages keep their wording.",
-            "he": "פתחו הגדרות במסך ניהול המסעדה. בשפת היישום אפשר לבחור בשפת המכשיר, בעברית, בצרפתית או באנגלית. שפת העוזר קובעת את שפת התשובות, הדוחות והסכומים בצ׳אט. אפשר לבחור בשפת היישום או בשפה אחרת. הבחירות נשמרות במכשיר וההודעות שכתבתם נשמרות בנוסחן המקורי."
+            "fr": "Dans **Plus**, touchez la roue dentée pour ouvrir **Réglages**. Langue de l’application permet de suivre la langue de l’appareil ou de choisir Français, English ou עברית. Langue de l’assistant règle la langue des réponses, des rapports et des montants du chat. Elle peut suivre celle de l’application ou utiliser un choix distinct. Les préférences se conservent sur cet appareil. Les messages que vous avez saisis gardent leur texte d’origine.",
+            "en": "In **More**, tap the gear to open **Settings**. App language can follow the device or use Français, English or עברית. Assistant language controls chat replies, reports and amounts. It can follow the app or use another language. Choices are saved on this device. Your original messages keep their wording.",
+            "he": "ב־**עוד** לחצו על גלגל השיניים לפתיחת **הגדרות**. בשפת היישום אפשר לבחור בשפת המכשיר, בעברית, בצרפתית או באנגלית. שפת העוזר קובעת את שפת התשובות, הדוחות והסכומים בצ׳אט. אפשר לבחור בשפת היישום או בשפה אחרת. הבחירות נשמרות במכשיר וההודעות שכתבתם נשמרות בנוסחן המקורי."
           }
         },
         {
@@ -71704,9 +71974,9 @@
             "he": "בחירת מראה האפליקציה"
           },
           "instructions": {
-            "fr": "Dans le chat, ouvrez Espace restaurant en haut à droite, puis touchez la roue dentée pour ouvrir Réglages. Sous Apparence, Sombre ou Clair applique ce thème à l’app et le conserve après sa fermeture. Système suit le réglage de l’iPhone. Le chat et les rapports à l’écran utilisent le thème choisi. Le PDF exporté garde un fond blanc.",
-            "en": "In the chat, open Restaurant dashboard at the top right, then tap the gear to open Settings. Under Appearance, choose Dark or Light to keep that appearance when you reopen the app. System follows the iPhone setting. The chat and onscreen reports use your choice. Exported PDFs have a white background.",
-            "he": "בצ׳אט פתחו את ניהול המסעדה ובחרו בסמל גלגל השיניים כדי לפתוח את ההגדרות. תחת מראה, בחרו כהה או בהיר כדי לשמור על אותו מראה גם לאחר פתיחת האפליקציה מחדש. האפשרות מערכת עוקבת אחר המראה של ה-iPhone. המראה שנבחר חל על הצ׳אט ועל דוחות במסך. לדוח PDF שמייצאים יש רקע לבן."
+            "fr": "Dans **Plus**, touchez la roue dentée pour ouvrir **Réglages**. Sous Apparence, Sombre ou Clair applique ce thème à l’app et le conserve après sa fermeture. Système suit le réglage de l’iPhone. Le chat et les rapports à l’écran utilisent le thème choisi. Le PDF exporté garde un fond blanc.",
+            "en": "In **More**, tap the gear to open **Settings**. Under Appearance, choose Dark or Light to keep that appearance when you reopen the app. System follows the iPhone setting. The chat and onscreen reports use your choice. Exported PDFs have a white background.",
+            "he": "ב־**עוד** לחצו על גלגל השיניים לפתיחת **הגדרות**. תחת מראה, בחרו כהה או בהיר כדי לשמור על אותו מראה גם לאחר פתיחת האפליקציה מחדש. האפשרות מערכת עוקבת אחר המראה של ה-iPhone. המראה שנבחר חל על הצ׳אט ועל דוחות במסך. לדוח PDF שמייצאים יש רקע לבן."
           }
         },
         {
@@ -71786,11 +72056,24 @@
             "en": "Ask a general question such as “What is the difference between food cost and gross margin?”. Ask “How do I invite a team member in Foody?” to find the relevant Foody guides. Ask normally about recent public information. The assistant searches the web when it needs to verify an answer. Tap a citation in the answer or a title under Sources to open the page. You can return to the order draft in the same conversation.",
             "he": "אפשר לשאול שאלה כללית, למשל ״מה ההבדל בין עלות מזון לרווח גולמי?״. כדי למצוא מדריך של Foody, שאלו ״איך מזמינים חבר צוות ב-Foody?״. למידע ציבורי עדכני, פשוט שאלו את השאלה. העוזר יחפש באינטרנט כשצריך לאמת את התשובה. הקישו על הפניה בתשובה או על שם תחת ״מקורות״ כדי לפתוח את העמוד. אפשר לחזור לטיוטת ההזמנה באותה שיחה."
           }
+        },
+        {
+          "id": "iphone-personal-dashboards",
+          "title": {
+            "fr": "Retrouver ses rapports sur iPhone et dans Foody Admin",
+            "en": "Use the same reports on iPhone and in Foody Admin",
+            "he": "עבודה עם אותם דוחות באייפון וב־Foody Admin"
+          },
+          "instructions": {
+            "fr": "Dans **Accueil**, touchez le nom du tableau. Choisissez une vue enregistrée, un nouveau tableau ou le modèle **Séries du vendredi**. Depuis **Foody AI**, demandez « Crée un tableau de bord des séries du vendredi avec les ventes et le stock restant », puis « Ajoute le panier moyen et une alerte à 80 % de capacité ». Touchez **Personnaliser**, vérifiez l’aperçu et enregistrez. Sur un rapport compatible, **Ajouter à un tableau** conserve la période du rapport d’origine.\n\nLe même compte retrouve ses vues sur le même restaurant dans Foody Admin. Tirez l’accueil vers le bas pour actualiser. Le seuil apparaît dans le tableau pour les stocks configurés par série. Utilisez le menu à trois points pour exporter en CSV ou PDF. Supprimer le tableau le retire sur tous vos appareils.",
+            "en": "In **Home**, tap the dashboard name. Choose a saved view, a new dashboard or the **Friday series** template. In **Foody AI**, ask “Create a Friday series dashboard with sales and remaining stock”, then “Add the average ticket and a warning at 80% capacity”. Tap **Customize**, check the preview and save. On supported reports, **Add to dashboard** keeps the original reporting period.\n\nSign in to Foody Admin with the same account and restaurant to see your views. Pull down on Home to refresh. Thresholds appear on the dashboard for configured series stock. Use the three-dot menu for CSV or PDF. Deleting a dashboard removes it on all your devices.",
+            "he": "ב**בית**, הקישו על שם הלוח. בחרו תצוגה שמורה, לוח חדש או את התבנית **סדרות יום שישי**. ב־**Foody AI** בקשו ״צור לוח בקרה לסדרות יום שישי עם מכירות ומלאי שנותר״ והמשיכו עם ״הוסף ממוצע להזמנה והתראה ב־80% מהקיבולת״. הקישו על **התאמה אישית**, בדקו את התצוגה המקדימה ושמרו. בדוחות נתמכים ניתן לבחור **הוספה ללוח** ולשמור על תקופת הדוח המקורי.\n\nבחרו באותו חשבון ובאותה מסעדה ב־Foody Admin לצפייה בלוחות. משכו למטה במסך הבית לרענון. סימוני הסף מופיעים בלוח עבור מלאי שמוגדר לפי סדרה. בתפריט שלוש הנקודות ניתן לייצא ל־CSV או ל־PDF. מחיקה מסירה את הלוח מכל המכשירים."
+          }
         }
       ],
       "audience": "internal",
       "status": "local-release-unverified",
-      "procedureUpdatedAt": "2026-12-17",
+      "procedureUpdatedAt": "2026-12-18",
       "evidence": [
         {
           "service": "foodyserver",
@@ -71806,6 +72089,22 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/ai/owner_board_chart.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/ai/owner_board_data.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/ai/owner_board_model.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/ai/owner_board_plan.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/ai/owner_business_reports.go"
         },
         {
@@ -71815,6 +72114,10 @@
         {
           "service": "foodyserver",
           "file": "internal/ai/owner_chat_schema.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/ai/owner_dashboards.go"
         },
         {
           "service": "foodyserver",
@@ -71934,6 +72237,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/analytics/previous_series.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/analytics/sales_history.go"
         },
         {
@@ -71943,6 +72250,10 @@
         {
           "service": "foodyserver",
           "file": "internal/common/owner_assistant.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/common/owner_dashboard.go"
         },
         {
           "service": "foodyserver",
@@ -71963,6 +72274,10 @@
         {
           "service": "foodyserver",
           "file": "migrations/388_owner_ai_workspace.sql"
+        },
+        {
+          "service": "foodyserver",
+          "file": "migrations/391_owner_dashboards.sql"
         },
         {
           "service": "foodyowner",
@@ -72066,6 +72381,14 @@
         },
         {
           "service": "foodyowner",
+          "file": "lib/features/assistant/presentation/board_copy.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/assistant/presentation/boards.dart"
+        },
+        {
+          "service": "foodyowner",
           "file": "lib/features/assistant/presentation/insight_report.dart"
         },
         {
@@ -72110,7 +72433,63 @@
         },
         {
           "service": "foodyowner",
+          "file": "lib/features/items/data/item_recipe_repository.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/items/data/items_repository.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/items/presentation/item_catalog_page.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/items/presentation/item_description_draft.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/items/presentation/item_detail_page.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/items/presentation/item_settings.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/items/presentation/items_page.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/manage/data/restaurant_directory.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/manage/presentation/directory_page.dart"
+        },
+        {
+          "service": "foodyowner",
           "file": "lib/features/manage/presentation/manage_page.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/menus/data/menus_repository.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/menus/presentation/menu_editor.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/menus/presentation/menu_forms.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/menus/presentation/menu_stock.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/menus/presentation/menus_page.dart"
         },
         {
           "service": "foodyowner",
@@ -72126,11 +72505,27 @@
         },
         {
           "service": "foodyowner",
+          "file": "lib/features/scan_delivery/data/scan_delivery_repository.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/scan_delivery/presentation/pending_vouchers_page.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/scan_delivery/presentation/scan_delivery_page.dart"
+        },
+        {
+          "service": "foodyowner",
           "file": "lib/features/settings/presentation/language_settings.dart"
         },
         {
           "service": "foodyowner",
           "file": "lib/features/settings/presentation/settings_page.dart"
+        },
+        {
+          "service": "foodyowner",
+          "file": "lib/features/stock/presentation/stock_page.dart"
         },
         {
           "service": "foodyowner",
@@ -73818,6 +74213,26 @@
         "viewOrders"
       ],
       "actions": [],
+      "line": 1
+    },
+    {
+      "id": "foodyadmin:src/app/[restaurantId]/dashboard/OwnerBoards.tsx:ui-controls:1",
+      "service": "foodyadmin",
+      "source": "src/app/[restaurantId]/dashboard/OwnerBoards.tsx",
+      "features": [
+        "analytics-dashboard"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "board_"
+      ],
+      "actions": [
+        "create",
+        "load",
+        "open",
+        "save",
+        "saved"
+      ],
       "line": 1
     },
     {
@@ -120407,7 +120822,71 @@
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:43",
+      "id": "foodyserver:internal/ai/owner_dashboards.go:api-registration:86",
+      "service": "foodyserver",
+      "source": "internal/ai/owner_dashboards.go",
+      "features": [
+        "analytics-dashboard",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "group",
+      "routeFragment": "",
+      "handler": "",
+      "line": 86,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/ai/owner_dashboards.go:api-registration:94",
+      "service": "foodyserver",
+      "source": "internal/ai/owner_dashboards.go",
+      "features": [
+        "analytics-dashboard",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "group",
+      "routeFragment": "/preview",
+      "handler": "",
+      "line": 94,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/ai/owner_dashboards.go:api-registration:108",
+      "service": "foodyserver",
+      "source": "internal/ai/owner_dashboards.go",
+      "features": [
+        "analytics-dashboard",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "PUT",
+      "receiver": "group",
+      "routeFragment": "/:board",
+      "handler": "",
+      "line": 108,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/ai/owner_dashboards.go:api-registration:165",
+      "service": "foodyserver",
+      "source": "internal/ai/owner_dashboards.go",
+      "features": [
+        "analytics-dashboard",
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "DELETE",
+      "receiver": "group",
+      "routeFragment": "/:board",
+      "handler": "",
+      "line": 165,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:44",
       "service": "foodyserver",
       "source": "internal/ai/owner_handler.go",
       "features": [
@@ -120418,11 +120897,11 @@
       "receiver": "g",
       "routeFragment": "/order-items",
       "handler": "",
-      "line": 43,
+      "line": 44,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:62",
+      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:63",
       "service": "foodyserver",
       "source": "internal/ai/owner_handler.go",
       "features": [
@@ -120433,11 +120912,11 @@
       "receiver": "g",
       "routeFragment": "",
       "handler": "",
-      "line": 62,
+      "line": 63,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:86",
+      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:87",
       "service": "foodyserver",
       "source": "internal/ai/owner_handler.go",
       "features": [
@@ -120448,11 +120927,11 @@
       "receiver": "thread",
       "routeFragment": "",
       "handler": "",
-      "line": 86,
+      "line": 87,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:103",
+      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:104",
       "service": "foodyserver",
       "source": "internal/ai/owner_handler.go",
       "features": [
@@ -120463,7 +120942,7 @@
       "receiver": "thread",
       "routeFragment": "",
       "handler": "",
-      "line": 103,
+      "line": 104,
       "resolution": "router-group-relative"
     },
     {
@@ -134454,7 +134933,7 @@
       "line": 1
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:72",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:76",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134463,14 +134942,14 @@
       ],
       "kind": "flutter-route",
       "route": "/login",
-      "line": 72,
+      "line": 76,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/auth/presentation/login_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:74",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:78",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134478,14 +134957,14 @@
       ],
       "kind": "flutter-route",
       "route": "/select-restaurant",
-      "line": 74,
+      "line": 78,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/auth/presentation/restaurant_picker_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:77",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:81",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134493,14 +134972,14 @@
       ],
       "kind": "flutter-route",
       "route": "/dashboard",
-      "line": 77,
+      "line": 81,
       "resolution": "absolute",
       "componentSources": [
         "lib/core/routing/foody_shell.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:84",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:88",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134509,14 +134988,14 @@
       ],
       "kind": "flutter-route",
       "route": "/home",
-      "line": 84,
+      "line": 88,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/home/presentation/home_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:90",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:94",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134526,14 +135005,14 @@
       ],
       "kind": "flutter-route",
       "route": "/orders",
-      "line": 90,
+      "line": 94,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/orders/presentation/orders_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:107",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:111",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134541,14 +135020,14 @@
       ],
       "kind": "flutter-route",
       "route": "/assistant",
-      "line": 107,
+      "line": 111,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/assistant/presentation/assistant_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:114",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:118",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134556,14 +135035,14 @@
       ],
       "kind": "flutter-route",
       "route": "/manage",
-      "line": 114,
+      "line": 118,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/manage/presentation/manage_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:120",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:124",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134571,89 +135050,140 @@
       ],
       "kind": "flutter-route",
       "route": "/insights",
-      "line": 120,
+      "line": 124,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/assistant/presentation/assistant_workspace.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:127",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:131",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
-        "kitchen-stock-management"
+        "kitchen-stock-management",
+        "owner-assistant"
       ],
       "kind": "flutter-route",
       "route": "/scan-delivery",
-      "line": 127,
+      "line": 131,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/scan_delivery/presentation/scan_delivery_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:134",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:138",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
-        "kitchen-stock-management"
+        "kitchen-stock-management",
+        "owner-assistant"
       ],
       "kind": "flutter-route",
       "route": "/scan-delivery/pending",
-      "line": 134,
+      "line": 138,
       "resolution": "absolute",
       "componentSources": [
-        "lib/features/scan_delivery/presentation/pending_vouchers_page.dart"
+        "lib/features/scan_delivery/presentation/pending_vouchers_page.dart",
+        "lib/features/manage/presentation/directory_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:141",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:159",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
-        "menu-categories-and-items"
+        "owner-assistant"
+      ],
+      "kind": "flutter-route",
+      "route": "/menus",
+      "line": 159,
+      "resolution": "absolute",
+      "componentSources": [
+        "lib/features/menus/presentation/menus_page.dart"
+      ]
+    },
+    {
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:168",
+      "service": "foodyowner",
+      "source": "lib/core/routing/app_router.dart",
+      "features": [
+        "owner-assistant"
+      ],
+      "kind": "flutter-route",
+      "route": "/menus/:id",
+      "line": 168,
+      "resolution": "absolute",
+      "componentSources": [
+        "lib/features/menus/presentation/menus_page.dart"
+      ]
+    },
+    {
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:178",
+      "service": "foodyowner",
+      "source": "lib/core/routing/app_router.dart",
+      "features": [
+        "menu-categories-and-items",
+        "owner-assistant"
       ],
       "kind": "flutter-route",
       "route": "/items",
-      "line": 141,
+      "line": 178,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/items/presentation/items_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:148",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:185",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
-        "menu-categories-and-items"
+        "owner-assistant"
       ],
       "kind": "flutter-route",
       "route": "/items/:id",
-      "line": 148,
+      "line": 185,
       "resolution": "absolute",
+      "componentSources": [
+        "lib/features/items/presentation/item_catalog_page.dart"
+      ]
+    },
+    {
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:194",
+      "service": "foodyowner",
+      "source": "lib/core/routing/app_router.dart",
+      "features": [
+        "menu-categories-and-items",
+        "owner-assistant"
+      ],
+      "kind": "flutter-route",
+      "route": "recipe",
+      "line": 194,
+      "resolution": "relative-to-parent",
       "componentSources": [
         "lib/features/items/presentation/item_detail_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:157",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:205",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
-        "kitchen-stock-management"
+        "kitchen-stock-management",
+        "owner-assistant"
       ],
       "kind": "flutter-route",
       "route": "/stock",
-      "line": 157,
+      "line": 205,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/stock/presentation/stock_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:164",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:212",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134663,14 +135193,14 @@
       ],
       "kind": "flutter-route",
       "route": "/orders/new",
-      "line": 164,
+      "line": 212,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/orders/presentation/new_order_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:169",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:223",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134680,14 +135210,14 @@
       ],
       "kind": "flutter-route",
       "route": "/orders/:id",
-      "line": 169,
+      "line": 223,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/orders/presentation/order_detail_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:178",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:232",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134696,14 +135226,14 @@
       ],
       "kind": "flutter-route",
       "route": "/settings",
-      "line": 178,
+      "line": 232,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/settings/presentation/settings_page.dart"
       ]
     },
     {
-      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:182",
+      "id": "foodyowner:lib/core/routing/app_router.dart:flutter-route:236",
       "service": "foodyowner",
       "source": "lib/core/routing/app_router.dart",
       "features": [
@@ -134712,7 +135242,7 @@
       ],
       "kind": "flutter-route",
       "route": "/settings/notifications",
-      "line": 182,
+      "line": 236,
       "resolution": "absolute",
       "componentSources": [
         "lib/features/settings/presentation/notification_preferences_page.dart",
@@ -134758,6 +135288,8 @@
       "kind": "ui-controls",
       "labels": [],
       "actions": [
+        "deleteDashboard",
+        "saveDashboard",
         "savePending"
       ],
       "line": 1
@@ -134955,6 +135487,38 @@
       "line": 1
     },
     {
+      "id": "foodyowner:lib/features/items/data/items_repository.dart:ui-controls:1",
+      "service": "foodyowner",
+      "source": "lib/features/items/data/items_repository.dart",
+      "features": [
+        "menu-categories-and-items",
+        "owner-assistant"
+      ],
+      "kind": "ui-controls",
+      "labels": [],
+      "actions": [
+        "delete",
+        "update"
+      ],
+      "line": 1
+    },
+    {
+      "id": "foodyowner:lib/features/menus/data/menus_repository.dart:ui-controls:1",
+      "service": "foodyowner",
+      "source": "lib/features/menus/data/menus_repository.dart",
+      "features": [
+        "owner-assistant"
+      ],
+      "kind": "ui-controls",
+      "labels": [],
+      "actions": [
+        "create",
+        "load",
+        "save"
+      ],
+      "line": 1
+    },
+    {
       "id": "foodyowner:lib/features/orders/data/order_entry_repository.dart:ui-controls:1",
       "service": "foodyowner",
       "source": "lib/features/orders/data/order_entry_repository.dart",
@@ -135009,9 +135573,9 @@
   "coverage": {
     "sharedRuntimeFiles": 436,
     "features": 128,
-    "operations": 1252,
-    "sourceFiles": 3107,
-    "surfaces": 2594,
+    "operations": 1257,
+    "sourceFiles": 3130,
+    "surfaces": 2604,
     "unclassifiedRoutes": []
   }
 }

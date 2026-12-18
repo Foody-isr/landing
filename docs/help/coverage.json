@@ -294,10 +294,15 @@
           "src/app/[restaurantId]/dashboard/**",
           "src/components/analytics/**",
           "src/components/DateRangePicker.tsx",
-          "src/lib/series.ts"
+          "src/lib/series.ts",
+          "src/lib/owner-boards-i18n.ts"
         ],
         "foodyserver": [
-          "internal/analytics/**"
+          "internal/analytics/**",
+          "internal/common/owner_dashboard.go",
+          "internal/ai/owner_board*.go",
+          "internal/ai/owner_dashboards.go",
+          "migrations/391_owner_dashboards.sql"
         ],
         "foodypos": [
           "lib/features/analytics/**"
@@ -486,7 +491,10 @@
           "components/ItemModal*"
         ],
         "foodyowner": [
-          "lib/features/items/**"
+          "lib/features/items/data/item_recipe_repository.dart",
+          "lib/features/items/data/items_repository.dart",
+          "lib/features/items/presentation/item_detail_page.dart",
+          "lib/features/items/presentation/items_page.dart"
         ]
       }
     },
@@ -3355,7 +3363,10 @@
           "internal/ai/stream.go",
           "internal/orders/order_lifecycle_v2_ready.go",
           "migrations/388_owner_ai_workspace.sql",
-          "internal/analytics/service.go"
+          "internal/analytics/service.go",
+          "internal/common/owner_dashboard.go",
+          "internal/analytics/previous_series.go",
+          "migrations/391_owner_dashboards.sql"
         ],
         "foodyowner": [
           "lib/features/assistant/**",
@@ -3380,8 +3391,12 @@
           "lib/features/auth/providers/restaurant_access.dart",
           "lib/features/home/**",
           "lib/features/manage/**",
+          "lib/features/items/**",
           "lib/features/orders/**",
-          "ios/Runner/Info.plist"
+          "ios/Runner/Info.plist",
+          "lib/features/menus/**",
+          "lib/features/stock/**",
+          "lib/features/scan_delivery/**"
         ]
       }
     },
