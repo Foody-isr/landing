@@ -162,6 +162,11 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
     if (service === 'foodyserver' && file === 'internal/subscription/foody_billing_document_mail.go') ids = ['foody-billing-sandbox', 'platform-email-templates'];
     if (walletStudioModule) ids = ['customers-wallet-studio'];
     if (service === 'foodyserver' && (file.startsWith('internal/ai/owner_') || file === 'internal/common/owner_assistant.go' || ['internal/analytics/fulfillment_series_summary.go','internal/analytics/sales_history.go','internal/orders/staff_item_prices.go'].includes(file))) ids = ['owner-assistant'];
+    // Personal dashboards use the same saved definitions on Admin and iPhone.
+    if (service === 'foodyserver' && (file.startsWith('internal/ai/owner_board') ||
+      ['internal/ai/owner_dashboards.go', 'internal/common/owner_dashboard.go', 'migrations/391_owner_dashboards.sql', 'internal/analytics/previous_series.go'].includes(file))) {
+      ids = ['analytics-dashboard', 'owner-assistant'];
+    }
     if (service === 'foodyowner' && file === 'lib/features/settings/presentation/language_settings.dart') ids = ['owner-assistant'];
     if (service === 'foodyserver' && file === 'internal/printing/transaction_receipt.go') ids = ['payments-transactions', 'printer-profiles', 'pos-payments', 'platform-api'];
     // This confirmation only removes hardware from the device inventory.

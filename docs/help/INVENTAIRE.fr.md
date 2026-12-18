@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-12-18.
+Révision du relevé : 2026-10-18.
 
-128 fiches de fonctionnalités, 1252 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3107 fichiers applicatifs et 2594 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+128 fiches de fonctionnalités, 1257 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3130 fichiers applicatifs et 2604 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,13 +10,13 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 893 | 888 | 2371917201be ; versioned |
+| foodyadmin | 896 | 889 | 29f4e40baf9f ; versioned |
 | foodybackoffice | 65 | 58 | b07de7980498 ; versioned |
-| foodyserver | 1027 | 1170 | 759a10654148 ; versioned |
+| foodyserver | 1035 | 1174 | 24b2550f661b ; versioned |
 | foodyweb | 411 | 216 | f906e2c2425c ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 187 | 36 | def4501b1373 ; versioned |
-| foodyowner | 69 | 34 | 989d608b0a77 ; local-release-unverified |
+| foodylanding | 187 | 36 | 7c6bea632f25 ; versioned |
+| foodyowner | 81 | 39 | 0d2abc12d589 ; local-release-unverified |
 
 ## getting-started
 
@@ -278,6 +278,7 @@ Identifiant : `analytics-dashboard`. Public : public. Disponibilité : available
 - [Rapports détaillés](../../src/content/help/fr/analytics/dashboard.mdx#section-4)
 - [Afficher automatiquement la série actuelle](../../src/content/help/fr/analytics/dashboard.mdx#weekly-series-rollover)
 - [Lire les résultats d’une série](../../src/content/help/fr/analytics/dashboard.mdx#series-performance-and-live-work)
+- [Créer et retrouver vos tableaux de bord Foody AI](../../src/content/help/fr/analytics/dashboard.mdx#personal-ai-boards)
 
 ### [Assistant métier du restaurant](../../src/content/help/fr/analytics/business-assistant.mdx)
 
@@ -291,6 +292,9 @@ Identifiant : `business-ai`. Public : public. Disponibilité : available. Servic
 Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-release-unverified. Services : foodyserver, foodyowner.
 
 - [Naviguer entre les quatre onglets](internal/fr/owner-assistant.md#navigate-foody-mobile)
+- [Modifier un article sur iPhone](internal/fr/owner-assistant.md#iphone-item-editor)
+- [Préparer et publier une carte](internal/fr/owner-assistant.md#iphone-menus)
+- [Consulter les clients, l’équipe, les achats et le service](internal/fr/owner-assistant.md#iphone-more)
 - [Consulter et exporter les ventes du jour](internal/fr/owner-assistant.md#sales-report)
 - [Afficher, exporter et épingler un rapport](internal/fr/owner-assistant.md#pin-and-refresh-reports)
 - [Ouvrir les outils de Foody AI](internal/fr/owner-assistant.md#owner-ai-tools)
@@ -312,6 +316,7 @@ Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-relea
 - [Réceptionner une commande, saisir un bon et modifier une recette dans le chat](internal/fr/owner-assistant.md#kitchen-chat-documents)
 - [Consulter les coûts et préparer la carte suivante](internal/fr/owner-assistant.md#cost-and-series-carte)
 - [Poser des questions, consulter les guides et vérifier sur le web](internal/fr/owner-assistant.md#answers-guides-and-web)
+- [Retrouver ses rapports sur iPhone et dans Foody Admin](internal/fr/owner-assistant.md#iphone-personal-dashboards)
 
 ## kitchen
 

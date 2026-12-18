@@ -1560,10 +1560,15 @@
         "src/app/[restaurantId]/dashboard/**",
         "src/components/analytics/**",
         "src/components/DateRangePicker.tsx",
-        "src/lib/series.ts"
+        "src/lib/series.ts",
+        "src/lib/owner-boards-i18n.ts"
       ],
       "foodyserver": [
-        "internal/analytics/**"
+        "internal/analytics/**",
+        "internal/common/owner_dashboard.go",
+        "internal/ai/owner_board*.go",
+        "internal/ai/owner_dashboards.go",
+        "migrations/391_owner_dashboards.sql"
       ],
       "foodypos": [
         "lib/features/analytics/**"
@@ -1680,12 +1685,25 @@
           "en": "Choose a series in the **Home** or report date filter. Results follow the whole lot or the selected day. To compare series, open **Previous series** and choose a completed whole series with an earlier completed lot. On Home, payments needing attention and ready orders remain visible across performance filters. To choose the filter used when Home opens, open **Customize**, select the **Default date filter on this page**, then choose **Save**.",
           "he": "בחרו סדרה במסנן של **בית** או בדוח. התוצאות מתייחסות לכל הסדרה או ליום שנבחר. להשוואת סדרות, פתחו **סדרות קודמות** ובחרו סדרה מלאה שהסתיימה ויש לפניה סדרה נוספת שהסתיימה. במסך בית, תשלומים לטיפול והזמנות מוכנות מופיעים בכל טווח תוצאות. לבחירת המסנן שיופעל בפתיחת מסך בית, פתחו **התאמה אישית**, בחרו **מסנן תאריך כברירת מחדל בדף זה** ובחרו **שמור**."
         }
+      },
+      {
+        "id": "personal-ai-boards",
+        "title": {
+          "fr": "Créer et retrouver vos tableaux de bord Foody AI",
+          "en": "Create and reopen Foody AI dashboards",
+          "he": "יצירה ופתיחה של לוחות בקרה אישיים ב־Foody AI"
+        },
+        "instructions": {
+          "fr": "Avec Foody AI et l’accès aux rapports, ouvrez **Accueil → Créer avec Foody AI** dans Foody Admin. Essayez « Crée un tableau de bord des séries du vendredi avec les ventes et le stock restant ». Précisez ensuite « Ajoute une alerte à 80 % de capacité ». Vérifiez l’aperçu, choisissez un nom et cliquez sur **Enregistrer**. Le seuil signale les articles concernés dans le tableau.\n\nLe sélecteur en haut de l’accueil permet de retrouver vos tableaux pour ce restaurant. **Personnaliser** permet de changer de période, de réordonner les indicateurs et d’ajuster leur largeur ou leur graphique. Les chiffres sont recalculés selon vos accès. Les séries suivent la série affectée à la commande. Les prévisions sur 30 jours utilisent la moyenne de chaque jour de semaine sur les quatre semaines précédentes. Les marges utilisent les coûts actuels des recettes renseignées.\n\nPour partager un instantané, choisissez **CSV** ou **Imprimer / PDF**. Une suppression concerne tous vos appareils. En cas de modification concurrente, rouvrez la dernière version avant de reprendre vos changements.",
+          "en": "With Foody AI and reporting access, go to **Home → Create with Foody AI** in Foody Admin. Try “Create a Friday series dashboard with sales and remaining stock”. Follow up with “Flag items at 80% capacity”. Check the preview, name the dashboard and select **Save**. Capacity warnings appear on the dashboard.\n\nUse the selector at the top of Home to reopen your dashboards for this restaurant. Choose **Customize** to change the period, reorder metrics and change widths or charts. Figures refresh using your current permissions. Series follow each order’s assigned series. The 30-day forecast averages each weekday over the previous four weeks. Margins use current costs for recipes with known costs.\n\nChoose **CSV** or **Print / PDF** to share a snapshot. Deleting a dashboard removes it on all your devices. If another device saved changes, reopen the latest version before editing again.",
+          "he": "עם גישה לדוחות ול־Foody AI, פתחו ב־Foody Admin את **בית ← יצירה עם Foody AI**. נסו לבקש ״צור לוח בקרה לסדרות יום שישי עם מכירות ומלאי שנותר״. הוסיפו ״הוסף התראה ב־80% מהקיבולת״. בדקו את התצוגה המקדימה, תנו ללוח שם ובחרו **שמירה**. ההתראות מופיעות בלוח.\n\nבראש דף הבית אפשר לבחור לוחות אישיים של המסעדה. בחרו **התאמה אישית** לשינוי התקופה, סדר המדדים, הרוחב והתרשימים. הנתונים מתעדכנים לפי ההרשאות שלכם. כל הזמנה נספרת בסדרה שאליה שויכה. התחזית ל־30 יום מבוססת על הממוצע לכל יום בשבוע בארבעת השבועות הקודמים. המרווח למנה מחושב לפי עלויות מתכון עדכניות וזמינות.\n\nלשיתוף תמונת מצב בחרו **CSV** או **הדפסה / PDF**. מחיקה חלה על כל המכשירים. אם בוצע שינוי ממכשיר אחר, פתחו מחדש את הגרסה האחרונה לפני שתערכו אותה."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": true,
-    "procedureUpdatedAt": "2026-12-06"
+    "procedureUpdatedAt": "2026-12-18"
   },
   {
     "id": "getting-started-complete-setup-guide",
@@ -3357,7 +3375,10 @@
         "components/ItemModal*"
       ],
       "foodyowner": [
-        "lib/features/items/**"
+        "lib/features/items/data/item_recipe_repository.dart",
+        "lib/features/items/data/items_repository.dart",
+        "lib/features/items/presentation/item_detail_page.dart",
+        "lib/features/items/presentation/items_page.dart"
       ]
     },
     "operations": [
@@ -21626,9 +21647,9 @@
       "he": "שימוש ב-Foody ב-iPhone"
     },
     "entry": {
-      "fr": "Foody ouvre le tableau de bord du restaurant choisi. Les onglets Accueil, Commandes, Foody AI et Gestion utilisent les droits du compte pour ce restaurant. Foody POS sert à la caisse et aux encaissements.",
-      "en": "Foody opens the dashboard for the selected restaurant. Home, Orders, Foody AI and Manage use your account permissions for that restaurant. Use Foody POS for checkout and payments.",
-      "he": "Foody נפתחת בלוח הבקרה של המסעדה שנבחרה. בית, הזמנות, Foody AI וניהול משתמשים בהרשאות החשבון במסעדה זו. לעבודה בקופה ולגבייה השתמשו ב־Foody POS."
+      "fr": "Foody ouvre le tableau de bord du restaurant choisi. Les onglets Accueil, Commandes, Foody AI et Plus utilisent les droits du compte pour ce restaurant. Foody POS sert à la caisse et aux encaissements.",
+      "en": "Foody opens the dashboard for the selected restaurant. Home, Orders, Foody AI and More use your account permissions for that restaurant. Use Foody POS for checkout and payments.",
+      "he": "Foody נפתחת בלוח הבקרה של המסעדה שנבחרה. בית, הזמנות, Foody AI ועוד משתמשים בהרשאות החשבון במסעדה זו. לעבודה בקופה ולגבייה השתמשו ב־Foody POS."
     },
     "access": {
       "fr": "Connectez-vous avec votre compte Foody et choisissez le restaurant. La rubrique Foody AI s’ouvre pour les restaurants où l’option est activée. Pour les rapports, votre compte doit pouvoir consulter les statistiques. Pour mettre un article en rupture, il doit pouvoir modifier les articles.",
@@ -21650,7 +21671,10 @@
         "internal/ai/stream.go",
         "internal/orders/order_lifecycle_v2_ready.go",
         "migrations/388_owner_ai_workspace.sql",
-        "internal/analytics/service.go"
+        "internal/analytics/service.go",
+        "internal/common/owner_dashboard.go",
+        "internal/analytics/previous_series.go",
+        "migrations/391_owner_dashboards.sql"
       ],
       "foodyowner": [
         "lib/features/assistant/**",
@@ -21675,8 +21699,12 @@
         "lib/features/auth/providers/restaurant_access.dart",
         "lib/features/home/**",
         "lib/features/manage/**",
+        "lib/features/items/**",
         "lib/features/orders/**",
-        "ios/Runner/Info.plist"
+        "ios/Runner/Info.plist",
+        "lib/features/menus/**",
+        "lib/features/stock/**",
+        "lib/features/scan_delivery/**"
       ]
     },
     "operations": [
@@ -21688,9 +21716,48 @@
           "he": "ניווט בין ארבע הלשוניות באייפון"
         },
         "instructions": {
-          "fr": "Dans **Accueil**, touchez le filtre pour choisir Aujourd’hui, les 7 ou 30 derniers jours, ou la série actuelle si elle est disponible. Retrouvez les rapports épinglés sous le tableau de bord. Dans **Commandes**, filtrez par statut et cherchez par nom ou numéro. Touchez une ligne pour ouvrir la fiche. **Demander à Foody AI** prépare un message avec son numéro. **Nouvelle commande** ouvre le catalogue et le panier de saisie manuelle. **Gestion** affiche les rubriques autorisées pour ce restaurant. Les cartes, la cuisine, les fournisseurs, les clients et l’équipe ouvrent leurs pages Foody Admin dans l’application. Touchez **Réglages** pour changer l’apparence, les langues ou les notifications.",
-          "en": "In **Home**, use the date filter for Today, the last 7 or 30 days, or the current series when available. Pinned reports appear below the dashboard. In **Orders**, filter by status and search by name or order number. Tap a row to open its details. **Ask Foody AI** drafts a message with its number. **New order** opens the catalog and cart for manual entry. **Manage** shows areas you can access for the selected restaurant. Menus, kitchen operations, suppliers, customers and team open their Foody Admin pages inside the app. Tap **Settings** for appearance, languages and notifications.",
-          "he": "ב־**בית** השתמשו במסנן כדי לבחור היום, 7 או 30 הימים האחרונים, או את הסדרה הנוכחית אם היא זמינה. דוחות מוצמדים מופיעים מתחת ללוח הבקרה. ב־**הזמנות** סננו לפי מצב וחפשו לפי שם או מספר. לחצו על שורה לפתיחת פרטי ההזמנה. **לשאול את Foody AI** מכין הודעה עם מספר ההזמנה. **הזמנה חדשה** פותחת את הקטלוג ואת הסל למילוי ידני. ב־**ניהול** מוצגים המסכים שהחשבון יכול לפתוח במסעדה שנבחרה. תפריטים, תפעול המטבח, ספקים, לקוחות וצוות נפתחים ב־Foody Admin בתוך האפליקציה. לחצו על **הגדרות** לשינוי מראה, שפות והתראות."
+          "fr": "Dans **Accueil**, touchez le filtre pour choisir Aujourd’hui, les 7 ou 30 derniers jours, ou la série actuelle si elle est disponible. Retrouvez les rapports épinglés sous le tableau de bord. Dans **Commandes**, filtrez par statut et cherchez par nom ou numéro. Touchez une ligne pour ouvrir la fiche. **Demander à Foody AI** prépare un message avec son numéro. **Nouvelle commande** ouvre le catalogue et le panier de saisie manuelle. **Plus** regroupe les outils autorisés pour le restaurant affiché. Touchez son nom pour changer de restaurant ou la roue dentée pour ouvrir **Réglages**.",
+          "en": "In **Home**, use the date filter for Today, the last 7 or 30 days, or the current series when available. Pinned reports appear below the dashboard. In **Orders**, filter by status and search by name or order number. Tap a row to open its details. **Ask Foody AI** drafts a message with its number. **New order** opens the catalog and cart for manual entry. **More** lists the tools available at the selected restaurant. Tap the name to switch restaurants or the gear to open **Settings**.",
+          "he": "ב־**בית** השתמשו במסנן כדי לבחור היום, 7 או 30 הימים האחרונים, או את הסדרה הנוכחית אם היא זמינה. דוחות מוצמדים מופיעים מתחת ללוח הבקרה. ב־**הזמנות** סננו לפי מצב וחפשו לפי שם או מספר. לחצו על שורה לפתיחת פרטי ההזמנה. **לשאול את Foody AI** מכין הודעה עם מספר ההזמנה. **הזמנה חדשה** פותחת את הקטלוג ואת הסל למילוי ידני. ב־**עוד** מוצגים הכלים הזמינים במסעדה שנבחרה. לחצו על השם כדי להחליף מסעדה או על גלגל השיניים כדי לפתוח את **הגדרות**."
+        }
+      },
+      {
+        "id": "iphone-item-editor",
+        "title": {
+          "fr": "Modifier un article sur iPhone",
+          "en": "Edit an item on iPhone",
+          "he": "עריכת פריט ב־iPhone"
+        },
+        "instructions": {
+          "fr": "Dans **Plus → Articles**, touchez un article pour voir sa photo, sa description, son prix et sa disponibilité. Avec le droit de modifier les articles, changez la photo, les informations, la catégorie, le prix de base ou la visibilité, puis touchez **Enregistrer**. Si Foody AI est disponible, **Rédiger avec Foody AI** prépare une description. Relisez-la et touchez **Utiliser la description** pour l’insérer dans la fiche, puis **Enregistrer**. **Cartes et canaux de vente** ouvre les cartes dans Foody. Consultez les formats, les suppléments et les étapes des formules dans la fiche. Dans **Gérer le stock**, sélectionnez **En rupture** ou **Automatique** et vérifiez la date. **Appliquer maintenant** modifie aussitôt la disponibilité de la série en cours ou du catalogue si les séries sont désactivées. Les réglages avancés des variantes, des suppléments et du stock restent accessibles dans Foody Admin.",
+          "en": "In **More → Items**, tap an item to view its photo, description, price and availability. With menu editing permission, change the photo, details, category, base price or visibility, then tap **Save**. If Foody AI is available, **Draft with Foody AI** suggests a description. Review it, tap **Use description** to insert it, then tap **Save**. **Menus and channels** opens menus in Foody. Inspect variations, modifiers and combo steps on the item. Under **Manage item stock**, select **Sold out** or **Automatic** and check the date. **Apply now** changes availability immediately for the current series or the catalog if series are disabled. Advanced settings for variations, modifiers and stock are available in Foody Admin.",
+          "he": "ב־**עוד ← פריטים** הקישו על פריט כדי לראות את התמונה, התיאור, המחיר והזמינות שלו. עם הרשאת עריכת תפריט אפשר לשנות תמונה, פרטים, קטגוריה, מחיר בסיס או נראות, ואז להקיש על **שמירה**. כאשר Foody AI זמין, אפשר לבקש הצעה לתיאור, לבדוק אותה, להשתמש בה ולשמור את הפריט. בחרו **תפריטים וערוצי מכירה** כדי לעבור לתפריטים באפליקציה. בכרטיס הפריט אפשר לראות וריאציות, תוספות ושלבי ארוחה. בחרו **ניהול מלאי הפריט**, בדקו את התאריך ובחרו **אזל מהמלאי** או **אוטומטי**. לחיצה על **החלה כעת** משנה את הזמינות מיד לסדרה הנוכחית או לקטלוג אם אין סדרות. ההגדרות המתקדמות לווריאציות, לתוספות ולמלאי זמינות ב־Foody Admin."
+        }
+      },
+      {
+        "id": "iphone-menus",
+        "title": {
+          "fr": "Préparer et publier une carte",
+          "en": "Prepare and publish a menu",
+          "he": "הכנת תפריט ופרסומו"
+        },
+        "instructions": {
+          "fr": "Dans **Plus → Cartes**, ouvrez une carte ou touchez **+** pour la créer. Une nouvelle carte démarre sans canal de vente. Avec le droit de modification, touchez le crayon pour choisir **Caisse** ou **En ligne**. Pour une carte par série, vérifiez la date avant de modifier les groupes. Dans **Stock de la série**, choisissez un article et saisissez sa quantité initiale ou celle de chaque variante, commandes déjà reçues comprises. Ces limites s’appliquent à toutes les cartes de la série au moment de la publication. Touchez **Choisir les articles** dans le groupe et validez avec **Terminé**. Le menu **…** permet de déplacer un article ou de le retirer du groupe. **Enregistrer** conserve le brouillon partagé avec Foody Admin. Touchez l’œil pour vérifier l’aperçu privé, puis **Publier** et confirmez la carte et la série. En lecture seule, vous pouvez consulter la carte et son aperçu.",
+          "en": "In **More → Menus**, select a menu or tap **+** to create one. New menus start with sales channels off. If you have editing permission, tap the pencil to select **Point of sale** or **Online**. For a rotating menu, check the series date before editing groups. In **Series stock**, select an item and enter its initial quantity or the quantity for each variant, including existing orders. These limits apply to all menus in this series when you publish. Tap **Choose items** in a group, make your selection and tap **Done**. Use **…** to move an item or remove it from that group. **Save** keeps a draft shared with Foody Admin. Tap the eye for a private preview, then tap **Publish** and confirm the menu and series. Read-only access lets you view and preview the menu.",
+          "he": "ב־**עוד ← תפריטים** בחרו תפריט או לחצו על **+** ליצירה. בתפריט חדש ערוצי המכירה כבויים. עם הרשאת עריכה לחצו על העיפרון ובחרו **קופה** או **אונליין**. בתפריט לפי סדרה בדקו את התאריך לפני עריכת הקבוצות. בחרו פריט ב־**מלאי לסדרה** והזינו את הכמות ההתחלתית לפריט או לכל וריאציה, כולל הזמנות שכבר התקבלו. הכמויות יחולו על כל התפריטים בסדרה עם הפרסום. בקבוצה לחצו על **בחירת פריטים**, בחרו פריטים ולחצו על **סיום**. בתפריט **…** אפשר להזיז פריט או להסיר אותו מהקבוצה. **שמירה** שומרת טיוטה משותפת עם Foody Admin. לחצו על העין לתצוגה מקדימה פרטית, ואז על **פרסום** ואשרו את התפריט והסדרה. בהרשאת צפייה אפשר לראות את התפריט ואת התצוגה המקדימה."
+        }
+      },
+      {
+        "id": "iphone-more",
+        "title": {
+          "fr": "Consulter les clients, l’équipe, les achats et le service",
+          "en": "Check customers, team, purchases and service",
+          "he": "לקוחות, צוות, רכש ושירות"
+        },
+        "instructions": {
+          "fr": "Dans **Plus → Clients**, recherchez un client et touchez son nom. Selon vos droits, consultez ses commandes précédentes ou touchez **Nouvelle commande** pour reprendre son nom et son téléphone. **Équipe** affiche les coordonnées du personnel. **Fournisseurs et achats** permet de consulter les fournisseurs et les lignes de chaque achat. **Service cuisine** regroupe les rapports de service et la production programmée. Pour les outils avancés de ces rubriques, ouvrez **…** puis **Outils avancés dans Foody Admin**. Dans **Stock**, recherchez un ingrédient ou filtrez sur **Stock bas**.",
+          "en": "In **More → Customers**, search for a customer and tap the name. Depending on permissions, open previous orders or tap **New order** to use the name and phone number. **Team** lists staff contact details. **Suppliers and purchases** shows suppliers and purchase lines. **Kitchen operations** includes service reports and scheduled production. For advanced tools, tap **…** then **Advanced tools in Foody Admin**. In **Stock**, search for an ingredient or filter by **Low stock**.",
+          "he": "ב־**עוד ← לקוחות** חפשו לקוח ולחצו על השם. לפי ההרשאות, פתחו הזמנות קודמות או לחצו על **הזמנה חדשה** כדי להשתמש בשם ובטלפון. ב־**צוות** תמצאו פרטי קשר, וב־**ספקים ורכש** ספקים ושורות הזמנות רכש. **תפעול המטבח** כולל דוחות שירות ותוכנית ייצור. לכלים מתקדמים בחרו **…** ואז **כלים מתקדמים ב־Foody Admin**. ב־**מלאי** חפשו חומר גלם או סננו לפי **מלאי נמוך**."
         }
       },
       {
@@ -21844,9 +21911,9 @@
           "he": "בחירת שפת היישום ושפת העוזר"
         },
         "instructions": {
-          "fr": "Dans l’espace restaurant, ouvrez Réglages. Langue de l’application permet de suivre la langue de l’appareil ou de choisir Français, English ou עברית. Langue de l’assistant règle la langue des réponses, des rapports et des montants du chat. Elle peut suivre celle de l’application ou utiliser un choix distinct. Les préférences se conservent sur cet appareil. Les messages que vous avez saisis gardent leur texte d’origine.",
-          "en": "Open Settings in the restaurant dashboard. App language can follow the device or use Français, English or עברית. Assistant language controls chat replies, reports and amounts. It can follow the app or use another language. Choices are saved on this device. Your original messages keep their wording.",
-          "he": "פתחו הגדרות במסך ניהול המסעדה. בשפת היישום אפשר לבחור בשפת המכשיר, בעברית, בצרפתית או באנגלית. שפת העוזר קובעת את שפת התשובות, הדוחות והסכומים בצ׳אט. אפשר לבחור בשפת היישום או בשפה אחרת. הבחירות נשמרות במכשיר וההודעות שכתבתם נשמרות בנוסחן המקורי."
+          "fr": "Dans **Plus**, touchez la roue dentée pour ouvrir **Réglages**. Langue de l’application permet de suivre la langue de l’appareil ou de choisir Français, English ou עברית. Langue de l’assistant règle la langue des réponses, des rapports et des montants du chat. Elle peut suivre celle de l’application ou utiliser un choix distinct. Les préférences se conservent sur cet appareil. Les messages que vous avez saisis gardent leur texte d’origine.",
+          "en": "In **More**, tap the gear to open **Settings**. App language can follow the device or use Français, English or עברית. Assistant language controls chat replies, reports and amounts. It can follow the app or use another language. Choices are saved on this device. Your original messages keep their wording.",
+          "he": "ב־**עוד** לחצו על גלגל השיניים לפתיחת **הגדרות**. בשפת היישום אפשר לבחור בשפת המכשיר, בעברית, בצרפתית או באנגלית. שפת העוזר קובעת את שפת התשובות, הדוחות והסכומים בצ׳אט. אפשר לבחור בשפת היישום או בשפה אחרת. הבחירות נשמרות במכשיר וההודעות שכתבתם נשמרות בנוסחן המקורי."
         }
       },
       {
@@ -21883,9 +21950,9 @@
           "he": "בחירת מראה האפליקציה"
         },
         "instructions": {
-          "fr": "Dans le chat, ouvrez Espace restaurant en haut à droite, puis touchez la roue dentée pour ouvrir Réglages. Sous Apparence, Sombre ou Clair applique ce thème à l’app et le conserve après sa fermeture. Système suit le réglage de l’iPhone. Le chat et les rapports à l’écran utilisent le thème choisi. Le PDF exporté garde un fond blanc.",
-          "en": "In the chat, open Restaurant dashboard at the top right, then tap the gear to open Settings. Under Appearance, choose Dark or Light to keep that appearance when you reopen the app. System follows the iPhone setting. The chat and onscreen reports use your choice. Exported PDFs have a white background.",
-          "he": "בצ׳אט פתחו את ניהול המסעדה ובחרו בסמל גלגל השיניים כדי לפתוח את ההגדרות. תחת מראה, בחרו כהה או בהיר כדי לשמור על אותו מראה גם לאחר פתיחת האפליקציה מחדש. האפשרות מערכת עוקבת אחר המראה של ה-iPhone. המראה שנבחר חל על הצ׳אט ועל דוחות במסך. לדוח PDF שמייצאים יש רקע לבן."
+          "fr": "Dans **Plus**, touchez la roue dentée pour ouvrir **Réglages**. Sous Apparence, Sombre ou Clair applique ce thème à l’app et le conserve après sa fermeture. Système suit le réglage de l’iPhone. Le chat et les rapports à l’écran utilisent le thème choisi. Le PDF exporté garde un fond blanc.",
+          "en": "In **More**, tap the gear to open **Settings**. Under Appearance, choose Dark or Light to keep that appearance when you reopen the app. System follows the iPhone setting. The chat and onscreen reports use your choice. Exported PDFs have a white background.",
+          "he": "ב־**עוד** לחצו על גלגל השיניים לפתיחת **הגדרות**. תחת מראה, בחרו כהה או בהיר כדי לשמור על אותו מראה גם לאחר פתיחת האפליקציה מחדש. האפשרות מערכת עוקבת אחר המראה של ה-iPhone. המראה שנבחר חל על הצ׳אט ועל דוחות במסך. לדוח PDF שמייצאים יש רקע לבן."
         }
       },
       {
@@ -21965,11 +22032,24 @@
           "en": "Ask a general question such as “What is the difference between food cost and gross margin?”. Ask “How do I invite a team member in Foody?” to find the relevant Foody guides. Ask normally about recent public information. The assistant searches the web when it needs to verify an answer. Tap a citation in the answer or a title under Sources to open the page. You can return to the order draft in the same conversation.",
           "he": "אפשר לשאול שאלה כללית, למשל ״מה ההבדל בין עלות מזון לרווח גולמי?״. כדי למצוא מדריך של Foody, שאלו ״איך מזמינים חבר צוות ב-Foody?״. למידע ציבורי עדכני, פשוט שאלו את השאלה. העוזר יחפש באינטרנט כשצריך לאמת את התשובה. הקישו על הפניה בתשובה או על שם תחת ״מקורות״ כדי לפתוח את העמוד. אפשר לחזור לטיוטת ההזמנה באותה שיחה."
         }
+      },
+      {
+        "id": "iphone-personal-dashboards",
+        "title": {
+          "fr": "Retrouver ses rapports sur iPhone et dans Foody Admin",
+          "en": "Use the same reports on iPhone and in Foody Admin",
+          "he": "עבודה עם אותם דוחות באייפון וב־Foody Admin"
+        },
+        "instructions": {
+          "fr": "Dans **Accueil**, touchez le nom du tableau. Choisissez une vue enregistrée, un nouveau tableau ou le modèle **Séries du vendredi**. Depuis **Foody AI**, demandez « Crée un tableau de bord des séries du vendredi avec les ventes et le stock restant », puis « Ajoute le panier moyen et une alerte à 80 % de capacité ». Touchez **Personnaliser**, vérifiez l’aperçu et enregistrez. Sur un rapport compatible, **Ajouter à un tableau** conserve la période du rapport d’origine.\n\nLe même compte retrouve ses vues sur le même restaurant dans Foody Admin. Tirez l’accueil vers le bas pour actualiser. Le seuil apparaît dans le tableau pour les stocks configurés par série. Utilisez le menu à trois points pour exporter en CSV ou PDF. Supprimer le tableau le retire sur tous vos appareils.",
+          "en": "In **Home**, tap the dashboard name. Choose a saved view, a new dashboard or the **Friday series** template. In **Foody AI**, ask “Create a Friday series dashboard with sales and remaining stock”, then “Add the average ticket and a warning at 80% capacity”. Tap **Customize**, check the preview and save. On supported reports, **Add to dashboard** keeps the original reporting period.\n\nSign in to Foody Admin with the same account and restaurant to see your views. Pull down on Home to refresh. Thresholds appear on the dashboard for configured series stock. Use the three-dot menu for CSV or PDF. Deleting a dashboard removes it on all your devices.",
+          "he": "ב**בית**, הקישו על שם הלוח. בחרו תצוגה שמורה, לוח חדש או את התבנית **סדרות יום שישי**. ב־**Foody AI** בקשו ״צור לוח בקרה לסדרות יום שישי עם מכירות ומלאי שנותר״ והמשיכו עם ״הוסף ממוצע להזמנה והתראה ב־80% מהקיבולת״. הקישו על **התאמה אישית**, בדקו את התצוגה המקדימה ושמרו. בדוחות נתמכים ניתן לבחור **הוספה ללוח** ולשמור על תקופת הדוח המקורי.\n\nבחרו באותו חשבון ובאותה מסעדה ב־Foody Admin לצפייה בלוחות. משכו למטה במסך הבית לרענון. סימוני הסף מופיעים בלוח עבור מלאי שמוגדר לפי סדרה. בתפריט שלוש הנקודות ניתן לייצא ל־CSV או ל־PDF. מחיקה מסירה את הלוח מכל המכשירים."
+        }
       }
     ],
     "audience": "internal",
     "status": "local-release-unverified",
-    "procedureUpdatedAt": "2026-12-17"
+    "procedureUpdatedAt": "2026-12-18"
   },
   {
     "id": "email-templates",

@@ -7,12 +7,12 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-17'
+updatedAt: '2026-12-18'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
 ---
-Foody ouvre le tableau de bord du restaurant choisi. Les onglets Accueil, Commandes, Foody AI et Gestion utilisent les droits du compte pour ce restaurant. Foody POS sert à la caisse et aux encaissements.
+Foody ouvre le tableau de bord du restaurant choisi. Les onglets Accueil, Commandes, Foody AI et Plus utilisent les droits du compte pour ce restaurant. Foody POS sert à la caisse et aux encaissements.
 
 > **Disponibilité à confirmer**
 > Cette application existe dans les sources. Ce guide ne confirme ni sa distribution publique ni sa disponibilité dans votre version installée.
@@ -25,7 +25,25 @@ Connectez-vous avec votre compte Foody et choisissez le restaurant. La rubrique 
 
 ## Naviguer entre les quatre onglets
 
-Dans **Accueil**, touchez le filtre pour choisir Aujourd’hui, les 7 ou 30 derniers jours, ou la série actuelle si elle est disponible. Retrouvez les rapports épinglés sous le tableau de bord. Dans **Commandes**, filtrez par statut et cherchez par nom ou numéro. Touchez une ligne pour ouvrir la fiche. **Demander à Foody AI** prépare un message avec son numéro. **Nouvelle commande** ouvre le catalogue et le panier de saisie manuelle. **Gestion** affiche les rubriques autorisées pour ce restaurant. Les cartes, la cuisine, les fournisseurs, les clients et l’équipe ouvrent leurs pages Foody Admin dans l’application. Touchez **Réglages** pour changer l’apparence, les langues ou les notifications.
+Dans **Accueil**, touchez le filtre pour choisir Aujourd’hui, les 7 ou 30 derniers jours, ou la série actuelle si elle est disponible. Retrouvez les rapports épinglés sous le tableau de bord. Dans **Commandes**, filtrez par statut et cherchez par nom ou numéro. Touchez une ligne pour ouvrir la fiche. **Demander à Foody AI** prépare un message avec son numéro. **Nouvelle commande** ouvre le catalogue et le panier de saisie manuelle. **Plus** regroupe les outils autorisés pour le restaurant affiché. Touchez son nom pour changer de restaurant ou la roue dentée pour ouvrir **Réglages**.
+
+<span id="iphone-item-editor" />
+
+## Modifier un article sur iPhone
+
+Dans **Plus → Articles**, touchez un article pour voir sa photo, sa description, son prix et sa disponibilité. Avec le droit de modifier les articles, changez la photo, les informations, la catégorie, le prix de base ou la visibilité, puis touchez **Enregistrer**. Si Foody AI est disponible, **Rédiger avec Foody AI** prépare une description. Relisez-la et touchez **Utiliser la description** pour l’insérer dans la fiche, puis **Enregistrer**. **Cartes et canaux de vente** ouvre les cartes dans Foody. Consultez les formats, les suppléments et les étapes des formules dans la fiche. Dans **Gérer le stock**, sélectionnez **En rupture** ou **Automatique** et vérifiez la date. **Appliquer maintenant** modifie aussitôt la disponibilité de la série en cours ou du catalogue si les séries sont désactivées. Les réglages avancés des variantes, des suppléments et du stock restent accessibles dans Foody Admin.
+
+<span id="iphone-menus" />
+
+## Préparer et publier une carte
+
+Dans **Plus → Cartes**, ouvrez une carte ou touchez **+** pour la créer. Une nouvelle carte démarre sans canal de vente. Avec le droit de modification, touchez le crayon pour choisir **Caisse** ou **En ligne**. Pour une carte par série, vérifiez la date avant de modifier les groupes. Dans **Stock de la série**, choisissez un article et saisissez sa quantité initiale ou celle de chaque variante, commandes déjà reçues comprises. Ces limites s’appliquent à toutes les cartes de la série au moment de la publication. Touchez **Choisir les articles** dans le groupe et validez avec **Terminé**. Le menu **…** permet de déplacer un article ou de le retirer du groupe. **Enregistrer** conserve le brouillon partagé avec Foody Admin. Touchez l’œil pour vérifier l’aperçu privé, puis **Publier** et confirmez la carte et la série. En lecture seule, vous pouvez consulter la carte et son aperçu.
+
+<span id="iphone-more" />
+
+## Consulter les clients, l’équipe, les achats et le service
+
+Dans **Plus → Clients**, recherchez un client et touchez son nom. Selon vos droits, consultez ses commandes précédentes ou touchez **Nouvelle commande** pour reprendre son nom et son téléphone. **Équipe** affiche les coordonnées du personnel. **Fournisseurs et achats** permet de consulter les fournisseurs et les lignes de chaque achat. **Service cuisine** regroupe les rapports de service et la production programmée. Pour les outils avancés de ces rubriques, ouvrez **…** puis **Outils avancés dans Foody Admin**. Dans **Stock**, recherchez un ingrédient ou filtrez sur **Stock bas**.
 
 <span id="sales-report" />
 
@@ -97,7 +115,7 @@ Dans **Foody AI**, décrivez la commande avec les détails connus. Le chat vous 
 
 ## Choisir les langues de l’application et de l’assistant
 
-Dans l’espace restaurant, ouvrez Réglages. Langue de l’application permet de suivre la langue de l’appareil ou de choisir Français, English ou עברית. Langue de l’assistant règle la langue des réponses, des rapports et des montants du chat. Elle peut suivre celle de l’application ou utiliser un choix distinct. Les préférences se conservent sur cet appareil. Les messages que vous avez saisis gardent leur texte d’origine.
+Dans **Plus**, touchez la roue dentée pour ouvrir **Réglages**. Langue de l’application permet de suivre la langue de l’appareil ou de choisir Français, English ou עברית. Langue de l’assistant règle la langue des réponses, des rapports et des montants du chat. Elle peut suivre celle de l’application ou utiliser un choix distinct. Les préférences se conservent sur cet appareil. Les messages que vous avez saisis gardent leur texte d’origine.
 
 <span id="current-series-stock" />
 
@@ -115,7 +133,7 @@ Rouvrez l’app ou touchez Conversations pour retrouver les résultats datés de
 
 ## Choisir le thème de l’app
 
-Dans le chat, ouvrez Espace restaurant en haut à droite, puis touchez la roue dentée pour ouvrir Réglages. Sous Apparence, Sombre ou Clair applique ce thème à l’app et le conserve après sa fermeture. Système suit le réglage de l’iPhone. Le chat et les rapports à l’écran utilisent le thème choisi. Le PDF exporté garde un fond blanc.
+Dans **Plus**, touchez la roue dentée pour ouvrir **Réglages**. Sous Apparence, Sombre ou Clair applique ce thème à l’app et le conserve après sa fermeture. Système suit le réglage de l’iPhone. Le chat et les rapports à l’écran utilisent le thème choisi. Le PDF exporté garde un fond blanc.
 
 <span id="restaurant-model-account" />
 
@@ -152,3 +170,11 @@ Demandez « Quels sont les food costs de mes produits : Salades ? ». Chaque rec
 ## Poser des questions, consulter les guides et vérifier sur le web
 
 Posez une question générale, par exemple « Quelle est la différence entre food cost et marge brute ? ». Demandez « Comment inviter un membre de mon équipe dans Foody ? » pour retrouver les guides Foody. Pour une information publique récente, posez votre question normalement. L’assistant lance la recherche web quand une vérification est utile. Touchez une référence dans la réponse ou un titre sous Sources pour ouvrir la page. Vous pouvez revenir au brouillon de commande dans la même conversation.
+
+<span id="iphone-personal-dashboards" />
+
+## Retrouver ses rapports sur iPhone et dans Foody Admin
+
+Dans **Accueil**, touchez le nom du tableau. Choisissez une vue enregistrée, un nouveau tableau ou le modèle **Séries du vendredi**. Depuis **Foody AI**, demandez « Crée un tableau de bord des séries du vendredi avec les ventes et le stock restant », puis « Ajoute le panier moyen et une alerte à 80 % de capacité ». Touchez **Personnaliser**, vérifiez l’aperçu et enregistrez. Sur un rapport compatible, **Ajouter à un tableau** conserve la période du rapport d’origine.
+
+Le même compte retrouve ses vues sur le même restaurant dans Foody Admin. Tirez l’accueil vers le bas pour actualiser. Le seuil apparaît dans le tableau pour les stocks configurés par série. Utilisez le menu à trois points pour exporter en CSV ou PDF. Supprimer le tableau le retire sur tous vos appareils.
