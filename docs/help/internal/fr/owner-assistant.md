@@ -35,11 +35,33 @@ Dans **Plus → Articles**, touchez un article pour voir sa photo, sa descriptio
 
 <span id="iphone-recipe-cards" />
 
-## Lire les recettes des produits et des préparations
+## Consulter, créer et modifier une fiche recette
 
 Dans **Plus → Fiches recettes**, choisissez **Produits** ou **Préparations** selon vos droits. Recherchez le nom et ouvrez sa fiche. Sur la fiche d’un article, le raccourci **Recette et coût matière** mène au même écran. Si les quantités varient selon le format, sélectionnez la variante avant de lire les ingrédients. Touchez une préparation pour voir les quantités par lot, le rendement, les étapes et les notes disponibles. Revenez au produit pour retrouver votre variante.
 
 Dans **Foody AI**, demandez « Fiche recette du produit Pizza Napoli » ou « Fiche recette de la préparation Pâte du jour » avec le nom de votre recette. Touchez **Ouvrir la fiche recette** ou choisissez un nom dans les résultats.
+
+Avec le droit de gestion cuisine, touchez **+** pour choisir un produit existant ou créer une préparation. Pour modifier une fiche, utilisez le crayon. Ajoutez les ingrédients et précisez la quantité et l’unité par portion ou par lot. Pour les variantes, un champ vide reprend la quantité par défaut et zéro exclut l’ingrédient. Une préparation peut être utilisée dans plusieurs produits. Vérifiez son rendement et sa durée de conservation. Saisissez les étapes dans l’ordre, ajoutez les durées et les photos puis touchez **Enregistrer**. Si la fiche a changé ailleurs, rouvrez-la avant de reprendre la modification.
+
+Dans le chat, essayez « Crée une préparation Pâte maison avec 500 g de Farine » puis « Rendement 750 g » ou « Crée la fiche recette du produit Pizza avec 150 g de Pâte maison ; 250 g de Pâte maison pour la variante Grande ». Sur une fiche ouverte dans le chat, précisez « Ajoute une étape : Étaler la pâte ». Utilisez **Photo d’étape**, vérifiez le récapitulatif et confirmez. Utilisez les noms de votre restaurant. Enregistrer une fiche ne lance aucune fabrication.
+
+<span id="iphone-chef-shopping" />
+
+## Préparer les achats et la mise en place
+
+Dans **Foody AI**, demandez « Que commander pour le service de demain ? ». La liste utilise les commandes programmées du restaurant restant à déstocker. S’il n’y a aucune commande programmée, l’estimation reprend les jours de vente comparables des six dernières semaines. Sans historique, indiquez les plats et le nombre de portions.
+
+Pour un événement, essayez « Que commander pour 100 White Ceviche et 100 Mini Tuna pour demain soir ? » avec les noms de votre carte. Choisissez les variantes demandées. Ajustez avec « Passe Mini Tuna à 120 ». L’événement est calculé seul, sauf si vous ajoutez le service de demain. Ne comptez pas deux fois une prestation déjà programmée.
+
+Vérifiez les fiches et les unités signalées. Le calcul tient compte des préparations disponibles, des rendements, des stocks et du solde des livraisons envoyées attendues à temps. Sans heure précise, seules les livraisons attendues avant le début du jour sont déduites. Pour un événement demain soir, le repère est 18 h, heure du restaurant. Consultez le détail des besoins, les colis, le budget hors taxes, les horaires des fournisseurs et les préparations par durée quand ces informations existent. Aucun bon n’est envoyé et le stock reste inchangé.
+
+<span id="iphone-chef-review" />
+
+## Optimiser le coût matière et analyser un service
+
+Demandez « Optimise le food cost de Tiramisu » puis « Et avec un objectif de 30 % ? ». Vérifiez les principaux postes, le coût par variante et l’économie nécessaire. Sans objectif explicite, le calcul utilise celui du restaurant quand il est disponible. La baisse de 5 % est une simulation. Aucune recette ni aucun tarif n’est modifié.
+
+Demandez « Bilan du dernier service » ou « Pourquoi le service d’hier s’est mal passé ? ». Le dernier rapport clôturé est prioritaire. Un rapport ouvert reste provisoire. Comparez la consommation théorique aux quantités comptées hors pertes et examinez les pertes déclarées séparément. Complétez les comptages et les ventes avant d’attribuer un écart à une cause. Testez une action au service suivant.
 
 <span id="iphone-menus" />
 

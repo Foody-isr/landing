@@ -35,11 +35,33 @@ In **More → Items**, tap an item to view its photo, description, price and ava
 
 <span id="iphone-recipe-cards" />
 
-## View product and preparation recipes
+## View, create and edit recipe cards
 
 In **More → Recipe cards**, choose **Products** or **Preparations** according to your access. Search by name and open the recipe. **Recipe and food cost** on the item page opens the same screen. If ingredient quantities vary by size, select the variant first. Tap a preparation to see batch quantities, yield, steps and notes when available. Return to the product to resume the same variant.
 
 In **Foody AI**, ask for “Recipe for the product Pizza Napoli” or “Recipe for the preparation Pizza dough” using your recipe name. Tap **Open recipe card** or choose a name in the results.
+
+With kitchen management permission, tap **+** to select an existing product or create a preparation. Tap the pencil to edit a card. Add quantities and units per serving or per batch. Leave a variant blank to inherit the default, or enter zero to exclude the ingredient. Check the batch yield and shelf life of preparations used across products. Enter steps in order, add durations and photos, then tap **Save**. Reopen the card if someone else has changed it.
+
+In chat, try “Create preparation House dough with 500 g Flour” then “Yield 750 g”, or “Create recipe for product Pizza with 150 g House dough ; 250 g House dough for variant Large”. Add a step, attach a step photo, review and confirm. Use your restaurant’s names. Saving a card does not start production.
+
+<span id="iphone-chef-shopping" />
+
+## Plan purchases and prep
+
+Ask **Foody AI** “What should I order for tomorrow’s service?” for scheduled demand still to deduct. Without scheduled orders, the estimate uses comparable sales days from the past six weeks. Without history, specify dishes and portions.
+
+For an event use your menu names, for example “What should I order for 100 White Ceviche and 100 Mini Tuna tomorrow evening?” Select variants and adjust with “Set Mini Tuna to 120”. Only the event is included unless you add tomorrow’s service. Avoid adding it twice if already scheduled.
+
+Check flagged recipes and units. The calculation accounts for prepared inventory, yields, stock and outstanding sent purchases due on time. With no time given, the cutoff is the start of the day. Tomorrow evening means 18:00 local restaurant time. Check net quantities, whole packages, estimated cost before tax, supplier windows and prep tasks by duration where available. No orders are sent and inventory stays unchanged.
+
+<span id="iphone-chef-review" />
+
+## Improve food cost and review service
+
+Ask “Optimize food cost of Tiramisu” then “Target 30%”. Check the main cost drivers, variants and required savings. The restaurant target applies when available unless you specify one. The 5% reduction is a simulation. Recipes and prices remain unchanged.
+
+Ask “Last service review” or “Review yesterday’s shift”. The latest closed report takes priority. Open reports are provisional. Compare expected use with counted consumption net of waste and review declared waste separately. Complete counts and sales records before drawing conclusions. Test one action next service.
 
 <span id="iphone-menus" />
 

@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-128 fiches de fonctionnalités, 1258 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3134 fichiers applicatifs et 2606 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+128 fiches de fonctionnalités, 1260 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3143 fichiers applicatifs et 2616 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,11 +12,11 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 896 | 889 | 384348a8e98b ; versioned |
 | foodybackoffice | 65 | 58 | b07de7980498 ; versioned |
-| foodyserver | 1036 | 1174 | a25354273512 ; versioned |
+| foodyserver | 1042 | 1181 | 5d81a783c525 ; versioned |
 | foodyweb | 411 | 216 | f906e2c2425c ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 187 | 36 | 84fe36c34ab1 ; versioned |
-| foodyowner | 84 | 41 | 0d2abc12d589 ; local-release-unverified |
+| foodylanding | 187 | 36 | ade2d9d24e5a ; versioned |
+| foodyowner | 87 | 44 | 0d2abc12d589 ; local-release-unverified |
 
 ## getting-started
 
@@ -293,7 +293,9 @@ Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-relea
 
 - [Naviguer entre les quatre onglets](internal/fr/owner-assistant.md#navigate-foody-mobile)
 - [Modifier un article sur iPhone](internal/fr/owner-assistant.md#iphone-item-editor)
-- [Lire les recettes des produits et des préparations](internal/fr/owner-assistant.md#iphone-recipe-cards)
+- [Consulter, créer et modifier une fiche recette](internal/fr/owner-assistant.md#iphone-recipe-cards)
+- [Préparer les achats et la mise en place](internal/fr/owner-assistant.md#iphone-chef-shopping)
+- [Optimiser le coût matière et analyser un service](internal/fr/owner-assistant.md#iphone-chef-review)
 - [Préparer et publier une carte](internal/fr/owner-assistant.md#iphone-menus)
 - [Consulter les clients, l’équipe, les achats et le service](internal/fr/owner-assistant.md#iphone-more)
 - [Consulter et exporter les ventes du jour](internal/fr/owner-assistant.md#sales-report)

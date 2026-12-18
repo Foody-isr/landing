@@ -161,7 +161,7 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
     if (service === 'foodybackoffice' && file.startsWith('src/components/email-editor/')) ids = ['platform-email-templates'];
     if (service === 'foodyserver' && file === 'internal/subscription/foody_billing_document_mail.go') ids = ['foody-billing-sandbox', 'platform-email-templates'];
     if (walletStudioModule) ids = ['customers-wallet-studio'];
-    if (service === 'foodyserver' && (file.startsWith('internal/ai/owner_') || file === 'internal/common/owner_assistant.go' || ['internal/analytics/fulfillment_series_summary.go','internal/analytics/sales_history.go','internal/orders/staff_item_prices.go'].includes(file))) ids = ['owner-assistant'];
+    if (service === 'foodyserver' && (file.startsWith('internal/ai/owner_') || file === 'internal/common/owner_assistant.go' || ['internal/analytics/fulfillment_series_summary.go','internal/analytics/sales_history.go','internal/orders/staff_item_prices.go','internal/recipe/editor.go','internal/recipe/editor_handler.go'].includes(file))) ids = ['owner-assistant'];
     // Personal dashboards use the same saved definitions on Admin and iPhone.
     if (service === 'foodyserver' && (file.startsWith('internal/ai/owner_board') ||
       ['internal/ai/owner_dashboards.go', 'internal/common/owner_dashboard.go', 'migrations/391_owner_dashboards.sql', 'internal/analytics/previous_series.go'].includes(file))) {
