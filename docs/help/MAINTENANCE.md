@@ -1,20 +1,17 @@
-## Aide publique et gestion des produits prêts par date (17 décembre 2026)
+## Publication des groupes de produits prêts par jour (18 décembre 2026)
 
-La version publique reprend les consignes de la révision Landing
-`02bc20a89361c8966c545784a88a8846d32cc45d` intégrée à l’API `7d521ec6`.
-Les réglages de disponibilité déjà livrés restent documentés. Les consignes
-de programmation par jour sont en attente de la livraison coordonnée de
-l’API, de FoodyAdmin et de la commande en ligne.
+Les versions API `24b2550f`, Admin `29f4e40b` et commande en ligne
+`7a923d0d` prennent en charge les groupes programmés. Publier les cinq
+procédures en français, anglais et hébreu de la révision `84ec0302`.
+Le catalogue exporté doit correspondre au corpus embarqué par cette API.
+Conserver les guides et les renvois de la version publique `def4501b`.
 
-Les cinq procédures préparées dans les trois langues sont conservées dans
-`84ec0302512721f5fd4dfcf0d3053e1c4d5390f0`. Pour cette livraison, reprendre
-les changements de ce commit par rapport à `02bc20a8` dans le catalogue
-pour les opérations `scheduled-prepared-group`, `prepared-product-stock`
-(création d’article), `product-stock-and-zone-deadlines`, `same-day` et
-`ready-products-and-cutoffs`. Conserver les sélecteurs de code et vérifier les
-libellés de la nouvelle version d’Admin avec les preuves correspondantes.
-Rejouer les deux scénarios ci-dessous avant de publier ces consignes avec
-la même révision dans la recherche et l’assistance.
+Vérifier le compteur indépendant, les jours de réception et les deux services
+dans la fiche d’un article enregistré. Tester le retrait après la clôture de
+fabrication avec un panier vide et le passage à la livraison dans une ville
+desservie un autre jour. Le groupe dépend des dates proposées et du stock.
+Un changement de jour incompatible doit bloquer le panier et expliquer comment
+corriger la sélection.
 
 Sur les pages Articles, Cartes et groupes et Victa Mini, un lien interne
 remplace le second exemplaire d’un paragraphe identique. Chaque procédure

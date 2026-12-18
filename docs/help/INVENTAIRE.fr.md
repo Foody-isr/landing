@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-10-18.
+Révision du relevé : 2026-12-18.
 
-128 fiches de fonctionnalités, 1251 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3107 fichiers applicatifs et 2594 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+128 fiches de fonctionnalités, 1252 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3107 fichiers applicatifs et 2594 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 893 | 888 | bcee0e810756 ; versioned |
+| foodyadmin | 893 | 888 | 2371917201be ; versioned |
 | foodybackoffice | 65 | 58 | b07de7980498 ; versioned |
-| foodyserver | 1027 | 1170 | 2fc83df616fb ; versioned |
-| foodyweb | 411 | 216 | f566d4442a57 ; versioned |
+| foodyserver | 1027 | 1170 | 759a10654148 ; versioned |
+| foodyweb | 411 | 216 | f906e2c2425c ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 187 | 36 | 6abfc182639c ; versioned |
+| foodylanding | 187 | 36 | def4501b1373 ; versioned |
 | foodyowner | 69 | 34 | 989d608b0a77 ; local-release-unverified |
 
 ## getting-started
@@ -336,6 +336,7 @@ Identifiant : `kitchen-availability`. Public : public. Disponibilité : availabl
 - [Gérer les produits déjà préparés](../../src/content/help/fr/kitchen/availability.mdx#prepared-product-stock)
 - [Suivre la disponibilité d’un lot](../../src/content/help/fr/kitchen/availability.mdx#series-stock-after-date-change)
 - [Consulter les disponibilités au poste cuisine](../../src/content/help/fr/kitchen/availability.mdx#kitchen-station-view)
+- [Programmer un groupe de produits prêts](../../src/content/help/fr/kitchen/availability.mdx#scheduled-prepared-group)
 
 ### [Operations Quotidiennes](../../src/content/help/fr/kitchen/daily-operations.mdx)
 

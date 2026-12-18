@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "Foody-isr/admin",
-  "ref": "3298fcbd06de0085874ddf4c6990771b164b27ab",
+  "ref": "29f4e40baf9ffa64c752e6b443392482f48ce1d1",
   "observations": [
     {
       "id": "table-status-descriptions-source-contract",
@@ -595,9 +595,14 @@
       "id": "prepared-pool-independent-save-and-revision",
       "source": "src/components/menu-item/PreparedStockEditor.tsx",
       "required": [
-        "setPreparedStock(rid,itemId,next,saved.revision,until)",
+        "setPreparedStock(rid, itemId, next, saved.revision, until, submitted)",
         "hasAnyPermission('menu.edit')",
-        "type=\"date\""
+        "type=\"date\"",
+        "t('preparedPlanGroup')",
+        "t('preparedPlanDays')",
+        "t('preparedPlanAdvance')",
+        "t('preparedPlanSameDay')",
+        "t('preparedPlanServices')"
       ]
     },
     {
@@ -1053,7 +1058,8 @@
           "Réglages avancés du stock",
           "Profil de stock",
           "Utiliser le réglage par défaut",
-          "Appliquer enregistre directement tous les réglages"
+          "Appliquer enregistre directement tous les réglages",
+          "Afficher dans un groupe du menu selon les jours"
         ],
         "en": [
           "Stock & availability",
@@ -1065,7 +1071,8 @@
           "Advanced stock settings",
           "Stock profile",
           "Use the default setting",
-          "Apply directly saves every setting"
+          "Apply directly saves every setting",
+          "Show in a scheduled menu group"
         ],
         "he": [
           "מלאי וזמינות",
@@ -1077,7 +1084,8 @@
           "הגדרות מלאי מתקדמות",
           "פרופיל מלאי",
           "שימוש בהגדרת ברירת המחדל",
-          "החלה שומרת ישירות את כל ההגדרות"
+          "החלה שומרת ישירות את כל ההגדרות",
+          "הצגה בקבוצת תפריט לפי ימים"
         ]
       },
       "forbidden": {
