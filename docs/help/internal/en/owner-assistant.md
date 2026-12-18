@@ -53,7 +53,13 @@ Ask **Foody AI** “What should I order for tomorrow’s service?” for schedul
 
 For an event use your menu names, for example “What should I order for 100 White Ceviche and 100 Mini Tuna tomorrow evening?” Select variants and adjust with “Set Mini Tuna to 120”. Only the event is included unless you add tomorrow’s service. Avoid adding it twice if already scheduled.
 
-Check flagged recipes and units. The calculation accounts for prepared inventory, yields, stock and outstanding sent purchases due on time. With no time given, the cutoff is the start of the day. Tomorrow evening means 18:00 local restaurant time. Check net quantities, whole packages, estimated cost before tax, supplier windows and prep tasks by duration where available. No orders are sent and inventory stays unchanged.
+You can also say “I need to make 100 mini brioches tonight”. An exact menu name takes priority. If “Brioche Mini” is the only match, Foody AI can recognise it too.
+
+Try “How many brioches should I expect on Sunday?” followed by “And mini?”. Foody AI averages Sundays with sales over the last six weeks, including days when none of that dish sold. It rounds up and covers at least the quantity already ordered. Without a comparable service it reports only known orders.
+
+“How much flour is left?” followed by “And tartar sauce?” shows recorded quantities for the ingredients and preparations you can access. For a preparation this is stock on hand, separate from recipe yield. These questions work without a configured AI account. For other questions the owner can check **Settings → Account → AI account and billing** in Foody Admin.
+
+Check flagged recipes and units. The calculation accounts for prepared inventory, yields, stock and outstanding sent purchases due on time. With no time given, the cutoff is the start of the day. Tonight and tomorrow evening mean 18:00 local restaurant time. Check net quantities, whole packages, estimated cost before tax, supplier windows and prep tasks by duration where available. No orders are sent and inventory stays unchanged.
 
 <span id="iphone-chef-review" />
 

@@ -53,7 +53,13 @@ Dans **Foody AI**, demandez « Que commander pour le service de demain ? ». La 
 
 Pour un événement, essayez « Que commander pour 100 White Ceviche et 100 Mini Tuna pour demain soir ? » avec les noms de votre carte. Choisissez les variantes demandées. Ajustez avec « Passe Mini Tuna à 120 ». L’événement est calculé seul, sauf si vous ajoutez le service de demain. Ne comptez pas deux fois une prestation déjà programmée.
 
-Vérifiez les fiches et les unités signalées. Le calcul tient compte des préparations disponibles, des rendements, des stocks et du solde des livraisons envoyées attendues à temps. Sans heure précise, seules les livraisons attendues avant le début du jour sont déduites. Pour un événement demain soir, le repère est 18 h, heure du restaurant. Consultez le détail des besoins, les colis, le budget hors taxes, les horaires des fournisseurs et les préparations par durée quand ces informations existent. Aucun bon n’est envoyé et le stock reste inchangé.
+Vous pouvez aussi dire « Je dois préparer 100 mini brioches ce soir ». Le nom exact de la carte est prioritaire. Si « Brioche Mini » est la seule correspondance, Foody AI la reconnaît aussi.
+
+Essayez « Pour le service de dimanche, on s’attend à combien de brioches ? » puis « Et les mini ? ». Foody AI fait la moyenne des dimanches avec ventes des six dernières semaines, même si le plat ne s’est pas vendu. Le résultat est arrondi au supérieur et couvre au minimum les quantités déjà commandées. Sans service comparable, seules les commandes connues sont indiquées.
+
+« Il me reste quoi en farine ? » puis « Et la sauce tartare ? » affichent les quantités en stock selon vos droits. Pour une préparation, il s’agit de la quantité disponible, indépendamment du rendement de la recette. Ces demandes fonctionnent sans compte IA configuré. Pour les autres questions, le propriétaire peut vérifier **Paramètres → Compte → Compte IA et facturation** dans Foody Admin.
+
+Vérifiez les fiches et les unités signalées. Le calcul tient compte des préparations disponibles, des rendements, des stocks et du solde des livraisons envoyées attendues à temps. Sans heure précise, seules les livraisons attendues avant le début du jour sont déduites. Pour un événement ce soir ou demain soir, le repère est 18 h, heure du restaurant. Consultez le détail des besoins, les colis, le budget hors taxes, les horaires des fournisseurs et les préparations par durée quand ces informations existent. Aucun bon n’est envoyé et le stock reste inchangé.
 
 <span id="iphone-chef-review" />
 
