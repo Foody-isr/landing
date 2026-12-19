@@ -7,7 +7,7 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-18'
+updatedAt: '2026-12-19'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
@@ -44,6 +44,18 @@ In **Foody AI**, ask for “Recipe for the product Pizza Napoli” or “Recipe 
 With kitchen management permission, tap **+** to select an existing product or create a preparation. Tap the pencil to edit a card. Add quantities and units per serving or per batch. Leave a variant blank to inherit the default, or enter zero to exclude the ingredient. Check the batch yield and shelf life of preparations used across products. Enter steps in order, add durations and photos, then tap **Save**. Reopen the card if someone else has changed it.
 
 In chat, try “Create preparation House dough with 500 g Flour” then “Yield 750 g”, or “Create recipe for product Pizza with 150 g House dough ; 250 g House dough for variant Large”. Add a step, attach a step photo, review and confirm. Use your restaurant’s names. Saving a card does not start production.
+
+<span id="service-prep" />
+
+## Prepare for service
+
+In **Foody Admin**, open **AI** in the sidebar. On mobile, tap **Foody AI**. With order and kitchen access, ask “Prep for Sunday service”. Check the restaurant and the date in its time zone. Without scheduled orders, the forecast uses matching weekdays with sales in the past six weeks. When there is no history, specify dishes and quantities.
+
+1. Select a dish in **Service dishes**. Tap the quantity or use **−** and **+** to simulate another volume. Recalculating clears this plan’s checkmarks.
+2. In **Prep list**, check off completed tasks. The quantity to make accounts for prepared stock. Open a preparation for available ingredients and steps. A portion has a weight only when the recipe defines it.
+3. In **By dish**, compare per-serving amounts with totals. Under **Purchases**, review shortages, pack sizes, deliveries and incomplete recipes.
+
+The checklist and simulation leave inventory unchanged. With permission and complete supplier and price details, review the items before saving a draft. No order is sent.
 
 <span id="iphone-chef-shopping" />
 

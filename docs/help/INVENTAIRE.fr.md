@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-10-18.
 
-128 fiches de fonctionnalités, 1260 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3143 fichiers applicatifs et 2616 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+128 fiches de fonctionnalités, 1262 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3151 fichiers applicatifs et 2619 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,13 +10,13 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 896 | 889 | 384348a8e98b ; versioned |
+| foodyadmin | 901 | 890 | 130d6ee1bd86 ; versioned |
 | foodybackoffice | 65 | 58 | b07de7980498 ; versioned |
-| foodyserver | 1042 | 1181 | 0b7563f4d402 ; versioned |
+| foodyserver | 1043 | 1182 | 3d6aae720c89 ; versioned |
 | foodyweb | 411 | 216 | f906e2c2425c ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 187 | 36 | 559ab14099a0 ; versioned |
-| foodyowner | 87 | 44 | 0d2abc12d589 ; local-release-unverified |
+| foodylanding | 187 | 36 | a0744b4b973b ; versioned |
+| foodyowner | 89 | 45 | 0d2abc12d589 ; local-release-unverified |
 
 ## getting-started
 
@@ -285,6 +285,7 @@ Identifiant : `analytics-dashboard`. Public : public. Disponibilité : available
 Identifiant : `business-ai`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver.
 
 - [Interroger les données métier](../../src/content/help/fr/analytics/business-assistant.mdx#question)
+- [Préparer un service](../../src/content/help/fr/analytics/business-assistant.mdx#service-prep)
 - [Comprendre le périmètre du panneau](../../src/content/help/fr/analytics/business-assistant.mdx#limits)
 
 ### [Utiliser Foody sur iPhone](internal/fr/owner-assistant.md)
@@ -294,6 +295,7 @@ Identifiant : `owner-assistant`. Public : internal. Disponibilité : local-relea
 - [Naviguer entre les quatre onglets](internal/fr/owner-assistant.md#navigate-foody-mobile)
 - [Modifier un article sur iPhone](internal/fr/owner-assistant.md#iphone-item-editor)
 - [Consulter, créer et modifier une fiche recette](internal/fr/owner-assistant.md#iphone-recipe-cards)
+- [Préparer un service](internal/fr/owner-assistant.md#service-prep)
 - [Préparer les achats et la mise en place](internal/fr/owner-assistant.md#iphone-chef-shopping)
 - [Optimiser le coût matière et analyser un service](internal/fr/owner-assistant.md#iphone-chef-review)
 - [Préparer et publier une carte](internal/fr/owner-assistant.md#iphone-menus)
