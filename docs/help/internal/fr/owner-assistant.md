@@ -7,7 +7,7 @@ apps: both
 tags:
   - analytics
   - owner-assistant
-updatedAt: '2026-12-18'
+updatedAt: '2026-12-19'
 featureId: owner-assistant
 audience: internal
 releaseStatus: local-release-unverified
@@ -44,6 +44,18 @@ Dans **Foody AI**, demandez « Fiche recette du produit Pizza Napoli » ou « Fi
 Avec le droit de gestion cuisine, touchez **+** pour choisir un produit existant ou créer une préparation. Pour modifier une fiche, utilisez le crayon. Ajoutez les ingrédients et précisez la quantité et l’unité par portion ou par lot. Pour les variantes, un champ vide reprend la quantité par défaut et zéro exclut l’ingrédient. Une préparation peut être utilisée dans plusieurs produits. Vérifiez son rendement et sa durée de conservation. Saisissez les étapes dans l’ordre, ajoutez les durées et les photos puis touchez **Enregistrer**. Si la fiche a changé ailleurs, rouvrez-la avant de reprendre la modification.
 
 Dans le chat, essayez « Crée une préparation Pâte maison avec 500 g de Farine » puis « Rendement 750 g » ou « Crée la fiche recette du produit Pizza avec 150 g de Pâte maison ; 250 g de Pâte maison pour la variante Grande ». Sur une fiche ouverte dans le chat, précisez « Ajoute une étape : Étaler la pâte ». Utilisez **Photo d’étape**, vérifiez le récapitulatif et confirmez. Utilisez les noms de votre restaurant. Enregistrer une fiche ne lance aucune fabrication.
+
+<span id="service-prep" />
+
+## Préparer un service
+
+Dans **Foody Admin**, ouvrez **AI** dans la barre latérale. Sur mobile, touchez **Foody AI**. Avec les accès nécessaires aux commandes et à la cuisine, demandez « Préparations du service pour dimanche ». Vérifiez le nom du restaurant et la date affichée dans son fuseau horaire. Sans commande programmée, la prévision repose sur les mêmes jours de la semaine avec ventes des six dernières semaines. Si l’historique manque, précisez les plats et les quantités.
+
+1. Sélectionnez un plat dans **Plats du service**. Touchez sa quantité ou utilisez **−** et **+** pour simuler un autre volume. Le recalcul efface les coches de ce plan.
+2. Dans **Mise en place**, cochez les tâches terminées. La quantité à préparer tient compte du stock déjà prêt. Ouvrez une préparation pour voir les ingrédients et les étapes disponibles. Une portion n’a de poids que si la fiche le précise.
+3. Dans **Par plat**, comparez la recette d’une portion avec les quantités totales. Dans **Achats**, vérifiez les manques, les colis, les livraisons et les éventuelles fiches à compléter.
+
+Les coches et la simulation ne modifient pas le stock. Si le fournisseur et les prix sont renseignés et que vos droits le permettent, vérifiez la liste avant d’enregistrer un brouillon. Cette opération n’envoie aucune commande.
 
 <span id="iphone-chef-shopping" />
 
