@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-10-18.
+Révision du relevé : 2026-12-20.
 
-128 fiches de fonctionnalités, 1262 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3151 fichiers applicatifs et 2619 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+128 fiches de fonctionnalités, 1264 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3154 fichiers applicatifs et 2620 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 901 | 890 | 130d6ee1bd86 ; versioned |
+| foodyadmin | 902 | 891 | ebc76a92478b ; versioned |
 | foodybackoffice | 65 | 58 | b07de7980498 ; versioned |
-| foodyserver | 1043 | 1182 | 3d6aae720c89 ; versioned |
-| foodyweb | 411 | 216 | f906e2c2425c ; versioned |
+| foodyserver | 1045 | 1182 | 97cd4df5bb9b ; versioned |
+| foodyweb | 411 | 216 | 7a923d0d08d9 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 187 | 36 | a0744b4b973b ; versioned |
+| foodylanding | 187 | 36 | 8095a01c2639 ; versioned |
 | foodyowner | 89 | 45 | 0d2abc12d589 ; local-release-unverified |
 
 ## getting-started
@@ -219,6 +219,8 @@ Identifiant : `customers-loyalty-program`. Public : public. Disponibilité : ava
 - [Choisir ce qui rapporte des points sur un achat](../../src/content/help/fr/customers/loyalty-program.mdx#purchase-earning)
 - [Récompenser les actions des membres](../../src/content/help/fr/customers/loyalty-program.mdx#member-activities)
 - [Activer ou suspendre les adhésions](../../src/content/help/fr/customers/loyalty-program.mdx#activate)
+- [Tester avec une liste de clients](../../src/content/help/fr/customers/loyalty-program.mdx#pilot-audience)
+- [Terminer le pilote](../../src/content/help/fr/customers/loyalty-program.mdx#pilot-launch)
 - [Personnaliser la carte Wallet](../../src/content/help/fr/customers/loyalty-program.mdx#wallet-appearance)
 - [Ouvrir et ajouter sa carte de fidélité personnelle](../../src/content/help/fr/customers/loyalty-program.mdx#open-loyalty-card)
 - [Cumuler sur le site de commande du restaurant](../../src/content/help/fr/customers/loyalty-program.mdx#member-purchase)

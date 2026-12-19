@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-10-18",
+  "reviewedAt": "2026-12-20",
   "services": {
     "foodyadmin": {
       "repository": "https://github.com/Foody-isr/admin",
-      "sourceCommit": "130d6ee1bd867a4f26d9b725d001a5e7938c4b50",
+      "sourceCommit": "ebc76a92478b4691ccaaaaaa8d17b1c4b99d9945",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "9318aebfce11bd77eaa78b1ae8a373bb28e598c19d2afd9b1410e70104cdb6fb",
+      "sourceSnapshot": "3a2187967089eb0adc6b5e75cff05ee1b1cd94e4c340754c5a6c6aad01d35d0b",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "src/app/[restaurantId]/analytics/customers/CustomerDetailPanel.tsx": {
@@ -2662,6 +2662,12 @@
             "kitchen-daily-operations"
           ]
         },
+        "src/components/loyalty/LoyaltyAudience.tsx": {
+          "sha256": "c37ec95ff7a4add0de4ac8a999f13157ededfe854d2bb5127b8f5d1a012a5f4c",
+          "features": [
+            "customers-loyalty-program"
+          ]
+        },
         "src/components/loyalty/LoyaltyCheckoutDetailDrawer.tsx": {
           "sha256": "1be04a8a029974b7d2c4030cab493d9e7184ae4eac7c28af58eee389afb33c96",
           "features": [
@@ -2687,13 +2693,13 @@
           ]
         },
         "src/components/loyalty/LoyaltyProgramOverview.tsx": {
-          "sha256": "1198d5b83e2a166c899559183da28a49dcfd9fe4b7b979eec294de86e03246b7",
+          "sha256": "9cce63438a1d9c8e3eba37f7942e52238719494108571b61bd9dd479b3fcc82b",
           "features": [
             "customers-loyalty-program"
           ]
         },
         "src/components/loyalty/LoyaltyProgramWorkspace.tsx": {
-          "sha256": "795e407c2c2b069522f7cd3fd1fba097c6ad9e4fb07fbe67396b7e1806915de5",
+          "sha256": "478ed8fb8ea8b70847a7c572e72d984648e2ffe3dc282bb0906d7f6408afb017",
           "features": [
             "customers-loyalty-program",
             "customers-wallet-studio"
@@ -4917,7 +4923,7 @@
           ]
         },
         "src/lib/api.ts": {
-          "sha256": "7fe2db2a2aae92121981d9251b3e002ceda596bf8ab3909e0090910a3239dede",
+          "sha256": "868f955f376916105710b5e92e52a035ff922244339c7c71040dadc49f52ba7b",
           "features": [
             "customers-profiles",
             "menu-subgroups",
@@ -5158,7 +5164,7 @@
           ]
         },
         "src/lib/i18n.tsx": {
-          "sha256": "62a863364ed18ba2dd3b4eecb4edf9f3057c9468dc430a9d4d5cf3f6d5a6cc9c",
+          "sha256": "a56ba4599fae261c195e09ef9b014a8b2a6b92fcdfeea4d9de468c011624f5c5",
           "features": [
             "account-access",
             "customers-profiles",
@@ -5258,7 +5264,7 @@
           ]
         },
         "src/lib/loyalty-program.ts": {
-          "sha256": "0f38f704b4dc747c819da1933d69152d0255dddac6fc1b00c57f1a6f8a10a654",
+          "sha256": "6d037916f0ac01a95889eda9c44dd43cf984d8bc985f215498d40fb91aa378b2",
           "features": [
             "shared-runtime",
             "customers-loyalty-program"
@@ -6846,9 +6852,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "3d6aae720c8945fa302ab2b827e8eb4ad2934d4f",
+      "sourceCommit": "97cd4df5bb9b3160824249b78fb38d291f2a3820",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "b6febd06f692738dc373ae8916fb5b2d81dbccf7739081be20e418b725cc9720",
+      "sourceSnapshot": "d431d54fb009befbefd26b46ea68ead3ee23866af02e8e03cdb9f427bc1af7df",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -8230,7 +8236,7 @@
           ]
         },
         "internal/common/models.go": {
-          "sha256": "243d9fd8a2b9f29fc325ccf1a6a2f446cd9475b24df68e5c5b3a2d2023c5704f",
+          "sha256": "45a25f5f9d194d4ca87d8fa4fc79bf261f1266c46462029c0a70be354e32680c",
           "features": [
             "delivery-zones",
             "delivery-dispatch",
@@ -9797,9 +9803,10 @@
           ]
         },
         "internal/loyalty/customer_rewards.go": {
-          "sha256": "917d7687dd0f78c57e1ecd4bff99ca11ab692a57d226f2b0e242af3945618ee4",
+          "sha256": "1d82dc65eef008bbdcb5ec36375a7b07002e375021a755e3b0e85cdd3acd3fad",
           "features": [
-            "platform-api"
+            "platform-api",
+            "customers-loyalty-program"
           ]
         },
         "internal/loyalty/earning.go": {
@@ -9845,9 +9852,10 @@
           ]
         },
         "internal/loyalty/financial_enrollment.go": {
-          "sha256": "43211afdd3fadf60117dc57ceeb08131be4d928389bc1c2c8e20ef9da7b8d99e",
+          "sha256": "de8ae089d03cd34840b2577ec8304fda3efa40374739c072fc7e67b9ef0b64bc",
           "features": [
-            "platform-api"
+            "platform-api",
+            "customers-loyalty-program"
           ]
         },
         "internal/loyalty/financial_partition.go": {
@@ -9863,7 +9871,7 @@
           ]
         },
         "internal/loyalty/handler.go": {
-          "sha256": "4564a218a433b398967b11a860651f628bfe5c9980b7a44f3a9e2c52678a62dc",
+          "sha256": "f8425b5377d97e8b8bc938c3bd6284193207af69576c78952d5cb2378f332df2",
           "features": [
             "platform-api",
             "customers-loyalty-program"
@@ -9877,7 +9885,7 @@
           ]
         },
         "internal/loyalty/membership.go": {
-          "sha256": "3dc3d111ef713c3b6fe0c07e54dd6c40dbef934e0d13877066d0245695caf134",
+          "sha256": "22860bd58b943efc21f10f4c5b68c2632ad44d4b94c332f15b529926a04576dc",
           "features": [
             "platform-api",
             "customers-loyalty-program"
@@ -9899,6 +9907,13 @@
           "sha256": "c8e296b82bca1d1d82b32e9202f5c23b2fc7b5cdc853bd537e3801956ba4d7d0",
           "features": [
             "platform-api"
+          ]
+        },
+        "internal/loyalty/pilot.go": {
+          "sha256": "0ec1e275c519c853427faa26a94a37d9adedb64f99bd696da0b8dcaa9e3ad852",
+          "features": [
+            "platform-api",
+            "customers-loyalty-program"
           ]
         },
         "internal/loyalty/pos_capture.go": {
@@ -9927,7 +9942,7 @@
           ]
         },
         "internal/loyalty/program.go": {
-          "sha256": "e583bd81c060f1a63842faefa899e9fd49781b1d72506c634e4d29910deda5ae",
+          "sha256": "7db5e92846330707883a05b8b9db9980241fff29599cb33251864ea1e588d2fe",
           "features": [
             "platform-api",
             "customers-loyalty-program"
@@ -10088,7 +10103,7 @@
           ]
         },
         "internal/loyaltywallet/service.go": {
-          "sha256": "165c04520f14ce7531e52aef0ab56776f8b6b25437a76f9c08009d8b9e64b19f",
+          "sha256": "3034c59046dcf6c9d920c5129774b2f1273c988e5b581c702acb20017235dcc9",
           "features": [
             "platform-api",
             "customers-loyalty-program",
@@ -12159,7 +12174,7 @@
           ]
         },
         "internal/orders/service.go": {
-          "sha256": "d9663d3398b79223635be492bfe5ac89fac6a4b29534ef2e88de2c1c410cc803",
+          "sha256": "3e9929e4c82928ec9931576cc547a9e3e053525e7dea83f50912a0f8184f58a8",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -14006,7 +14021,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "f3bd471a3b882f2297b044e4a21178bbc573f36e53bfde418ef65e05daa9b994",
+          "sha256": "e0a41cb168d1ef3c621da64bfba6b412805bcc85fc59e92cd5d1a8e177a7cd56",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -14967,15 +14982,22 @@
             "analytics-dashboard",
             "owner-assistant"
           ]
+        },
+        "migrations/392_loyalty_pilot.sql": {
+          "sha256": "a5a4bc95c5b7bdbce94a91caa6871a4a8596035248a14b3c8b32e76d8ffa0c60",
+          "features": [
+            "shared-runtime",
+            "customers-loyalty-program"
+          ]
         }
       }
     },
     "foodyweb": {
       "repository": "https://github.com/Foody-isr/web",
-      "sourceCommit": "f906e2c2425c46ed7b956b316e3ef9a00c57cc6f",
+      "sourceCommit": "7a923d0d08d9db41baec427975c3b34466641c07",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "2851bfec485437652af3a175fbbcfc517af08bee50d227d946479574df44f9bf",
-      "workingTreeHasChanges": false,
+      "sourceSnapshot": "1a886f1aec356f19f1da83a36c9bc5b02f4668631f248265b582ce256892de7e",
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "app/.well-known/apple-developer-merchantid-domain-association.txt/route.ts": {
           "sha256": "a264b51d4e4e5593d426cd88ad160277a886b1476b36796ed90b2120e585d439",
@@ -16538,7 +16560,7 @@
           ]
         },
         "components/website-v3/MobileExperience.tsx": {
-          "sha256": "121258db557bc622aa678a196bba7893f2a645a939fab50d76fd273a3d8537a4",
+          "sha256": "fa4a42dd6fc57eb426603924797316ffd8ee78c1cb8dd8f9d114ea4a247c2d18",
           "features": [
             "website-qr-customize-your-site",
             "website-design",
@@ -17333,7 +17355,7 @@
           ]
         },
         "lib/server/loyalty-proxy.ts": {
-          "sha256": "6c253a0435b7ec5f406e97c836ddc7e5f4c23038a5e85419b2e2a8992556d5a2",
+          "sha256": "01b56c0f224604bee86cbd3a0e90efb549396a6ffb275e72e02302eed77c2d1c",
           "features": [
             "shared-runtime",
             "customers-loyalty-program"
@@ -17534,7 +17556,7 @@
           ]
         },
         "lib/useRestaurantLoyalty.ts": {
-          "sha256": "f8ed88b2a5199799a62049a608f005eb337be2a189d73ec02f945f98018e6695",
+          "sha256": "04ab7a9809ef48dc6f63bf7d0f98e793fea7b71d3d9061aa58822691ddc154e8",
           "features": [
             "website-navigation",
             "shared-runtime",
@@ -17701,7 +17723,7 @@
           ]
         },
         "services/api.ts": {
-          "sha256": "7ca21cbb515332ac7c6529e915537195df6f2006c34a69023bd284cb3f0b9092",
+          "sha256": "b82e586b928f061bb0c8e3025cf2dc89b5e02043ac03a49e37360932b61fe70f",
           "features": [
             "combos",
             "guest-ordering",
@@ -21055,7 +21077,7 @@
     },
     "foodylanding": {
       "repository": "https://github.com/Foody-isr/landing",
-      "sourceCommit": "a0744b4b973bde76599c16b3e97cf65c8cf98885",
+      "sourceCommit": "8095a01c26395173bde0e28799d708aca9e7de14",
       "releaseStatus": "versioned",
       "sourceSnapshot": "040778eb37fc534c28899fad29e012d89ba16394c9a20913db135dc5a2b9c0d4",
       "workingTreeHasChanges": true,
@@ -45282,9 +45304,9 @@
             "he": "מציאת כרטיס המועדון באתר המסעדה"
           },
           "instructions": {
-            "en": "On a compatible live site with an active program, choose **Loyalty card** in the menu. If navigation is switched off, look for **My loyalty card** in the website header. Open the program to read its rules, then sign in or create an account to join. If the link is missing, check that the program is active and the page is outside preview.",
-            "fr": "Sur le site publié compatible, ouvrez **Carte de fidélité** dans le menu. Si la navigation est désactivée, cherchez **Ma carte fidélité** dans l’en-tête. Lisez les règles, puis connectez-vous ou créez un compte pour adhérer. Si le lien est absent, vérifiez que le programme est actif et que vous êtes hors de l’aperçu.",
-            "he": "באתר פעיל ותואם, פתחו את כרטיס המועדון בתפריט. אם הניווט כבוי, חפשו את **כרטיס המועדון שלי** בכותרת האתר. קראו את הכללים והתחברו או צרו חשבון כדי להצטרף. אם אין קישור, ודאו שהתוכנית פעילה ושהאתר אינו במצב תצוגה מקדימה."
+            "en": "During a pilot, sign in with the verified email selected by this restaurant to see loyalty. An email typed at checkout alone does not grant access. Other customers can still order. On a compatible live site with an active program, choose **Loyalty card** in the menu. If navigation is switched off, look for **My loyalty card** in the website header. Open the program to read its rules, then sign in or create an account to join. If the link is missing, check that the program is active and the page is outside preview.",
+            "fr": "Pendant un pilote, connectez-vous avec l’e-mail vérifié retenu par ce restaurant pour voir la fidélité. Saisir une adresse à la commande ne suffit pas. Les autres clients peuvent toujours commander. Sur le site publié compatible, ouvrez **Carte de fidélité** dans le menu. Si la navigation est désactivée, cherchez **Ma carte fidélité** dans l’en-tête. Lisez les règles, puis connectez-vous ou créez un compte pour adhérer. Si le lien est absent, vérifiez que le programme est actif et que vous êtes hors de l’aperçu.",
+            "he": "במהלך פיילוט, התחברו עם כתובת הדוא״ל המאומתת שנבחרה במסעדה כדי לראות את המועדון. הזנת כתובת בהזמנה בלבד אינה מעניקה גישה. לקוחות אחרים עדיין יכולים להזמין. באתר פעיל ותואם, פתחו את כרטיס המועדון בתפריט. אם הניווט כבוי, חפשו את **כרטיס המועדון שלי** בכותרת האתר. קראו את הכללים והתחברו או צרו חשבון כדי להצטרף. אם אין קישור, ודאו שהתוכנית פעילה ושהאתר אינו במצב תצוגה מקדימה."
           }
         },
         {
@@ -45395,7 +45417,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-12-14",
+      "procedureUpdatedAt": "2026-12-20",
       "evidence": [
         {
           "service": "foodyadmin",
@@ -56280,9 +56302,9 @@
             "he": "הצטרפות בעת אישור ההזמנה"
           },
           "instructions": {
-            "en": "If the restaurant offers loyalty at checkout, sign in or choose to create an account. Read the program conditions and tick the separate box to join when you submit the online order. Leave it clear to continue without joining. If the conditions change, review them again before submitting. Joining does not subscribe you to marketing.",
-            "fr": "Si le restaurant propose la fidélité à cette étape, connectez-vous ou choisissez de créer un compte. Lisez les conditions du programme et cochez la case dédiée pour adhérer en validant la commande en ligne. Laissez-la vide pour continuer sans adhérer. Si les conditions changent, relisez-les avant de valider. L’adhésion ne vaut pas consentement marketing.",
-            "he": "אם המסעדה מציעה הצטרפות במעמד ההזמנה, התחברו או בחרו ליצור חשבון. קראו את התנאים וסמנו את תיבת ההצטרפות כדי להצטרף באישור ההזמנה באתר. השאירו אותה ריקה כדי להמשיך בלי להצטרף. אם התנאים השתנו, קראו אותם שוב לפני האישור. ההצטרפות אינה מהווה הסכמה לשיווק."
+            "en": "During a pilot, sign in with the verified email selected by this restaurant to see loyalty. An email typed at checkout alone does not grant access. Other customers can still order. If the restaurant offers loyalty at checkout, sign in or choose to create an account. Read the program conditions and tick the separate box to join when you submit the online order. Leave it clear to continue without joining. If the conditions change, review them again before submitting. Joining does not subscribe you to marketing.",
+            "fr": "Pendant un pilote, connectez-vous avec l’e-mail vérifié retenu par ce restaurant pour voir la fidélité. Saisir une adresse à la commande ne suffit pas. Les autres clients peuvent toujours commander. Si le restaurant propose la fidélité à cette étape, connectez-vous ou choisissez de créer un compte. Lisez les conditions du programme et cochez la case dédiée pour adhérer en validant la commande en ligne. Laissez-la vide pour continuer sans adhérer. Si les conditions changent, relisez-les avant de valider. L’adhésion ne vaut pas consentement marketing.",
+            "he": "במהלך פיילוט, התחברו עם כתובת הדוא״ל המאומתת שנבחרה במסעדה כדי לראות את המועדון. הזנת כתובת בהזמנה בלבד אינה מעניקה גישה. לקוחות אחרים עדיין יכולים להזמין. אם המסעדה מציעה הצטרפות במעמד ההזמנה, התחברו או בחרו ליצור חשבון. קראו את התנאים וסמנו את תיבת ההצטרפות כדי להצטרף באישור ההזמנה באתר. השאירו אותה ריקה כדי להמשיך בלי להצטרף. אם התנאים השתנו, קראו אותם שוב לפני האישור. ההצטרפות אינה מהווה הסכמה לשיווק."
           }
         },
         {
@@ -56536,7 +56558,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-12-17",
+      "procedureUpdatedAt": "2026-12-20",
       "updatedAt": "2026-11-20",
       "evidence": [
         {
@@ -57223,9 +57245,9 @@
             "he": "מעקב אחר הצבירה בכל הזמנה"
           },
           "instructions": {
-            "en": "After payment, check the credit on the confirmation page. Sign in to the same member account and open your loyalty card. Under **Order history**, check the date, order number and credit. Use **See earlier orders** for older purchases. If the credit is pending, refresh. Guest orders and purchases before joining do not earn credit.",
-            "fr": "Après paiement, vérifiez le gain sur la confirmation. Connectez-vous au même compte adhérent et ouvrez la carte de fidélité. Sous **Historique des commandes**, consultez la date, le numéro et le gain. Utilisez **Voir les commandes précédentes** pour remonter dans le temps. Actualisez si le calcul est en cours. Les commandes en invité et celles passées avant l’adhésion ne rapportent rien.",
-            "he": "לאחר התשלום בדקו את הצבירה באישור. התחברו לאותו חשבון חבר ופתחו את כרטיס המועדון. תחת **היסטוריית ההזמנות** בדקו תאריך, מספר הזמנה וצבירה. לחצו על **הזמנות קודמות** להצגת רכישות ישנות יותר. אם החישוב נמשך, רעננו. הזמנות כאורח והזמנות לפני ההצטרפות אינן מזכות בצבירה."
+            "en": "During a pilot, sign in with the verified email selected by this restaurant to see loyalty. An email typed at checkout alone does not grant access. Other customers can still order. After payment, check the credit on the confirmation page. Sign in to the same member account and open your loyalty card. Under **Order history**, check the date, order number and credit. Use **See earlier orders** for older purchases. If the credit is pending, refresh. Guest orders and purchases before joining do not earn credit.",
+            "fr": "Pendant un pilote, connectez-vous avec l’e-mail vérifié retenu par ce restaurant pour voir la fidélité. Saisir une adresse à la commande ne suffit pas. Les autres clients peuvent toujours commander. Après paiement, vérifiez le gain sur la confirmation. Connectez-vous au même compte adhérent et ouvrez la carte de fidélité. Sous **Historique des commandes**, consultez la date, le numéro et le gain. Utilisez **Voir les commandes précédentes** pour remonter dans le temps. Actualisez si le calcul est en cours. Les commandes en invité et celles passées avant l’adhésion ne rapportent rien.",
+            "he": "במהלך פיילוט, התחברו עם כתובת הדוא״ל המאומתת שנבחרה במסעדה כדי לראות את המועדון. הזנת כתובת בהזמנה בלבד אינה מעניקה גישה. לקוחות אחרים עדיין יכולים להזמין. לאחר התשלום בדקו את הצבירה באישור. התחברו לאותו חשבון חבר ופתחו את כרטיס המועדון. תחת **היסטוריית ההזמנות** בדקו תאריך, מספר הזמנה וצבירה. לחצו על **הזמנות קודמות** להצגת רכישות ישנות יותר. אם החישוב נמשך, רעננו. הזמנות כאורח והזמנות לפני ההצטרפות אינן מזכות בצבירה."
           }
         },
         {
@@ -57388,7 +57410,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-12-16",
+      "procedureUpdatedAt": "2026-12-20",
       "evidence": [
         {
           "service": "foodyserver",
@@ -62022,6 +62044,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/loyalty/pilot.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/loyalty/pos_capture.go"
         },
         {
@@ -65668,6 +65694,10 @@
         {
           "service": "foodyserver",
           "file": "migrations/350_loyalty_engagement.sql"
+        },
+        {
+          "service": "foodyserver",
+          "file": "migrations/392_loyalty_pilot.sql"
         },
         {
           "service": "foodyweb",
@@ -70289,7 +70319,8 @@
           "src/components/customers/CustomerLoyalty.tsx",
           "src/components/customers/CustomerForms.tsx",
           "src/app/[restaurantId]/customers/page.tsx",
-          "src/components/customers/LoyaltyAdjustments.tsx"
+          "src/components/customers/LoyaltyAdjustments.tsx",
+          "src/components/loyalty/LoyaltyAudience.tsx"
         ],
         "foodyserver": [
           "cmd/server/main.go",
@@ -70334,7 +70365,11 @@
           "migrations/350_loyalty_engagement.sql",
           "internal/loyalty/customer_insights.go",
           "internal/loyalty/customer_adjustments.go",
-          "internal/loyalty/service.go"
+          "internal/loyalty/service.go",
+          "internal/loyalty/pilot.go",
+          "migrations/392_loyalty_pilot.sql",
+          "internal/loyalty/customer_rewards.go",
+          "internal/loyalty/financial_enrollment.go"
         ],
         "foodyweb": [
           "app/r/[restaurantId]/account/loyalty/page.tsx",
@@ -70431,9 +70466,35 @@
             "he": "הפעלת הצטרפות או השהייתה"
           },
           "instructions": {
-            "en": "Turn on **Program active**, save and confirm. On the restaurant’s ordering site, customers can open Loyalty from order history and explicitly accept the terms to join. To pause new enrollment and earning, turn the switch off, save and confirm. Existing members can still view their balance and earned rewards. Apple Wallet and Google Wallet availability is managed separately.",
-            "fr": "Activez **Programme actif**, puis enregistrez et confirmez. Sur le site de commande du restaurant, les clients peuvent ouvrir Fidélité depuis leur historique et accepter explicitement les conditions pour adhérer. Pour suspendre les nouvelles adhésions et la collecte de points ou de visites, désactivez le réglage, enregistrez et confirmez. Les membres existants peuvent toujours consulter leur solde et leurs récompenses obtenues. La disponibilité d’Apple Wallet et de Google Wallet se règle séparément.",
-            "he": "הפעילו את **התוכנית פעילה**, שמרו ואשרו. באתר ההזמנות של המסעדה לקוחות יכולים לפתוח את המועדון מהיסטוריית ההזמנות ולאשר במפורש את התנאים כדי להצטרף. כדי להשהות הצטרפות וצבירה, כבו את המתג, שמרו ואשרו. חברי מועדון קיימים עדיין יכולים לראות יתרה והטבות שנצברו. הזמינות של Apple Wallet ושל Google Wallet מנוהלת בנפרד."
+            "en": "Choose **Public** for all accounts or **Pilot** to restrict access. Turn on **Program active**, save and confirm. Each customer signs in and accepts the terms to join. To pause, switch the program off, save and confirm. In a public program, existing members can still see their balance and rewards. In a paused pilot, tester access is suspended and the list is kept. Apple Wallet and Google Wallet availability is managed separately.",
+            "fr": "Choisissez **Public** pour tous les comptes ou **Pilote** pour restreindre les accès. Activez **Programme actif**, enregistrez et confirmez. Chaque client se connecte et accepte les conditions pour adhérer. Pour suspendre le programme, désactivez le réglage, enregistrez et confirmez. En mode public, les membres gardent accès à leur solde et à leurs bons. En pilote, la pause suspend l’accès et conserve la liste des testeurs. Apple Wallet et Google Wallet se règlent séparément.",
+            "he": "בחרו **ציבורי** לכל החשבונות או **פיילוט** כדי להגביל גישה. הפעילו את **התוכנית פעילה**, שמרו ואשרו. כדי להצטרף, כל לקוח צריך להתחבר ולאשר את התנאים. כדי להשהות כבו את המתג, שמרו ואשרו. בתוכנית ציבורית חברים קיימים עדיין יכולים לראות את היתרה וההטבות. השהיית פיילוט עוצרת את הגישה ושומרת את הרשימה. הזמינות של Apple Wallet ושל Google Wallet מוגדרת בנפרד."
+          }
+        },
+        {
+          "id": "pilot-audience",
+          "title": {
+            "en": "Test with selected accounts",
+            "fr": "Tester avec une liste de clients",
+            "he": "בדיקה עם לקוחות נבחרים"
+          },
+          "instructions": {
+            "en": "Open the program for the right restaurant and edit it. Under **Who can join?**, select **Pilot**. Enter each account email and select **Add** (1 to 100 addresses). Switch on **Program active**, save and confirm. No invitation is sent. Ask testers to sign in with their verified email and accept the terms on the loyalty page. Orders and discounts are real. Check that another account can order without seeing the offer. Remove an address and save to suspend that tester. Adding it back to the same pilot restores the balance. A public program that already has members cannot be restricted to a pilot.",
+            "fr": "Ouvrez le programme du restaurant concerné et modifiez-le. Sous **Qui peut adhérer ?**, choisissez **Pilote**. Saisissez chaque e-mail de compte puis sélectionnez **Ajouter** (1 à 100 adresses). Activez **Programme actif**, enregistrez et confirmez. Aucune invitation ne sera envoyée. Demandez aux testeurs de se connecter avec leur e-mail vérifié et d’accepter les conditions sur la page de fidélité. Les commandes et remises sont réelles. Vérifiez qu’un autre compte peut commander sans voir l’offre. Retirez une adresse puis enregistrez pour suspendre son accès. Un ajout au même pilote rétablit le solde. Un programme public comptant déjà des adhérents ne peut plus être restreint à un pilote.",
+            "he": "פתחו את עריכת התוכנית במסעדה המתאימה. תחת **מי יכול להצטרף?** בחרו **פיילוט**. הזינו את כתובת הדוא״ל של כל חשבון ולחצו על **הוספה** (1 עד 100 כתובות). הפעילו את **התוכנית פעילה**, שמרו ואשרו. לא נשלחת הזמנה. בקשו מהמשתתפים להתחבר עם כתובת מאומתת ולאשר את התנאים בדף המועדון. ההזמנות וההנחות אמיתיות. ודאו שאפשר להזמין מחשבון אחר בלי לראות את ההצעה. כדי להשהות גישה הסירו את הכתובת ושמרו. הוספה חוזרת לאותו פיילוט משחזרת את היתרה. אי אפשר להגביל תוכנית ציבורית שכבר יש בה חברים."
+          }
+        },
+        {
+          "id": "pilot-launch",
+          "title": {
+            "en": "End the pilot",
+            "fr": "Terminer le pilote",
+            "he": "סיום הפיילוט"
+          },
+          "instructions": {
+            "en": "Select **Public** to open enrollment or **Start the pilot over** to test new terms with the same list. Review the rules and active switch, save and confirm. Pilot balances and rewards are archived. Accounts and orders are kept. Customers need to join the new program. If a reward is reserved, finish or cancel its checkout first.",
+            "fr": "Choisissez **Public** pour ouvrir les adhésions ou **Recommencer le pilote à zéro** pour tester de nouvelles conditions avec la même liste. Vérifiez les règles et le réglage **Programme actif**, enregistrez et confirmez. Les soldes et bons du pilote sont archivés. Les comptes et commandes sont conservés. Les clients doivent adhérer au nouveau programme. Si un bon est réservé, terminez ou annulez d’abord le paiement associé.",
+            "he": "בחרו **ציבורי** לפתיחת ההצטרפות או **התחלת הפיילוט מחדש** לבדיקת תנאים חדשים עם אותה רשימה. בדקו את הכללים ואת מצב המתג, שמרו ואשרו. יתרות והטבות הפיילוט מועברות לארכיון. החשבונות וההזמנות נשמרים. הלקוחות צריכים להצטרף לתוכנית החדשה. אם הטבה שמורה, סיימו או בטלו קודם את התשלום הקשור אליה."
           }
         },
         {
@@ -70613,7 +70674,7 @@
       },
       "audience": "public",
       "status": "available",
-      "procedureUpdatedAt": "2026-12-14",
+      "procedureUpdatedAt": "2026-12-20",
       "preserveExisting": false,
       "evidence": [
         {
@@ -70643,6 +70704,10 @@
         {
           "service": "foodyadmin",
           "file": "src/components/customers/LoyaltyAdjustments.tsx"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/components/loyalty/LoyaltyAudience.tsx"
         },
         {
           "service": "foodyadmin",
@@ -70750,6 +70815,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/loyalty/customer_rewards.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/loyalty/earning.go"
         },
         {
@@ -70774,6 +70843,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/loyalty/financial_enrollment.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/loyalty/handler.go"
         },
         {
@@ -70783,6 +70856,10 @@
         {
           "service": "foodyserver",
           "file": "internal/loyalty/membership.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/loyalty/pilot.go"
         },
         {
           "service": "foodyserver",
@@ -70871,6 +70948,10 @@
         {
           "service": "foodyserver",
           "file": "migrations/350_loyalty_engagement.sql"
+        },
+        {
+          "service": "foodyserver",
+          "file": "migrations/392_loyalty_pilot.sql"
         },
         {
           "service": "foodyweb",
@@ -83841,6 +83922,30 @@
       "line": 1
     },
     {
+      "id": "foodyadmin:src/components/loyalty/LoyaltyAudience.tsx:ui-controls:1",
+      "service": "foodyadmin",
+      "source": "src/components/loyalty/LoyaltyAudience.tsx",
+      "features": [
+        "customers-loyalty-program"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "pilotAdd",
+        "pilotAll",
+        "pilotAudience",
+        "pilotEmpty",
+        "pilotHint",
+        "pilotMode",
+        "pilotPublic",
+        "pilotRemove",
+        "pilotRestart",
+        "pilotTesters",
+        "pilotWarning"
+      ],
+      "actions": [],
+      "line": 1
+    },
+    {
       "id": "foodyadmin:src/components/loyalty/LoyaltyCheckoutDetailDrawer.tsx:ui-controls:1",
       "service": "foodyadmin",
       "source": "src/components/loyalty/LoyaltyCheckoutDetailDrawer.tsx",
@@ -84020,6 +84125,7 @@
         "loyaltyProgramStartHint",
         "loyaltyProgramStudioHint",
         "loyaltyProgramTitle",
+        "pilotMode",
         "walletStudioOpenCustomerPage",
         "walletStudioTitle"
       ],
@@ -136242,9 +136348,9 @@
   "coverage": {
     "sharedRuntimeFiles": 436,
     "features": 128,
-    "operations": 1262,
-    "sourceFiles": 3151,
-    "surfaces": 2619,
+    "operations": 1264,
+    "sourceFiles": 3154,
+    "surfaces": 2620,
     "unclassifiedRoutes": []
   }
 }

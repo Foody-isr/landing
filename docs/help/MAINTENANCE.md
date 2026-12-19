@@ -2187,3 +2187,11 @@ en hébreu, français et anglais. Les guides, les calculateurs et les procédure
 des applications conservent leur contenu et leurs liens. Aucune traduction
 de procédure à modifier. Vérifier les aperçus avec `npm run social:generate`
 et `npm run test:social`, puis contrôler les balises du HTML après le build.
+
+## 2026-12-20 — Pilote de fidélité par restaurant
+
+Le guide du programme décrit la sélection des comptes par e-mail vérifié,
+la pause, le retrait et le passage au public. Les guides du site, du suivi
+et de la commande précisent la connexion nécessaire. Vérifier les trois
+langues et publier le corpus avec le serveur. L’installation des versions
+ne modifie ni le mode ni les soldes des restaurants.
