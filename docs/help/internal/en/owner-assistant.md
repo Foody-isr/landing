@@ -49,15 +49,17 @@ In chat, try “Create preparation House dough with 500 g Flour” then “Yield
 
 ## Prepare for service
 
-In **Foody Admin**, open **AI** in the sidebar. On mobile, tap **Foody AI**. With order and kitchen access, ask “Prep for Sunday service”. Check the restaurant and the date in its time zone. Without scheduled orders, the forecast uses matching weekdays with sales in the past six weeks. When there is no history, specify dishes and quantities.
+Open **AI** in the Foody Admin sidebar or **Foody AI** on mobile. Ask “Prepare for Sunday service”. Check the restaurant’s local date and the basis for the quantities. If no orders are scheduled, Foody estimates portions from comparable days.
 
-1. When a service has multiple dishes, **All dishes** combines their requirements. Select the name or photo to choose one dish. On mobile, you can also swipe across the dish or search a long list by name. Prep, recipe and purchases now cover that dish alone. Return to **All dishes** to check shared stock before ordering. Use **−** and **+** to simulate another quantity. Recalculating clears checkmarks for that dish and the full service.
-2. Under **Prep list**, select a preparation or **Where do I start?**. Foody suggests the longest outstanding preparation with a known duration. If no times are recorded, it follows list order. Ingredients cover the amount left to make after deducting prepared stock. A portion has a weight only when the recipe specifies it.
-3. Follow the recipe with **Next step**. **Done, next** checks off the preparation and opens the next one. Use **Undo check** to correct a mistake. After visiting **Purchases**, choose **Resume prep** to return to your step. **Still to do** hides checked tasks.
-4. When the plan is the latest chat reply, select a suggestion or type “What about 20?”. If several dishes are displayed, choose the one to recalculate. You can also name it, for example “What about 20 Signature?”. Check the dish and quantity before continuing.
-5. Under **By dish**, compare per-serving amounts with totals. Under **Purchases**, review shortages, packs and deliveries. **Purchase budget?** estimates the cost of missing supplies for the selection. Missing prices or incomplete recipes may prevent a total.
+1. In **To prepare**, tap a photo or dish name to see ingredients and quantities. Check each step as you finish it. The last check crosses out the dish. Tap the circle on the left to complete an entire dish.
+2. Shared prep shows the remaining quantity for all dishes that use it. Make it once. Checking a shared step updates all those dishes. To reopen the step, uncheck it in any of them.
+3. Open **Deliveries** at any time. Deliveries scheduled for the service day are grouped by supplier. Check the item, quantity and price. Tap the circle if everything matches. After prep, **verify delivery** identifies items that still need checking.
+4. For discrepancies, tap the line, enter the quantity received and choose **Wrong quantity**, **Damaged** or **Wrong item**. Tap **Save discrepancy**. Affected dishes retain a warning. Once resolved, reopen the line, check the quantity and confirm receipt.
+5. **Service requirements** lists ingredients, shortages and cost estimates. If pricing, supplier information and permissions allow, review quantities before saving an unsent draft. To simulate another quantity, ask “What about 20 Signature?” in the same chat.
 
-The checklist and simulation leave inventory unchanged. With permission and complete supplier and price details, review the items before saving a draft. No order is sent.
+In the chat, “I finished Signature” checks a uniquely named dish. “View deliveries” opens the supplier list.
+
+Progress is shared across devices for this restaurant and day. You need kitchen management access to make changes. Checking items leaves stock and purchase orders unchanged. Simulations stay in the chat.
 
 <span id="iphone-chef-shopping" />
 
