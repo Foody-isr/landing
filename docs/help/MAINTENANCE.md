@@ -2209,8 +2209,13 @@ procédures restent internes. Aucune capture existante ne représente cette vue.
 
 La grille de simulation reste distincte des tarifs techniques des fournisseurs.
 Vérifier les essais, les modules séparés, les offres groupées et les anciennes
-formules. La grille démarre à zéro et reste masquée aux propriétaires avant
-activation. Toute modification recalcule la simulation du mois UTC en cours.
+formules. La grille proposée reste un brouillon avant enregistrement et la
+simulation reste masquée aux propriétaires avant activation. Vérifier le prix
+par jeton supplémentaire, la conversion proportionnelle aux coûts mesurés,
+les marges par formule et par fonction, le cumul des fractions, les appels sans
+tarif connu et la lecture des anciennes grilles. Le taux de change est enregistré.
+Seuls les volumes et les coûts du calculateur restent locaux.
+Toute sauvegarde recalcule la simulation du mois UTC en cours.
 Contrôler la sauvegarde concurrente et les données exclues du prix enregistré.
 
 L’inventaire reprend les preuves validées des services Web, POS et Owner

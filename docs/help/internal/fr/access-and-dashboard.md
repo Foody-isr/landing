@@ -42,6 +42,8 @@ Vérifiez le libellé de l’API sous Foody Backoffice. Ouvrez **Management** po
 
 Dans **Platform → AI providers**, consultez les coûts mensuels de tous les établissements. Dans **Restaurants → établissement → AI account**, le suivi porte uniquement sur le restaurant ouvert. Aucune modification des clés n’est nécessaire.
 
+Dans **AI account**, sélectionnez le mois UTC actuel pour consulter la simulation. Vérifiez le taux de change enregistré, les coûts, les marges par fonctionnalité et les jetons par modèle. Le total exclut les appels sans tarif connu et la marge moyenne reste alors indisponible. Les réglages se font dans **Platform → AI providers → AI pricing and included tokens**.
+
 <span id="connection-security" />
 
 ## Application et journal de connexion

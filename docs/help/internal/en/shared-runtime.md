@@ -142,4 +142,4 @@ Local preparation: nullable dated/revisioned shelf stock and optional zone deadl
 
 ## Check AI pricing estimates
 
-Deploy migrations 394 and 395 and the API before the clients. In Backoffice, compare the units and labels in the pricing editor and restaurant report. Verify that scenario volumes and API costs remain local. After a conflict reload the latest revision before editing rates. Test the optional owner view in Foody Admin and confirm that measured USD costs stay the same.
+Deploy migrations 394 and 395 and the API before the clients. Check earlier grids are interpreted without rewriting revisions. Test model rates, cached input, accumulated fractions, an exemption and an unpriced call. Check the saved exchange rate, plan and feature margins and single rounding of the excess amount. Calculator examples stay local. Compare both interfaces while keeping margin settings private to operators.

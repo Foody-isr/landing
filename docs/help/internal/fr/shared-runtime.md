@@ -142,4 +142,4 @@ Préparation locale : le stock prêt nullable, daté et révisionné et les éch
 
 ## Vérifier la grille de simulation IA
 
-Déployer les migrations 394 et 395 et l’API avant les interfaces. Dans le Backoffice, vérifier que les unités et libellés concordent entre la grille et la fiche du restaurant. Vérifier que les volumes et coûts de simulation restent locaux. En cas de conflit, recharger la dernière version avant de modifier les tarifs. Tester l’affichage facultatif dans Foody Admin avec un compte propriétaire et vérifier que les coûts en USD restent identiques.
+Déployer les migrations 394 et 395 et l’API avant les interfaces. Vérifier la conversion des grilles précédentes sans modifier les versions enregistrées. Tester les prix du modèle, la part en cache, les fractions cumulées, une exemption et un appel sans coût connu. Vérifier le taux de change enregistré, les marges par formule et par fonction et le dépassement arrondi une seule fois. Les hypothèses du calculateur restent locales. Comparer les deux interfaces sans exposer les réglages de marge au propriétaire.
