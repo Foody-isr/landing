@@ -7,7 +7,7 @@ apps: both
 tags:
   - internal
   - shared-runtime
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-21'
 featureId: shared-runtime
 audience: internal
 releaseStatus: available
@@ -137,3 +137,9 @@ The optional same_day object in DeliverySchedule carries days, transit_minutes a
 ## Prepare configurable fulfillment contracts
 
 Local preparation: nullable dated/revisioned shelf stock and optional zone deadlines configure no restaurant automatically. Private APIs verify restaurant ownership and existing permissions. Public calendars and submission remain authoritative; private quantities are not added to the public item contract. Historical series leftovers use the operational service series for display and reservation, independently of the next preorder series. Verify defaults, reservation races, pre-production releases, older editors and translations; retain payment providers and existing orders. Migration 288/API precede Admin/Web. Export the identical corpus after runtime validation and keep a local WORKSPACE reference until commits are authorized; no production availability is attested.
+
+<span id="ai-usage-simulation" />
+
+## Check AI pricing estimates
+
+Deploy migrations 394 and 395 and the API before the clients. In Backoffice, compare the units and labels in the pricing editor and restaurant report. Verify that scenario volumes and API costs remain local. After a conflict reload the latest revision before editing rates. Test the optional owner view in Foody Admin and confirm that measured USD costs stay the same.

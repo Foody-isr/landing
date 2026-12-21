@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-15'
+updatedAt: '2026-12-21'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -60,6 +60,8 @@ releaseStatus: local-release-unverified
 ## קריאת נתוני שימוש
 
 פתחו את **חיוב ← שימוש** כדי לראות בקשות אימות SMS, הודעות הזמנה ב־WhatsApp ופעילות נתמכת ב־OpenAI וב־Claude בחודש לפי UTC. קריאות תעודות משלוח בזרימה מופיעות במוני אסימוני הקלט והפלט של הספק שנבחר, OpenAI או Claude. את החיוב בפועל אפשר לראות בפירוט השימוש אצל הספק.
+
+לפירוט לפי פעולה וחשבון משלם פתחו **Platform → AI providers → AI usage and costs**. המונים הקודמים עשויים לכלול את אותן פניות ולכן אין לחבר את הנתונים. המעקב נפרד מחיובי הבדיקה.
 
 <span id="modular-provisioning" />
 

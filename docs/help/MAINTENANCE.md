@@ -2195,3 +2195,24 @@ la pause, le retrait et le passage au public. Les guides du site, du suivi
 et de la commande précisent la connexion nécessaire. Vérifier les trois
 langues et publier le corpus avec le serveur. L’installation des versions
 ne modifie ni le mode ni les soldes des restaurants.
+
+## Suivi IA par restaurant (21 décembre 2026)
+
+Publier les procédures de consommation IA avec les migrations 394 et 395, l’API et les
+deux interfaces compatibles. L’observation démarre à l’activation, sans reprise
+des anciens compteurs ni changement de l’abonnement. Vérifier avec des appels
+synthétiques le mois UTC, la séparation des comptes Foody et restaurant, les
+appels sans tarif connu et l’absence de données d’un autre restaurant pour un
+propriétaire. Contrôler aussi le changement de fournisseur et le rapport vide.
+Les services partagés de la plateforme sont réservés au Backoffice. Leurs
+procédures restent internes. Aucune capture existante ne représente cette vue.
+
+La grille de simulation reste distincte des tarifs techniques des fournisseurs.
+Vérifier les essais, les modules séparés, les offres groupées et les anciennes
+formules. La grille démarre à zéro et reste masquée aux propriétaires avant
+activation. Toute modification recalcule la simulation du mois UTC en cours.
+Contrôler la sauvegarde concurrente et les données exclues du prix enregistré.
+
+L’inventaire reprend les preuves validées des services Web, POS et Owner
+inchangés. Les trois contrats consommateurs référencent la révision Landing
+qui contient ces procédures.

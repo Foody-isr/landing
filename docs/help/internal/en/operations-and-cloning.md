@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-operations
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-21'
 featureId: backoffice-operations
 audience: internal
 releaseStatus: available
@@ -47,3 +47,17 @@ After the operator enables the development server’s Google configuration, use 
 ## Manage Foody’s AI account and authorize a restaurant demo
 
 In Platform → AI providers, choose OpenAI or Claude (Anthropic) for the Foody account. Enter the two keys or select Use existing Foody server keys for empty slots to import keys already present in this environment. Select Save AI account. The selected provider handles text and documents, including public help questions. Global catalogue icons use Foody’s OpenAI key. To fund a demo, select Allow Foody to fund approved restaurant demos. Under Restaurants → restaurant → AI account, enable its demo access and save. Check the displayed payer and provider. A restaurant’s selected key takes priority. A provider rejection leaves that restaurant responsible for its requests. Photos and audio require an OpenAI key on the paying account. Cloning and development database refreshes exclude keys and demo permissions.
+
+<span id="monitor-ai-usage" />
+
+## Compare AI costs by restaurant
+
+As a superadmin, open **Platform → AI providers → AI usage and costs**. Choose the UTC month and search by restaurant name or ID. Header totals cover the entire month even during a search. Expand a restaurant to check features, providers, models and paying accounts. **Foody platform** groups public help and shared icons. To isolate one restaurant, open **Restaurants → restaurant → AI account**.
+
+USD costs use public rates for usage measured since activation. Calls with missing rates or incomplete usage remain visible and are excluded from costs. Check provider statements for discounts, free allowances and final costs. This report does not change subscriptions or initiate payments. Use **Refresh** after a call or **Retry** if loading fails.
+
+<span id="simulate-ai-pricing" />
+
+## Set AI rates and included tokens by subscription
+
+As a superadmin, open **Platform → AI providers → AI pricing and included tokens**. Enter a whole monthly Foody token allowance per restaurant. 100 tokens equal ₪1 before VAT. A bundle uses its own allowance. Standalone module allowances add up. Active trials use **Trial**. The allowance resets monthly in UTC even with an annual subscription.\n\nUnder **Feature rates**, select a measured unit and price in ₪ before VAT for each feature. A zero price keeps the feature free. One action can require several successful calls. Audio minutes, thousands of characters and thousands of provider tokens are prorated. Only Foody-funded usage counts towards the simulation. USD provider costs remain unchanged.\n\nChoose a plan to simulate. Enter volume and API cost per unit to try a month. **Try example** fills six rates and 1,500 tokens for the selected plan. **Reset** restores saved values. Trial volumes and API costs stay in the browser. Review overage and the amount left after API costs.\n\nSelect **Show the monthly simulation to owners in Foody Admin** to share the estimate with owners. **Save pricing** saves prices, units, allowances and visibility for all restaurants. The latest revision recalculates the whole current UTC month. To check a restaurant, open its **AI account** tab. If another operator updated the grid, reload the latest rates and reapply your changes. No payments, subscription changes or restrictions are triggered.

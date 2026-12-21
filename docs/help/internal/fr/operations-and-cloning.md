@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-operations
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-21'
 featureId: backoffice-operations
 audience: internal
 releaseStatus: available
@@ -47,3 +47,17 @@ Après l’activation de la configuration Google du serveur dev, utilisez une ad
 ## Choisir le fournisseur IA de Foody et autoriser une démo
 
 Dans Platform → AI providers, choisissez OpenAI ou Claude (Anthropic) pour le compte Foody. Saisissez les deux clés ou cochez Use existing Foody server keys for empty slots pour importer les clés déjà présentes dans cet environnement. Cliquez sur Save AI account. Le fournisseur choisi traite le texte et les documents, y compris les questions posées à l’aide publique. Les icônes du catalogue global utilisent la clé OpenAI de Foody. Pour financer une démonstration, cochez Allow Foody to fund approved restaurant demos. Dans Restaurants → établissement → AI account, autorisez la démo du restaurant puis enregistrez. Vérifiez le payeur et le fournisseur affichés. La clé choisie par un restaurant reste prioritaire. Si son fournisseur refuse une requête, le restaurant conserve la charge de ses appels. Les photos et l’audio nécessitent une clé OpenAI du compte payeur. Le clonage et le rafraîchissement de la base de développement excluent les clés et les autorisations de démo.
+
+<span id="monitor-ai-usage" />
+
+## Comparer les coûts IA par établissement
+
+Avec un compte superadmin, ouvrez **Platform → AI providers → AI usage and costs**. Choisissez le mois UTC puis recherchez un nom ou un identifiant. Les totaux en haut couvrent tout le mois, même pendant une recherche. Ouvrez un établissement pour vérifier les fonctionnalités, les fournisseurs, les modèles et les comptes payeurs. **Foody platform** regroupe l’aide publique et les icônes partagées. Pour isoler un restaurant, ouvrez **Restaurants → établissement → AI account**.
+
+Les montants en USD appliquent les tarifs publics aux quantités enregistrées depuis l’activation. Les appels sans tarif ou mesure complète restent visibles et sont exclus des coûts. Consultez les relevés des fournisseurs pour les remises, quotas et coûts définitifs. Ce rapport ne modifie aucun abonnement et ne déclenche aucun paiement. Utilisez **Refresh** après un appel ou **Retry** si la lecture échoue.
+
+<span id="simulate-ai-pricing" />
+
+## Configurer les tarifs IA et les jetons inclus par abonnement
+
+Avec un compte superadmin, ouvrez **Platform → AI providers → AI pricing and included tokens**. Saisissez le nombre entier de jetons Foody inclus chaque mois par restaurant. 100 jetons valent 1 ₪ HT. Une formule groupée a son propre quota. Les modules achetés séparément additionnent leurs quotas. Les essais actifs utilisent **Trial**. La remise à zéro est mensuelle en UTC, même avec un abonnement annuel.\n\nDans **Feature rates**, choisissez une unité mesurée pour chaque fonctionnalité et son prix en ₪ HT. Un prix nul laisse la fonctionnalité gratuite. Une action peut demander plusieurs appels réussis. Les minutes audio, les milliers de caractères ou les milliers de jetons techniques sont calculés au prorata. Seule la part financée par Foody entre dans la simulation. Les coûts des fournisseurs en USD restent inchangés.\n\nChoisissez une formule à simuler. Modifiez le volume et le coût API par unité pour tester un mois. **Try example** remplit six tarifs et 1 500 jetons pour la formule sélectionnée. **Reset** rétablit les valeurs enregistrées. Les volumes et coûts d’essai restent dans le navigateur. Vérifiez le dépassement et le solde après coût API.\n\nCochez **Show the monthly simulation to owners in Foody Admin** pour afficher la simulation aux propriétaires. **Save pricing** enregistre les prix, unités, quotas et la visibilité pour tous les restaurants. La dernière version recalcule le mois UTC en cours. Pour vérifier le résultat, ouvrez un restaurant puis **AI account**. Si une autre personne a modifié la grille, rechargez les derniers tarifs et reprenez vos changements. Aucun paiement, changement d’abonnement ni blocage.
