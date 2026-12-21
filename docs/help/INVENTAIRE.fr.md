@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-12-21.
 
-128 fiches de fonctionnalités, 1266 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3168 fichiers applicatifs et 2627 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+128 fiches de fonctionnalités, 1269 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3173 fichiers applicatifs et 2631 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 905 | 893 | 00ec6347dbfa ; versioned |
-| foodybackoffice | 66 | 58 | ba948097eff1 ; versioned |
-| foodyserver | 1054 | 1186 | c4c6ca20908f ; versioned |
+| foodyadmin | 905 | 893 | 6b408698cd83 ; versioned |
+| foodybackoffice | 68 | 60 | 6bd6c0e2ce65 ; versioned |
+| foodyserver | 1057 | 1188 | f624a7ee66a9 ; versioned |
 | foodyweb | 411 | 216 | 7a923d0d08d9 ; versioned |
 | foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 187 | 36 | ea005d9fff2b ; versioned |
+| foodylanding | 187 | 36 | 55ff61d55b42 ; versioned |
 | foodyowner | 90 | 46 | 0d2abc12d589 ; local-release-unverified |
 
 ## getting-started
@@ -1421,6 +1421,7 @@ Identifiant : `guest-ai-settings`. Public : public. Disponibilité : available. 
 - [Tester le brouillon sur votre carte](../../src/content/help/fr/settings/guest-order-assistant.mdx#preview-guest-advice)
 - [Choisir le compte IA du restaurant](../../src/content/help/fr/settings/guest-order-assistant.mdx#billing-account)
 - [Suivre la consommation IA du restaurant](../../src/content/help/fr/settings/guest-order-assistant.mdx#monthly-ai-usage)
+- [Comprendre les jetons Foody inclus](../../src/content/help/fr/settings/guest-order-assistant.mdx#monthly-foody-tokens)
 
 ### [Notifications et préférences d’équipe](../../src/content/help/fr/settings/notifications-and-team.mdx)
 
@@ -1835,6 +1836,7 @@ Identifiant : `backoffice-operations`. Public : internal. Disponibilité : avail
 - [Vérifier Google Maps pour la livraison en développement](internal/fr/operations-and-cloning.md#check-development-google-delivery)
 - [Choisir le fournisseur IA de Foody et autoriser une démo](internal/fr/operations-and-cloning.md#ordering-ai-demo)
 - [Comparer les coûts IA par établissement](internal/fr/operations-and-cloning.md#monitor-ai-usage)
+- [Configurer les tarifs IA et les jetons inclus par abonnement](internal/fr/operations-and-cloning.md#simulate-ai-pricing)
 
 ### [Contrats API et opérations de livraison](internal/fr/api-and-release.md)
 
@@ -1933,6 +1935,7 @@ Identifiant : `shared-runtime`. Public : internal. Disponibilité : available. S
 - [Intégration du panier préparé Sumit](internal/fr/shared-runtime.md#prepared-sumit-checkout-integration)
 - [Contrat du jour même par zone et simulation de calendrier](internal/fr/shared-runtime.md#zone-same-day-contract)
 - [Préparer les contrats de disponibilité configurables](internal/fr/shared-runtime.md#configurable-fulfillment-compatibility)
+- [Vérifier la grille de simulation IA](internal/fr/shared-runtime.md#ai-usage-simulation)
 
 ### [Devis et bons de commande Foody](internal/fr/commercial-documents.md)
 

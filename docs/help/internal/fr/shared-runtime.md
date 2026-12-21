@@ -7,7 +7,7 @@ apps: both
 tags:
   - internal
   - shared-runtime
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-21'
 featureId: shared-runtime
 audience: internal
 releaseStatus: available
@@ -137,3 +137,9 @@ L’objet same_day facultatif de DeliverySchedule contient days, transit_minutes
 ## Préparer les contrats de disponibilité configurables
 
 Préparation locale : le stock prêt nullable, daté et révisionné et les échéances facultatives par zone ne configurent aucun restaurant automatiquement. Les API privées vérifient le restaurant et les permissions existantes. Les calendriers publics et la soumission de commande restent autoritaires ; les quantités privées ne sont pas ajoutées au contrat public des articles. Les reliquats historiques par série utilisent la série opérationnelle pour affichage et réservation, indépendamment de la série suivante en précommande. Vérifier les valeurs par défaut, courses de réservation, libérations avant production, anciennes interfaces et traductions ; ne changer ni les fournisseurs de paiement, ni les commandes existantes. La migration 288 et l’API doivent précéder Admin/Web. Exporter le corpus identique après validation et conserver une référence locale WORKSPACE tant que les commits ne sont pas autorisés ; aucune disponibilité en production n’est attestée.
+
+<span id="ai-usage-simulation" />
+
+## Vérifier la grille de simulation IA
+
+Déployer les migrations 394 et 395 et l’API avant les interfaces. Dans le Backoffice, vérifier que les unités et libellés concordent entre la grille et la fiche du restaurant. Vérifier que les volumes et coûts de simulation restent locaux. En cas de conflit, recharger la dernière version avant de modifier les tarifs. Tester l’affichage facultatif dans Foody Admin avec un compte propriétaire et vérifier que les coûts en USD restent identiques.

@@ -4,9 +4,9 @@
   "services": {
     "foodyadmin": {
       "repository": "https://github.com/Foody-isr/admin",
-      "sourceCommit": "00ec6347dbfa436dc5ad66eebebcf06b9333cfca",
+      "sourceCommit": "6b408698cd83cf057844afc419591fdfa8575d0d",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "c98d9af77656c080c6f4b616ce6b3404a6309609b1f4bd3b11cb45e3caa6c982",
+      "sourceSnapshot": "c6e0b847aa74eb77af05ac90083a6c288d5ab13176f0bab1d382a95f07b825e4",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "src/app/[restaurantId]/analytics/customers/CustomerDetailPanel.tsx": {
@@ -1902,7 +1902,7 @@
           ]
         },
         "src/components/ai/AIUsage.tsx": {
-          "sha256": "f57c14684b56a0516afe5c4205aac0c371d59bcecd73fa92f7f7e80104100651",
+          "sha256": "b33fc4e85238123fad0da51760ed8e21e4d810655ab848ab912b6aa83fd96fab",
           "features": [
             "guest-ai-settings",
             "business-ai"
@@ -4942,7 +4942,7 @@
           ]
         },
         "src/lib/api.ts": {
-          "sha256": "42727c8c06dc654db1f43bcc905f84e6905366121674f0be3e8eed30a491f60e",
+          "sha256": "1cf28844cfd83cd34ac1f2c4a0f6de5b460027d2ff7fcaf7fe5090b8844dfd46",
           "features": [
             "customers-profiles",
             "menu-subgroups",
@@ -6458,9 +6458,9 @@
     },
     "foodybackoffice": {
       "repository": "https://github.com/Foody-isr/backoffice",
-      "sourceCommit": "ba948097eff1fc195c47830e7302fe73b59b5fff",
+      "sourceCommit": "6bd6c0e2ce653b7e59c9c617019325159204c41c",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "4b2704c764659863790a8b16069d1651b80eb9834d6774a6b60f70c452d32625",
+      "sourceSnapshot": "99927e597efa5225a6ce4992fbdb98499d7335de774034b6612c62a7e23b360f",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "src/app/api/operations/status/route.ts": {
@@ -6470,7 +6470,13 @@
           ]
         },
         "src/app/dashboard/ai-providers/page.tsx": {
-          "sha256": "9c9a82f8adc50b5e4dad994979e1b90a93beaa80292d74ffb2d356a334457904",
+          "sha256": "1c356dc9e3fa5db528a1206c30c58a69bdabc0862740d86729bf014296849985",
+          "features": [
+            "backoffice-operations"
+          ]
+        },
+        "src/app/dashboard/ai-providers/pricing/page.tsx": {
+          "sha256": "b693daab2d33808f87e4c68a9c2f7ccd9fcd0894358df1cd6096f0613752102b",
           "features": [
             "backoffice-operations"
           ]
@@ -6666,7 +6672,7 @@
           ]
         },
         "src/components/AIUsage.tsx": {
-          "sha256": "4599653ca219d2f020568ea9385239fdb143c6984eecfe9e227b6b98149eb129",
+          "sha256": "c95f950ad4eb2863cd8b0b9a4f64ac5bedd7837536219d4c176eedc04bd05ed5",
           "features": [
             "backoffice-access",
             "backoffice-operations"
@@ -6791,8 +6797,15 @@
             "shared-runtime"
           ]
         },
+        "src/lib/ai-pricing.ts": {
+          "sha256": "c6f0ba953a99b26296963f50fafc701c55a7a7f0941bdb454bcc1c69b4617309",
+          "features": [
+            "backoffice-operations",
+            "shared-runtime"
+          ]
+        },
         "src/lib/api.ts": {
-          "sha256": "97ece513224f04fd1fb81d38b6905eb0bf170b0fe1ac0b56c382af17cb4fb4a9",
+          "sha256": "59afaa82a4a89ca0adcb60a91a7265b29a50327ed032d30889b1a6feb4582a58",
           "features": [
             "backoffice-entitlements",
             "platform-api",
@@ -6878,9 +6891,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "c4c6ca20908f1817f2290bf1514f9ffa5ec9fa1a",
+      "sourceCommit": "f624a7ee66a9456b16c43be8bef7a508f17856e3",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "51ea47586e9e699370528cd279b0e79a5698d02cd8e662757fbb72613e1c8730",
+      "sourceSnapshot": "c6f74501d3545dc17b4a363f747b10372dfd0011aa3f41d292a109e32d9db571",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -6914,7 +6927,7 @@
           ]
         },
         "cmd/server/boot_models.go": {
-          "sha256": "f0bec7d04ee21cf7043af5904da0efeb787ccd4c9a3633d88184bc13f1a58b16",
+          "sha256": "3008a3ab8143d75ffd207b5c462cc9a2cee391d36f265d1105ffc9a8965adf9e",
           "features": [
             "staff-invitations",
             "customers-profiles",
@@ -7975,7 +7988,7 @@
           ]
         },
         "internal/common/ai_usage.go": {
-          "sha256": "86dbf20d2f0a2393fd9facc2e0800fbf2aba896b878d6e1d7f5e28fca1b3dc6d",
+          "sha256": "55b2525dfd549ba218c1ab5218b1f6a7d551f87a605e48dbf9dba019ab4b7cac",
           "features": [
             "guest-ai-settings",
             "backoffice-operations",
@@ -9289,7 +9302,7 @@
           ]
         },
         "internal/envclone/registry.go": {
-          "sha256": "f55a1fcb64d828291ef5dd88f046f2c673798568c8ea8f7ed91f43e59c3d068c",
+          "sha256": "7ba3ae129baf327f4b01112e3239debda879669fe018bb72b92ae4fa1fa82b02",
           "features": [
             "backoffice-operations",
             "platform-api"
@@ -9808,7 +9821,23 @@
           ]
         },
         "internal/llmconfig/handler.go": {
-          "sha256": "271ee38b349a57dc39b298665692161990f2cc1c1796960367618a38b8f4bf96",
+          "sha256": "421dec74f46052f2c0574696ccf9ac987788e728223cc8daebdad43754d8c0b6",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations",
+            "platform-api"
+          ]
+        },
+        "internal/llmconfig/pricing.go": {
+          "sha256": "2f8e81a3a3d00377560cff11ea305d244712770c8bec70ffb904d39befdf3885",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations",
+            "platform-api"
+          ]
+        },
+        "internal/llmconfig/simulation.go": {
+          "sha256": "e8e0304d794538f442da9aa0d15649d308f36d90020d849cd95a26bc0b80c67e",
           "features": [
             "guest-ai-settings",
             "backoffice-operations",
@@ -9832,7 +9861,7 @@
           ]
         },
         "internal/llmconfig/usage.go": {
-          "sha256": "0e22132d09601f1d93a9f5d28d252bca6e2d7fb6fbe1d0676c9c2d14cff0be8a",
+          "sha256": "fdec33ff0307a01b35605405adffc0334e2a6b40dd58e6c12744a660b44e873a",
           "features": [
             "guest-ai-settings",
             "backoffice-operations",
@@ -14100,7 +14129,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "0fb9766047825ad4f5b02b9677f4e8b21c10e5e3fd2c5f0a7215256e90dfb45a",
+          "sha256": "07c235f89b5e38fb8b11cfea992530c77844d5b1ca15221719b101b06ff9c9ad",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -15077,6 +15106,13 @@
         },
         "migrations/394_ai_usage_monthly.sql": {
           "sha256": "1fbec62459dc185d1a3b372bfcb2f33ba96c9fc58a04341bd2546cc3883ab84d",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations"
+          ]
+        },
+        "migrations/395_ai_pricing_revisions.sql": {
+          "sha256": "7ca0a142030b71bf68fa57d33e4254de13d4d8b77e659dd8a3ebbb373f6421d1",
           "features": [
             "guest-ai-settings",
             "backoffice-operations"
@@ -21169,7 +21205,7 @@
     },
     "foodylanding": {
       "repository": "https://github.com/Foody-isr/landing",
-      "sourceCommit": "ea005d9fff2bed3786e5d135877e6783d2a3bca0",
+      "sourceCommit": "55ff61d55b42626296457e65223bd8034e095c12",
       "releaseStatus": "versioned",
       "sourceSnapshot": "040778eb37fc534c28899fad29e012d89ba16394c9a20913db135dc5a2b9c0d4",
       "workingTreeHasChanges": true,
@@ -50942,7 +50978,8 @@
           "internal/auth/modular_access.go",
           "internal/aiusage/**",
           "internal/common/ai_usage.go",
-          "migrations/394_ai_usage_monthly.sql"
+          "migrations/394_ai_usage_monthly.sql",
+          "migrations/395_ai_pricing_revisions.sql"
         ],
         "foodyweb": [
           "components/ai-assistant/**",
@@ -51039,6 +51076,19 @@
             "fr": "En tant que propriétaire, ouvrez **Paramètres → Compte → Compte IA et facturation → Consommation IA** dans Foody Admin. Vérifiez le restaurant et choisissez le mois UTC. Ouvrez une ligne pour voir les quantités mesurées, par exemple les jetons, les images ou les secondes audio. Une demande peut entraîner plusieurs appels, y compris en arrière-plan. Les coûts restent associés au compte utilisé au moment de chaque appel, même après un changement de fournisseur.\n\nLes montants en USD utilisent les tarifs publics hors remises et quotas gratuits. Foody ne facture aucun supplément pour ce suivi. Pour le montant final, consultez le relevé de votre fournisseur. Les appels sans coût connu sont signalés et exclus des montants. Un mois vide indique qu’aucun appel n’a été enregistré. Le suivi commence à son activation. Après une opération, cliquez sur **Actualiser**. En cas d’erreur, réessayez.",
             "en": "As the owner, open **Settings → Account → AI account and billing → AI usage** in Foody Admin. Check the restaurant and choose a UTC month. Expand a row to see measured units such as tokens, images or audio seconds. One action may involve several provider calls, including background work. Costs stay with the account used for each call, even after a provider change.\n\nUSD amounts use public rates before discounts and free allowances. Foody adds no charge for this tracking. Use your provider statement for final costs. Calls with unknown costs are flagged and excluded from the amounts. An empty month means no calls were recorded. Tracking starts when enabled. Select **Refresh** after an operation. If the report fails to load, retry.",
             "he": "כבעלי המסעדה, פתחו ב־Foody Admin את **הגדרות ← חשבון ← חשבון AI וחיוב ← שימוש ב־AI**. בדקו את שם המסעדה ובחרו חודש לפי UTC. פתחו שורה להצגת הכמויות שנמדדו, למשל אסימונים, תמונות או שניות שמע. פעולה אחת יכולה לכלול כמה פניות לספק, גם ברקע. כל עלות משויכת לחשבון ששימש בעת הפנייה גם לאחר החלפת ספק.\n\nהסכומים בדולר מבוססים על המחירון לפני הנחות ומכסות חינם. אין חיוב נוסף מצד Foody על המעקב. העלות הסופית מופיעה בדוח הספק. פניות שעלותן אינה ידועה מסומנות ואינן נכללות בסכומים. חודש ריק מציין שלא נרשמו פניות. המעקב מתחיל עם הפעלתו. אחרי פעולה לחצו על **רענון**. במקרה של שגיאה נסו שוב."
+          }
+        },
+        {
+          "id": "monthly-foody-tokens",
+          "title": {
+            "fr": "Comprendre les jetons Foody inclus",
+            "en": "Understand your included Foody tokens",
+            "he": "היכרות עם אסימוני Foody הכלולים במסלול"
+          },
+          "instructions": {
+            "fr": "Si la simulation est activée, **Consommation IA** indique les jetons Foody inclus dans votre formule, utilisés et restants pour le mois UTC en cours. Ouvrez le mois actuel et cliquez sur **Actualiser**. Les jetons Foody sont une unité de simulation. 100 jetons valent 1 ₪ HT. Les jetons techniques indiqués dans le détail des fournisseurs mesurent le travail du modèle.\\n\\nSeules les fonctionnalités prises en charge par Foody utilisent cette enveloppe. Les opérations effectuées avec votre propre clé restent visibles dans le relevé fournisseur. La simulation recalcule tout le mois avec la formule et les tarifs actuels. Par exemple, avec 1 500 jetons inclus et 1 800 utilisés, le dépassement simulé est de 3 ₪ HT. Aucun supplément ni blocage ne s’applique.",
+            "en": "When enabled, the simulation in **AI usage** shows included, used and remaining Foody tokens for the current UTC month. Select the current month and choose **Refresh**. Foody tokens are simulation units. 100 tokens equal ₪1 before VAT. Technical tokens in the provider breakdown measure model activity.\\n\\nOnly features covered by Foody count towards this allowance. Requests using your own key remain visible in the provider report. The estimate applies today’s plan and rates to the whole current month. For example, with 1,500 tokens included and 1,800 used, estimated overage is ₪3 before VAT. There is no extra charge or usage restriction.",
+            "he": "אם ההדמיה פעילה, במסך **שימוש ב־AI** מוצגים מספר אסימוני Foody הכלולים במסלול, הכמות שנוצלה והיתרה לחודש הנוכחי לפי UTC. בחרו את החודש הנוכחי ולחצו על **רענון**. אסימוני Foody הם יחידה להדמיה. 100 אסימונים שווים ל־1 ₪ לפני מע״מ. האסימונים הטכניים בפירוט הספקים מודדים את פעילות המודל.\\n\\nרק פעולות במימון Foody נכללות בחישוב. פניות עם מפתח המסעדה ממשיכות להופיע בדוח הספק. ההדמיה מחשבת את כל החודש הנוכחי לפי המסלול והתעריפים העדכניים. לדוגמה, אם נכללו 1,500 אסימונים ונוצלו 1,800, החריגה המשוערת היא 3 ₪ לפני מע״מ. אין חיוב נוסף או הגבלת שימוש."
           }
         }
       ],
@@ -51161,6 +51211,14 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/llmconfig/pricing.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/llmconfig/simulation.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/llmconfig/store.go"
         },
         {
@@ -51190,6 +51248,10 @@
         {
           "service": "foodyserver",
           "file": "migrations/394_ai_usage_monthly.sql"
+        },
+        {
+          "service": "foodyserver",
+          "file": "migrations/395_ai_pricing_revisions.sql"
         }
       ]
     },
@@ -59680,7 +59742,8 @@
           "src/app/dashboard/ai-providers/**",
           "src/components/AIProviderSettings.tsx",
           "src/app/dashboard/restaurants/[id]/page.tsx",
-          "src/components/AIUsage.tsx"
+          "src/components/AIUsage.tsx",
+          "src/lib/ai-pricing.ts"
         ],
         "foodyserver": [
           "internal/infra/**",
@@ -59692,7 +59755,8 @@
           "internal/llmwire/**",
           "internal/aiusage/**",
           "internal/common/ai_usage.go",
-          "migrations/394_ai_usage_monthly.sql"
+          "migrations/394_ai_usage_monthly.sql",
+          "migrations/395_ai_pricing_revisions.sql"
         ]
       },
       "operations": [
@@ -59786,6 +59850,19 @@
             "en": "As a superadmin, open **Platform → AI providers → AI usage and costs**. Choose the UTC month and search by restaurant name or ID. Header totals cover the entire month even during a search. Expand a restaurant to check features, providers, models and paying accounts. **Foody platform** groups public help and shared icons. To isolate one restaurant, open **Restaurants → restaurant → AI account**.\n\nUSD costs use public rates for usage measured since activation. Calls with missing rates or incomplete usage remain visible and are excluded from costs. Check provider statements for discounts, free allowances and final costs. This report does not change subscriptions or initiate payments. Use **Refresh** after a call or **Retry** if loading fails.",
             "he": "בתור מנהלי מערכת עם הרשאת superadmin, פתחו **Platform → AI providers → AI usage and costs**. בחרו חודש לפי UTC וחפשו מסעדה לפי שם או מזהה. הסיכום למעלה כולל את החודש כולו גם בזמן חיפוש. פתחו שורת מסעדה כדי לראות את הפעולות, הספקים, המודלים והחשבונות המשלמים. **Foody platform** כולל את העזרה הציבורית והסמלים המשותפים. לצפייה במסעדה אחת פתחו **Restaurants ← המסעדה ← AI account**.\n\nהעלויות בדולר מבוססות על מחירון הספק ועל השימוש שנמדד מאז הפעלת המעקב. פניות ללא מחיר או נתוני שימוש מלאים מוצגות אך אינן נכללות בעלויות. בדקו בדוחות הספקים הנחות, מכסות חינם ועלויות סופיות. הדוח אינו משנה מנויים ואינו מפעיל תשלום. לחצו על **Refresh** לאחר פנייה או על **Retry** אם הטעינה נכשלה."
           }
+        },
+        {
+          "id": "simulate-ai-pricing",
+          "title": {
+            "fr": "Configurer les tarifs IA et les jetons inclus par abonnement",
+            "en": "Set AI rates and included tokens by subscription",
+            "he": "הגדרת תעריפי AI ואסימונים כלולים לפי מסלול"
+          },
+          "instructions": {
+            "fr": "Avec un compte superadmin, ouvrez **Platform → AI providers → AI pricing and included tokens**. Saisissez le nombre entier de jetons Foody inclus chaque mois par restaurant. 100 jetons valent 1 ₪ HT. Une formule groupée a son propre quota. Les modules achetés séparément additionnent leurs quotas. Les essais actifs utilisent **Trial**. La remise à zéro est mensuelle en UTC, même avec un abonnement annuel.\\n\\nDans **Feature rates**, choisissez une unité mesurée pour chaque fonctionnalité et son prix en ₪ HT. Un prix nul laisse la fonctionnalité gratuite. Une action peut demander plusieurs appels réussis. Les minutes audio, les milliers de caractères ou les milliers de jetons techniques sont calculés au prorata. Seule la part financée par Foody entre dans la simulation. Les coûts des fournisseurs en USD restent inchangés.\\n\\nChoisissez une formule à simuler. Modifiez le volume et le coût API par unité pour tester un mois. **Try example** remplit six tarifs et 1 500 jetons pour la formule sélectionnée. **Reset** rétablit les valeurs enregistrées. Les volumes et coûts d’essai restent dans le navigateur. Vérifiez le dépassement et le solde après coût API.\\n\\nCochez **Show the monthly simulation to owners in Foody Admin** pour afficher la simulation aux propriétaires. **Save pricing** enregistre les prix, unités, quotas et la visibilité pour tous les restaurants. La dernière version recalcule le mois UTC en cours. Pour vérifier le résultat, ouvrez un restaurant puis **AI account**. Si une autre personne a modifié la grille, rechargez les derniers tarifs et reprenez vos changements. Aucun paiement, changement d’abonnement ni blocage.",
+            "en": "As a superadmin, open **Platform → AI providers → AI pricing and included tokens**. Enter a whole monthly Foody token allowance per restaurant. 100 tokens equal ₪1 before VAT. A bundle uses its own allowance. Standalone module allowances add up. Active trials use **Trial**. The allowance resets monthly in UTC even with an annual subscription.\\n\\nUnder **Feature rates**, select a measured unit and price in ₪ before VAT for each feature. A zero price keeps the feature free. One action can require several successful calls. Audio minutes, thousands of characters and thousands of provider tokens are prorated. Only Foody-funded usage counts towards the simulation. USD provider costs remain unchanged.\\n\\nChoose a plan to simulate. Enter volume and API cost per unit to try a month. **Try example** fills six rates and 1,500 tokens for the selected plan. **Reset** restores saved values. Trial volumes and API costs stay in the browser. Review overage and the amount left after API costs.\\n\\nSelect **Show the monthly simulation to owners in Foody Admin** to share the estimate with owners. **Save pricing** saves prices, units, allowances and visibility for all restaurants. The latest revision recalculates the whole current UTC month. To check a restaurant, open its **AI account** tab. If another operator updated the grid, reload the latest rates and reapply your changes. No payments, subscription changes or restrictions are triggered.",
+            "he": "כמנהלי מערכת פתחו **Platform → AI providers → AI pricing and included tokens**. הזינו מספר שלם של אסימוני Foody בחודש לכל מסעדה. 100 אסימונים שווים ל־1 ₪ לפני מע״מ. לחבילה יש מכסה משלה. מכסות של מודולים שנרכשו בנפרד מצטברות. לתקופת ניסיון פעילה משמשת מכסת **Trial**. המכסה מתאפסת מדי חודש לפי UTC גם במנוי שנתי.\\n\\nתחת **Feature rates** בחרו לכל תכונה יחידת מדידה ומחיר בשקלים לפני מע״מ. מחיר אפס משאיר את התכונה בחינם. פעולה אחת עשויה לדרוש כמה פניות מוצלחות. דקות שמע, אלפי תווים ואלפי אסימוני ספק מחושבים באופן יחסי. נספר רק שימוש במימון Foody. עלויות הספק בדולרים נשארות ללא שינוי.\\n\\nבחרו מסלול להדמיה והזינו כמות ועלות API ליחידה. **Try example** ממלא שישה תעריפים ו־1,500 אסימונים במסלול שנבחר. **Reset** מחזיר את הערכים השמורים. כמויות ועלויות הניסוי נשארות בדפדפן. בדקו את החריגה ואת היתרה לאחר עלות ה־API.\\n\\nסמנו **Show the monthly simulation to owners in Foody Admin** כדי להציג את ההדמיה לבעלי המסעדות. לחצו על **Save pricing** לשמירת המחירים, היחידות, המכסות והנראות לכל המסעדות. הגרסה האחרונה מחשבת מחדש את כל החודש הנוכחי לפי UTC. לבדיקה פתחו את המסעדה ואת לשונית **AI account**. אם מפעיל אחר עדכן את הטבלה, טענו את התעריפים העדכניים ובצעו שוב את השינויים. אין חיוב, שינוי במנוי או חסימה."
+          }
         }
       ],
       "audience": "internal",
@@ -59805,6 +59882,10 @@
         {
           "service": "foodybackoffice",
           "file": "src/app/dashboard/ai-providers/page.tsx"
+        },
+        {
+          "service": "foodybackoffice",
+          "file": "src/app/dashboard/ai-providers/pricing/page.tsx"
         },
         {
           "service": "foodybackoffice",
@@ -59837,6 +59918,10 @@
         {
           "service": "foodybackoffice",
           "file": "src/components/AIUsage.tsx"
+        },
+        {
+          "service": "foodybackoffice",
+          "file": "src/lib/ai-pricing.ts"
         },
         {
           "service": "foodyserver",
@@ -59880,6 +59965,14 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/llmconfig/pricing.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/llmconfig/simulation.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/llmconfig/store.go"
         },
         {
@@ -59897,6 +59990,10 @@
         {
           "service": "foodyserver",
           "file": "migrations/394_ai_usage_monthly.sql"
+        },
+        {
+          "service": "foodyserver",
+          "file": "migrations/395_ai_pricing_revisions.sql"
         }
       ]
     },
@@ -62157,6 +62254,14 @@
         {
           "service": "foodyserver",
           "file": "internal/llmconfig/handler.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/llmconfig/pricing.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/llmconfig/simulation.go"
         },
         {
           "service": "foodyserver",
@@ -64516,12 +64621,25 @@
             "en": "Local preparation: nullable dated/revisioned shelf stock and optional zone deadlines configure no restaurant automatically. Private APIs verify restaurant ownership and existing permissions. Public calendars and submission remain authoritative; private quantities are not added to the public item contract. Historical series leftovers use the operational service series for display and reservation, independently of the next preorder series. Verify defaults, reservation races, pre-production releases, older editors and translations; retain payment providers and existing orders. Migration 288/API precede Admin/Web. Export the identical corpus after runtime validation and keep a local WORKSPACE reference until commits are authorized; no production availability is attested.",
             "he": "הכנה מקומית: מלאי מוכן אופציונלי עם תאריך וגרסה, ומועדי סגירה אופציונליים לפי אזור, אינם מגדירים אף מסעדה אוטומטית. API פרטיים בודקים בעלות במסעדה והרשאות קיימות. לוחות ציבוריים והגשת הזמנה נשארים סמכותיים; כמויות פרטיות אינן נוספות לחוזה הפריט הציבורי. שאריות היסטוריות לפי סדרה משתמשות בסדרת השירות התפעולית להצגה ולשריון, בנפרד מסדרת ההזמנה מראש הבאה. בדקו ברירות מחדל, התנגשויות שריון, שחרור לפני ייצור, עורכים ישנים ותרגומים; שמרו על ספקי תשלום והזמנות קיימות. מיגרציה 288 וה־API קודמים לניהול ולאתר. יצאו קורפוס זהה אחרי בדיקות ריצה והשאירו WORKSPACE מקומי עד לאישור שמירות Git; אין אישור לזמינות בייצור."
           }
+        },
+        {
+          "id": "ai-usage-simulation",
+          "title": {
+            "fr": "Vérifier la grille de simulation IA",
+            "en": "Check AI pricing estimates",
+            "he": "בדיקת הדמיית תעריפי AI"
+          },
+          "instructions": {
+            "fr": "Déployer les migrations 394 et 395 et l’API avant les interfaces. Dans le Backoffice, vérifier que les unités et libellés concordent entre la grille et la fiche du restaurant. Vérifier que les volumes et coûts de simulation restent locaux. En cas de conflit, recharger la dernière version avant de modifier les tarifs. Tester l’affichage facultatif dans Foody Admin avec un compte propriétaire et vérifier que les coûts en USD restent identiques.",
+            "en": "Deploy migrations 394 and 395 and the API before the clients. In Backoffice, compare the units and labels in the pricing editor and restaurant report. Verify that scenario volumes and API costs remain local. After a conflict reload the latest revision before editing rates. Test the optional owner view in Foody Admin and confirm that measured USD costs stay the same.",
+            "he": "פרסו את מיגרציות 394 ו־395 ואת ה־API לפני הממשקים. ב־Backoffice השוו בין היחידות והתוויות בעורך התעריפים ובדוח המסעדה. ודאו שהכמויות ועלויות ה־API להדמיה נשארות בדפדפן. במקרה של התנגשות טענו את הגרסה העדכנית לפני שינוי התעריפים. בדקו את התצוגה האופציונלית לבעלי מסעדות ב־Foody Admin וודאו שהעלויות בדולרים נשארו זהות."
+          }
         }
       ],
       "audience": "internal",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-12-03",
+      "procedureUpdatedAt": "2026-12-21",
       "evidence": [
         {
           "service": "foodyadmin",
@@ -65806,6 +65924,10 @@
         {
           "service": "foodybackoffice",
           "file": "src/instrumentation.ts"
+        },
+        {
+          "service": "foodybackoffice",
+          "file": "src/lib/ai-pricing.ts"
         },
         {
           "service": "foodybackoffice",
@@ -94977,6 +95099,33 @@
       "line": 1
     },
     {
+      "id": "foodybackoffice:src/app/dashboard/ai-providers/pricing/page.tsx:next-page:1",
+      "service": "foodybackoffice",
+      "source": "src/app/dashboard/ai-providers/pricing/page.tsx",
+      "features": [
+        "backoffice-operations"
+      ],
+      "kind": "next-page",
+      "route": "/dashboard/ai-providers/pricing",
+      "line": 1
+    },
+    {
+      "id": "foodybackoffice:src/app/dashboard/ai-providers/pricing/page.tsx:ui-controls:1",
+      "service": "foodybackoffice",
+      "source": "src/app/dashboard/ai-providers/pricing/page.tsx",
+      "features": [
+        "backoffice-operations"
+      ],
+      "kind": "ui-controls",
+      "labels": [],
+      "actions": [
+        "save",
+        "update",
+        "updated"
+      ],
+      "line": 1
+    },
+    {
       "id": "foodybackoffice:src/app/dashboard/clone/DevelopmentRefresh.tsx:ui-controls:1",
       "service": "foodybackoffice",
       "source": "src/app/dashboard/clone/DevelopmentRefresh.tsx",
@@ -95758,6 +95907,7 @@
         "publishFoodyCatalog",
         "refreshPortalSession",
         "removeForgottenHardware",
+        "saveAIPricing",
         "saveAIProvider",
         "saveFoodyMerchant",
         "saveFoodyOffer",
@@ -123891,8 +124041,8 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "admin",
-      "routeFragment": "/ai-usage",
-      "handler": "",
+      "routeFragment": "/ai-pricing",
+      "handler": "s.pricing",
       "line": 17,
       "resolution": "router-group-relative"
     },
@@ -123906,10 +124056,10 @@
         "platform-api"
       ],
       "kind": "api-registration",
-      "method": "GET",
+      "method": "PUT",
       "receiver": "admin",
-      "routeFragment": "/restaurants/:id/ai-usage",
-      "handler": "",
+      "routeFragment": "/ai-pricing",
+      "handler": "s.pricing",
       "line": 18,
       "resolution": "router-group-relative"
     },
@@ -123925,7 +124075,7 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "admin",
-      "routeFragment": "/ai-provider",
+      "routeFragment": "/ai-usage",
       "handler": "",
       "line": 19,
       "resolution": "router-group-relative"
@@ -123940,9 +124090,9 @@
         "platform-api"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "GET",
       "receiver": "admin",
-      "routeFragment": "/ai-provider",
+      "routeFragment": "/restaurants/:id/ai-usage",
       "handler": "",
       "line": 20,
       "resolution": "router-group-relative"
@@ -123959,7 +124109,7 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "admin",
-      "routeFragment": "/restaurants/:id/ai-provider",
+      "routeFragment": "/ai-provider",
       "handler": "",
       "line": 21,
       "resolution": "router-group-relative"
@@ -123976,13 +124126,13 @@
       "kind": "api-registration",
       "method": "PUT",
       "receiver": "admin",
-      "routeFragment": "/restaurants/:id/ai-provider",
+      "routeFragment": "/ai-provider",
       "handler": "",
       "line": 22,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:27",
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:23",
       "service": "foodyserver",
       "source": "internal/llmconfig/handler.go",
       "features": [
@@ -123992,14 +124142,14 @@
       ],
       "kind": "api-registration",
       "method": "GET",
-      "receiver": "group",
-      "routeFragment": "/ai-usage",
+      "receiver": "admin",
+      "routeFragment": "/restaurants/:id/ai-provider",
       "handler": "",
-      "line": 27,
+      "line": 23,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:28",
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:24",
       "service": "foodyserver",
       "source": "internal/llmconfig/handler.go",
       "features": [
@@ -124008,11 +124158,11 @@
         "platform-api"
       ],
       "kind": "api-registration",
-      "method": "GET",
-      "receiver": "group",
-      "routeFragment": "/ai-provider",
+      "method": "PUT",
+      "receiver": "admin",
+      "routeFragment": "/restaurants/:id/ai-provider",
       "handler": "",
-      "line": 28,
+      "line": 24,
       "resolution": "router-group-relative"
     },
     {
@@ -124025,11 +124175,45 @@
         "platform-api"
       ],
       "kind": "api-registration",
+      "method": "GET",
+      "receiver": "group",
+      "routeFragment": "/ai-usage",
+      "handler": "",
+      "line": 29,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:30",
+      "service": "foodyserver",
+      "source": "internal/llmconfig/handler.go",
+      "features": [
+        "guest-ai-settings",
+        "backoffice-operations",
+        "platform-api"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "group",
+      "routeFragment": "/ai-provider",
+      "handler": "",
+      "line": 30,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:31",
+      "service": "foodyserver",
+      "source": "internal/llmconfig/handler.go",
+      "features": [
+        "guest-ai-settings",
+        "backoffice-operations",
+        "platform-api"
+      ],
+      "kind": "api-registration",
       "method": "PUT",
       "receiver": "group",
       "routeFragment": "/ai-provider",
       "handler": "",
-      "line": 29,
+      "line": 31,
       "resolution": "router-group-relative"
     },
     {
@@ -136767,9 +136951,9 @@
   "coverage": {
     "sharedRuntimeFiles": 436,
     "features": 128,
-    "operations": 1266,
-    "sourceFiles": 3168,
-    "surfaces": 2627,
+    "operations": 1269,
+    "sourceFiles": 3173,
+    "surfaces": 2631,
     "unclassifiedRoutes": []
   }
 }

@@ -13283,7 +13283,8 @@
         "internal/auth/modular_access.go",
         "internal/aiusage/**",
         "internal/common/ai_usage.go",
-        "migrations/394_ai_usage_monthly.sql"
+        "migrations/394_ai_usage_monthly.sql",
+        "migrations/395_ai_pricing_revisions.sql"
       ],
       "foodyweb": [
         "components/ai-assistant/**",
@@ -13380,6 +13381,19 @@
           "fr": "En tant que propriétaire, ouvrez **Paramètres → Compte → Compte IA et facturation → Consommation IA** dans Foody Admin. Vérifiez le restaurant et choisissez le mois UTC. Ouvrez une ligne pour voir les quantités mesurées, par exemple les jetons, les images ou les secondes audio. Une demande peut entraîner plusieurs appels, y compris en arrière-plan. Les coûts restent associés au compte utilisé au moment de chaque appel, même après un changement de fournisseur.\n\nLes montants en USD utilisent les tarifs publics hors remises et quotas gratuits. Foody ne facture aucun supplément pour ce suivi. Pour le montant final, consultez le relevé de votre fournisseur. Les appels sans coût connu sont signalés et exclus des montants. Un mois vide indique qu’aucun appel n’a été enregistré. Le suivi commence à son activation. Après une opération, cliquez sur **Actualiser**. En cas d’erreur, réessayez.",
           "en": "As the owner, open **Settings → Account → AI account and billing → AI usage** in Foody Admin. Check the restaurant and choose a UTC month. Expand a row to see measured units such as tokens, images or audio seconds. One action may involve several provider calls, including background work. Costs stay with the account used for each call, even after a provider change.\n\nUSD amounts use public rates before discounts and free allowances. Foody adds no charge for this tracking. Use your provider statement for final costs. Calls with unknown costs are flagged and excluded from the amounts. An empty month means no calls were recorded. Tracking starts when enabled. Select **Refresh** after an operation. If the report fails to load, retry.",
           "he": "כבעלי המסעדה, פתחו ב־Foody Admin את **הגדרות ← חשבון ← חשבון AI וחיוב ← שימוש ב־AI**. בדקו את שם המסעדה ובחרו חודש לפי UTC. פתחו שורה להצגת הכמויות שנמדדו, למשל אסימונים, תמונות או שניות שמע. פעולה אחת יכולה לכלול כמה פניות לספק, גם ברקע. כל עלות משויכת לחשבון ששימש בעת הפנייה גם לאחר החלפת ספק.\n\nהסכומים בדולר מבוססים על המחירון לפני הנחות ומכסות חינם. אין חיוב נוסף מצד Foody על המעקב. העלות הסופית מופיעה בדוח הספק. פניות שעלותן אינה ידועה מסומנות ואינן נכללות בסכומים. חודש ריק מציין שלא נרשמו פניות. המעקב מתחיל עם הפעלתו. אחרי פעולה לחצו על **רענון**. במקרה של שגיאה נסו שוב."
+        }
+      },
+      {
+        "id": "monthly-foody-tokens",
+        "title": {
+          "fr": "Comprendre les jetons Foody inclus",
+          "en": "Understand your included Foody tokens",
+          "he": "היכרות עם אסימוני Foody הכלולים במסלול"
+        },
+        "instructions": {
+          "fr": "Si la simulation est activée, **Consommation IA** indique les jetons Foody inclus dans votre formule, utilisés et restants pour le mois UTC en cours. Ouvrez le mois actuel et cliquez sur **Actualiser**. Les jetons Foody sont une unité de simulation. 100 jetons valent 1 ₪ HT. Les jetons techniques indiqués dans le détail des fournisseurs mesurent le travail du modèle.\\n\\nSeules les fonctionnalités prises en charge par Foody utilisent cette enveloppe. Les opérations effectuées avec votre propre clé restent visibles dans le relevé fournisseur. La simulation recalcule tout le mois avec la formule et les tarifs actuels. Par exemple, avec 1 500 jetons inclus et 1 800 utilisés, le dépassement simulé est de 3 ₪ HT. Aucun supplément ni blocage ne s’applique.",
+          "en": "When enabled, the simulation in **AI usage** shows included, used and remaining Foody tokens for the current UTC month. Select the current month and choose **Refresh**. Foody tokens are simulation units. 100 tokens equal ₪1 before VAT. Technical tokens in the provider breakdown measure model activity.\\n\\nOnly features covered by Foody count towards this allowance. Requests using your own key remain visible in the provider report. The estimate applies today’s plan and rates to the whole current month. For example, with 1,500 tokens included and 1,800 used, estimated overage is ₪3 before VAT. There is no extra charge or usage restriction.",
+          "he": "אם ההדמיה פעילה, במסך **שימוש ב־AI** מוצגים מספר אסימוני Foody הכלולים במסלול, הכמות שנוצלה והיתרה לחודש הנוכחי לפי UTC. בחרו את החודש הנוכחי ולחצו על **רענון**. אסימוני Foody הם יחידה להדמיה. 100 אסימונים שווים ל־1 ₪ לפני מע״מ. האסימונים הטכניים בפירוט הספקים מודדים את פעילות המודל.\\n\\nרק פעולות במימון Foody נכללות בחישוב. פניות עם מפתח המסעדה ממשיכות להופיע בדוח הספק. ההדמיה מחשבת את כל החודש הנוכחי לפי המסלול והתעריפים העדכניים. לדוגמה, אם נכללו 1,500 אסימונים ונוצלו 1,800, החריגה המשוערת היא 3 ₪ לפני מע״מ. אין חיוב נוסף או הגבלת שימוש."
         }
       }
     ],
@@ -17839,7 +17853,8 @@
         "src/app/dashboard/ai-providers/**",
         "src/components/AIProviderSettings.tsx",
         "src/app/dashboard/restaurants/[id]/page.tsx",
-        "src/components/AIUsage.tsx"
+        "src/components/AIUsage.tsx",
+        "src/lib/ai-pricing.ts"
       ],
       "foodyserver": [
         "internal/infra/**",
@@ -17851,7 +17866,8 @@
         "internal/llmwire/**",
         "internal/aiusage/**",
         "internal/common/ai_usage.go",
-        "migrations/394_ai_usage_monthly.sql"
+        "migrations/394_ai_usage_monthly.sql",
+        "migrations/395_ai_pricing_revisions.sql"
       ]
     },
     "operations": [
@@ -17944,6 +17960,19 @@
           "fr": "Avec un compte superadmin, ouvrez **Platform → AI providers → AI usage and costs**. Choisissez le mois UTC puis recherchez un nom ou un identifiant. Les totaux en haut couvrent tout le mois, même pendant une recherche. Ouvrez un établissement pour vérifier les fonctionnalités, les fournisseurs, les modèles et les comptes payeurs. **Foody platform** regroupe l’aide publique et les icônes partagées. Pour isoler un restaurant, ouvrez **Restaurants → établissement → AI account**.\n\nLes montants en USD appliquent les tarifs publics aux quantités enregistrées depuis l’activation. Les appels sans tarif ou mesure complète restent visibles et sont exclus des coûts. Consultez les relevés des fournisseurs pour les remises, quotas et coûts définitifs. Ce rapport ne modifie aucun abonnement et ne déclenche aucun paiement. Utilisez **Refresh** après un appel ou **Retry** si la lecture échoue.",
           "en": "As a superadmin, open **Platform → AI providers → AI usage and costs**. Choose the UTC month and search by restaurant name or ID. Header totals cover the entire month even during a search. Expand a restaurant to check features, providers, models and paying accounts. **Foody platform** groups public help and shared icons. To isolate one restaurant, open **Restaurants → restaurant → AI account**.\n\nUSD costs use public rates for usage measured since activation. Calls with missing rates or incomplete usage remain visible and are excluded from costs. Check provider statements for discounts, free allowances and final costs. This report does not change subscriptions or initiate payments. Use **Refresh** after a call or **Retry** if loading fails.",
           "he": "בתור מנהלי מערכת עם הרשאת superadmin, פתחו **Platform → AI providers → AI usage and costs**. בחרו חודש לפי UTC וחפשו מסעדה לפי שם או מזהה. הסיכום למעלה כולל את החודש כולו גם בזמן חיפוש. פתחו שורת מסעדה כדי לראות את הפעולות, הספקים, המודלים והחשבונות המשלמים. **Foody platform** כולל את העזרה הציבורית והסמלים המשותפים. לצפייה במסעדה אחת פתחו **Restaurants ← המסעדה ← AI account**.\n\nהעלויות בדולר מבוססות על מחירון הספק ועל השימוש שנמדד מאז הפעלת המעקב. פניות ללא מחיר או נתוני שימוש מלאים מוצגות אך אינן נכללות בעלויות. בדקו בדוחות הספקים הנחות, מכסות חינם ועלויות סופיות. הדוח אינו משנה מנויים ואינו מפעיל תשלום. לחצו על **Refresh** לאחר פנייה או על **Retry** אם הטעינה נכשלה."
+        }
+      },
+      {
+        "id": "simulate-ai-pricing",
+        "title": {
+          "fr": "Configurer les tarifs IA et les jetons inclus par abonnement",
+          "en": "Set AI rates and included tokens by subscription",
+          "he": "הגדרת תעריפי AI ואסימונים כלולים לפי מסלול"
+        },
+        "instructions": {
+          "fr": "Avec un compte superadmin, ouvrez **Platform → AI providers → AI pricing and included tokens**. Saisissez le nombre entier de jetons Foody inclus chaque mois par restaurant. 100 jetons valent 1 ₪ HT. Une formule groupée a son propre quota. Les modules achetés séparément additionnent leurs quotas. Les essais actifs utilisent **Trial**. La remise à zéro est mensuelle en UTC, même avec un abonnement annuel.\\n\\nDans **Feature rates**, choisissez une unité mesurée pour chaque fonctionnalité et son prix en ₪ HT. Un prix nul laisse la fonctionnalité gratuite. Une action peut demander plusieurs appels réussis. Les minutes audio, les milliers de caractères ou les milliers de jetons techniques sont calculés au prorata. Seule la part financée par Foody entre dans la simulation. Les coûts des fournisseurs en USD restent inchangés.\\n\\nChoisissez une formule à simuler. Modifiez le volume et le coût API par unité pour tester un mois. **Try example** remplit six tarifs et 1 500 jetons pour la formule sélectionnée. **Reset** rétablit les valeurs enregistrées. Les volumes et coûts d’essai restent dans le navigateur. Vérifiez le dépassement et le solde après coût API.\\n\\nCochez **Show the monthly simulation to owners in Foody Admin** pour afficher la simulation aux propriétaires. **Save pricing** enregistre les prix, unités, quotas et la visibilité pour tous les restaurants. La dernière version recalcule le mois UTC en cours. Pour vérifier le résultat, ouvrez un restaurant puis **AI account**. Si une autre personne a modifié la grille, rechargez les derniers tarifs et reprenez vos changements. Aucun paiement, changement d’abonnement ni blocage.",
+          "en": "As a superadmin, open **Platform → AI providers → AI pricing and included tokens**. Enter a whole monthly Foody token allowance per restaurant. 100 tokens equal ₪1 before VAT. A bundle uses its own allowance. Standalone module allowances add up. Active trials use **Trial**. The allowance resets monthly in UTC even with an annual subscription.\\n\\nUnder **Feature rates**, select a measured unit and price in ₪ before VAT for each feature. A zero price keeps the feature free. One action can require several successful calls. Audio minutes, thousands of characters and thousands of provider tokens are prorated. Only Foody-funded usage counts towards the simulation. USD provider costs remain unchanged.\\n\\nChoose a plan to simulate. Enter volume and API cost per unit to try a month. **Try example** fills six rates and 1,500 tokens for the selected plan. **Reset** restores saved values. Trial volumes and API costs stay in the browser. Review overage and the amount left after API costs.\\n\\nSelect **Show the monthly simulation to owners in Foody Admin** to share the estimate with owners. **Save pricing** saves prices, units, allowances and visibility for all restaurants. The latest revision recalculates the whole current UTC month. To check a restaurant, open its **AI account** tab. If another operator updated the grid, reload the latest rates and reapply your changes. No payments, subscription changes or restrictions are triggered.",
+          "he": "כמנהלי מערכת פתחו **Platform → AI providers → AI pricing and included tokens**. הזינו מספר שלם של אסימוני Foody בחודש לכל מסעדה. 100 אסימונים שווים ל־1 ₪ לפני מע״מ. לחבילה יש מכסה משלה. מכסות של מודולים שנרכשו בנפרד מצטברות. לתקופת ניסיון פעילה משמשת מכסת **Trial**. המכסה מתאפסת מדי חודש לפי UTC גם במנוי שנתי.\\n\\nתחת **Feature rates** בחרו לכל תכונה יחידת מדידה ומחיר בשקלים לפני מע״מ. מחיר אפס משאיר את התכונה בחינם. פעולה אחת עשויה לדרוש כמה פניות מוצלחות. דקות שמע, אלפי תווים ואלפי אסימוני ספק מחושבים באופן יחסי. נספר רק שימוש במימון Foody. עלויות הספק בדולרים נשארות ללא שינוי.\\n\\nבחרו מסלול להדמיה והזינו כמות ועלות API ליחידה. **Try example** ממלא שישה תעריפים ו־1,500 אסימונים במסלול שנבחר. **Reset** מחזיר את הערכים השמורים. כמויות ועלויות הניסוי נשארות בדפדפן. בדקו את החריגה ואת היתרה לאחר עלות ה־API.\\n\\nסמנו **Show the monthly simulation to owners in Foody Admin** כדי להציג את ההדמיה לבעלי המסעדות. לחצו על **Save pricing** לשמירת המחירים, היחידות, המכסות והנראות לכל המסעדות. הגרסה האחרונה מחשבת מחדש את כל החודש הנוכחי לפי UTC. לבדיקה פתחו את המסעדה ואת לשונית **AI account**. אם מפעיל אחר עדכן את הטבלה, טענו את התעריפים העדכניים ובצעו שוב את השינויים. אין חיוב, שינוי במנוי או חסימה."
         }
       }
     ],
@@ -19161,12 +19190,25 @@
           "en": "Local preparation: nullable dated/revisioned shelf stock and optional zone deadlines configure no restaurant automatically. Private APIs verify restaurant ownership and existing permissions. Public calendars and submission remain authoritative; private quantities are not added to the public item contract. Historical series leftovers use the operational service series for display and reservation, independently of the next preorder series. Verify defaults, reservation races, pre-production releases, older editors and translations; retain payment providers and existing orders. Migration 288/API precede Admin/Web. Export the identical corpus after runtime validation and keep a local WORKSPACE reference until commits are authorized; no production availability is attested.",
           "he": "הכנה מקומית: מלאי מוכן אופציונלי עם תאריך וגרסה, ומועדי סגירה אופציונליים לפי אזור, אינם מגדירים אף מסעדה אוטומטית. API פרטיים בודקים בעלות במסעדה והרשאות קיימות. לוחות ציבוריים והגשת הזמנה נשארים סמכותיים; כמויות פרטיות אינן נוספות לחוזה הפריט הציבורי. שאריות היסטוריות לפי סדרה משתמשות בסדרת השירות התפעולית להצגה ולשריון, בנפרד מסדרת ההזמנה מראש הבאה. בדקו ברירות מחדל, התנגשויות שריון, שחרור לפני ייצור, עורכים ישנים ותרגומים; שמרו על ספקי תשלום והזמנות קיימות. מיגרציה 288 וה־API קודמים לניהול ולאתר. יצאו קורפוס זהה אחרי בדיקות ריצה והשאירו WORKSPACE מקומי עד לאישור שמירות Git; אין אישור לזמינות בייצור."
         }
+      },
+      {
+        "id": "ai-usage-simulation",
+        "title": {
+          "fr": "Vérifier la grille de simulation IA",
+          "en": "Check AI pricing estimates",
+          "he": "בדיקת הדמיית תעריפי AI"
+        },
+        "instructions": {
+          "fr": "Déployer les migrations 394 et 395 et l’API avant les interfaces. Dans le Backoffice, vérifier que les unités et libellés concordent entre la grille et la fiche du restaurant. Vérifier que les volumes et coûts de simulation restent locaux. En cas de conflit, recharger la dernière version avant de modifier les tarifs. Tester l’affichage facultatif dans Foody Admin avec un compte propriétaire et vérifier que les coûts en USD restent identiques.",
+          "en": "Deploy migrations 394 and 395 and the API before the clients. In Backoffice, compare the units and labels in the pricing editor and restaurant report. Verify that scenario volumes and API costs remain local. After a conflict reload the latest revision before editing rates. Test the optional owner view in Foody Admin and confirm that measured USD costs stay the same.",
+          "he": "פרסו את מיגרציות 394 ו־395 ואת ה־API לפני הממשקים. ב־Backoffice השוו בין היחידות והתוויות בעורך התעריפים ובדוח המסעדה. ודאו שהכמויות ועלויות ה־API להדמיה נשארות בדפדפן. במקרה של התנגשות טענו את הגרסה העדכנית לפני שינוי התעריפים. בדקו את התצוגה האופציונלית לבעלי מסעדות ב־Foody Admin וודאו שהעלויות בדולרים נשארו זהות."
+        }
       }
     ],
     "audience": "internal",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-12-03"
+    "procedureUpdatedAt": "2026-12-21"
   },
   {
     "id": "global-search",
