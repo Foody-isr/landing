@@ -2195,3 +2195,18 @@ la pause, le retrait et le passage au public. Les guides du site, du suivi
 et de la commande précisent la connexion nécessaire. Vérifier les trois
 langues et publier le corpus avec le serveur. L’installation des versions
 ne modifie ni le mode ni les soldes des restaurants.
+
+## Suivi IA par restaurant (21 décembre 2026)
+
+Publier les procédures de consommation IA avec la migration 394, l’API et les
+deux interfaces compatibles. L’observation démarre à l’activation, sans reprise
+des anciens compteurs ni changement de l’abonnement. Vérifier avec des appels
+synthétiques le mois UTC, la séparation des comptes Foody et restaurant, les
+appels sans tarif connu et l’absence de données d’un autre restaurant pour un
+propriétaire. Contrôler aussi le changement de fournisseur et le rapport vide.
+Les services partagés de la plateforme sont réservés au Backoffice. Leurs
+procédures restent internes. Aucune capture existante ne représente cette vue.
+
+L’inventaire reprend les preuves validées des services Web, POS et Owner
+inchangés. Avant CI distante, remplacer la référence locale WORKSPACE par la
+révision Landing validée dans les trois contrats consommateurs.

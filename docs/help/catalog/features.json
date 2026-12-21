@@ -1441,9 +1441,9 @@
           "he": "קריאת נתוני שימוש"
         },
         "instructions": {
-          "en": "Open **Billing → Usage** to view recorded SMS verification requests, WhatsApp order messages and supported OpenAI and Claude activity for the UTC month. Streamed delivery-note extractions appear under input and output tokens for the provider used, OpenAI or Claude. The provider’s usage statement shows the actual charge.",
-          "fr": "Ouvrez **Facturation → Utilisation** pour consulter les demandes de vérification SMS, les messages de commande WhatsApp et l’activité OpenAI et Claude prise en charge pour le mois UTC. Les lectures de bons en flux apparaissent dans les compteurs de jetons d’entrée et de sortie du fournisseur utilisé, OpenAI ou Claude. Le relevé de consommation du fournisseur indique la dépense réelle.",
-          "he": "פתחו את **חיוב ← שימוש** כדי לראות בקשות אימות SMS, הודעות הזמנה ב־WhatsApp ופעילות נתמכת ב־OpenAI וב־Claude בחודש לפי UTC. קריאות תעודות משלוח בזרימה מופיעות במוני אסימוני הקלט והפלט של הספק שנבחר, OpenAI או Claude. את החיוב בפועל אפשר לראות בפירוט השימוש אצל הספק."
+          "en": "Open **Billing → Usage** to view recorded SMS verification requests, WhatsApp order messages and supported OpenAI and Claude activity for the UTC month. Streamed delivery-note extractions appear under input and output tokens for the provider used, OpenAI or Claude. The provider’s usage statement shows the actual charge.\n\nFor the breakdown by feature and paying account, open **Platform → AI providers → AI usage and costs**. The older counters can overlap this report. Do not add them together. This tracking is independent of sandbox billing.",
+          "fr": "Ouvrez **Facturation → Utilisation** pour consulter les demandes de vérification SMS, les messages de commande WhatsApp et l’activité OpenAI et Claude prise en charge pour le mois UTC. Les lectures de bons en flux apparaissent dans les compteurs de jetons d’entrée et de sortie du fournisseur utilisé, OpenAI ou Claude. Le relevé de consommation du fournisseur indique la dépense réelle.\n\nPour le détail par fonctionnalité et par compte payeur, ouvrez **Platform → AI providers → AI usage and costs**. Les anciens compteurs et cette vue peuvent couvrir les mêmes appels. Ne les additionnez pas. Ce suivi reste indépendant de la facturation de test.",
+          "he": "פתחו את **חיוב ← שימוש** כדי לראות בקשות אימות SMS, הודעות הזמנה ב־WhatsApp ופעילות נתמכת ב־OpenAI וב־Claude בחודש לפי UTC. קריאות תעודות משלוח בזרימה מופיעות במוני אסימוני הקלט והפלט של הספק שנבחר, OpenAI או Claude. את החיוב בפועל אפשר לראות בפירוט השימוש אצל הספק.\n\nלפירוט לפי פעולה וחשבון משלם פתחו **Platform → AI providers → AI usage and costs**. המונים הקודמים עשויים לכלול את אותן פניות ולכן אין לחבר את הנתונים. המעקב נפרד מחיובי הבדיקה."
         }
       },
       {
@@ -1532,7 +1532,7 @@
     },
     "audience": "internal",
     "status": "local-release-unverified",
-    "procedureUpdatedAt": "2026-12-15",
+    "procedureUpdatedAt": "2026-12-21",
     "preserveExisting": false,
     "description": {
       "en": "Backoffice → Payments & devices → Foody billing (sandbox). Restaurant Admin → Settings → Account → Billing.",
@@ -13266,7 +13266,8 @@
         "src/app/[restaurantId]/settings/ai-assistant/**",
         "src/lib/order-assistant-stream.ts",
         "src/lib/api.ts",
-        "src/app/[restaurantId]/settings/ai-account/**"
+        "src/app/[restaurantId]/settings/ai-account/**",
+        "src/components/ai/AIUsage.tsx"
       ],
       "foodyserver": [
         "internal/assistant/**",
@@ -13279,7 +13280,10 @@
         "migrations/382_ai_provider_profiles.sql",
         "internal/llmwire/**",
         "internal/common/restaurant_context.go",
-        "internal/auth/modular_access.go"
+        "internal/auth/modular_access.go",
+        "internal/aiusage/**",
+        "internal/common/ai_usage.go",
+        "migrations/394_ai_usage_monthly.sql"
       ],
       "foodyweb": [
         "components/ai-assistant/**",
@@ -13364,12 +13368,25 @@
           "fr": "Dans Paramètres → Compte, ouvrez Compte IA et facturation. Le propriétaire peut configurer ce compte avec tout module actif, y compris si le restaurant utilise uniquement la cuisine. Le même lien est accessible depuis l’onglet Service de l’assistant de commande. Le propriétaire choisit OpenAI ou Claude (Anthropic), saisit sa clé API puis clique sur Enregistrer le compte IA. Le fournisseur facture ce compte pour les conversations des clients, l’aperçu admin, les imports de cartes et de stock et Recipe Lab. Avec Claude, ajoutez si besoin une clé OpenAI du restaurant pour les photos et la transcription vocale. Les clés enregistrées restent masquées et un champ vide conserve sa valeur. Pour supprimer les clés, choisissez Aucune clé du restaurant et enregistrez. Un restaurant autorisé à utiliser une démo peut alors voir « Démo prise en charge par Foody » et le fournisseur choisi par Foody.",
           "he": "בהגדרות ← חשבון פתחו חשבון AI וחיוב. בעל המסעדה יכול להגדיר את החשבון בכל מודול פעיל, גם כשהמסעדה משתמשת רק במודול המטבח. גם לשונית השירות של עוזר ההזמנות מקשרת למסך זה. בעלי המסעדה בוחרים OpenAI או Claude (Anthropic), מזינים מפתח API מחשבונם אצל הספק ולוחצים על שמירת חשבון AI. הספק מחייב חשבון זה על שיחות האורחים, התצוגה המקדימה בניהול, ייבוא תפריטים ומלאי ומעבדת המתכונים. בשימוש ב־Claude אפשר להוסיף מפתח OpenAI של המסעדה לתמונות ולתמלול קולי. המפתחות נשארים מוסתרים ושדה ריק משאיר את המפתח השמור. כדי להסיר את מפתחות המסעדה בחרו ללא מפתח של המסעדה ושמרו. במסעדה שאושרה לה הדגמה יופיעו לאחר מכן הדגמה במימון Foody והספק שנבחר ב־Foody."
         }
+      },
+      {
+        "id": "monthly-ai-usage",
+        "title": {
+          "fr": "Suivre la consommation IA du restaurant",
+          "en": "Review your restaurant’s AI usage",
+          "he": "מעקב אחר השימוש ב־AI במסעדה"
+        },
+        "instructions": {
+          "fr": "En tant que propriétaire, ouvrez **Paramètres → Compte → Compte IA et facturation → Consommation IA** dans Foody Admin. Vérifiez le restaurant et choisissez le mois UTC. Ouvrez une ligne pour voir les quantités mesurées, par exemple les jetons, les images ou les secondes audio. Une demande peut entraîner plusieurs appels, y compris en arrière-plan. Les coûts restent associés au compte utilisé au moment de chaque appel, même après un changement de fournisseur.\n\nLes montants en USD utilisent les tarifs publics hors remises et quotas gratuits. Foody ne facture aucun supplément pour ce suivi. Pour le montant final, consultez le relevé de votre fournisseur. Les appels sans coût connu sont signalés et exclus des montants. Un mois vide indique qu’aucun appel n’a été enregistré. Le suivi commence à son activation. Après une opération, cliquez sur **Actualiser**. En cas d’erreur, réessayez.",
+          "en": "As the owner, open **Settings → Account → AI account and billing → AI usage** in Foody Admin. Check the restaurant and choose a UTC month. Expand a row to see measured units such as tokens, images or audio seconds. One action may involve several provider calls, including background work. Costs stay with the account used for each call, even after a provider change.\n\nUSD amounts use public rates before discounts and free allowances. Foody adds no charge for this tracking. Use your provider statement for final costs. Calls with unknown costs are flagged and excluded from the amounts. An empty month means no calls were recorded. Tracking starts when enabled. Select **Refresh** after an operation. If the report fails to load, retry.",
+          "he": "כבעלי המסעדה, פתחו ב־Foody Admin את **הגדרות ← חשבון ← חשבון AI וחיוב ← שימוש ב־AI**. בדקו את שם המסעדה ובחרו חודש לפי UTC. פתחו שורה להצגת הכמויות שנמדדו, למשל אסימונים, תמונות או שניות שמע. פעולה אחת יכולה לכלול כמה פניות לספק, גם ברקע. כל עלות משויכת לחשבון ששימש בעת הפנייה גם לאחר החלפת ספק.\n\nהסכומים בדולר מבוססים על המחירון לפני הנחות ומכסות חינם. אין חיוב נוסף מצד Foody על המעקב. העלות הסופית מופיעה בדוח הספק. פניות שעלותן אינה ידועה מסומנות ואינן נכללות בסכומים. חודש ריק מציין שלא נרשמו פניות. המעקב מתחיל עם הפעלתו. אחרי פעולה לחצו על **רענון**. במקרה של שגיאה נסו שוב."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-12-10"
+    "procedureUpdatedAt": "2026-12-21"
   },
   {
     "id": "notifications-team",
@@ -17280,9 +17297,9 @@
           "he": "מציאת כלי ב־Backoffice"
         },
         "instructions": {
-          "en": "Check the API label below Foody Backoffice, then use **Management** for restaurants and users, **Payments & devices** for billing tests, terminal fleet and Cibus, **POS content** for ingredient icons and the POS sign-in screen, or **Platform** for usage, operations, servers and cloning. On smaller screens, choose **Open navigation**. Wide tables scroll horizontally. For a Foody-funded ordering demo, open Platform → AI providers to select the platform account. Then open Restaurants → the restaurant → AI account to grant access and check who pays. The same AI providers page manages the Foody account for public help and the icon library.",
-          "fr": "Vérifiez le libellé de l’API sous Foody Backoffice. Ouvrez **Management** pour les restaurants et utilisateurs, **Payments & devices** pour les tests de facturation, le parc de terminaux et Cibus, **POS content** pour les icônes d’ingrédients et l’écran de connexion POS, ou **Platform** pour les quotas, les opérations, les serveurs et la copie de données. Sur petit écran, choisissez **Open navigation**. Les tableaux larges défilent horizontalement. Pour une démonstration de commande financée par Foody, ouvrez Platform → AI providers et choisissez le compte de la plateforme. Dans Restaurants → établissement → AI account, autorisez la démo et vérifiez qui paie. La même page AI providers sélectionne aussi le compte Foody pour l’aide publique et la bibliothèque d’icônes.",
-          "he": "בדקו את שם ה־API מתחת ל־Foody Backoffice. בחרו **Management** למסעדות ולמשתמשים, **Payments & devices** לבדיקות חיוב, לצי המסופים ול־Cibus, **POS content** לאייקוני מרכיבים ולמסך כניסת הקופה, או **Platform** למכסות, לתפעול, לשרתים ולהעתקת נתונים. במסך קטן בחרו **Open navigation**. אפשר לגלול טבלאות רחבות בציר האופקי. להדגמת הזמנות במימון Foody פתחו Platform → AI providers ובחרו את חשבון הפלטפורמה. לאחר מכן פתחו Restaurants, בחרו במסעדה וב־AI account, אשרו גישה ובדקו מי משלם. מסך AI providers מנהל גם את חשבון Foody לעזרה הציבורית ולספריית הסמלים."
+          "en": "Check the API label below Foody Backoffice, then use **Management** for restaurants and users, **Payments & devices** for billing tests, terminal fleet and Cibus, **POS content** for ingredient icons and the POS sign-in screen, or **Platform** for usage, operations, servers and cloning. On smaller screens, choose **Open navigation**. Wide tables scroll horizontally. For a Foody-funded ordering demo, open Platform → AI providers to select the platform account. Then open Restaurants → the restaurant → AI account to grant access and check who pays. The same AI providers page manages the Foody account for public help and the icon library.\n\nOpen **Platform → AI providers** for monthly costs across restaurants. **Restaurants → restaurant → AI account** shows only the selected restaurant. You can review usage without editing any keys.",
+          "fr": "Vérifiez le libellé de l’API sous Foody Backoffice. Ouvrez **Management** pour les restaurants et utilisateurs, **Payments & devices** pour les tests de facturation, le parc de terminaux et Cibus, **POS content** pour les icônes d’ingrédients et l’écran de connexion POS, ou **Platform** pour les quotas, les opérations, les serveurs et la copie de données. Sur petit écran, choisissez **Open navigation**. Les tableaux larges défilent horizontalement. Pour une démonstration de commande financée par Foody, ouvrez Platform → AI providers et choisissez le compte de la plateforme. Dans Restaurants → établissement → AI account, autorisez la démo et vérifiez qui paie. La même page AI providers sélectionne aussi le compte Foody pour l’aide publique et la bibliothèque d’icônes.\n\nDans **Platform → AI providers**, consultez les coûts mensuels de tous les établissements. Dans **Restaurants → établissement → AI account**, le suivi porte uniquement sur le restaurant ouvert. Aucune modification des clés n’est nécessaire.",
+          "he": "בדקו את שם ה־API מתחת ל־Foody Backoffice. בחרו **Management** למסעדות ולמשתמשים, **Payments & devices** לבדיקות חיוב, לצי המסופים ול־Cibus, **POS content** לאייקוני מרכיבים ולמסך כניסת הקופה, או **Platform** למכסות, לתפעול, לשרתים ולהעתקת נתונים. במסך קטן בחרו **Open navigation**. אפשר לגלול טבלאות רחבות בציר האופקי. להדגמת הזמנות במימון Foody פתחו Platform → AI providers ובחרו את חשבון הפלטפורמה. לאחר מכן פתחו Restaurants, בחרו במסעדה וב־AI account, אשרו גישה ובדקו מי משלם. מסך AI providers מנהל גם את חשבון Foody לעזרה הציבורית ולספריית הסמלים.\n\nבמסך **Platform → AI providers** מוצגות עלויות חודשיות לכל המסעדות. במסך **Restaurants ← המסעדה ← AI account** מופיע רק השימוש של המסעדה שנבחרה. אין צורך לערוך מפתחות."
         }
       },
       {
@@ -17315,7 +17332,7 @@
     "audience": "internal",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-12-09"
+    "procedureUpdatedAt": "2026-12-21"
   },
   {
     "id": "backoffice-onboarding",
@@ -17821,7 +17838,8 @@
         "src/app/api/operations/**",
         "src/app/dashboard/ai-providers/**",
         "src/components/AIProviderSettings.tsx",
-        "src/app/dashboard/restaurants/[id]/page.tsx"
+        "src/app/dashboard/restaurants/[id]/page.tsx",
+        "src/components/AIUsage.tsx"
       ],
       "foodyserver": [
         "internal/infra/**",
@@ -17830,7 +17848,10 @@
         "internal/llmconfig/**",
         "internal/common/ai_provider_profile.go",
         "internal/envclone/registry.go",
-        "internal/llmwire/**"
+        "internal/llmwire/**",
+        "internal/aiusage/**",
+        "internal/common/ai_usage.go",
+        "migrations/394_ai_usage_monthly.sql"
       ]
     },
     "operations": [
@@ -17911,6 +17932,19 @@
           "fr": "Dans Platform → AI providers, choisissez OpenAI ou Claude (Anthropic) pour le compte Foody. Saisissez les deux clés ou cochez Use existing Foody server keys for empty slots pour importer les clés déjà présentes dans cet environnement. Cliquez sur Save AI account. Le fournisseur choisi traite le texte et les documents, y compris les questions posées à l’aide publique. Les icônes du catalogue global utilisent la clé OpenAI de Foody. Pour financer une démonstration, cochez Allow Foody to fund approved restaurant demos. Dans Restaurants → établissement → AI account, autorisez la démo du restaurant puis enregistrez. Vérifiez le payeur et le fournisseur affichés. La clé choisie par un restaurant reste prioritaire. Si son fournisseur refuse une requête, le restaurant conserve la charge de ses appels. Les photos et l’audio nécessitent une clé OpenAI du compte payeur. Le clonage et le rafraîchissement de la base de développement excluent les clés et les autorisations de démo.",
           "he": "ב־Platform → AI providers בחרו OpenAI או Claude (Anthropic) לחשבון Foody. הזינו את שני המפתחות או סמנו Use existing Foody server keys for empty slots כדי לייבא מפתחות שכבר קיימים בסביבה. לחצו על Save AI account. הספק שנבחר מעבד טקסט ומסמכים, כולל השאלות בעזרה הציבורית. ספריית הסמלים הכללית משתמשת במפתח OpenAI של Foody. למימון הדגמה סמנו Allow Foody to fund approved restaurant demos. ב־Restaurants ← המסעדה ← AI account אשרו למסעדה גישה להדגמה ושמרו. בדקו את החשבון המשלם ואת הספק המוצגים. מפתח שהמסעדה בחרה מקבל עדיפות. אם הספק דוחה בקשה, החשבון המשלם נשאר חשבון המסעדה. תמונות ותמלול קולי דורשים מפתח OpenAI של החשבון המשלם. שכפול ורענון מסד הפיתוח אינם מעתיקים מפתחות והרשאות הדגמה."
         }
+      },
+      {
+        "id": "monitor-ai-usage",
+        "title": {
+          "fr": "Comparer les coûts IA par établissement",
+          "en": "Compare AI costs by restaurant",
+          "he": "השוואת עלויות AI בין מסעדות"
+        },
+        "instructions": {
+          "fr": "Avec un compte superadmin, ouvrez **Platform → AI providers → AI usage and costs**. Choisissez le mois UTC puis recherchez un nom ou un identifiant. Les totaux en haut couvrent tout le mois, même pendant une recherche. Ouvrez un établissement pour vérifier les fonctionnalités, les fournisseurs, les modèles et les comptes payeurs. **Foody platform** regroupe l’aide publique et les icônes partagées. Pour isoler un restaurant, ouvrez **Restaurants → établissement → AI account**.\n\nLes montants en USD appliquent les tarifs publics aux quantités enregistrées depuis l’activation. Les appels sans tarif ou mesure complète restent visibles et sont exclus des coûts. Consultez les relevés des fournisseurs pour les remises, quotas et coûts définitifs. Ce rapport ne modifie aucun abonnement et ne déclenche aucun paiement. Utilisez **Refresh** après un appel ou **Retry** si la lecture échoue.",
+          "en": "As a superadmin, open **Platform → AI providers → AI usage and costs**. Choose the UTC month and search by restaurant name or ID. Header totals cover the entire month even during a search. Expand a restaurant to check features, providers, models and paying accounts. **Foody platform** groups public help and shared icons. To isolate one restaurant, open **Restaurants → restaurant → AI account**.\n\nUSD costs use public rates for usage measured since activation. Calls with missing rates or incomplete usage remain visible and are excluded from costs. Check provider statements for discounts, free allowances and final costs. This report does not change subscriptions or initiate payments. Use **Refresh** after a call or **Retry** if loading fails.",
+          "he": "בתור מנהלי מערכת עם הרשאת superadmin, פתחו **Platform → AI providers → AI usage and costs**. בחרו חודש לפי UTC וחפשו מסעדה לפי שם או מזהה. הסיכום למעלה כולל את החודש כולו גם בזמן חיפוש. פתחו שורת מסעדה כדי לראות את הפעולות, הספקים, המודלים והחשבונות המשלמים. **Foody platform** כולל את העזרה הציבורית והסמלים המשותפים. לצפייה במסעדה אחת פתחו **Restaurants ← המסעדה ← AI account**.\n\nהעלויות בדולר מבוססות על מחירון הספק ועל השימוש שנמדד מאז הפעלת המעקב. פניות ללא מחיר או נתוני שימוש מלאים מוצגות אך אינן נכללות בעלויות. בדקו בדוחות הספקים הנחות, מכסות חינם ועלויות סופיות. הדוח אינו משנה מנויים ואינו מפעיל תשלום. לחצו על **Refresh** לאחר פנייה או על **Retry** אם הטעינה נכשלה."
+        }
       }
     ],
     "audience": "internal",
@@ -17921,7 +17955,7 @@
       "fr": "Backoffice → Platform → Operations, Servers ou Clone data. Consultez l’état des services avant toute intervention.",
       "he": "ב־Backoffice, פתחו Platform ואז Operations, Servers או Clone data. בדקו את מצב השירותים לפני פעולה."
     },
-    "procedureUpdatedAt": "2026-12-09"
+    "procedureUpdatedAt": "2026-12-21"
   },
   {
     "id": "platform-api",
@@ -19268,16 +19302,16 @@
           "he": "הבנת היקף העוזר"
         },
         "instructions": {
-          "fr": "Les formulations libres utilisent le fournisseur choisi dans Paramètres → Compte → Compte IA et facturation. Les raccourcis intégrés pour les ventes et les demandes explicites de rupture reconnues fonctionnent aussi sans clé. Les droits du restaurant encadrent chaque rapport et chaque action. L’aide publique répond aux questions sur les guides.",
-          "en": "Free-form requests use the provider selected under Settings → Account → AI account and billing. The built-in sales shortcut and recognized explicit sold-out commands also work without a key. Reports and actions respect the signed-in restaurant permissions. Public help answers questions about the guides.",
-          "he": "בקשות בניסוח חופשי משתמשות בספק שנבחר בהגדרות ← חשבון ← חשבון AI וחיוב. קיצור הדרך למכירות ופקודות מפורשות ומזוהות לסימון חוסר במלאי פועלים גם ללא מפתח. הדוחות והפעולות כפופים להרשאות המסעדה המחוברת. העזרה הציבורית עונה על שאלות הנוגעות למדריכים."
+          "fr": "Les formulations libres utilisent le fournisseur choisi dans Paramètres → Compte → Compte IA et facturation. Les raccourcis intégrés pour les ventes et les demandes explicites de rupture reconnues fonctionnent aussi sans clé. Les droits du restaurant encadrent chaque rapport et chaque action. L’aide publique répond aux questions sur les guides.\n\nLe propriétaire peut consulter **Paramètres → Compte → Compte IA et facturation → Consommation IA**. Ouvrez le mois UTC voulu puis une fonctionnalité pour distinguer les appels de l’équipe et des clients. Le nombre d’appels peut dépasser celui des questions. Les raccourcis sans appel au fournisseur ne consomment aucun jeton.",
+          "en": "Free-form requests use the provider selected under Settings → Account → AI account and billing. The built-in sales shortcut and recognized explicit sold-out commands also work without a key. Reports and actions respect the signed-in restaurant permissions. Public help answers questions about the guides.\n\nOwners can open **Settings → Account → AI account and billing → AI usage**. Choose the UTC month and expand a feature to distinguish staff calls from guest activity. One question may use multiple calls. Shortcuts that run without a provider use no tokens.",
+          "he": "בקשות בניסוח חופשי משתמשות בספק שנבחר בהגדרות ← חשבון ← חשבון AI וחיוב. קיצור הדרך למכירות ופקודות מפורשות ומזוהות לסימון חוסר במלאי פועלים גם ללא מפתח. הדוחות והפעולות כפופים להרשאות המסעדה המחוברת. העזרה הציבורית עונה על שאלות הנוגעות למדריכים.\n\nבעלי המסעדה יכולים לפתוח **הגדרות ← חשבון ← חשבון AI וחיוב ← שימוש ב־AI**. בחרו חודש לפי UTC ופתחו פעולה כדי להבחין בין שימוש הצוות לשימוש הלקוחות. שאלה אחת עשויה ליצור כמה פניות. קיצורי דרך שפועלים ללא פנייה לספק אינם צורכים אסימונים."
         }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-12-20"
+    "procedureUpdatedAt": "2026-12-21"
   },
   {
     "id": "table-qr-design",

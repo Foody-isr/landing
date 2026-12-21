@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-access
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-21'
 featureId: backoffice-access
 audience: internal
 releaseStatus: available
@@ -39,6 +39,8 @@ Usage and quotas מציג השוואת צריכה לפי שירות ומסעדה
 ## מציאת כלי ב־Backoffice
 
 בדקו את שם ה־API מתחת ל־Foody Backoffice. בחרו **Management** למסעדות ולמשתמשים, **Payments & devices** לבדיקות חיוב, לצי המסופים ול־Cibus, **POS content** לאייקוני מרכיבים ולמסך כניסת הקופה, או **Platform** למכסות, לתפעול, לשרתים ולהעתקת נתונים. במסך קטן בחרו **Open navigation**. אפשר לגלול טבלאות רחבות בציר האופקי. להדגמת הזמנות במימון Foody פתחו Platform → AI providers ובחרו את חשבון הפלטפורמה. לאחר מכן פתחו Restaurants, בחרו במסעדה וב־AI account, אשרו גישה ובדקו מי משלם. מסך AI providers מנהל גם את חשבון Foody לעזרה הציבורית ולספריית הסמלים.
+
+במסך **Platform → AI providers** מוצגות עלויות חודשיות לכל המסעדות. במסך **Restaurants ← המסעדה ← AI account** מופיע רק השימוש של המסעדה שנבחרה. אין צורך לערוך מפתחות.
 
 <span id="connection-security" />
 

@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-operations
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-21'
 featureId: backoffice-operations
 audience: internal
 releaseStatus: available
@@ -47,3 +47,11 @@ Après l’activation de la configuration Google du serveur dev, utilisez une ad
 ## Choisir le fournisseur IA de Foody et autoriser une démo
 
 Dans Platform → AI providers, choisissez OpenAI ou Claude (Anthropic) pour le compte Foody. Saisissez les deux clés ou cochez Use existing Foody server keys for empty slots pour importer les clés déjà présentes dans cet environnement. Cliquez sur Save AI account. Le fournisseur choisi traite le texte et les documents, y compris les questions posées à l’aide publique. Les icônes du catalogue global utilisent la clé OpenAI de Foody. Pour financer une démonstration, cochez Allow Foody to fund approved restaurant demos. Dans Restaurants → établissement → AI account, autorisez la démo du restaurant puis enregistrez. Vérifiez le payeur et le fournisseur affichés. La clé choisie par un restaurant reste prioritaire. Si son fournisseur refuse une requête, le restaurant conserve la charge de ses appels. Les photos et l’audio nécessitent une clé OpenAI du compte payeur. Le clonage et le rafraîchissement de la base de développement excluent les clés et les autorisations de démo.
+
+<span id="monitor-ai-usage" />
+
+## Comparer les coûts IA par établissement
+
+Avec un compte superadmin, ouvrez **Platform → AI providers → AI usage and costs**. Choisissez le mois UTC puis recherchez un nom ou un identifiant. Les totaux en haut couvrent tout le mois, même pendant une recherche. Ouvrez un établissement pour vérifier les fonctionnalités, les fournisseurs, les modèles et les comptes payeurs. **Foody platform** regroupe l’aide publique et les icônes partagées. Pour isoler un restaurant, ouvrez **Restaurants → établissement → AI account**.
+
+Les montants en USD appliquent les tarifs publics aux quantités enregistrées depuis l’activation. Les appels sans tarif ou mesure complète restent visibles et sont exclus des coûts. Consultez les relevés des fournisseurs pour les remises, quotas et coûts définitifs. Ce rapport ne modifie aucun abonnement et ne déclenche aucun paiement. Utilisez **Refresh** après un appel ou **Retry** si la lecture échoue.

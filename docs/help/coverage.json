@@ -1799,7 +1799,8 @@
           "src/app/[restaurantId]/settings/ai-assistant/**",
           "src/lib/order-assistant-stream.ts",
           "src/lib/api.ts",
-          "src/app/[restaurantId]/settings/ai-account/**"
+          "src/app/[restaurantId]/settings/ai-account/**",
+          "src/components/ai/AIUsage.tsx"
         ],
         "foodyserver": [
           "internal/assistant/**",
@@ -1812,7 +1813,10 @@
           "migrations/382_ai_provider_profiles.sql",
           "internal/llmwire/**",
           "internal/common/restaurant_context.go",
-          "internal/auth/modular_access.go"
+          "internal/auth/modular_access.go",
+          "internal/aiusage/**",
+          "internal/common/ai_usage.go",
+          "migrations/394_ai_usage_monthly.sql"
         ],
         "foodyweb": [
           "components/ai-assistant/**",
@@ -2591,7 +2595,8 @@
           "src/app/api/operations/**",
           "src/app/dashboard/ai-providers/**",
           "src/components/AIProviderSettings.tsx",
-          "src/app/dashboard/restaurants/[id]/page.tsx"
+          "src/app/dashboard/restaurants/[id]/page.tsx",
+          "src/components/AIUsage.tsx"
         ],
         "foodyserver": [
           "internal/infra/**",
@@ -2600,7 +2605,10 @@
           "internal/llmconfig/**",
           "internal/common/ai_provider_profile.go",
           "internal/envclone/registry.go",
-          "internal/llmwire/**"
+          "internal/llmwire/**",
+          "internal/aiusage/**",
+          "internal/common/ai_usage.go",
+          "migrations/394_ai_usage_monthly.sql"
         ]
       }
     },

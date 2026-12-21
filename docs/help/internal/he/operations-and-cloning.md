@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-operations
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-21'
 featureId: backoffice-operations
 audience: internal
 releaseStatus: available
@@ -47,3 +47,11 @@ releaseStatus: available
 ## הגדרת ספק ה־AI של Foody ואישור הדגמה למסעדה
 
 ב־Platform → AI providers בחרו OpenAI או Claude (Anthropic) לחשבון Foody. הזינו את שני המפתחות או סמנו Use existing Foody server keys for empty slots כדי לייבא מפתחות שכבר קיימים בסביבה. לחצו על Save AI account. הספק שנבחר מעבד טקסט ומסמכים, כולל השאלות בעזרה הציבורית. ספריית הסמלים הכללית משתמשת במפתח OpenAI של Foody. למימון הדגמה סמנו Allow Foody to fund approved restaurant demos. ב־Restaurants ← המסעדה ← AI account אשרו למסעדה גישה להדגמה ושמרו. בדקו את החשבון המשלם ואת הספק המוצגים. מפתח שהמסעדה בחרה מקבל עדיפות. אם הספק דוחה בקשה, החשבון המשלם נשאר חשבון המסעדה. תמונות ותמלול קולי דורשים מפתח OpenAI של החשבון המשלם. שכפול ורענון מסד הפיתוח אינם מעתיקים מפתחות והרשאות הדגמה.
+
+<span id="monitor-ai-usage" />
+
+## השוואת עלויות AI בין מסעדות
+
+בתור מנהלי מערכת עם הרשאת superadmin, פתחו **Platform → AI providers → AI usage and costs**. בחרו חודש לפי UTC וחפשו מסעדה לפי שם או מזהה. הסיכום למעלה כולל את החודש כולו גם בזמן חיפוש. פתחו שורת מסעדה כדי לראות את הפעולות, הספקים, המודלים והחשבונות המשלמים. **Foody platform** כולל את העזרה הציבורית והסמלים המשותפים. לצפייה במסעדה אחת פתחו **Restaurants ← המסעדה ← AI account**.
+
+העלויות בדולר מבוססות על מחירון הספק ועל השימוש שנמדד מאז הפעלת המעקב. פניות ללא מחיר או נתוני שימוש מלאים מוצגות אך אינן נכללות בעלויות. בדקו בדוחות הספקים הנחות, מכסות חינם ועלויות סופיות. הדוח אינו משנה מנויים ואינו מפעיל תשלום. לחצו על **Refresh** לאחר פנייה או על **Retry** אם הטעינה נכשלה.

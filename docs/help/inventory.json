@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-20",
+  "reviewedAt": "2026-12-21",
   "services": {
     "foodyadmin": {
       "repository": "https://github.com/Foody-isr/admin",
-      "sourceCommit": "951e50692d2073ba12b17c5d18bfb2c894747cf5",
+      "sourceCommit": "00ec6347dbfa436dc5ad66eebebcf06b9333cfca",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "11ec4aac68140f24230b64a1d047357a1e860d665846a4981b2981b3d0e6ce2a",
+      "sourceSnapshot": "c98d9af77656c080c6f4b616ce6b3404a6309609b1f4bd3b11cb45e3caa6c982",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "src/app/[restaurantId]/analytics/customers/CustomerDetailPanel.tsx": {
@@ -1173,7 +1173,7 @@
           ]
         },
         "src/app/[restaurantId]/settings/ai-account/page.tsx": {
-          "sha256": "a62387598b0b7f598b6dd7f930ab8f89d412c626c4d701a7a5df95dc6560f7a9",
+          "sha256": "8e44b7b7ec793172c6a30221da521dcbd9fb1f8e043f8fdd5106255bd0dc3255",
           "features": [
             "guest-ai-settings"
           ]
@@ -1901,6 +1901,13 @@
             "shared-runtime"
           ]
         },
+        "src/components/ai/AIUsage.tsx": {
+          "sha256": "f57c14684b56a0516afe5c4205aac0c371d59bcecd73fa92f7f7e80104100651",
+          "features": [
+            "guest-ai-settings",
+            "business-ai"
+          ]
+        },
         "src/components/ai/AiChat.tsx": {
           "sha256": "0a846d2a9098c742cc6821d676de802d66a4f9ae8588247660ab0467f114102a",
           "features": [
@@ -1925,8 +1932,20 @@
             "business-ai"
           ]
         },
+        "src/components/ai/ChefService.tsx": {
+          "sha256": "905593042371a90b6fa5f69b5552d7840974801726ed1ac7290e89eb4f30bb62",
+          "features": [
+            "business-ai"
+          ]
+        },
         "src/components/ai/ServicePlan.tsx": {
           "sha256": "056559188336b7a92ad25362c9b915f2559d4e7b24aae2f0876a1d1a9c515732",
+          "features": [
+            "business-ai"
+          ]
+        },
+        "src/components/ai/chef.css": {
+          "sha256": "08f08f65dda1d27c46f376129f9bf2a0b92cd621381b528f8a0627af0b34917c",
           "features": [
             "business-ai"
           ]
@@ -4923,7 +4942,7 @@
           ]
         },
         "src/lib/api.ts": {
-          "sha256": "10897a50b11c6ef52e44142884e85128ce12b0fb1b48419c45b81fead3d57410",
+          "sha256": "42727c8c06dc654db1f43bcc905f84e6905366121674f0be3e8eed30a491f60e",
           "features": [
             "customers-profiles",
             "menu-subgroups",
@@ -6434,26 +6453,14 @@
           "features": [
             "shared-runtime"
           ]
-        },
-        "src/components/ai/ChefService.tsx": {
-          "sha256": "905593042371a90b6fa5f69b5552d7840974801726ed1ac7290e89eb4f30bb62",
-          "features": [
-            "business-ai"
-          ]
-        },
-        "src/components/ai/chef.css": {
-          "sha256": "08f08f65dda1d27c46f376129f9bf2a0b92cd621381b528f8a0627af0b34917c",
-          "features": [
-            "business-ai"
-          ]
         }
       }
     },
     "foodybackoffice": {
       "repository": "https://github.com/Foody-isr/backoffice",
-      "sourceCommit": "b07de798049835219fee881a30355d96dddbcb3a",
+      "sourceCommit": "ba948097eff1fc195c47830e7302fe73b59b5fff",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "83664a62eb426a23c3c32686a80f2e7939c3dd7e57b41cf6b4e9719c953dc900",
+      "sourceSnapshot": "4b2704c764659863790a8b16069d1651b80eb9834d6774a6b60f70c452d32625",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "src/app/api/operations/status/route.ts": {
@@ -6463,7 +6470,7 @@
           ]
         },
         "src/app/dashboard/ai-providers/page.tsx": {
-          "sha256": "cd46fff95afb2b8b73742a02d789b6a25bf181aaeb3fc8bceeb0f28fcf2deab5",
+          "sha256": "9c9a82f8adc50b5e4dad994979e1b90a93beaa80292d74ffb2d356a334457904",
           "features": [
             "backoffice-operations"
           ]
@@ -6571,7 +6578,7 @@
           ]
         },
         "src/app/dashboard/restaurants/[id]/page.tsx": {
-          "sha256": "344ddead1814f317203f9b550f3f0e4870f62815795b87505601a2f21dfec14c",
+          "sha256": "d51fc9059ed8f771d18be77e04a03c425603ae1197c345077242d2c36a22f8b6",
           "features": [
             "backoffice-onboarding",
             "backoffice-entitlements",
@@ -6653,6 +6660,13 @@
         },
         "src/components/AIProviderSettings.tsx": {
           "sha256": "58387d3e239a75b503b762727cc882fbedd62c3178594cdffa630446847f42c4",
+          "features": [
+            "backoffice-access",
+            "backoffice-operations"
+          ]
+        },
+        "src/components/AIUsage.tsx": {
+          "sha256": "4599653ca219d2f020568ea9385239fdb143c6984eecfe9e227b6b98149eb129",
           "features": [
             "backoffice-access",
             "backoffice-operations"
@@ -6778,7 +6792,7 @@
           ]
         },
         "src/lib/api.ts": {
-          "sha256": "b17033902a2d26fdd7bf40ffcbb5f08cf2939b42f2669d17763d5d49bc4a91db",
+          "sha256": "97ece513224f04fd1fb81d38b6905eb0bf170b0fe1ac0b56c382af17cb4fb4a9",
           "features": [
             "backoffice-entitlements",
             "platform-api",
@@ -6864,9 +6878,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "98b85008699810832493bf5895b831dacb968a8b",
+      "sourceCommit": "c4c6ca20908f1817f2290bf1514f9ffa5ec9fa1a",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "b76dcf551ac05a0f2a7e0130f985275ea20541612ca830c00e38bb08a07c76b5",
+      "sourceSnapshot": "51ea47586e9e699370528cd279b0e79a5698d02cd8e662757fbb72613e1c8730",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -6900,7 +6914,7 @@
           ]
         },
         "cmd/server/boot_models.go": {
-          "sha256": "d10ed9e3fea152528f27a2e939639f0101cd42446eedfcb1b821d69fa750b63f",
+          "sha256": "f0bec7d04ee21cf7043af5904da0efeb787ccd4c9a3633d88184bc13f1a58b16",
           "features": [
             "staff-invitations",
             "customers-profiles",
@@ -6950,7 +6964,7 @@
           ]
         },
         "cmd/server/main.go": {
-          "sha256": "b1ccfb7059f5dfe7a5fc28f121a0c3f00e69adb16e6cb6c67ba1147585480acf",
+          "sha256": "013317be2e31da21853a9bb7fed40de7e3919e7cc90620080552154e4680f37e",
           "features": [
             "staff-invitations",
             "customers-profiles",
@@ -7184,7 +7198,7 @@
           ]
         },
         "internal/ai/owner_board_model.go": {
-          "sha256": "bf92cebb94965e1e65b6b8237d2165be022924b1420e9c534a36ff90a820c914",
+          "sha256": "449c291166737f974174c72587b52df944ef01afc8e6d11961e152b3246ffe46",
           "features": [
             "analytics-dashboard",
             "owner-assistant"
@@ -7320,7 +7334,7 @@
           ]
         },
         "internal/ai/owner_knowledge.go": {
-          "sha256": "5a8915a88052bc2e197b6174dded57b9a0aa1f59e1bd8d2b8b54b17e565b0ecf",
+          "sha256": "5f8b31e381e691782548fea37b4f7707c4c22257b0f0ce24964a071738ff7191",
           "features": [
             "owner-assistant"
           ]
@@ -7373,6 +7387,12 @@
             "owner-assistant"
           ]
         },
+        "internal/ai/owner_service_checklist.go": {
+          "sha256": "7979d50e3dad2df574afd62284d9ee8c378c28da6489250b743f0f36162925ee",
+          "features": [
+            "owner-assistant"
+          ]
+        },
         "internal/ai/owner_service_plan.go": {
           "sha256": "4bc9dd3520b0a24d5af23a25760eae56cccb8543abceed1779862566f2783590",
           "features": [
@@ -7404,7 +7424,7 @@
           ]
         },
         "internal/ai/owner_web_search.go": {
-          "sha256": "0ca442e0b5bf289d1c9c221958a9584f71a7e347133f6a1e4aec0dc9d2ad9b69",
+          "sha256": "57b52b90fd1d54e9dbce46913c7655d44b1e0f69dbf94e640f977c1b989522a0",
           "features": [
             "owner-assistant"
           ]
@@ -7423,7 +7443,7 @@
           ]
         },
         "internal/ai/service.go": {
-          "sha256": "907be7ed746c4113eac652bc1914092dd98988bae7452a398427324dbb981eee",
+          "sha256": "5dbac560f2cbd36276b6ff7333696f6d4e22cfab41a79711e1e21dfc083acc34",
           "features": [
             "platform-api",
             "business-ai",
@@ -7462,7 +7482,7 @@
           ]
         },
         "internal/aiorder/handler.go": {
-          "sha256": "19331da685a0390ce064b17d6ccbc7c2731963c15e55135bed2626d82789d430",
+          "sha256": "18ea485da0bb7d0bbf2d9bbac01fcacdeef55914ed282f69c79b6366e3f015d8",
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
@@ -7494,7 +7514,7 @@
           ]
         },
         "internal/aiorder/preview.go": {
-          "sha256": "b5ffb70112310072ee3798f735b76860186fc3b50139c82ce41c86463c599dfe",
+          "sha256": "91703b9fc803bce93f21c13bd2779ad9fe421acb97b75c8adc01c881a75a3bb8",
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
@@ -7510,7 +7530,7 @@
           ]
         },
         "internal/aiorder/service.go": {
-          "sha256": "97e5fe9d84a7d0ffb7c74d7e176a3756a69ec78e272a23edaa62a77518445939",
+          "sha256": "fe2a20c54625c02509e398f3bda9efdab02f9348dcfdfd512540a28c3fe22444",
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
@@ -7539,6 +7559,30 @@
           "features": [
             "guest-ai-settings",
             "guest-ordering-assistant",
+            "platform-api"
+          ]
+        },
+        "internal/aiusage/measure.go": {
+          "sha256": "76f9b0eea8caa1ae70341b0be336197c1326881fcef8604e26ea2189181eaa45",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations",
+            "platform-api"
+          ]
+        },
+        "internal/aiusage/transport.go": {
+          "sha256": "2a776f58b98b087c917d45b65e671ec080951fed898c6efbd27c45d4f80b0ae8",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations",
+            "platform-api"
+          ]
+        },
+        "internal/aiusage/usage.go": {
+          "sha256": "1b230b1a74c0ba575bde537fa0be4e7b1a31f43e94406cfe5383fc2644075475",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations",
             "platform-api"
           ]
         },
@@ -7651,7 +7695,7 @@
           ]
         },
         "internal/auth/modular_access.go": {
-          "sha256": "a984780492ccbe04a048cb95895079175a6f5ad9fe8dc2ceb14f29e537b21bc8",
+          "sha256": "19a15099a0a8c9ed7c5a1d23bb33627baf6cf32fb46eefb1ba59d0f762894e9f",
           "features": [
             "foody-billing-sandbox"
           ]
@@ -7830,7 +7874,7 @@
           ]
         },
         "internal/catering/service.go": {
-          "sha256": "9e7b7ed620cbde820e012a6a9277341457aad640791b6a0f394b857c36aa1404",
+          "sha256": "93d42d08108f274b1cb05aa88fd34615b0d2c96a55fa74d290fcaec9fa23f692",
           "features": [
             "catering-catalog",
             "platform-api"
@@ -7930,6 +7974,14 @@
             "platform-api"
           ]
         },
+        "internal/common/ai_usage.go": {
+          "sha256": "86dbf20d2f0a2393fd9facc2e0800fbf2aba896b878d6e1d7f5e28fca1b3dc6d",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations",
+            "platform-api"
+          ]
+        },
         "internal/common/ashrait_adjustment.go": {
           "sha256": "8aa28fe37bf22a2af90d535ab85446fdcb8e421f53ad931a5ddd92a23178fa8c",
           "features": [
@@ -8009,6 +8061,13 @@
           "sha256": "2e3de77d8b34546883960ba707f764729809f1771080cbcb7f2e24ab675e65e3",
           "features": [
             "platform-api"
+          ]
+        },
+        "internal/common/chef_service.go": {
+          "sha256": "354f1527ff24bfb3c5aaba92df65245fa6f46a7063b6a1a5480a958b0e743717",
+          "features": [
+            "platform-api",
+            "owner-assistant"
           ]
         },
         "internal/common/country.go": {
@@ -9230,7 +9289,7 @@
           ]
         },
         "internal/envclone/registry.go": {
-          "sha256": "87f1cb8d74718a82a33e9c7c7b099c5a3284a3e1bdace45d5d4d7693093bfce0",
+          "sha256": "f55a1fcb64d828291ef5dd88f046f2c673798568c8ea8f7ed91f43e59c3d068c",
           "features": [
             "backoffice-operations",
             "platform-api"
@@ -9559,7 +9618,7 @@
           ]
         },
         "internal/iconlibrary/openai_image.go": {
-          "sha256": "fbf2a7ea58425efb6888856c6492aa9bdff4a8ae1bde7005b85ba6b37dcf8b2b",
+          "sha256": "37c166936128bac8b20be0a4cb11d5ffac4fa19d7a35c4d12b5c285d455e3229",
           "features": [
             "backoffice-assets",
             "platform-api"
@@ -9630,7 +9689,7 @@
           ]
         },
         "internal/lab/anthropic_client.go": {
-          "sha256": "d32ebb42ac966232de1d87fa9a9ccc1de462cc01fda545c4408b5a755aec312b",
+          "sha256": "93d5dae821d86489d971ddae7151e5c9658b51579c20d7030d0b70c25bbc7174",
           "features": [
             "recipe-lab",
             "platform-api"
@@ -9658,7 +9717,7 @@
           ]
         },
         "internal/lab/image.go": {
-          "sha256": "7d7663a7792eca6413430f5fa801d968db02b128087309c4b668f32084d8f523",
+          "sha256": "9a7086ccb5a5c22c5cad11a6ae23057ff2358e83d9f3037856f0fac34054ea57",
           "features": [
             "recipe-lab",
             "platform-api"
@@ -9749,7 +9808,7 @@
           ]
         },
         "internal/llmconfig/handler.go": {
-          "sha256": "8a07c587597678387a94671437a9775b6bc66a17c298814fc183ac52eba3b3d2",
+          "sha256": "271ee38b349a57dc39b298665692161990f2cc1c1796960367618a38b8f4bf96",
           "features": [
             "guest-ai-settings",
             "backoffice-operations",
@@ -9765,7 +9824,15 @@
           ]
         },
         "internal/llmconfig/transport.go": {
-          "sha256": "ec408131494de9d3dc6101bf804094732f79eab0ea2c828cfbbdecb2506bf4a5",
+          "sha256": "2162d0742a5f567b349c96a08cc37e0dd121e368410c950d9ca7980df86d7c04",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations",
+            "platform-api"
+          ]
+        },
+        "internal/llmconfig/usage.go": {
+          "sha256": "0e22132d09601f1d93a9f5d28d252bca6e2d7fb6fbe1d0676c9c2d14cff0be8a",
           "features": [
             "guest-ai-settings",
             "backoffice-operations",
@@ -10167,7 +10234,7 @@
           ]
         },
         "internal/menu/anthropic.go": {
-          "sha256": "282c0bb250340c319d802cb4be70d6e546cd0e8a1ba7e6e3e744a5eb3c5d7991",
+          "sha256": "2d6555aa5c788b43216392b5ad455212900a290900bdb29ca25a99ab5b54341a",
           "features": [
             "menu-categories-and-items",
             "menu-creating-a-menu-item",
@@ -10458,7 +10525,7 @@
           ]
         },
         "internal/menu/service.go": {
-          "sha256": "69e69b9108cc39a3e27acb6c21f9e8ae065752293e4480932b53ecdcf18ac60c",
+          "sha256": "4c223271bf8e80183c71f4a9b2f4fbdc67f2cc38d7f9cb3a2cc1ad1c84fdb5c2",
           "features": [
             "menu-categories-and-items",
             "menu-creating-a-menu-item",
@@ -10497,7 +10564,7 @@
           ]
         },
         "internal/menu/translations_rekey.go": {
-          "sha256": "10a8fa1e7fa0a3cee1916351773afe4af7ca3ec06f8e962eb6cb206e8b841ccc",
+          "sha256": "e9b4c571a1cbba4924570b6f455f752300fac7d4352f5e5e66b90784f6c0595f",
           "features": [
             "menu-categories-and-items",
             "menu-creating-a-menu-item",
@@ -10637,7 +10704,7 @@
           ]
         },
         "internal/menuimages/openai_image.go": {
-          "sha256": "051230d2b33a6b86e9ebeaf128bae0a112ffe6bcb784cbb85b93ea7f503517dc",
+          "sha256": "b00fb1a83d235a8cc707edd0f9b5159db426369deef8b17227c651be4b822d89",
           "features": [
             "catalog-import",
             "platform-api"
@@ -10665,7 +10732,7 @@
           ]
         },
         "internal/messagetemplates/translate.go": {
-          "sha256": "c415468c3733a27e82e2d89881118343ddb346d7a54f346e38b40cbe96d456cc",
+          "sha256": "c2f127bac21bb562833aed020e4df9f83a83e050aaf23997413b61b5d7c8139c",
           "features": [
             "message-templates",
             "platform-api"
@@ -13398,7 +13465,7 @@
           ]
         },
         "internal/restaurants/section_translate.go": {
-          "sha256": "0569a1794dc9a5ad36331921ee86a1ff745be5747ce03d2358a2e3d31036de9c",
+          "sha256": "19469b89cdcce4d39d07631d30d491c463bd23981b430e7b763452fb3db257dc",
           "features": [
             "restaurant-profile",
             "fulfillment-policy",
@@ -13728,7 +13795,7 @@
           ]
         },
         "internal/stock/anthropic.go": {
-          "sha256": "6a55d048d26d6e576da136623896975fdb355d641eced0687ad4c34720623465",
+          "sha256": "bf9abdf476717bb24c01a9ca78ac7b37907908e8180e9de7bee920fa7a883df9",
           "features": [
             "kitchen-availability",
             "kitchen-daily-operations",
@@ -13741,7 +13808,7 @@
           ]
         },
         "internal/stock/chat.go": {
-          "sha256": "df70dbb8db223c433333db2a06916e5a3f4dc331f6b3591822c191a2de9982a0",
+          "sha256": "65f6d89276bd9e5133c113150b85860e315b39c54e40e3f70aa600ecd7295944",
           "features": [
             "kitchen-availability",
             "kitchen-daily-operations",
@@ -13789,7 +13856,7 @@
           ]
         },
         "internal/stock/google_vision.go": {
-          "sha256": "0b21b8970952ee298e6c4724a5df433800bb8576333efc711bf8da299ca3b032",
+          "sha256": "427109f6ffae2d1e452241d62668311ecb6ab57c1b04f4992e0a18438dce802b",
           "features": [
             "kitchen-availability",
             "kitchen-daily-operations",
@@ -13813,7 +13880,7 @@
           ]
         },
         "internal/stock/openai_transcribe.go": {
-          "sha256": "782238ba296ac1eb126b5d0d617416cfa65432639b16cbb521dfdac9ff018948",
+          "sha256": "f550b67e478fdd790e5b2b862f05e85345f593a16bbf7a8b47f9f5b93f582981",
           "features": [
             "kitchen-availability",
             "kitchen-daily-operations",
@@ -13838,7 +13905,7 @@
           ]
         },
         "internal/stock/service.go": {
-          "sha256": "5ea29d309e5cf54af22acb58eff29fd1808006ebb5f14f856f6b8d8c85a3a442",
+          "sha256": "2c1dc2dc67cad4545254d40830631deef09f7b50f6b6ca2ea99ec70386c7bb32",
           "features": [
             "kitchen-availability",
             "kitchen-daily-operations",
@@ -13874,7 +13941,7 @@
           ]
         },
         "internal/stock/voice.go": {
-          "sha256": "c3f82248e6a13289b4cf568c142fe4010889238c5abd0df681fb06e3660852b5",
+          "sha256": "baa7cc5d53d1f8c24602004495711f05d4d082b98e28474ff00f5a336fdaba9e",
           "features": [
             "kitchen-availability",
             "kitchen-daily-operations",
@@ -14024,7 +14091,7 @@
           ]
         },
         "internal/suppliers/service.go": {
-          "sha256": "96284662ae65bc49656a62b5ca40a3c3114ed059e9155f713b369d51ec748a8d",
+          "sha256": "e14d0d539ae235755c9c48d6bb07e759d5a7e92803e9d8e495d39c1bd94827c7",
           "features": [
             "kitchen-daily-operations",
             "suppliers-purchasing",
@@ -14033,7 +14100,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "1e9fdcdae0991abf5c83ad657744cbe75f41b5a9fd6f9e5a9f11d5c8a9a5fa75",
+          "sha256": "0fb9766047825ad4f5b02b9677f4e8b21c10e5e3fd2c5f0a7215256e90dfb45a",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -14066,7 +14133,7 @@
           ]
         },
         "internal/support/service.go": {
-          "sha256": "2c70e7aba45d0dfd4a56b5c02d008cb11831b73ec085b77f8187f459d5d96368",
+          "sha256": "293482b91ca0e71e47f36717561296313b5f6198d63f2f889f6e4b62267daee9",
           "features": [
             "getting-started-using-support",
             "platform-api"
@@ -14215,7 +14282,7 @@
           ]
         },
         "internal/translation/aws.go": {
-          "sha256": "e88167dd136c9a74809919d84d98ed87f58c528830f59bd2be40e2f10567f371",
+          "sha256": "281d6403c3d01a29b0a8c34d30fbe727f8b4a76cc9d3bb68030103e1199b2f3c",
           "features": [
             "platform-api"
           ]
@@ -15002,22 +15069,17 @@
             "customers-loyalty-program"
           ]
         },
-        "internal/ai/owner_service_checklist.go": {
-          "sha256": "7979d50e3dad2df574afd62284d9ee8c378c28da6489250b743f0f36162925ee",
-          "features": [
-            "owner-assistant"
-          ]
-        },
-        "internal/common/chef_service.go": {
-          "sha256": "354f1527ff24bfb3c5aaba92df65245fa6f46a7063b6a1a5480a958b0e743717",
-          "features": [
-            "owner-assistant"
-          ]
-        },
         "migrations/393_chef_services.sql": {
           "sha256": "b83b9fd4ee0374fd7f173e6d4b7a9f5c123895e82908765d50c3a66f5d84bc71",
           "features": [
             "owner-assistant"
+          ]
+        },
+        "migrations/394_ai_usage_monthly.sql": {
+          "sha256": "1fbec62459dc185d1a3b372bfcb2f33ba96c9fc58a04341bd2546cc3883ab84d",
+          "features": [
+            "guest-ai-settings",
+            "backoffice-operations"
           ]
         }
       }
@@ -21107,7 +21169,7 @@
     },
     "foodylanding": {
       "repository": "https://github.com/Foody-isr/landing",
-      "sourceCommit": "8095a01c26395173bde0e28799d708aca9e7de14",
+      "sourceCommit": "ea005d9fff2bed3786e5d135877e6783d2a3bca0",
       "releaseStatus": "versioned",
       "sourceSnapshot": "040778eb37fc534c28899fad29e012d89ba16394c9a20913db135dc5a2b9c0d4",
       "workingTreeHasChanges": true,
@@ -25182,9 +25244,9 @@
             "he": "קריאת נתוני שימוש"
           },
           "instructions": {
-            "en": "Open **Billing → Usage** to view recorded SMS verification requests, WhatsApp order messages and supported OpenAI and Claude activity for the UTC month. Streamed delivery-note extractions appear under input and output tokens for the provider used, OpenAI or Claude. The provider’s usage statement shows the actual charge.",
-            "fr": "Ouvrez **Facturation → Utilisation** pour consulter les demandes de vérification SMS, les messages de commande WhatsApp et l’activité OpenAI et Claude prise en charge pour le mois UTC. Les lectures de bons en flux apparaissent dans les compteurs de jetons d’entrée et de sortie du fournisseur utilisé, OpenAI ou Claude. Le relevé de consommation du fournisseur indique la dépense réelle.",
-            "he": "פתחו את **חיוב ← שימוש** כדי לראות בקשות אימות SMS, הודעות הזמנה ב־WhatsApp ופעילות נתמכת ב־OpenAI וב־Claude בחודש לפי UTC. קריאות תעודות משלוח בזרימה מופיעות במוני אסימוני הקלט והפלט של הספק שנבחר, OpenAI או Claude. את החיוב בפועל אפשר לראות בפירוט השימוש אצל הספק."
+            "en": "Open **Billing → Usage** to view recorded SMS verification requests, WhatsApp order messages and supported OpenAI and Claude activity for the UTC month. Streamed delivery-note extractions appear under input and output tokens for the provider used, OpenAI or Claude. The provider’s usage statement shows the actual charge.\n\nFor the breakdown by feature and paying account, open **Platform → AI providers → AI usage and costs**. The older counters can overlap this report. Do not add them together. This tracking is independent of sandbox billing.",
+            "fr": "Ouvrez **Facturation → Utilisation** pour consulter les demandes de vérification SMS, les messages de commande WhatsApp et l’activité OpenAI et Claude prise en charge pour le mois UTC. Les lectures de bons en flux apparaissent dans les compteurs de jetons d’entrée et de sortie du fournisseur utilisé, OpenAI ou Claude. Le relevé de consommation du fournisseur indique la dépense réelle.\n\nPour le détail par fonctionnalité et par compte payeur, ouvrez **Platform → AI providers → AI usage and costs**. Les anciens compteurs et cette vue peuvent couvrir les mêmes appels. Ne les additionnez pas. Ce suivi reste indépendant de la facturation de test.",
+            "he": "פתחו את **חיוב ← שימוש** כדי לראות בקשות אימות SMS, הודעות הזמנה ב־WhatsApp ופעילות נתמכת ב־OpenAI וב־Claude בחודש לפי UTC. קריאות תעודות משלוח בזרימה מופיעות במוני אסימוני הקלט והפלט של הספק שנבחר, OpenAI או Claude. את החיוב בפועל אפשר לראות בפירוט השימוש אצל הספק.\n\nלפירוט לפי פעולה וחשבון משלם פתחו **Platform → AI providers → AI usage and costs**. המונים הקודמים עשויים לכלול את אותן פניות ולכן אין לחבר את הנתונים. המעקב נפרד מחיובי הבדיקה."
           }
         },
         {
@@ -25273,7 +25335,7 @@
       },
       "audience": "internal",
       "status": "local-release-unverified",
-      "procedureUpdatedAt": "2026-12-15",
+      "procedureUpdatedAt": "2026-12-21",
       "preserveExisting": false,
       "description": {
         "en": "Backoffice → Payments & devices → Foody billing (sandbox). Restaurant Admin → Settings → Account → Billing.",
@@ -50863,7 +50925,8 @@
           "src/app/[restaurantId]/settings/ai-assistant/**",
           "src/lib/order-assistant-stream.ts",
           "src/lib/api.ts",
-          "src/app/[restaurantId]/settings/ai-account/**"
+          "src/app/[restaurantId]/settings/ai-account/**",
+          "src/components/ai/AIUsage.tsx"
         ],
         "foodyserver": [
           "internal/assistant/**",
@@ -50876,7 +50939,10 @@
           "migrations/382_ai_provider_profiles.sql",
           "internal/llmwire/**",
           "internal/common/restaurant_context.go",
-          "internal/auth/modular_access.go"
+          "internal/auth/modular_access.go",
+          "internal/aiusage/**",
+          "internal/common/ai_usage.go",
+          "migrations/394_ai_usage_monthly.sql"
         ],
         "foodyweb": [
           "components/ai-assistant/**",
@@ -50961,12 +51027,25 @@
             "fr": "Dans Paramètres → Compte, ouvrez Compte IA et facturation. Le propriétaire peut configurer ce compte avec tout module actif, y compris si le restaurant utilise uniquement la cuisine. Le même lien est accessible depuis l’onglet Service de l’assistant de commande. Le propriétaire choisit OpenAI ou Claude (Anthropic), saisit sa clé API puis clique sur Enregistrer le compte IA. Le fournisseur facture ce compte pour les conversations des clients, l’aperçu admin, les imports de cartes et de stock et Recipe Lab. Avec Claude, ajoutez si besoin une clé OpenAI du restaurant pour les photos et la transcription vocale. Les clés enregistrées restent masquées et un champ vide conserve sa valeur. Pour supprimer les clés, choisissez Aucune clé du restaurant et enregistrez. Un restaurant autorisé à utiliser une démo peut alors voir « Démo prise en charge par Foody » et le fournisseur choisi par Foody.",
             "he": "בהגדרות ← חשבון פתחו חשבון AI וחיוב. בעל המסעדה יכול להגדיר את החשבון בכל מודול פעיל, גם כשהמסעדה משתמשת רק במודול המטבח. גם לשונית השירות של עוזר ההזמנות מקשרת למסך זה. בעלי המסעדה בוחרים OpenAI או Claude (Anthropic), מזינים מפתח API מחשבונם אצל הספק ולוחצים על שמירת חשבון AI. הספק מחייב חשבון זה על שיחות האורחים, התצוגה המקדימה בניהול, ייבוא תפריטים ומלאי ומעבדת המתכונים. בשימוש ב־Claude אפשר להוסיף מפתח OpenAI של המסעדה לתמונות ולתמלול קולי. המפתחות נשארים מוסתרים ושדה ריק משאיר את המפתח השמור. כדי להסיר את מפתחות המסעדה בחרו ללא מפתח של המסעדה ושמרו. במסעדה שאושרה לה הדגמה יופיעו לאחר מכן הדגמה במימון Foody והספק שנבחר ב־Foody."
           }
+        },
+        {
+          "id": "monthly-ai-usage",
+          "title": {
+            "fr": "Suivre la consommation IA du restaurant",
+            "en": "Review your restaurant’s AI usage",
+            "he": "מעקב אחר השימוש ב־AI במסעדה"
+          },
+          "instructions": {
+            "fr": "En tant que propriétaire, ouvrez **Paramètres → Compte → Compte IA et facturation → Consommation IA** dans Foody Admin. Vérifiez le restaurant et choisissez le mois UTC. Ouvrez une ligne pour voir les quantités mesurées, par exemple les jetons, les images ou les secondes audio. Une demande peut entraîner plusieurs appels, y compris en arrière-plan. Les coûts restent associés au compte utilisé au moment de chaque appel, même après un changement de fournisseur.\n\nLes montants en USD utilisent les tarifs publics hors remises et quotas gratuits. Foody ne facture aucun supplément pour ce suivi. Pour le montant final, consultez le relevé de votre fournisseur. Les appels sans coût connu sont signalés et exclus des montants. Un mois vide indique qu’aucun appel n’a été enregistré. Le suivi commence à son activation. Après une opération, cliquez sur **Actualiser**. En cas d’erreur, réessayez.",
+            "en": "As the owner, open **Settings → Account → AI account and billing → AI usage** in Foody Admin. Check the restaurant and choose a UTC month. Expand a row to see measured units such as tokens, images or audio seconds. One action may involve several provider calls, including background work. Costs stay with the account used for each call, even after a provider change.\n\nUSD amounts use public rates before discounts and free allowances. Foody adds no charge for this tracking. Use your provider statement for final costs. Calls with unknown costs are flagged and excluded from the amounts. An empty month means no calls were recorded. Tracking starts when enabled. Select **Refresh** after an operation. If the report fails to load, retry.",
+            "he": "כבעלי המסעדה, פתחו ב־Foody Admin את **הגדרות ← חשבון ← חשבון AI וחיוב ← שימוש ב־AI**. בדקו את שם המסעדה ובחרו חודש לפי UTC. פתחו שורה להצגת הכמויות שנמדדו, למשל אסימונים, תמונות או שניות שמע. פעולה אחת יכולה לכלול כמה פניות לספק, גם ברקע. כל עלות משויכת לחשבון ששימש בעת הפנייה גם לאחר החלפת ספק.\n\nהסכומים בדולר מבוססים על המחירון לפני הנחות ומכסות חינם. אין חיוב נוסף מצד Foody על המעקב. העלות הסופית מופיעה בדוח הספק. פניות שעלותן אינה ידועה מסומנות ואינן נכללות בסכומים. חודש ריק מציין שלא נרשמו פניות. המעקב מתחיל עם הפעלתו. אחרי פעולה לחצו על **רענון**. במקרה של שגיאה נסו שוב."
+          }
         }
       ],
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-12-10",
+      "procedureUpdatedAt": "2026-12-21",
       "evidence": [
         {
           "service": "foodyadmin",
@@ -50987,6 +51066,10 @@
         {
           "service": "foodyadmin",
           "file": "src/app/[restaurantId]/settings/ai-assistant/page.tsx"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/components/ai/AIUsage.tsx"
         },
         {
           "service": "foodyadmin",
@@ -51046,7 +51129,23 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/aiusage/measure.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiusage/transport.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiusage/usage.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/common/ai_provider_profile.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/common/ai_usage.go"
         },
         {
           "service": "foodyserver",
@@ -51070,6 +51169,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/llmconfig/usage.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/llmwire/openai.go"
         },
         {
@@ -51083,6 +51186,10 @@
         {
           "service": "foodyserver",
           "file": "migrations/382_ai_provider_profiles.sql"
+        },
+        {
+          "service": "foodyserver",
+          "file": "migrations/394_ai_usage_monthly.sql"
         }
       ]
     },
@@ -58601,9 +58708,9 @@
             "he": "מציאת כלי ב־Backoffice"
           },
           "instructions": {
-            "en": "Check the API label below Foody Backoffice, then use **Management** for restaurants and users, **Payments & devices** for billing tests, terminal fleet and Cibus, **POS content** for ingredient icons and the POS sign-in screen, or **Platform** for usage, operations, servers and cloning. On smaller screens, choose **Open navigation**. Wide tables scroll horizontally. For a Foody-funded ordering demo, open Platform → AI providers to select the platform account. Then open Restaurants → the restaurant → AI account to grant access and check who pays. The same AI providers page manages the Foody account for public help and the icon library.",
-            "fr": "Vérifiez le libellé de l’API sous Foody Backoffice. Ouvrez **Management** pour les restaurants et utilisateurs, **Payments & devices** pour les tests de facturation, le parc de terminaux et Cibus, **POS content** pour les icônes d’ingrédients et l’écran de connexion POS, ou **Platform** pour les quotas, les opérations, les serveurs et la copie de données. Sur petit écran, choisissez **Open navigation**. Les tableaux larges défilent horizontalement. Pour une démonstration de commande financée par Foody, ouvrez Platform → AI providers et choisissez le compte de la plateforme. Dans Restaurants → établissement → AI account, autorisez la démo et vérifiez qui paie. La même page AI providers sélectionne aussi le compte Foody pour l’aide publique et la bibliothèque d’icônes.",
-            "he": "בדקו את שם ה־API מתחת ל־Foody Backoffice. בחרו **Management** למסעדות ולמשתמשים, **Payments & devices** לבדיקות חיוב, לצי המסופים ול־Cibus, **POS content** לאייקוני מרכיבים ולמסך כניסת הקופה, או **Platform** למכסות, לתפעול, לשרתים ולהעתקת נתונים. במסך קטן בחרו **Open navigation**. אפשר לגלול טבלאות רחבות בציר האופקי. להדגמת הזמנות במימון Foody פתחו Platform → AI providers ובחרו את חשבון הפלטפורמה. לאחר מכן פתחו Restaurants, בחרו במסעדה וב־AI account, אשרו גישה ובדקו מי משלם. מסך AI providers מנהל גם את חשבון Foody לעזרה הציבורית ולספריית הסמלים."
+            "en": "Check the API label below Foody Backoffice, then use **Management** for restaurants and users, **Payments & devices** for billing tests, terminal fleet and Cibus, **POS content** for ingredient icons and the POS sign-in screen, or **Platform** for usage, operations, servers and cloning. On smaller screens, choose **Open navigation**. Wide tables scroll horizontally. For a Foody-funded ordering demo, open Platform → AI providers to select the platform account. Then open Restaurants → the restaurant → AI account to grant access and check who pays. The same AI providers page manages the Foody account for public help and the icon library.\n\nOpen **Platform → AI providers** for monthly costs across restaurants. **Restaurants → restaurant → AI account** shows only the selected restaurant. You can review usage without editing any keys.",
+            "fr": "Vérifiez le libellé de l’API sous Foody Backoffice. Ouvrez **Management** pour les restaurants et utilisateurs, **Payments & devices** pour les tests de facturation, le parc de terminaux et Cibus, **POS content** pour les icônes d’ingrédients et l’écran de connexion POS, ou **Platform** pour les quotas, les opérations, les serveurs et la copie de données. Sur petit écran, choisissez **Open navigation**. Les tableaux larges défilent horizontalement. Pour une démonstration de commande financée par Foody, ouvrez Platform → AI providers et choisissez le compte de la plateforme. Dans Restaurants → établissement → AI account, autorisez la démo et vérifiez qui paie. La même page AI providers sélectionne aussi le compte Foody pour l’aide publique et la bibliothèque d’icônes.\n\nDans **Platform → AI providers**, consultez les coûts mensuels de tous les établissements. Dans **Restaurants → établissement → AI account**, le suivi porte uniquement sur le restaurant ouvert. Aucune modification des clés n’est nécessaire.",
+            "he": "בדקו את שם ה־API מתחת ל־Foody Backoffice. בחרו **Management** למסעדות ולמשתמשים, **Payments & devices** לבדיקות חיוב, לצי המסופים ול־Cibus, **POS content** לאייקוני מרכיבים ולמסך כניסת הקופה, או **Platform** למכסות, לתפעול, לשרתים ולהעתקת נתונים. במסך קטן בחרו **Open navigation**. אפשר לגלול טבלאות רחבות בציר האופקי. להדגמת הזמנות במימון Foody פתחו Platform → AI providers ובחרו את חשבון הפלטפורמה. לאחר מכן פתחו Restaurants, בחרו במסעדה וב־AI account, אשרו גישה ובדקו מי משלם. מסך AI providers מנהל גם את חשבון Foody לעזרה הציבורית ולספריית הסמלים.\n\nבמסך **Platform → AI providers** מוצגות עלויות חודשיות לכל המסעדות. במסך **Restaurants ← המסעדה ← AI account** מופיע רק השימוש של המסעדה שנבחרה. אין צורך לערוך מפתחות."
           }
         },
         {
@@ -58636,7 +58743,7 @@
       "audience": "internal",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-12-09",
+      "procedureUpdatedAt": "2026-12-21",
       "evidence": [
         {
           "service": "foodybackoffice",
@@ -58665,6 +58772,10 @@
         {
           "service": "foodybackoffice",
           "file": "src/components/AIProviderSettings.tsx"
+        },
+        {
+          "service": "foodybackoffice",
+          "file": "src/components/AIUsage.tsx"
         },
         {
           "service": "foodybackoffice",
@@ -59568,7 +59679,8 @@
           "src/app/api/operations/**",
           "src/app/dashboard/ai-providers/**",
           "src/components/AIProviderSettings.tsx",
-          "src/app/dashboard/restaurants/[id]/page.tsx"
+          "src/app/dashboard/restaurants/[id]/page.tsx",
+          "src/components/AIUsage.tsx"
         ],
         "foodyserver": [
           "internal/infra/**",
@@ -59577,7 +59689,10 @@
           "internal/llmconfig/**",
           "internal/common/ai_provider_profile.go",
           "internal/envclone/registry.go",
-          "internal/llmwire/**"
+          "internal/llmwire/**",
+          "internal/aiusage/**",
+          "internal/common/ai_usage.go",
+          "migrations/394_ai_usage_monthly.sql"
         ]
       },
       "operations": [
@@ -59658,6 +59773,19 @@
             "fr": "Dans Platform → AI providers, choisissez OpenAI ou Claude (Anthropic) pour le compte Foody. Saisissez les deux clés ou cochez Use existing Foody server keys for empty slots pour importer les clés déjà présentes dans cet environnement. Cliquez sur Save AI account. Le fournisseur choisi traite le texte et les documents, y compris les questions posées à l’aide publique. Les icônes du catalogue global utilisent la clé OpenAI de Foody. Pour financer une démonstration, cochez Allow Foody to fund approved restaurant demos. Dans Restaurants → établissement → AI account, autorisez la démo du restaurant puis enregistrez. Vérifiez le payeur et le fournisseur affichés. La clé choisie par un restaurant reste prioritaire. Si son fournisseur refuse une requête, le restaurant conserve la charge de ses appels. Les photos et l’audio nécessitent une clé OpenAI du compte payeur. Le clonage et le rafraîchissement de la base de développement excluent les clés et les autorisations de démo.",
             "he": "ב־Platform → AI providers בחרו OpenAI או Claude (Anthropic) לחשבון Foody. הזינו את שני המפתחות או סמנו Use existing Foody server keys for empty slots כדי לייבא מפתחות שכבר קיימים בסביבה. לחצו על Save AI account. הספק שנבחר מעבד טקסט ומסמכים, כולל השאלות בעזרה הציבורית. ספריית הסמלים הכללית משתמשת במפתח OpenAI של Foody. למימון הדגמה סמנו Allow Foody to fund approved restaurant demos. ב־Restaurants ← המסעדה ← AI account אשרו למסעדה גישה להדגמה ושמרו. בדקו את החשבון המשלם ואת הספק המוצגים. מפתח שהמסעדה בחרה מקבל עדיפות. אם הספק דוחה בקשה, החשבון המשלם נשאר חשבון המסעדה. תמונות ותמלול קולי דורשים מפתח OpenAI של החשבון המשלם. שכפול ורענון מסד הפיתוח אינם מעתיקים מפתחות והרשאות הדגמה."
           }
+        },
+        {
+          "id": "monitor-ai-usage",
+          "title": {
+            "fr": "Comparer les coûts IA par établissement",
+            "en": "Compare AI costs by restaurant",
+            "he": "השוואת עלויות AI בין מסעדות"
+          },
+          "instructions": {
+            "fr": "Avec un compte superadmin, ouvrez **Platform → AI providers → AI usage and costs**. Choisissez le mois UTC puis recherchez un nom ou un identifiant. Les totaux en haut couvrent tout le mois, même pendant une recherche. Ouvrez un établissement pour vérifier les fonctionnalités, les fournisseurs, les modèles et les comptes payeurs. **Foody platform** regroupe l’aide publique et les icônes partagées. Pour isoler un restaurant, ouvrez **Restaurants → établissement → AI account**.\n\nLes montants en USD appliquent les tarifs publics aux quantités enregistrées depuis l’activation. Les appels sans tarif ou mesure complète restent visibles et sont exclus des coûts. Consultez les relevés des fournisseurs pour les remises, quotas et coûts définitifs. Ce rapport ne modifie aucun abonnement et ne déclenche aucun paiement. Utilisez **Refresh** après un appel ou **Retry** si la lecture échoue.",
+            "en": "As a superadmin, open **Platform → AI providers → AI usage and costs**. Choose the UTC month and search by restaurant name or ID. Header totals cover the entire month even during a search. Expand a restaurant to check features, providers, models and paying accounts. **Foody platform** groups public help and shared icons. To isolate one restaurant, open **Restaurants → restaurant → AI account**.\n\nUSD costs use public rates for usage measured since activation. Calls with missing rates or incomplete usage remain visible and are excluded from costs. Check provider statements for discounts, free allowances and final costs. This report does not change subscriptions or initiate payments. Use **Refresh** after a call or **Retry** if loading fails.",
+            "he": "בתור מנהלי מערכת עם הרשאת superadmin, פתחו **Platform → AI providers → AI usage and costs**. בחרו חודש לפי UTC וחפשו מסעדה לפי שם או מזהה. הסיכום למעלה כולל את החודש כולו גם בזמן חיפוש. פתחו שורת מסעדה כדי לראות את הפעולות, הספקים, המודלים והחשבונות המשלמים. **Foody platform** כולל את העזרה הציבורית והסמלים המשותפים. לצפייה במסעדה אחת פתחו **Restaurants ← המסעדה ← AI account**.\n\nהעלויות בדולר מבוססות על מחירון הספק ועל השימוש שנמדד מאז הפעלת המעקב. פניות ללא מחיר או נתוני שימוש מלאים מוצגות אך אינן נכללות בעלויות. בדקו בדוחות הספקים הנחות, מכסות חינם ועלויות סופיות. הדוח אינו משנה מנויים ואינו מפעיל תשלום. לחצו על **Refresh** לאחר פנייה או על **Retry** אם הטעינה נכשלה."
+          }
         }
       ],
       "audience": "internal",
@@ -59668,7 +59796,7 @@
         "fr": "Backoffice → Platform → Operations, Servers ou Clone data. Consultez l’état des services avant toute intervention.",
         "he": "ב־Backoffice, פתחו Platform ואז Operations, Servers או Clone data. בדקו את מצב השירותים לפני פעולה."
       },
-      "procedureUpdatedAt": "2026-12-09",
+      "procedureUpdatedAt": "2026-12-21",
       "evidence": [
         {
           "service": "foodybackoffice",
@@ -59707,8 +59835,28 @@
           "file": "src/components/AIProviderSettings.tsx"
         },
         {
+          "service": "foodybackoffice",
+          "file": "src/components/AIUsage.tsx"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiusage/measure.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiusage/transport.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiusage/usage.go"
+        },
+        {
           "service": "foodyserver",
           "file": "internal/common/ai_provider_profile.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/common/ai_usage.go"
         },
         {
           "service": "foodyserver",
@@ -59740,7 +59888,15 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/llmconfig/usage.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/llmwire/openai.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "migrations/394_ai_usage_monthly.sql"
         }
       ]
     },
@@ -60840,6 +60996,18 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/aiusage/measure.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiusage/transport.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/aiusage/usage.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/analytics/breakdown.go"
         },
         {
@@ -61008,6 +61176,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/common/ai_usage.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/common/ashrait_adjustment.go"
         },
         {
@@ -61045,6 +61217,10 @@
         {
           "service": "foodyserver",
           "file": "internal/common/check_payment_boundary.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/common/chef_service.go"
         },
         {
           "service": "foodyserver",
@@ -61989,6 +62165,10 @@
         {
           "service": "foodyserver",
           "file": "internal/llmconfig/transport.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/llmconfig/usage.go"
         },
         {
           "service": "foodyserver",
@@ -67425,17 +67605,21 @@
             "he": "הבנת היקף העוזר"
           },
           "instructions": {
-            "fr": "Les formulations libres utilisent le fournisseur choisi dans Paramètres → Compte → Compte IA et facturation. Les raccourcis intégrés pour les ventes et les demandes explicites de rupture reconnues fonctionnent aussi sans clé. Les droits du restaurant encadrent chaque rapport et chaque action. L’aide publique répond aux questions sur les guides.",
-            "en": "Free-form requests use the provider selected under Settings → Account → AI account and billing. The built-in sales shortcut and recognized explicit sold-out commands also work without a key. Reports and actions respect the signed-in restaurant permissions. Public help answers questions about the guides.",
-            "he": "בקשות בניסוח חופשי משתמשות בספק שנבחר בהגדרות ← חשבון ← חשבון AI וחיוב. קיצור הדרך למכירות ופקודות מפורשות ומזוהות לסימון חוסר במלאי פועלים גם ללא מפתח. הדוחות והפעולות כפופים להרשאות המסעדה המחוברת. העזרה הציבורית עונה על שאלות הנוגעות למדריכים."
+            "fr": "Les formulations libres utilisent le fournisseur choisi dans Paramètres → Compte → Compte IA et facturation. Les raccourcis intégrés pour les ventes et les demandes explicites de rupture reconnues fonctionnent aussi sans clé. Les droits du restaurant encadrent chaque rapport et chaque action. L’aide publique répond aux questions sur les guides.\n\nLe propriétaire peut consulter **Paramètres → Compte → Compte IA et facturation → Consommation IA**. Ouvrez le mois UTC voulu puis une fonctionnalité pour distinguer les appels de l’équipe et des clients. Le nombre d’appels peut dépasser celui des questions. Les raccourcis sans appel au fournisseur ne consomment aucun jeton.",
+            "en": "Free-form requests use the provider selected under Settings → Account → AI account and billing. The built-in sales shortcut and recognized explicit sold-out commands also work without a key. Reports and actions respect the signed-in restaurant permissions. Public help answers questions about the guides.\n\nOwners can open **Settings → Account → AI account and billing → AI usage**. Choose the UTC month and expand a feature to distinguish staff calls from guest activity. One question may use multiple calls. Shortcuts that run without a provider use no tokens.",
+            "he": "בקשות בניסוח חופשי משתמשות בספק שנבחר בהגדרות ← חשבון ← חשבון AI וחיוב. קיצור הדרך למכירות ופקודות מפורשות ומזוהות לסימון חוסר במלאי פועלים גם ללא מפתח. הדוחות והפעולות כפופים להרשאות המסעדה המחוברת. העזרה הציבורית עונה על שאלות הנוגעות למדריכים.\n\nבעלי המסעדה יכולים לפתוח **הגדרות ← חשבון ← חשבון AI וחיוב ← שימוש ב־AI**. בחרו חודש לפי UTC ופתחו פעולה כדי להבחין בין שימוש הצוות לשימוש הלקוחות. שאלה אחת עשויה ליצור כמה פניות. קיצורי דרך שפועלים ללא פנייה לספק אינם צורכים אסימונים."
           }
         }
       ],
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-12-20",
+      "procedureUpdatedAt": "2026-12-21",
       "evidence": [
+        {
+          "service": "foodyadmin",
+          "file": "src/components/ai/AIUsage.tsx"
+        },
         {
           "service": "foodyadmin",
           "file": "src/components/ai/AiChat.tsx"
@@ -67454,7 +67638,15 @@
         },
         {
           "service": "foodyadmin",
+          "file": "src/components/ai/ChefService.tsx"
+        },
+        {
+          "service": "foodyadmin",
           "file": "src/components/ai/ServicePlan.tsx"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/components/ai/chef.css"
         },
         {
           "service": "foodyadmin",
@@ -67475,14 +67667,6 @@
         {
           "service": "foodyadmin",
           "file": "src/lib/service-plan.ts"
-        },
-        {
-          "service": "foodyadmin",
-          "file": "src/components/ai/ChefService.tsx"
-        },
-        {
-          "service": "foodyadmin",
-          "file": "src/components/ai/chef.css"
         },
         {
           "service": "foodyserver",
@@ -72579,6 +72763,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/ai/owner_service_checklist.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/ai/owner_service_plan.go"
         },
         {
@@ -72631,6 +72819,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/common/chef_service.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/common/owner_assistant.go"
         },
         {
@@ -72668,14 +72860,6 @@
         {
           "service": "foodyserver",
           "file": "migrations/391_owner_dashboards.sql"
-        },
-        {
-          "service": "foodyserver",
-          "file": "internal/ai/owner_service_checklist.go"
-        },
-        {
-          "service": "foodyserver",
-          "file": "internal/common/chef_service.go"
         },
         {
           "service": "foodyserver",
@@ -81622,6 +81806,23 @@
       "line": 1
     },
     {
+      "id": "foodyadmin:src/components/ai/AIUsage.tsx:ui-controls:1",
+      "service": "foodyadmin",
+      "source": "src/components/ai/AIUsage.tsx",
+      "features": [
+        "guest-ai-settings",
+        "business-ai"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "loadFailed",
+        "loading",
+        "retry"
+      ],
+      "actions": [],
+      "line": 1
+    },
+    {
       "id": "foodyadmin:src/components/ai/AiChat.tsx:ui-controls:1",
       "service": "foodyadmin",
       "source": "src/components/ai/AiChat.tsx",
@@ -81668,6 +81869,24 @@
         "aiWelcomeTitle"
       ],
       "actions": [],
+      "line": 1
+    },
+    {
+      "id": "foodyadmin:src/components/ai/ChefService.tsx:ui-controls:1",
+      "service": "foodyadmin",
+      "source": "src/components/ai/ChefService.tsx",
+      "features": [
+        "business-ai"
+      ],
+      "kind": "ui-controls",
+      "labels": [
+        "plan_"
+      ],
+      "actions": [
+        "onScale",
+        "save",
+        "saved"
+      ],
       "line": 1
     },
     {
@@ -121575,7 +121794,7 @@
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:45",
+      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:46",
       "service": "foodyserver",
       "source": "internal/ai/owner_handler.go",
       "features": [
@@ -121586,11 +121805,11 @@
       "receiver": "g",
       "routeFragment": "/order-items",
       "handler": "",
-      "line": 45,
+      "line": 46,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:64",
+      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:65",
       "service": "foodyserver",
       "source": "internal/ai/owner_handler.go",
       "features": [
@@ -121601,11 +121820,11 @@
       "receiver": "g",
       "routeFragment": "",
       "handler": "",
-      "line": 64,
+      "line": 65,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:88",
+      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:89",
       "service": "foodyserver",
       "source": "internal/ai/owner_handler.go",
       "features": [
@@ -121616,11 +121835,11 @@
       "receiver": "thread",
       "routeFragment": "",
       "handler": "",
-      "line": 88,
+      "line": 89,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:105",
+      "id": "foodyserver:internal/ai/owner_handler.go:api-registration:106",
       "service": "foodyserver",
       "source": "internal/ai/owner_handler.go",
       "features": [
@@ -121631,7 +121850,22 @@
       "receiver": "thread",
       "routeFragment": "",
       "handler": "",
-      "line": 105,
+      "line": 106,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/ai/owner_service_checklist.go:api-registration:184",
+      "service": "foodyserver",
+      "source": "internal/ai/owner_service_checklist.go",
+      "features": [
+        "owner-assistant"
+      ],
+      "kind": "api-registration",
+      "method": "POST",
+      "receiver": "g",
+      "routeFragment": "/service-plan/progress",
+      "handler": "",
+      "line": 184,
       "resolution": "router-group-relative"
     },
     {
@@ -123657,7 +123891,7 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "admin",
-      "routeFragment": "/ai-provider",
+      "routeFragment": "/ai-usage",
       "handler": "",
       "line": 17,
       "resolution": "router-group-relative"
@@ -123672,9 +123906,9 @@
         "platform-api"
       ],
       "kind": "api-registration",
-      "method": "PUT",
+      "method": "GET",
       "receiver": "admin",
-      "routeFragment": "/ai-provider",
+      "routeFragment": "/restaurants/:id/ai-usage",
       "handler": "",
       "line": 18,
       "resolution": "router-group-relative"
@@ -123691,7 +123925,7 @@
       "kind": "api-registration",
       "method": "GET",
       "receiver": "admin",
-      "routeFragment": "/restaurants/:id/ai-provider",
+      "routeFragment": "/ai-provider",
       "handler": "",
       "line": 19,
       "resolution": "router-group-relative"
@@ -123708,13 +123942,64 @@
       "kind": "api-registration",
       "method": "PUT",
       "receiver": "admin",
-      "routeFragment": "/restaurants/:id/ai-provider",
+      "routeFragment": "/ai-provider",
       "handler": "",
       "line": 20,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:25",
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:21",
+      "service": "foodyserver",
+      "source": "internal/llmconfig/handler.go",
+      "features": [
+        "guest-ai-settings",
+        "backoffice-operations",
+        "platform-api"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "admin",
+      "routeFragment": "/restaurants/:id/ai-provider",
+      "handler": "",
+      "line": 21,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:22",
+      "service": "foodyserver",
+      "source": "internal/llmconfig/handler.go",
+      "features": [
+        "guest-ai-settings",
+        "backoffice-operations",
+        "platform-api"
+      ],
+      "kind": "api-registration",
+      "method": "PUT",
+      "receiver": "admin",
+      "routeFragment": "/restaurants/:id/ai-provider",
+      "handler": "",
+      "line": 22,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:27",
+      "service": "foodyserver",
+      "source": "internal/llmconfig/handler.go",
+      "features": [
+        "guest-ai-settings",
+        "backoffice-operations",
+        "platform-api"
+      ],
+      "kind": "api-registration",
+      "method": "GET",
+      "receiver": "group",
+      "routeFragment": "/ai-usage",
+      "handler": "",
+      "line": 27,
+      "resolution": "router-group-relative"
+    },
+    {
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:28",
       "service": "foodyserver",
       "source": "internal/llmconfig/handler.go",
       "features": [
@@ -123727,11 +124012,11 @@
       "receiver": "group",
       "routeFragment": "/ai-provider",
       "handler": "",
-      "line": 25,
+      "line": 28,
       "resolution": "router-group-relative"
     },
     {
-      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:26",
+      "id": "foodyserver:internal/llmconfig/handler.go:api-registration:29",
       "service": "foodyserver",
       "source": "internal/llmconfig/handler.go",
       "features": [
@@ -123744,7 +124029,7 @@
       "receiver": "group",
       "routeFragment": "/ai-provider",
       "handler": "",
-      "line": 26,
+      "line": 29,
       "resolution": "router-group-relative"
     },
     {
@@ -136429,24 +136714,6 @@
       "line": 1
     },
     {
-      "id": "foodyadmin:src/components/ai/ChefService.tsx:ui-controls:1",
-      "service": "foodyadmin",
-      "source": "src/components/ai/ChefService.tsx",
-      "features": [
-        "business-ai"
-      ],
-      "kind": "ui-controls",
-      "line": 1,
-      "labels": [
-        "plan_"
-      ],
-      "actions": [
-        "onScale",
-        "save",
-        "saved"
-      ]
-    },
-    {
       "id": "foodyowner:lib/features/assistant/presentation/chef_service.dart:ui-controls:1",
       "service": "foodyowner",
       "source": "lib/features/assistant/presentation/chef_service.dart",
@@ -136495,29 +136762,14 @@
         "refresh",
         "save"
       ]
-    },
-    {
-      "id": "foodyserver:internal/ai/owner_service_checklist.go:api-registration:184",
-      "service": "foodyserver",
-      "source": "internal/ai/owner_service_checklist.go",
-      "features": [
-        "owner-assistant"
-      ],
-      "kind": "api-registration",
-      "line": 184,
-      "method": "POST",
-      "receiver": "g",
-      "routeFragment": "/service-plan/progress",
-      "handler": "",
-      "resolution": "router-group-relative"
     }
   ],
   "coverage": {
     "sharedRuntimeFiles": 436,
     "features": 128,
-    "operations": 1264,
-    "sourceFiles": 3160,
-    "surfaces": 2623,
+    "operations": 1266,
+    "sourceFiles": 3168,
+    "surfaces": 2627,
     "unclassifiedRoutes": []
   }
 }

@@ -5,7 +5,7 @@ apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-15'
+updatedAt: '2026-12-21'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
@@ -60,6 +60,8 @@ Après confirmation du premier paiement et du mandat, ouvrez **Restaurants → r
 ## Lire l’usage mesuré
 
 Ouvrez **Facturation → Utilisation** pour consulter les demandes de vérification SMS, les messages de commande WhatsApp et l’activité OpenAI et Claude prise en charge pour le mois UTC. Les lectures de bons en flux apparaissent dans les compteurs de jetons d’entrée et de sortie du fournisseur utilisé, OpenAI ou Claude. Le relevé de consommation du fournisseur indique la dépense réelle.
+
+Pour le détail par fonctionnalité et par compte payeur, ouvrez **Platform → AI providers → AI usage and costs**. Les anciens compteurs et cette vue peuvent couvrir les mêmes appels. Ne les additionnez pas. Ce suivi reste indépendant de la facturation de test.
 
 <span id="modular-provisioning" />
 
