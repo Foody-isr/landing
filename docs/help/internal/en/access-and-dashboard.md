@@ -44,6 +44,8 @@ Check the API label below Foody Backoffice, then use **Management** for restaura
 
 Open **Platform → AI providers** for monthly costs across restaurants. **Restaurants → restaurant → AI account** shows only the selected restaurant. You can review usage without editing any keys.
 
+In **AI account**, select the current UTC month to review the simulation. Check the saved exchange rate, costs, margins by feature and Foody tokens by model. Unpriced calls are excluded and prevent an average margin estimate. Edit the settings under **Platform → AI providers → AI pricing and included tokens**.
+
 <span id="connection-security" />
 
 ## Authenticator and connection journal
