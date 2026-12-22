@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-end-of-day
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-22'
 featureId: pos-end-of-day
 audience: public
 releaseStatus: local-release-unverified
@@ -153,7 +153,7 @@ Check the date and time in the restaurant timezone when viewing transactions or 
 
 ## Run handheld service with the counter drawer
 
-Once the main iPad is set, all enrolled POS devices in the restaurant use its cash session when starting a check. Open the session once on the main iPad. Staff can then start checks on the Portable with their usual order permissions. If it asks for the drawer, have an authorized operator open it on the main iPad and then select the item again. Take cash at the counter. A standalone Portable can take orders for card service before a main register is set.
+With payment management permission, open **More → Registers and terminals** on the Portable or **More → Reports → Registers and terminals** on the main iPad. Select **Open terminal session** for the reader. An open card session lets staff start a check even when the drawer is closed. Take cash at the counter. On versions without this option, open the main drawer to start checks.
 
 During closing, leave the enrolled Portable connected with FoodyPOS open so it can complete the step assigned by the main iPad. A signed-in staff member with order or payment management permissions can run the assigned transmission. Initial terminal registration requires payment management permission. On a shared SHVA batch, a Portable parameter update also requires an account with payment management access.
 
@@ -164,3 +164,13 @@ During closing, leave the enrolled Portable connected with FoodyPOS open so it c
 Choose the Mini to transmit its batch and archive its Z. The Portable can continue accepting card payments if it has a separate bank batch. When its service ends, choose the Portable to generate its own Z. Use **Cash drawer** when you are ready to count and close the drawer.
 
 To close the Mini’s bank batch while a card payment is still under review, open **More → Reports → Cash drawer balance**, choose the Mini or its shared bank batch, then select **Force bank batch close**. Wait for the terminal’s confirmation. The terminal clears its local transaction lookup history when it closes the batch. Foody keeps the original check under review. The Mini must be connected and available for the bank command.
+
+<span id="terminal-service-reports" />
+
+## Close a card session and read its reports
+
+In **Registers and terminals**, review pending payments and choose **Close terminal session**. Foody freezes confirmed sales, refunds and voids for that period. Reopen the reader before a new sale. Other readers and the drawer keep their state. An active card operation blocks session changes. If Foody has released the reader, the review stays visible on the original check and you can open or close a session. This action does not approve a payment or send a bank batch.
+
+For a separate batch with new activity, choose **Close bank batch** on the Portable and confirm once. Keep Foody open. On the main iPad, choose **Manage bank closings** and select the reader. Close a shared SHVA batch once from that iPad. Wait for any active closing to finish. If the outcome is uncertain, resume the existing record without sending the batch again.
+
+Select a date. The Portable shows its own activity. The main iPad and Foody Admin bring together all readers, staff sales, bank reports and drawer reports. Day totals use restaurant time. An open session covers its entire duration. A closed session appears on its closing date. Bank transmissions never count as new sales.

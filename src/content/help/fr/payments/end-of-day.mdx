@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-end-of-day
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-22'
 featureId: pos-end-of-day
 audience: public
 releaseStatus: local-release-unverified
@@ -153,7 +153,7 @@ Vérifiez la date et les heures selon le fuseau du restaurant quand vous consult
 
 ## Servir sur le terminal avec la caisse du comptoir
 
-Une fois l’iPad principal désigné, tous les POS enrôlés du restaurant consultent sa session au démarrage d’une addition. Ouvrez la session une seule fois sur l’iPad principal. Les serveurs peuvent ensuite démarrer leurs additions sur le Portable avec leurs droits habituels. Si le Portable indique que la caisse est fermée, demandez à un opérateur autorisé de l’ouvrir sur l’iPad principal, puis choisissez de nouveau l’article. Encaissez les espèces au comptoir. Avant de désigner une caisse principale, un Portable autonome peut démarrer une addition pour un service par carte.
+Avec les droits de gestion des paiements, ouvrez **Plus → Caisses et terminaux** sur le Portable ou **Plus → Rapports → Caisses et terminaux** sur l’iPad principal. Touchez **Ouvrir la session du terminal** sur le lecteur voulu. Une session carte ouverte permet de démarrer une addition même quand le tiroir est fermé. Encaissez les espèces au comptoir. Sur une version sans cette rubrique, ouvrez la caisse principale pour démarrer les additions.
 
 Pendant la clôture, laissez le Portable enrôlé connecté et FoodyPOS ouvert pour exécuter l’étape attribuée par l’iPad principal. Une session de personnel avec les droits de gestion des commandes ou des paiements suffit pour la transmission attribuée. L’enregistrement initial du terminal exige le droit de gérer les paiements. Pour un lot SHVA partagé, l’actualisation des paramètres d’un Portable exige aussi un compte qui gère les paiements.
 
@@ -164,3 +164,13 @@ Pendant la clôture, laissez le Portable enrôlé connecté et FoodyPOS ouvert p
 Choisissez le Mini pour transmettre son lot et archiver son Z. Le Portable peut continuer les encaissements carte lorsque son lot bancaire est distinct. À la fin de son service, choisissez le Portable pour générer son propre Z. Utilisez **Caisse espèces** au moment de compter et de clôturer le tiroir.
 
 Pour clôturer le lot du Mini pendant qu’un paiement carte est en vérification, ouvrez **Plus → Rapports → Solde en caisse**, choisissez le Mini ou son lot bancaire partagé puis touchez **Forcer la clôture du lot**. Attendez la confirmation du terminal. La clôture efface l’historique de recherche du terminal. Foody conserve l’addition d’origine en vérification. Le Mini doit être connecté et disponible pour recevoir la commande.
+
+<span id="terminal-service-reports" />
+
+## Clôturer une session carte et lire ses rapports
+
+Dans **Caisses et terminaux**, vérifiez les paiements en attente puis touchez **Clôturer la session du terminal**. Foody fige les ventes, remboursements et annulations confirmés de cette période. Une nouvelle vente sur ce lecteur demande une nouvelle ouverture. Le tiroir et les autres terminaux gardent leur état. Une opération carte en cours bloque le changement de session. Si Foody a déjà libéré le lecteur, la vérification reste visible sur l’addition d’origine et vous pouvez ouvrir ou fermer une session. Cette action ne valide aucun paiement et ne transmet aucun lot.
+
+Pour un lot distinct avec de nouvelles opérations, touchez **Clôturer le lot bancaire** sur le Portable puis confirmez une fois. Laissez Foody ouvert. Sur l’iPad principal, choisissez **Gérer les clôtures bancaires** et sélectionnez le terminal. Un lot SHVA partagé se traite une seule fois depuis cet iPad. Si une autre clôture est en cours, attendez sa confirmation. Si le résultat est inconnu, reprenez le dossier existant sans renvoyer le lot.
+
+Sélectionnez une date. Le Portable affiche son activité. L’iPad principal et Foody Admin réunissent les terminaux, les ventes par employé, les rapports bancaires et le tiroir. Les totaux du jour suivent l’heure du restaurant. Une session ouverte couvre toute sa durée. Un rapport de session fermé figure au jour de clôture. Une transmission bancaire ne compte pas comme une nouvelle vente.

@@ -174,6 +174,10 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
     if (service === 'foodyadmin' && file === 'src/lib/combo-size.ts') ids = ['combos'];
     if (service === 'foodyserver' && ['internal/common/catalog_size.go', 'internal/combo/catalog_size_backfill.go', 'internal/menu/catalog_sizes.go'].includes(file)) ids = ['combos'];
     if (service === 'foodyadmin' && file.startsWith('src/app/[restaurantId]/kitchen/traceability/')) ids = ['kitchen-lot-traceability'];
+    // Terminal service reports are distinct from the order entry and fulfillment screens.
+    if (service === 'foodyserver' && /^internal\/(?:common\/terminal_session|orders\/(?:terminal_sessions(?:_handler)?|terminal_reports))\.go$/.test(file)) ids = ['pos-end-of-day'];
+    if (service === 'foodyserver' && file === 'internal/orders/register_admin.go') ids = ['pos-end-of-day', 'pos-cash-access-diagnostics'];
+    if (service === 'foodypos' && /^lib\/features\/more\/(?:domain\/terminal_sessions|presentation\/terminal_sessions_page)\.dart$/.test(file)) ids = ['pos-end-of-day'];
     sources[file] = { sha256: digest(bytes), features: ids };
     const found = [];
     if (/(?:^|\/)app\/.*\/(?:page|route)\.[jt]sx?$/.test(file)) found.push({ kind: file.includes('/route.') ? 'next-api-route' : 'next-page', route: routePath(file), line: 1 });

@@ -2011,7 +2011,8 @@
       "selectors": {
         "foodyserver": [
           "internal/orders/cash_drawer_context.go",
-          "internal/orders/cash_drawer_handler.go"
+          "internal/orders/cash_drawer_handler.go",
+          "internal/orders/register_admin.go"
         ],
         "foodypos": [
           "lib/features/more/presentation/cash_drawer_page.dart",
@@ -2019,6 +2020,10 @@
           "lib/core/l10n/app_fr.arb",
           "lib/core/l10n/app_he.arb",
           "lib/features/settings/presentation/terminal_reports_page.dart"
+        ],
+        "foodyadmin": [
+          "src/app/[restaurantId]/registers/page.tsx",
+          "src/lib/register-*.ts"
         ]
       }
     },
@@ -2975,7 +2980,12 @@
           "lib/features/orders/online/presentation/order_details_page.dart",
           "lib/features/orders/presentation/cash_payment_dialog.dart",
           "ios/Runner/VerifonePaymentBridge.m",
-          "lib/core/l10n/app_*.arb"
+          "lib/core/l10n/app_*.arb",
+          "lib/features/more/domain/terminal_sessions.dart",
+          "lib/features/more/presentation/terminal_sessions_page.dart",
+          "lib/features/more/presentation/reports_workspace.dart",
+          "lib/features/more/presentation/more_page.dart",
+          "lib/services/payments/pos_card_collection_repository.dart"
         ],
         "foodyserver": [
           "internal/common/end_of_day*.go",
@@ -2992,7 +3002,17 @@
           "cmd/server/boot_models.go",
           "internal/common/terminal_fleet_maintenance.go",
           "migrations/353_end_of_day_terminal_resets.sql",
-          "migrations/375_independent_end_of_day_scopes.sql"
+          "migrations/375_independent_end_of_day_scopes.sql",
+          "internal/common/terminal_session.go",
+          "internal/orders/terminal_sessions*.go",
+          "internal/orders/terminal_reports.go",
+          "internal/orders/pos_card_collection.go",
+          "internal/orders/register_admin.go",
+          "migrations/396_terminal_sessions.sql"
+        ],
+        "foodyadmin": [
+          "src/app/[restaurantId]/registers/page.tsx",
+          "src/lib/register-*.ts"
         ]
       }
     },

@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-cash-access-diagnostics
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-22'
 featureId: pos-cash-access-diagnostics
 audience: public
 releaseStatus: local-release-unverified
@@ -35,7 +35,7 @@ Avec la version mobile mise à jour, consultez le rapport de caisse sur l’iPad
 
 Si **Solde en caisse** affiche qu’une clôture de journée est en cours, touchez **Reprendre la clôture** dans ce même écran et attendez les confirmations. **Finaliser et générer le rapport Z** ferme le tiroir et permet d’ouvrir la session suivante. Consultez [la procédure de clôture](/fr/help/payments/end-of-day#end-of-day-run).
 
-Avec une caisse principale définie, utilisez cet iPad et un compte qui gère les commandes et les paiements pour ouvrir ou clôturer la caisse. Si le Portable demande une session, faites-la ouvrir sur l’iPad principal et reprenez la commande.
+Sur un Portable équipé de **Caisses et terminaux**, ouvrez sa session pour le service carte. Le tiroir physique se gère sur l’iPad principal avec les droits de gestion des commandes et des paiements.
 
 <span id="cash-versus-terminal" />
 
@@ -56,3 +56,13 @@ Sur le POS compatible, une confirmation de Dépôts du terminal appartient à l�
 ## Vérifier l’accès depuis un autre POS
 
 Le POS et l’API compatibles vérifient séparément votre période et l’enrôlement de l’appareil courant. Une période commencée sur iPad ne doit pas empêcher à elle seule la lecture sur un Portable autorisé du même restaurant. Si le refus persiste, conservez la période et les journaux et faites vérifier l’autorisation de ce Portable ; ne remplacez pas une opération incertaine.
+
+<span id="admin-counter-ledger" />
+
+## Gérer le journal espèces depuis Foody Admin
+
+Dans Foody Admin, ouvrez **Caisses et terminaux** avec un compte propriétaire ou responsable autorisé à gérer les paiements. Choisissez la date du restaurant pour consulter les rapports. Seule la journée actuelle permet de saisir un comptage, avec le droit de gérer les commandes et un iPad principal désigné.
+
+Comptez au comptoir. Choisissez **Ouvrir la session espèces** et saisissez le fond de caisse. Pour une **Entrée d’espèces** ou une **Sortie d’espèces**, indiquez le montant et le motif. À la fermeture, choisissez **Clôturer la session espèces** et saisissez le montant réellement compté. Vérifiez l’écart puis enregistrez. Les écritures mettent à jour le journal partagé. L’iPad commande l’ouverture physique du tiroir. Les lots bancaires restent séparés.
+
+Si la confirmation manque, contrôlez le journal sur l’iPad avant toute autre saisie. Si une clôture a réservé le tiroir, terminez-la sur l’iPad principal.

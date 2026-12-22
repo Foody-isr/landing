@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-12-21.
+Révision du relevé : 2026-12-22.
 
-128 fiches de fonctionnalités, 1269 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3173 fichiers applicatifs et 2631 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+128 fiches de fonctionnalités, 1271 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3184 fichiers applicatifs et 2639 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 905 | 893 | 517740aafcde ; versioned |
+| foodyadmin | 908 | 895 | f376109429ed ; versioned |
 | foodybackoffice | 68 | 60 | 9d2abe596455 ; versioned |
-| foodyserver | 1057 | 1188 | 30a3e62d463f ; versioned |
+| foodyserver | 1063 | 1193 | 0a96f6a32219 ; versioned |
 | foodyweb | 411 | 216 | 7a923d0d08d9 ; versioned |
-| foodypos | 455 | 192 | 83d6f4bf9fdd ; versioned |
-| foodylanding | 187 | 36 | a9ae57aec3cc ; versioned |
+| foodypos | 457 | 193 | 06af6e8bb893 ; versioned |
+| foodylanding | 187 | 36 | 57a30468b600 ; versioned |
 | foodyowner | 90 | 46 | 0d2abc12d589 ; local-release-unverified |
 
 ## getting-started
@@ -1003,12 +1003,13 @@ Identifiant : `pos-victa-mini`. Public : public. Disponibilité : available. Ser
 
 ### [Comprendre un refus d’accès à la caisse](../../src/content/help/fr/payments/cash-access.mdx)
 
-Identifiant : `pos-cash-access-diagnostics`. Public : public. Disponibilité : local-release-unverified. Services : foodyserver, foodypos.
+Identifiant : `pos-cash-access-diagnostics`. Public : public. Disponibilité : local-release-unverified. Services : foodyadmin, foodyserver, foodypos.
 
 - [Vérifier le refus sans remplacer la période ou la caisse](../../src/content/help/fr/payments/cash-access.mdx#cash-access-refusal)
 - [Distinguer la caisse espèces du terminal Verifone](../../src/content/help/fr/payments/cash-access.mdx#cash-versus-terminal)
 - [Reconfirmer le bon contexte avant un dépôt du terminal](../../src/content/help/fr/payments/cash-access.mdx#terminal-report-context)
 - [Vérifier l’accès depuis un autre POS](../../src/content/help/fr/payments/cash-access.mdx#current-device-proof)
+- [Gérer le journal espèces depuis Foody Admin](../../src/content/help/fr/payments/cash-access.mdx#admin-counter-ledger)
 
 ### [Prestataires, moyens enregistrés et Cibus](../../src/content/help/fr/payments/providers-and-cibus.mdx)
 
@@ -1040,7 +1041,7 @@ Identifiant : `stancer-cash-guarantee`. Public : public. Disponibilité : availa
 
 ### [Solde en caisse, clôture et rapport Z](../../src/content/help/fr/payments/end-of-day.mdx)
 
-Identifiant : `pos-end-of-day`. Public : public. Disponibilité : local-release-unverified. Services : foodyserver, foodypos.
+Identifiant : `pos-end-of-day`. Public : public. Disponibilité : local-release-unverified. Services : foodyadmin, foodyserver, foodypos.
 
 - [Vérifier ce que couvre la clôture](../../src/content/help/fr/payments/end-of-day.mdx#end-of-day-scope)
 - [Compter, transmettre et archiver](../../src/content/help/fr/payments/end-of-day.mdx#end-of-day-run)
@@ -1057,6 +1058,7 @@ Identifiant : `pos-end-of-day`. Public : public. Disponibilité : local-release-
 - [Vérifier le jour du restaurant en caisse](../../src/content/help/fr/payments/end-of-day.mdx#restaurant-local-pos-operations)
 - [Servir sur le terminal avec la caisse du comptoir](../../src/content/help/fr/payments/end-of-day.mdx#counter-drawer-handheld-service)
 - [Clôturer le Mini puis le Portable à un autre moment](../../src/content/help/fr/payments/end-of-day.mdx#independent-terminal-and-cash-closing)
+- [Clôturer une session carte et lire ses rapports](../../src/content/help/fr/payments/end-of-day.mdx#terminal-service-reports)
 
 ### [Consulter les transactions](../../src/content/help/fr/payments/transactions.mdx)
 
