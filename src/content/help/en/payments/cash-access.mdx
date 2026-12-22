@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-cash-access-diagnostics
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-22'
 featureId: pos-cash-access-diagnostics
 audience: public
 releaseStatus: local-release-unverified
@@ -35,7 +35,7 @@ On updated handhelds, use the counter iPad to inspect the drawer report. If a ha
 
 If **Cash drawer balance** says a close is in progress, tap **Resume closing** in that screen and wait for the terminal confirmations. **Finalize and create Z report** closes the drawer so you can open the next session. See [the closing procedure](/en/help/payments/end-of-day#end-of-day-run).
 
-With a main register set, opening and closing require that iPad and an account with order and payment management permissions. If a Portable asks for the cash session, have it opened on the main iPad and then retry the order.
+On a Portable with **Registers and terminals**, open its session for card service. Use the main iPad to control the physical drawer with order and payment management permissions.
 
 <span id="cash-versus-terminal" />
 
@@ -56,3 +56,13 @@ On a compatible POS, a Terminal deposits confirmation belongs to the restaurant,
 ## Check access from another POS
 
 Compatible POS and API versions check attendance separately from the current device’s enrollment. Attendance started on an iPad must not by itself prevent reading an authorized Portable in the same restaurant. If access still fails, preserve attendance and journals and have that Portable’s authorization checked; do not replace an uncertain operation.
+
+<span id="admin-counter-ledger" />
+
+## Manage the cash ledger from Foody Admin
+
+In Foody Admin, open **Registers and terminals** as an owner or manager with payment management permission. Select the restaurant date to read reports. Recording counts is available for the current day with order management permission and a designated main iPad.
+
+Count at the counter. Choose **Open drawer session** and enter the float. For **Cash in** or **Cash out**, enter the amount and reason. Choose **Close drawer session** and enter the actual count. Check the difference and save. Entries update the shared ledger. The iPad controls the physical drawer. Bank closings stay separate.
+
+If confirmation is missing, check the ledger on the iPad before another entry. If a closing reserved the drawer, finish it on the main iPad.

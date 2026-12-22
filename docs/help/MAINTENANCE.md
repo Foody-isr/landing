@@ -1,3 +1,17 @@
+## Sessions indépendantes des terminaux et caisse principale (22 décembre 2026)
+
+Ces procédures accompagnent la version locale qui expose `terminal_sessions`.
+Avant publication, valider ensemble l’API, FoodyPOS, Foody Admin et les
+guides en français, hébreu et anglais. Utiliser la même révision immuable
+pour les trois contrats et vérifier la copie du corpus dans le serveur.
+
+Vérifier l’accès direct depuis Plus sur le Portable, la vue de tous les
+terminaux sur l’iPad principal et les comptages du tiroir dans Admin.
+Vérifier que la fermeture d’une session carte garde le tiroir ouvert.
+Une session fermée conserve son rapport. Une ancienne clôture bancaire
+confirmée reste dans l’historique. Pour tester les écrans de consultation,
+garder les terminaux au repos et utiliser des données synthétiques.
+
 ## Publication des groupes de produits prêts par jour (18 décembre 2026)
 
 Les versions API `24b2550f`, Admin `29f4e40b` et commande en ligne
