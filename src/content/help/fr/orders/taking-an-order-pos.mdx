@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - orders
   - pos-order-entry
-updatedAt: '2026-12-22'
+updatedAt: '2026-12-24'
 featureId: pos-order-entry
 audience: public
 releaseStatus: available
@@ -141,6 +141,8 @@ Sur un terminal mobile équipé de FoodyPOS 1.1.6 ou d’une version ultérieure
 Sur la caisse mise à jour, le dernier brouillon local enregistré est conservé dans le stockage sécurisé de l’appareil. Rouvrez FoodyPOS avec le même compte, restaurant et serveur sur la même installation. Le panier comptoir peut être retrouvé ; pour une table ou une addition nommée, rouvrez sa session vérifiée. Les coordonnées, choix, couverts, services et ajouts non envoyés restent ceux du brouillon ; une autre session de table ou un autre compte ne les récupère pas. Attendez la confirmation d’enregistrement avant de quitter. Une erreur de sauvegarde doit être résolue, pas interprétée comme un enregistrement réussi. Cette conservation locale ne remplace pas l’addition enregistrée sur le serveur et ne synchronise pas le brouillon vers un autre appareil. Après un envoi au résultat incertain, vérifiez la commande existante : la réouverture ne renvoie, ne réimprime et ne débite rien automatiquement. Ne recréez pas les mêmes plats pour contourner une vérification en attente.
 
 En cas d’envoi incertain, choisissez d’abord « Vérifier le résultat enregistré » : cette lecture ne renvoie pas les articles. Pour une table, une addition nommée ou une addition financière, « Reprendre l’envoi d’origine » demande une confirmation et, avec une API compatible, reprend uniquement les mêmes articles avec la même référence d’envoi. Cette action explicite ne lance aucun paiement. Si la vérification reste impossible, ouvrez Commandes pour contrôler l’existant et conservez l’intention d’origine ; ne recréez pas une vente. La reprise automatique d’un ancien journal ou d’un autre compte n’est pas autorisée par la simple réouverture du panier.
+
+Sur un terminal portable compatible, **Vérifier le résultat enregistré** contrôle uniquement l’envoi de la commande. Ne renvoyez pas les articles. Si le paiement par carte reste en attente, laissez Foody vérifier la tentative initiale sans représenter la carte.
 
 <span id="prepared-sumit-checkout-integration" />
 

@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-victa-mini
-updatedAt: '2026-12-07'
+updatedAt: '2026-12-24'
 featureId: pos-victa-mini
 audience: public
 releaseStatus: available
@@ -46,7 +46,9 @@ In **Payment terminal**, check the restaurant name or number shown. If the seria
 
 To refund a sale linked to this Mini, open the transaction from the original register. Foody checks the original terminal link before offering the refund.
 
-If a payment is under review when the Mini needs an end-of-day transmission, open [the Mini’s bank batch closing procedure](/en/help/payments/end-of-day#independent-terminal-and-cash-closing). Foody tracks the bank batch and the original check’s verification status.
+On versions with automatic card recovery, wait for the result on the original register. Leave the Mini switched on. Other payments on that terminal must wait until verification finishes.
+
+Check the payment before [closing the bank batch](/en/help/payments/end-of-day#independent-terminal-and-cash-closing). If transmission has already occurred, use the existing SHVA report. Never transmit again to check a payment. Foody compares the X and SHVA counts and amounts for sales and refunds separately. A single extra sale of the missing amount with unchanged refunds indicates transmission. Matching totals and counts indicate no transmission of that sale. If these checks are inconclusive, keep the payment on hold and contact the acquirer.
 
 <span id="terminal-identifiers" />
 

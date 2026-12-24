@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-victa-mini
-updatedAt: '2026-12-07'
+updatedAt: '2026-12-24'
 featureId: pos-victa-mini
 audience: public
 releaseStatus: available
@@ -46,7 +46,9 @@ Dans la fenêtre **Terminal de paiement**, vérifiez le nom ou le numéro du res
 
 Pour rembourser une vente associée à ce Mini, ouvrez la transaction depuis la caisse d’origine. Foody vérifie son rattachement au terminal avant de proposer le remboursement.
 
-Si un paiement est en vérification et que le Mini a besoin d’une clôture, ouvrez [la clôture du lot du Mini](/fr/help/payments/end-of-day#independent-terminal-and-cash-closing). Le lot bancaire et l’addition en vérification ont chacun leur propre état dans Foody.
+Avec la récupération automatique, attendez le résultat sur la caisse d’origine et laissez le Mini allumé. Les autres paiements sur ce terminal doivent attendre la fin de la vérification.
+
+Vérifiez le paiement avant de [clôturer le lot bancaire](/fr/help/payments/end-of-day#independent-terminal-and-cash-closing). Si la transmission a déjà eu lieu, utilisez le rapport SHVA existant. Ne retransmettez jamais pour vérifier un paiement. Foody compare les montants et les nombres de ventes et de remboursements des rapports X et SHVA séparément. Une vente supplémentaire du montant attendu, sans écart de remboursements, indique une transmission. Des nombres et montants identiques indiquent que cette vente n’a pas été transmise. Si le résultat reste ambigu, gardez le paiement en attente et contactez l’acquéreur.
 
 <span id="terminal-identifiers" />
 

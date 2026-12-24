@@ -7,7 +7,7 @@ apps: both
 tags:
   - payments
   - pos-payments
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-24'
 featureId: pos-payments
 audience: public
 releaseStatus: available
@@ -70,11 +70,11 @@ Sur une addition ordinaire de table ou de comptoir sur le terminal portable mis 
 
 Si la caisse vous renvoie à une clôture en attente, utilisez [la reprise dans Solde en caisse](/fr/help/payments/end-of-day#end-of-day-recovery). Pour une tentative carte interrompue, suivez [la vérification du paiement d’origine](/fr/help/payments/ashrait-terminal-inspection#ashrait-last-transaction-recovery).
 
-Après une coupure, ouvrez le terminal d’origine dans Matériel et touchez **Vérifier la passerelle Ashrait**. Même si elle est prête, choisissez **Vérifier le paiement carte** sur l’addition d’origine, sans représenter la carte.
+Si la récupération automatique est activée pour les achats Ashrait classiques, gardez la session ouverte sur la caisse d’origine et le même terminal connecté. Après une interruption, rouvrez FoodyPOS si nécessaire. Ne présentez plus la carte. Foody vérifie la tentative en cours et réserve le terminal. Une passerelle prête confirme uniquement la connexion.
 
-Sur la version compatible, **Vérifier le paiement carte** reprend l’encaissement d’origine. Si Foody propose aussi **Vérifier et annuler si débité**, choisissez cette action uniquement pour annuler l’encaissement après rapprochement.
+Foody enregistre une approbation correspondante sur l’addition d’origine et suit le parcours habituel pour le reçu. Si Foody confirme un refus ou l’absence d’approbation enregistrée, vous pouvez lancer un nouveau paiement avec une nouvelle référence. Foody ne relance jamais le débit automatiquement.
 
-Sur iPad compatible, un Mini ou Portable connecté et prêt peut encaisser une autre addition. Le paiement précédent reste en vérification.
+Pour une ancienne tentative sans récupération automatique, revenez sur l’addition d’origine et choisissez **Vérifier le paiement par carte** sans représenter la carte.
 
 <span id="terminal-deposit" />
 

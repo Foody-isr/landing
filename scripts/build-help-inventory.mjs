@@ -98,6 +98,10 @@ for (const [service, configuredRoot] of Object.entries(roots)) {
       : service === 'foodyserver' && /^internal\/orders\/transactions(?:_handler|_adjustments)?\.go$/.test(file)
         ? ['pos-payments'] : service === 'foodyserver' && file === 'internal/menu/item_photos.go'
           ? ['menu-product-photos'] : matched.length ? matched : ['shared-runtime'];
+    // A recovery comparison is part of card checkout. It does not create, edit or fulfill orders.
+    if (service === 'foodyserver' && file === 'internal/orders/purchase_recovery.go') {
+      ids = ['pos-payments', 'pos-ashrait-terminal-inspection'];
+    }
     // The job catalogue is implemented in the restaurants package and belongs to the employee workflow.
     if (service === 'foodyserver' && file === 'internal/restaurants/staff_jobs.go') ids = ['staff-invitations'];
     // The iPhone order-entry adapters use shared menu and order modules.

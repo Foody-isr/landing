@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-end-of-day
-updatedAt: '2026-12-22'
+updatedAt: '2026-12-24'
 featureId: pos-end-of-day
 audience: public
 releaseStatus: local-release-unverified
@@ -40,6 +40,8 @@ The bank batch stays open while a card payment in the batch needs review, even w
 <span id="end-of-day-recovery" />
 
 ## Recover without transmitting twice
+
+With automatic Ashrait purchase recovery, check the pending payment before transmitting the batch. If transmission already took place, keep that SHVA report and follow [the original payment check](/en/help/payments/ashrait-terminal-inspection#ashrait-last-transaction-recovery). Do not send the batch again.
 
 On the main iPad, open **More → Reports → Cash drawer balance** and choose **Resume closing**. After a connection loss, choose **Resume recording**. Foody looks for the original confirmation. On a compatible Mini it also compares the SHVA reports retained by the terminal. For a Portable, open FoodyPOS on that device with an authorized personal session. Keep the original request while its result is uncertain.
 

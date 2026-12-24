@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-ashrait-terminal-inspection
-updatedAt: '2026-12-07'
+updatedAt: '2026-12-24'
 featureId: pos-ashrait-terminal-inspection
 audience: public
 releaseStatus: available
@@ -34,17 +34,19 @@ For a new operation on a Mini connected by IP, FoodyPOS checks the SHVA number a
 
 ## Recover an interrupted Ashrait payment
 
-When the payment app is back, open **Hardware → Payment terminals** on the original register. Select the Mini or Portable used for the payment, even if the default changed. If FoodyPOS runs on the Portable, use that same device. Tap **Check Ashrait gateway**. If it is reconnecting, wait 30 seconds and repeat only this check. A ready gateway confirms connectivity. To check a payment already started, return to the original check and choose **Review the card payment** without presenting the card again.
+With automatic recovery enabled for regular Ashrait purchases, keep the original register signed in and the same terminal connected. After an interruption, reopen FoodyPOS if needed. Leave the card aside. Foody checks the existing attempt and keeps that terminal reserved. A ready gateway confirms connectivity only.
+
+Foody waits up to 30 seconds for the last transaction and retries failed reads one at a time, 10 seconds apart. After 5 minutes without a valid answer the payment remains unresolved. Checks continue while Foody is running and connected. If the terminal cannot be brought back, ask the acquirer to verify the payment before charging again.
+
+If the last transaction is missing or belongs to an earlier attempt, Foody checks again after 150 seconds unless the terminal itself restarted. On an iPad, choose **Terminal restarted** only if the reader actually restarted. A Wi-Fi interruption or restarting Foody alone does not count. Foody still needs a valid terminal response.
+
+A matching approval records the payment on the original check and uses its normal receipt process. If Foody confirms a refusal or that no approval was stored, you can start a new payment with a new reference. Foody never resubmits the card charge automatically.
+
+Check the payment before [closing the bank batch](/en/help/payments/end-of-day#independent-terminal-and-cash-closing). If transmission has already occurred, use the existing SHVA report. Never transmit again to check a payment. Foody compares the X and SHVA counts and amounts for sales and refunds separately. A single extra sale of the missing amount with unchanged refunds indicates transmission. Matching totals and counts indicate no transmission of that sale. If these checks are inconclusive, keep the payment on hold and contact the acquirer.
+
+For an earlier attempt without automatic recovery, return to the original check and choose **Review the card payment** without presenting the card again.
 
 If the original attempt offers **Check and void if charged**, choose it when you intend to reverse the debit. Foody checks the original transaction and requests a void only on a matching approval. Wait for confirmation before collecting again. **Review the card payment** records a matching approval on the original check.
-
-Use the original register and terminal. **Review the card payment** checks the interrupted attempt. Foody records a matching approval on the original check. A confirmed decline, cancellation or stop before payment allows a new attempt.
-
-With compatible iPad and API versions, a ready Mini or Portable paired over the network can serve a different check. The original check stays under review. On a Portable running FoodyPOS, the gateway check alone keeps the interrupted payment on hold.
-
-If the terminal returns an earlier sale, leave the check under review. Before trying again, ask the acquirer to confirm that the interrupted attempt received no approval.
-
-Use [the bank batch closing procedure](/en/help/payments/end-of-day#independent-terminal-and-cash-closing) when the Mini needs End of Day while a check is under review. Its local lookup history is cleared at End of Day. Follow the original check’s verification status in Foody.
 
 <span id="ashrait-portable-card-copy" />
 

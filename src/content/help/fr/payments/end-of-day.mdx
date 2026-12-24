@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-end-of-day
-updatedAt: '2026-12-22'
+updatedAt: '2026-12-24'
 featureId: pos-end-of-day
 audience: public
 releaseStatus: local-release-unverified
@@ -40,6 +40,8 @@ Le lot bancaire reste ouvert lorsqu’un paiement carte de ce lot est à vérifi
 <span id="end-of-day-recovery" />
 
 ## Reprendre sans transmettre deux fois
+
+Avec la récupération automatique des achats Ashrait, vérifiez le paiement en attente avant de transmettre le lot. Si le lot est déjà transmis, conservez le rapport SHVA et suivez la [vérification du paiement initial](/fr/help/payments/ashrait-terminal-inspection#ashrait-last-transaction-recovery). Ne retransmettez pas le lot.
 
 Sur l’iPad principal, ouvrez **Plus → Rapports → Solde en caisse** et touchez **Reprendre la clôture**. Après une coupure, touchez **Reprendre l’enregistrement**. Foody recherche la confirmation d’origine. Sur un Mini compatible, il compare aussi les rapports SHVA conservés par le terminal. Pour un Portable, rouvrez FoodyPOS sur cet appareil avec une session personnelle autorisée. Conservez la même demande jusqu’au résultat.
 
