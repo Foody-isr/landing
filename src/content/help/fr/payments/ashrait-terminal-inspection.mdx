@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-ashrait-terminal-inspection
-updatedAt: '2026-12-07'
+updatedAt: '2026-12-24'
 featureId: pos-ashrait-terminal-inspection
 audience: public
 releaseStatus: available
@@ -34,17 +34,19 @@ Pour une nouvelle opération sur un Mini relié par IP, FoodyPOS vérifie le num
 
 ## Reprendre un paiement Ashrait interrompu
 
-Quand l’application de paiement est de retour, ouvrez **Matériel → Terminaux de paiement** sur la caisse d’origine. Choisissez le Mini ou le Portable utilisé pour le paiement, même si le terminal par défaut a changé. Si FoodyPOS tourne sur le Portable, utilisez ce même appareil. Touchez **Vérifier la passerelle Ashrait**. Si la reconnexion est en cours, attendez 30 secondes et refaites uniquement cette vérification. Une passerelle prête confirme la liaison. Pour vérifier un paiement déjà lancé, rouvrez l’addition d’origine et touchez **Vérifier le paiement carte** sans représenter la carte.
+Si la récupération automatique est activée pour les achats Ashrait classiques, gardez la session ouverte sur la caisse d’origine et le même terminal connecté. Après une interruption, rouvrez FoodyPOS si nécessaire. Ne présentez plus la carte. Foody vérifie la tentative en cours et réserve le terminal. Une passerelle prête confirme uniquement la connexion.
+
+Foody attend jusqu’à 30 secondes la dernière transaction. Si la lecture échoue, il réessaie toutes les 10 secondes, une tentative à la fois. Après 5 minutes sans réponse valide, le paiement reste en attente. La vérification continue tant que Foody fonctionne et reste connecté. Si le terminal ne peut plus se reconnecter, demandez à l’acquéreur de vérifier le paiement avant tout nouvel encaissement.
+
+Si le terminal renvoie une transaction antérieure ou une liste vide, Foody vérifie de nouveau après 150 secondes, sauf si le terminal a redémarré. Sur iPad, choisissez **Terminal redémarré** uniquement si le lecteur lui-même a redémarré. Une coupure Wi-Fi ou une relance de Foody ne suffit pas. Une réponse valide du terminal reste indispensable.
+
+Foody enregistre une approbation correspondante sur l’addition d’origine et suit le parcours habituel pour le reçu. Si Foody confirme un refus ou l’absence d’approbation enregistrée, vous pouvez lancer un nouveau paiement avec une nouvelle référence. Foody ne relance jamais le débit automatiquement.
+
+Vérifiez le paiement avant de [clôturer le lot bancaire](/fr/help/payments/end-of-day#independent-terminal-and-cash-closing). Si la transmission a déjà eu lieu, utilisez le rapport SHVA existant. Ne retransmettez jamais pour vérifier un paiement. Foody compare les montants et les nombres de ventes et de remboursements des rapports X et SHVA séparément. Une vente supplémentaire du montant attendu, sans écart de remboursements, indique une transmission. Des nombres et montants identiques indiquent que cette vente n’a pas été transmise. Si le résultat reste ambigu, gardez le paiement en attente et contactez l’acquéreur.
+
+Pour une ancienne tentative sans récupération automatique, revenez sur l’addition d’origine et choisissez **Vérifier le paiement par carte** sans représenter la carte.
 
 Si la tentative d’origine propose **Vérifier et annuler si débité**, choisissez cette action pour annuler le débit. Foody vérifie la vente d’origine et demande son annulation si une autorisation correspond. Attendez la confirmation avant de reprendre l’encaissement. **Vérifier le paiement carte** enregistre une autorisation correspondante sur l’addition d’origine.
-
-Utilisez la caisse et le terminal d’origine. **Vérifier le paiement carte** contrôle la tentative interrompue. Foody enregistre une autorisation correspondante sur l’addition d’origine. Un refus, une annulation ou un arrêt avant encaissement confirmé par Foody permet un nouvel essai.
-
-Avec les versions compatibles de FoodyPOS sur iPad et de l’API, un Mini ou un Portable relié par le réseau et prêt peut encaisser une autre addition. L’addition d’origine reste en vérification. Sur un Portable qui exécute FoodyPOS, le contrôle de la passerelle laisse le paiement interrompu en attente.
-
-Si le terminal renvoie une vente précédente, laissez l’addition en vérification. Avant de réessayer, demandez à l’acquéreur de confirmer qu’il n’y a pas eu d’autorisation pour la tentative interrompue.
-
-Si le Mini a besoin d’une clôture alors qu’une addition est en vérification, suivez [la procédure de clôture du lot bancaire](/fr/help/payments/end-of-day#independent-terminal-and-cash-closing). La clôture efface l’historique de recherche du Mini. Suivez l’état de vérification sur l’addition d’origine dans Foody.
 
 <span id="ashrait-portable-card-copy" />
 

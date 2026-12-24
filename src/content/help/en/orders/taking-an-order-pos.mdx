@@ -10,7 +10,7 @@ tags:
   - modifiers
   - table
   - counter
-updatedAt: '2026-12-22'
+updatedAt: '2026-12-24'
 featureId: pos-order-entry
 audience: public
 releaseStatus: available
@@ -146,6 +146,8 @@ On a handheld running FoodyPOS 1.1.6 or later, open Floor plan from the bottom b
 On the updated POS, the last successfully saved local draft is retained in the device’s secure storage. Reopen FoodyPOS with the same account, restaurant and backend on the same installation. The counter basket can be recovered; for a table or named check, reopen its verified session. Contacts, selections, seats, courses and unsent additions retain their draft values; another table session or account cannot recover them. Wait for saving to be confirmed before leaving. Resolve a storage error instead of treating it as a successful save. Local retention does not replace the server-saved check or synchronize the draft to another device. After an uncertain send, verify the existing order: reopening never automatically resends, reprints or charges. Do not recreate the same food to bypass pending verification.
 
 For an uncertain send, first choose Verify saved result: this read does not resend food. For a table, named check or financial check, Resume original send asks for confirmation and, with a compatible API, resumes only the unchanged food with the same send reference. This explicit action never collects payment. If verification remains unavailable, open Orders to inspect the existing order and retain the original intent; do not recreate the sale. Merely reopening a basket does not authorize automatic replay of an old journal or another account’s intent.
+
+On a compatible handheld, **Verify saved result** checks only the order submission. Do not resend items. If a card payment is still pending, let Foody check the original attempt without presenting the card again.
 
 <span id="prepared-sumit-checkout-integration" />
 

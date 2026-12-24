@@ -7,7 +7,7 @@ apps: both
 tags:
   - payments
   - pos-payments
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-24'
 featureId: pos-payments
 audience: public
 releaseStatus: available
@@ -70,11 +70,11 @@ On an ordinary counter or table check on the updated handheld terminal, Pay open
 
 If checkout directs you to a pending close, follow [recovery in Current drawer](/en/help/payments/end-of-day#end-of-day-recovery). For an interrupted card attempt, follow [the original payment verification steps](/en/help/payments/ashrait-terminal-inspection#ashrait-last-transaction-recovery).
 
-After an outage, open the original terminal in Hardware and tap **Check Ashrait gateway**. Even if it is ready, use **Review the card payment** on the original check without presenting the card again.
+With automatic recovery enabled for regular Ashrait purchases, keep the original register signed in and the same terminal connected. After an interruption, reopen FoodyPOS if needed. Leave the card aside. Foody checks the existing attempt and keeps that terminal reserved. A ready gateway confirms connectivity only.
 
-On the compatible version, **Review the card payment** recovers the original attempt. When **Check and void if charged** is also offered, choose it when the debit should be reversed after matching it.
+A matching approval records the payment on the original check and uses its normal receipt process. If Foody confirms a refusal or that no approval was stored, you can start a new payment with a new reference. Foody never resubmits the card charge automatically.
 
-On compatible iPads, a paired Mini or Portable that is ready can serve another check. The interrupted payment stays under review.
+For an earlier attempt without automatic recovery, return to the original check and choose **Review the card payment** without presenting the card again.
 
 <span id="terminal-deposit" />
 
