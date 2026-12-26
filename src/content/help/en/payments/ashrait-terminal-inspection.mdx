@@ -44,6 +44,8 @@ A matching approval records the payment on the original check and uses its norma
 
 Check the payment before [closing the bank batch](/en/help/payments/end-of-day#independent-terminal-and-cash-closing). If transmission has already occurred, use the existing SHVA report. Never transmit again to check a payment. Foody compares the X and SHVA counts and amounts for sales and refunds separately. A single extra sale of the missing amount with unchanged refunds indicates transmission. Matching totals and counts indicate no transmission of that sale. If these checks are inconclusive, keep the payment on hold and contact the acquirer.
 
+For an interrupted purchase, compare the X and SHVA reports from the same physical device and the same period. A shared SHVA number cannot identify that device. Never use the combined Z or the other terminal’s report. If the evidence is ambiguous, leave the check under review and ask the acquirer before charging again.
+
 For an earlier attempt without automatic recovery, return to the original check and choose **Review the card payment** without presenting the card again.
 
 If the original attempt offers **Check and void if charged**, choose it when you intend to reverse the debit. Foody checks the original transaction and requests a void only on a matching approval. Wait for confirmation before collecting again. **Review the card payment** records a matching approval on the original check.

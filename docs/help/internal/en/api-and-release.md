@@ -350,9 +350,9 @@ Internal CST procedure. Allowlist the verified physical terminals on the API wit
 
 To change bank identifiers, resolve pending payments and close the previous batch. In Backoffice → Terminal fleet → Verifone maintenance, prepare a change for the same device and restaurant with values assigned by Verifone. Keep the existing login as the starting configuration. Authorize DID assignment only if it changes; FoodyPOS sends SetVhqDeviceId with the requested DID. After acknowledgement, or directly for a SHVA-only change, authorize the parameter download. The POS uses the new SHVA number for DownloadAshraitParameters when it changes. No direct VHQ API account is needed. Read the applied values on the intended terminal and record the verification in Backoffice. Only then does the new configuration become active for normal POS synchronization. If an outcome is unknown, record a saved result or verify the state on the original terminal before authorizing another command. Replacement and transfer remain separate procedures.
 
-On the Mini and Portable, verify recovery from an interrupted CST sale on its original check. A matched debit triggers Void 400. Wait for confirmation before collecting again. From Transactions on the originating POS, verify a full or partial refund and check 53 / MTI 100 in the CST trace.
+Test the Mini with its iPad and the Portable one at a time. On each device, verify an approval interrupted before recording, a restart during authorization and an approval followed by transmission before recovery. Use a fresh check for each case. Resolve a matching approval on the original check once. Keep refund and Void tests separate.
 
-On the designated iPad, close CST sales with both devices active. Compare cases where they share a SHVA number and where the numbers differ. Verify one transmission per number and one parameter refresh per device. Check the amounts and operation counts in the Z and reprint each SHVA report from history.
+Verify one transmission and one SHVA reference per physical reader, even when numbers match. Compare sales and refunds separately by count and amount with that device’s X. Reuse the original report for any review. For CST parameter maintenance, check the acknowledgement on each selected device.
 
 <span id="configurable-fulfillment-compatibility" />
 
