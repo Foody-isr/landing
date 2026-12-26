@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-12-22.
 
-128 fiches de fonctionnalités, 1271 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3184 fichiers applicatifs et 2639 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+128 fiches de fonctionnalités, 1271 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3188 fichiers applicatifs et 2642 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -12,9 +12,9 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 |---|---:|---:|---|
 | foodyadmin | 908 | 895 | f376109429ed ; versioned |
 | foodybackoffice | 68 | 60 | 9d2abe596455 ; versioned |
-| foodyserver | 1063 | 1193 | 0a96f6a32219 ; versioned |
+| foodyserver | 1065 | 1194 | 3b381e66f43e ; versioned |
 | foodyweb | 411 | 216 | 7a923d0d08d9 ; versioned |
-| foodypos | 457 | 193 | 06af6e8bb893 ; versioned |
+| foodypos | 459 | 195 | 06af6e8bb893 ; versioned |
 | foodylanding | 187 | 36 | 57a30468b600 ; versioned |
 | foodyowner | 90 | 46 | 0d2abc12d589 ; local-release-unverified |
 
@@ -991,7 +991,7 @@ Identifiant : `pos-payments`. Public : public. Disponibilité : available. Servi
 
 ### [Connecter et retrouver le Victa Mini sur iPad](../../src/content/help/fr/payments/victa-mini.mdx)
 
-Identifiant : `pos-victa-mini`. Public : public. Disponibilité : available. Services : foodybackoffice, foodyserver, foodypos.
+Identifiant : `pos-victa-mini`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
 
 - [Connecter et retrouver le Victa Mini sur iPad](../../src/content/help/fr/payments/victa-mini.mdx#connection)
 - [Consulter les identifiants du terminal](../../src/content/help/fr/payments/victa-mini.mdx#terminal-identifiers)
@@ -1041,7 +1041,7 @@ Identifiant : `stancer-cash-guarantee`. Public : public. Disponibilité : availa
 
 ### [Solde en caisse, clôture et rapport Z](../../src/content/help/fr/payments/end-of-day.mdx)
 
-Identifiant : `pos-end-of-day`. Public : public. Disponibilité : local-release-unverified. Services : foodyadmin, foodyserver, foodypos.
+Identifiant : `pos-end-of-day`. Public : public. Disponibilité : local-release-unverified. Services : foodyserver, foodypos.
 
 - [Vérifier ce que couvre la clôture](../../src/content/help/fr/payments/end-of-day.mdx#end-of-day-scope)
 - [Compter, transmettre et archiver](../../src/content/help/fr/payments/end-of-day.mdx#end-of-day-run)
@@ -1077,7 +1077,7 @@ Identifiant : `payments-transactions`. Public : public. Disponibilité : availab
 
 ### [Consulter la dernière transaction du terminal](../../src/content/help/fr/payments/ashrait-terminal-inspection.mdx)
 
-Identifiant : `pos-ashrait-terminal-inspection`. Public : public. Disponibilité : available. Services : foodypos.
+Identifiant : `pos-ashrait-terminal-inspection`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
 
 - [Consulter la dernière transaction du terminal](../../src/content/help/fr/payments/ashrait-terminal-inspection.mdx#ashrait-last-transaction-inspection)
 - [Capacités des rapports Ashrait en Israël](../../src/content/help/fr/payments/ashrait-terminal-inspection.mdx#terminal-reports-advanced)
