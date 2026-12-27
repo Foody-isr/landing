@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-end-of-day
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-27'
 featureId: pos-end-of-day
 audience: public
 releaseStatus: local-release-unverified
@@ -173,7 +173,9 @@ Vérifiez tout paiement en attente sur le terminal d’origine avant de transmet
 
 Dans **Caisses et terminaux**, vérifiez les paiements en attente puis touchez **Clôturer la session du terminal**. Foody fige les ventes, remboursements et annulations confirmés de cette période. Une nouvelle vente sur ce lecteur demande une nouvelle ouverture. Le tiroir et les autres terminaux gardent leur état. Une opération carte en cours bloque le changement de session. Si Foody a déjà libéré le lecteur, la vérification reste visible sur l’addition d’origine et vous pouvez ouvrir ou fermer une session. Cette action ne valide aucun paiement et ne transmet aucun lot.
 
-Après la fermeture d’un service avec de nouvelles opérations, choisissez **Clôturer le lot bancaire** sur le Portable et confirmez une fois. Laissez FoodyPOS ouvert. Sur l’iPad principal, choisissez **Gérer les clôtures bancaires** et sélectionnez l’appareil. Reprenez toute clôture en cours. Ne relancez jamais une transmission confirmée.
+Sur le Portable, ouvrez **Plus → Caisses et terminaux**. Une fois la session clôturée, choisissez **Clôturer le lot bancaire** et confirmez une fois. Laissez FoodyPOS ouvert. Pour la première transmission de cet appareil, le bouton peut apparaître même si le rapport X est vide. Vérifiez que le lot n’a pas déjà été transmis, surtout après un nettoyage des données. Une session vide ouverte puis refermée ne permet pas de renvoyer un lot confirmé.
+
+Sur l’iPad principal, choisissez **Gérer les clôtures bancaires** et sélectionnez l’appareil. Si une clôture est en cours, reprenez-la. En cas de doute, vérifiez le rapport de transmission avant toute nouvelle action.
 
 Sélectionnez une date. Le Portable affiche son activité. L’iPad principal et Foody Admin réunissent les terminaux, les ventes par employé, les rapports bancaires et le tiroir. Les totaux du jour suivent l’heure du restaurant. Une session ouverte couvre toute sa durée. Un rapport de session fermé figure au jour de clôture. Une transmission bancaire ne compte pas comme une nouvelle vente.
 

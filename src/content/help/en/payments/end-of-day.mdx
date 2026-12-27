@@ -7,7 +7,7 @@ apps: foodypos
 tags:
   - payments
   - pos-end-of-day
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-27'
 featureId: pos-end-of-day
 audience: public
 releaseStatus: local-release-unverified
@@ -173,7 +173,9 @@ Resolve any open card payment on the original terminal before sending its batch.
 
 In **Registers and terminals**, review pending payments and choose **Close terminal session**. Foody freezes confirmed sales, refunds and voids for that period. Reopen the reader before a new sale. Other readers and the drawer keep their state. An active card operation blocks session changes. If Foody has released the reader, the review stays visible on the original check and you can open or close a session. This action does not approve a payment or send a bank batch.
 
-After closing a session with new activity, choose **Close bank batch** on the Portable and confirm once. Keep FoodyPOS open. On the main iPad, choose **Manage bank closings** and select the device. If a close is underway, resume that request. Never repeat a confirmed transmission.
+On the Portable, open **More → Registers and terminals**. Once the session is closed, choose **Close bank batch** and confirm once. Keep FoodyPOS open. For the first transmission on this device the button can appear even with an empty X report. Check that the batch has not already been sent, especially after a data reset. Opening and closing an empty session does not let you resend a confirmed batch.
+
+On the main iPad, choose **Manage bank closings** and select the device. Resume any closing already in progress. If in doubt, check the transmission report before taking further action.
 
 Select a date. The Portable shows its own activity. The main iPad and Foody Admin bring together all readers, staff sales, bank reports and drawer reports. Day totals use restaurant time. An open session covers its entire duration. A closed session appears on its closing date. Bank transmissions never count as new sales.
 
