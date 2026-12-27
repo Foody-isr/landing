@@ -3563,12 +3563,25 @@
           "en": "In the item editor, Menus → Add to menus selects groups or creates one under an existing carte. New groups are selected automatically. Saving the item updates private drafts; publish each carte afterwards. For series selection, cancellation and error recovery, follow [Create a group from the item editor](/en/help/menu/creating-a-menu-item#groups-from-item).",
           "he": "בעורך הפריט, תפריטים → הוספה לתפריטים מאפשר לבחור קבוצות או ליצור קבוצה תחת תפריט קיים. קבוצה חדשה נבחרת אוטומטית. שמירת הפריט מעדכנת טיוטות פרטיות; פרסמו כל תפריט לאחר מכן. לבחירת סדרה, ביטול וטיפול בשגיאות, ראו [יצירת קבוצה מתוך עורך הפריט](/he/help/menu/creating-a-menu-item#groups-from-item)."
         }
+      },
+      {
+        "id": "shared-web-price-display",
+        "title": {
+          "fr": "Choisir les articles qui affichent le minimum",
+          "en": "Choose which items show the minimum",
+          "he": "בחירת פריטים להצגת מחיר מינימום"
+        },
+        "instructions": {
+          "fr": "Pour afficher le prix le plus bas sur certains articles, ouvrez chaque fiche concernée et activez [le prix d’entrée sur le site](/fr/help/menu/creating-a-menu-item#web-starting-price). Ce choix suit le même article dans tous les groupes de la page de commande. Les autres articles gardent leur réglage.",
+          "en": "To show the lowest price for selected items, open each one and enable [starting price on the website](/en/help/menu/creating-a-menu-item#web-starting-price). This follows the same item across groups on the order page. Other items keep their settings.",
+          "he": "כדי להציג את המחיר הנמוך ביותר בפריטים מסוימים, פתחו כל פריט והפעילו [מחיר התחלתי באתר](/he/help/menu/creating-a-menu-item#web-starting-price). ההגדרה חלה על אותו פריט בכל הקבוצות בדף ההזמנה. שאר הפריטים שומרים על ההגדרה שלהם."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": true,
-    "procedureUpdatedAt": "2026-11-02",
+    "procedureUpdatedAt": "2026-12-27",
     "updatedAt": "2026-10-28"
   },
   {
@@ -3591,10 +3604,14 @@
         "src/components/menu-item/**",
         "src/components/MenuGroupPicker.tsx",
         "src/lib/item-menu-assignments.ts",
-        "src/lib/itemDraft.ts"
+        "src/lib/itemDraft.ts",
+        "src/lib/api.ts",
+        "src/lib/i18n.tsx"
       ],
       "foodyserver": [
-        "internal/menu/**"
+        "internal/menu/**",
+        "internal/common/models.go",
+        "migrations/400_web_starting_price_only.sql"
       ],
       "foodypos": [
         "lib/features/menu/**"
@@ -3815,12 +3832,25 @@
           "en": "After saving an article, configure its production time and deadlines under preparation settings and Save. With compatible versions, Products already prepared has an independent quantity and validity date, saved by Apply. For example, a cake can be ready immediately while enough units remain, then require one hour of production after shelf stock is exhausted, provided the other rules still permit production. See [prepared stock](/en/help/kitchen/availability#prepared-product-stock) for allowances, formats, cancellations and conflicts. Remaining units do not automatically change preparation, visibility or delivery coverage. Articles already configured for immediate sale retain their settings.\n\nTo offer several ready items on the same day, use the same [scheduled group](/en/help/kitchen/availability#scheduled-prepared-group) name on each item. Each item must already belong to the published menu. Choose its receiving days and services, then apply.",
           "he": "לאחר שמירת פריט הגדירו את זמן ההכנה ומועדי הסגירה ושמרו. בגרסאות תואמות, למוצרים שכבר הוכנו יש כמות ותאריך תוקף נפרדים, הנשמרים בהחלה. לדוגמה, עוגה יכולה להיות מוכנה מיד כאשר יש מספיק יחידות, ולאחר אזילתן לדרוש שעת ייצור, אם הכללים האחרים עדיין מאפשרים ייצור. ראו [מלאי מוכן](/he/help/kitchen/availability#prepared-product-stock) למכסות, גדלים, ביטולים והתנגשויות. כמות שנותרה אינה משנה אוטומטית זמן הכנה, נראות או כיסוי משלוח. פריטים שכבר הוגדרו למכירה מיידית שומרים על הגדרותיהם.\n\nכדי להציע כמה פריטים מוכנים באותו יום, הגדירו בכל פריט שם זהה של [קבוצה מתוזמנת](/he/help/kitchen/availability#scheduled-prepared-group). כל פריט חייב להשתייך לתפריט שפורסם. בחרו ימי קבלה ואופני הזמנה והחילו."
         }
+      },
+      {
+        "id": "web-starting-price",
+        "title": {
+          "fr": "Afficher seulement le prix d’entrée sur le site",
+          "en": "Show just the starting price on the website",
+          "he": "הצגת המחיר ההתחלתי בלבד באתר"
+        },
+        "instructions": {
+          "fr": "Dans Articles, créez ou ouvrez l’article. Sous le prix, activez Afficher uniquement le prix d’entrée sur le site et enregistrez. La carte de cet article affiche son prix en ligne le plus bas sur la page de commande. Ouvrez l’article pour vérifier toutes les tailles et leurs tarifs. Désactivez l’option pour reprendre le réglage de la page. Cette option concerne les articles standard, hors formules et vente au poids.",
+          "en": "In Items, create or open an item. Below the price, turn on Show only the starting price on the website and save. This item’s order card shows the lowest online price. Open it to check all sizes and their prices. Turn the switch off to follow the page setting again. This option is available for standard items and excludes combos and items sold by weight.",
+          "he": "בפריטים צרו פריט או פתחו פריט קיים. מתחת למחיר הפעילו הצגת המחיר ההתחלתי בלבד באתר ושמרו. כרטיס הפריט בדף ההזמנה מציג את המחיר הנמוך ביותר באתר. פתחו את הפריט כדי לבדוק את כל הגדלים והמחירים. כבו את האפשרות כדי לחזור להגדרת הדף. האפשרות מיועדת לפריטים רגילים ואינה חלה על ארוחות משולבות או על מכירה לפי משקל."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": true,
-    "procedureUpdatedAt": "2026-12-17",
+    "procedureUpdatedAt": "2026-12-27",
     "updatedAt": "2026-10-20"
   },
   {
@@ -4764,12 +4794,25 @@
           "en": "With compatible API, Admin, web and POS versions and menu editing permission, open Items & menus → Items → an item → Price and variants. For a Describes the variant group, turn Choice required on or off, then Save in the item header. When on, every visible position needs one choice. When off, each position may remain empty and accepts at most one choice. Reopen the item to check the setting. It applies only to this group on this item: the Options library keeps the shared choices and explains where to configure their requirement. A Determines the price group retains its priced-format behavior and does not offer this setting. Existing groups stay required until you explicitly change this checkbox. For a Number Cake, keep Digit / Letter required to request its character; make a decoration optional when it can be omitted. Visibility conditions remain independent: hidden positions are never requested. Descriptive choices add no surcharge. If saving fails, retain your input and check compatible versions before retrying; an older client may still require an optional choice.",
           "he": "עם גרסאות תואמות של API, Admin, אתר ו־POS והרשאה לעריכת התפריט, פתחו פריטים ותפריטים → פריטים → פריט → מחיר ווריאציות. בקבוצה שמגדירה את הגרסה, הפעילו או כבו בחירה חובה ואז שמרו בכותרת הפריט. כשהאפשרות פעילה, נדרשת בחירה אחת בכל מיקום גלוי. כשהיא כבויה, כל מיקום יכול להישאר ריק ומקבל לכל היותר בחירה אחת. פתחו שוב את הפריט כדי לבדוק את ההגדרה. היא חלה רק על קבוצה זו בפריט זה: ספריית האפשרויות שומרת את הבחירות המשותפות ומסבירה היכן להגדיר את החובה. קבוצה שקובעת את המחיר שומרת על התנהגות הגודל המתומחר ואינה מציגה הגדרה זו. קבוצות קיימות נשארות חובה עד לשינוי מפורש של התיבה. בעוגת מספרים השאירו ספרה / אות כחובה כדי לבקש את התו; אפשר להפוך קישוט ללא חובה אם אפשר לוותר עליו. תנאי התצוגה נפרדים: מיקום מוסתר אינו נדרש. בחירות תיאוריות אינן מוסיפות תשלום. בכשל שמירה שמרו את הערכים ובדקו גרסאות תואמות לפני ניסיון חוזר; לקוח ישן עשוי עדיין לדרוש בחירה שהוגדרה כלא חובה."
         }
+      },
+      {
+        "id": "lowest-option-price",
+        "title": {
+          "fr": "Vérifier le prix selon la taille",
+          "en": "Check prices by size",
+          "he": "בדיקת מחירים לפי גודל"
+        },
+        "instructions": {
+          "fr": "Sur le site, une petite taille à 35 et une grande à 70 peuvent afficher 35 sur la carte avec l’option de prix d’entrée. Ouvrez la fiche et choisissez la grande taille pour vérifier le prix de 70. Les prix des tailles, la sélection initiale et les suppléments restent inchangés.",
+          "en": "With the starting price option enabled, sizes priced at 35 and 70 can show 35 on the order card. Open the item and select the larger size to check that it costs 70. Size prices, initial selection and extras stay unchanged.",
+          "he": "כאשר הצגת המחיר ההתחלתי פעילה, פריט בגדלים שעולים 35 ו־70 יכול להציג 35 בכרטיס. פתחו את הפריט ובחרו בגודל הגדול כדי לוודא שמחירו 70. מחירי הגדלים, הבחירה הראשונית והתוספות נשארים ללא שינוי."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": true,
-    "procedureUpdatedAt": "2026-10-29",
+    "procedureUpdatedAt": "2026-12-27",
     "updatedAt": "2026-10-20"
   },
   {
@@ -6223,6 +6266,19 @@
           "fr": "Dans Liste des articles, choisissez le Style du menu des catégories, puis ouvrez Menu des catégories → Modifier les couleurs de ce style. Vous pouvez aussi passer par Design du site → Couleurs → Personnaliser les couleurs du menu → Menu des catégories. Vérifiez que le style de couleurs sélectionné est celui de la page de commande. Le préréglage Wolt utilise sa propre palette.\n\n- Souligné affiche Texte et soulignement de la catégorie sélectionnée. La même couleur s’applique au nom du groupe actif et au trait sous son nom.\n- Texte simple affiche Texte de la catégorie sélectionnée.\n- Pastille et Arrondi affichent aussi les fonds des catégories, avec un fond séparé pour la catégorie sélectionnée. Ces fonds sont conservés lorsque vous changez de style et réapparaissent au retour à Pastille ou Arrondi.\n\nFond de la barre règle l’arrière-plan de la navigation. Texte des catégories règle les liens des groupes non sélectionnés, la recherche et ses icônes. Texte des cartes règle les noms et le soulignement des onglets des cartes, par exemple BASSARI et HALAVI. Rétablir automatique sur le texte de la catégorie sélectionnée choisit un texte clair ou sombre selon le fond visible. Vérifiez les deux niveaux de navigation dans l’aperçu sur ordinateur et mobile, puis publiez et contrôlez la page publique.",
           "en": "In Item list, choose the Category menu style, then open Category menu → Edit colors in this style. You can also go to Site design → Colors → Customize menu colors → Category menu. Check that the selected color style is the one assigned to the order page. The Wolt preset uses its own palette.\n\n- Underline shows Selected category text and underline. The same color applies to the active group name and the line below it.\n- Plain text shows Selected category text.\n- Pill and Rounded also show category backgrounds, with a separate background for the selected category. These colors are saved when you switch styles and reappear when you return to Pill or Rounded.\n\nBar background sets the navigation background. Category text sets the color of unselected group links, search and its icons. Menu text sets the names and underline of menu tabs such as BASSARI and HALAVI. Reset to automatic on the selected category text chooses light or dark text based on the visible background. Check both levels of navigation in desktop and mobile preview, then publish and review the public page.",
           "he": "ברשימת הפריטים, בחרו את סגנון תפריט הקטגוריות, ואז פתחו תפריט קטגוריות → עריכת צבעים בסגנון זה. אפשר גם לעבור דרך עיצוב האתר → צבעים → התאמת צבעי התפריט → תפריט קטגוריות. ודאו שסגנון הצבעים הנבחר הוא הסגנון שהוקצה לדף ההזמנה. הגדרת Wolt משתמשת בפלטת צבעים משלה.\n\n- קו תחתון מציג את ההגדרה טקסט וקו תחתון של הקטגוריה הנבחרת. אותו צבע חל על שם הקבוצה הפעילה ועל הקו שמתחתיו.\n- טקסט רגיל מציג את ההגדרה טקסט הקטגוריה הנבחרת.\n- גלולה ומעוגל מציגים גם את צבעי הרקע של הקטגוריות, עם רקע נפרד לקטגוריה הנבחרת. צבעים אלה נשמרים במעבר לסגנון אחר ומופיעים שוב בחזרה לגלולה או למעוגל.\n\nרקע הסרגל קובע את רקע הניווט. טקסט הקטגוריות קובע את צבע הקישורים לקבוצות שלא נבחרו, החיפוש והסמלים שלו. טקסט התפריטים קובע את צבע שמות לשוניות התפריטים והקו התחתון שלהן, למשל BASSARI ו-HALAVI. איפוס לאוטומטי בצבע הטקסט של הקטגוריה הנבחרת בוחר טקסט בהיר או כהה לפי הרקע הנראה. בדקו את שתי רמות הניווט בתצוגה המקדימה במחשב ובנייד, פרסמו ובדקו את הדף הציבורי."
+        }
+      },
+      {
+        "id": "order-color-shortcut",
+        "title": {
+          "fr": "Modifier les bonnes couleurs du menu",
+          "en": "Edit the colors used by the menu",
+          "he": "שינוי הצבעים שבשימוש התפריט"
+        },
+        "instructions": {
+          "fr": "Sur la page de commande, ouvrez Liste des articles → Modifier les couleurs du menu. Ce raccourci ouvre le style utilisé par le menu, qui peut différer du style par défaut du site. Dans l’aperçu, cliquez sur le prix ou le nom pour le recolorer. Passez à Fiche article pour modifier les couleurs après ouverture du produit. Le préréglage Wolt conserve ses couleurs fixes tant que vous ne revenez pas aux couleurs du site.",
+          "en": "On the order page, open Item list → Edit menu colors. This opens the menu’s own style, which may differ from the site default. Select the price or name in the preview to recolor it. Choose Item details to edit colors seen after opening a product. The Wolt preset keeps its own colors until you switch back to site colors.",
+          "he": "בדף ההזמנה פתחו רשימת פריטים ← עריכת צבעי התפריט. קיצור הדרך פותח את הסגנון של התפריט, שעשוי להיות שונה מברירת המחדל של האתר. לחצו על המחיר או על שם הפריט בדוגמה כדי לשנות את הצבע. בחרו פרטי פריט לשינוי הצבעים בפתיחת המוצר. לערכת Wolt צבעים קבועים עד שחוזרים לצבעי האתר."
         }
       }
     ],
@@ -10425,12 +10481,25 @@
           "en": "In Item list, choose the Category menu style, then open Category menu → Edit colors in this style. You can also go to Site design → Colors → Customize menu colors → Category menu. Check that the selected color style is the one assigned to the order page. The Wolt preset uses its own palette.\n\n- Underline shows Selected category text and underline. The same color applies to the active group name and the line below it.\n- Plain text shows Selected category text.\n- Pill and Rounded also show category backgrounds, with a separate background for the selected category. These colors are saved when you switch styles and reappear when you return to Pill or Rounded.\n\nBar background sets the navigation background. Category text sets the color of unselected group links, search and its icons. Menu text sets the names and underline of menu tabs such as BASSARI and HALAVI. Reset to automatic on the selected category text chooses light or dark text based on the visible background. Check both levels of navigation in desktop and mobile preview, then publish and review the public page.",
           "he": "ברשימת הפריטים, בחרו את סגנון תפריט הקטגוריות, ואז פתחו תפריט קטגוריות → עריכת צבעים בסגנון זה. אפשר גם לעבור דרך עיצוב האתר → צבעים → התאמת צבעי התפריט → תפריט קטגוריות. ודאו שסגנון הצבעים הנבחר הוא הסגנון שהוקצה לדף ההזמנה. הגדרת Wolt משתמשת בפלטת צבעים משלה.\n\n- קו תחתון מציג את ההגדרה טקסט וקו תחתון של הקטגוריה הנבחרת. אותו צבע חל על שם הקבוצה הפעילה ועל הקו שמתחתיו.\n- טקסט רגיל מציג את ההגדרה טקסט הקטגוריה הנבחרת.\n- גלולה ומעוגל מציגים גם את צבעי הרקע של הקטגוריות, עם רקע נפרד לקטגוריה הנבחרת. צבעים אלה נשמרים במעבר לסגנון אחר ומופיעים שוב בחזרה לגלולה או למעוגל.\n\nרקע הסרגל קובע את רקע הניווט. טקסט הקטגוריות קובע את צבע הקישורים לקבוצות שלא נבחרו, החיפוש והסמלים שלו. טקסט התפריטים קובע את צבע שמות לשוניות התפריטים והקו התחתון שלהן, למשל BASSARI ו-HALAVI. איפוס לאוטומטי בצבע הטקסט של הקטגוריה הנבחרת בוחר טקסט בהיר או כהה לפי הרקע הנראה. בדקו את שתי רמות הניווט בתצוגה המקדימה במחשב ובנייד, פרסמו ובדקו את הדף הציבורי."
         }
+      },
+      {
+        "id": "visual-color-picker",
+        "title": {
+          "fr": "Repérer une couleur dans l’aperçu",
+          "en": "Find a color in the preview",
+          "he": "איתור צבע בתצוגה המקדימה"
+        },
+        "instructions": {
+          "fr": "Dans Design du site → Couleurs, choisissez Site, Menu ou Fiche article. Cliquez sur une zone de l’exemple ou ouvrez Élément à modifier. La liste donne aussi accès aux fonds de barre, aux options, aux boutons et aux textes. Choisissez une pastille ou saisissez le code hexadécimal, puis appuyez sur Entrée. Vérifiez le numéro du style et ses autres utilisations avant de publier. Rétablir automatique permet de suivre à nouveau la couleur héritée du style.",
+          "en": "In Site design → Colors, choose Site, Menu or Item details. Click part of the sample or open Element to edit. The list also includes bar backgrounds, options, buttons and text. Choose a swatch or enter a hex color and press Enter. Check the style number and where else the style is used before publishing. Reset to automatic restores the inherited color.",
+          "he": "בעיצוב האתר ← צבעים בחרו אתר, תפריט או פרטי פריט. לחצו על אזור בדוגמה או בחרו רכיב לעריכה. הרשימה כוללת גם רקעים של פסים, אפשרויות, כפתורים וטקסט. בחרו צבע או הזינו קוד הקסדצימלי ולחצו על Enter. לפני הפרסום בדקו את מספר הסגנון והיכן עוד הוא משמש. איפוס לאוטומטי מחזיר את הצבע שהרכיב מקבל מהסגנון."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-11-24"
+    "procedureUpdatedAt": "2026-12-27"
   },
   {
     "id": "website-navigation",
@@ -10891,7 +10960,10 @@
         "src/lib/i18n.tsx",
         "src/lib/website-v3/site-colors.ts",
         "src/components/website-v3/SiteColorsEditor.tsx",
-        "src/lib/website-v3/order-design.ts"
+        "src/lib/website-v3/order-design.ts",
+        "src/components/website-v3/ColorStylePreview.tsx",
+        "src/components/website-v3/SiteDesign.tsx",
+        "src/components/website-v3/editor.css"
       ],
       "foodyweb": [
         "components/website-v3/**",
@@ -10909,7 +10981,8 @@
         "lib/useWebsitePanelAnchor.ts",
         "components/WebsiteOrderEntry.tsx",
         "components/WebsitePickupBranches.tsx",
-        "lib/useOrderCategoryScroll.ts"
+        "lib/useOrderCategoryScroll.ts",
+        "services/api.ts"
       ],
       "foodyserver": [
         "internal/support/corpus.json"
@@ -11058,12 +11131,25 @@
           "en": "In Item list, choose the Category menu style, then open Category menu → Edit colors in this style. You can also go to Site design → Colors → Customize menu colors → Category menu. Check that the selected color style is the one assigned to the order page. The Wolt preset uses its own palette.\n\n- Underline shows Selected category text and underline. The same color applies to the active group name and the line below it.\n- Plain text shows Selected category text.\n- Pill and Rounded also show category backgrounds, with a separate background for the selected category. These colors are saved when you switch styles and reappear when you return to Pill or Rounded.\n\nBar background sets the navigation background. Category text sets the color of unselected group links, search and its icons. Menu text sets the names and underline of menu tabs such as BASSARI and HALAVI. Reset to automatic on the selected category text chooses light or dark text based on the visible background. Check both levels of navigation in desktop and mobile preview, then publish and review the public page.",
           "he": "ברשימת הפריטים, בחרו את סגנון תפריט הקטגוריות, ואז פתחו תפריט קטגוריות → עריכת צבעים בסגנון זה. אפשר גם לעבור דרך עיצוב האתר → צבעים → התאמת צבעי התפריט → תפריט קטגוריות. ודאו שסגנון הצבעים הנבחר הוא הסגנון שהוקצה לדף ההזמנה. הגדרת Wolt משתמשת בפלטת צבעים משלה.\n\n- קו תחתון מציג את ההגדרה טקסט וקו תחתון של הקטגוריה הנבחרת. אותו צבע חל על שם הקבוצה הפעילה ועל הקו שמתחתיו.\n- טקסט רגיל מציג את ההגדרה טקסט הקטגוריה הנבחרת.\n- גלולה ומעוגל מציגים גם את צבעי הרקע של הקטגוריות, עם רקע נפרד לקטגוריה הנבחרת. צבעים אלה נשמרים במעבר לסגנון אחר ומופיעים שוב בחזרה לגלולה או למעוגל.\n\nרקע הסרגל קובע את רקע הניווט. טקסט הקטגוריות קובע את צבע הקישורים לקבוצות שלא נבחרו, החיפוש והסמלים שלו. טקסט התפריטים קובע את צבע שמות לשוניות התפריטים והקו התחתון שלהן, למשל BASSARI ו-HALAVI. איפוס לאוטומטי בצבע הטקסט של הקטגוריה הנבחרת בוחר טקסט בהיר או כהה לפי הרקע הנראה. בדקו את שתי רמות הניווט בתצוגה המקדימה במחשב ובנייד, פרסמו ובדקו את הדף הציבורי."
         }
+      },
+      {
+        "id": "item-colors-and-prices",
+        "title": {
+          "fr": "Séparer fond, contour et prix des articles",
+          "en": "Set card backgrounds, outlines and prices",
+          "he": "הגדרת הרקע, קו המתאר והמחיר בכרטיסי פריטים"
+        },
+        "instructions": {
+          "fr": "Dans Liste des articles → Modifier les couleurs du menu, choisissez Fond de la liste pour la page et Fond des cartes pour chaque article. Choisissez Bordure des cartes pour la couleur du trait, puis Bordure → Contour pour le rendre visible sur cette page. Titres des catégories, Nom des articles et Prix et portion sont trois réglages distincts. Contrôlez l’aperçu et publiez. Les changements de couleur se répercutent partout où ce style est utilisé.\n\nDans Prix des articles, Prix d’entrée applique le minimum au menu entier. Pour cibler quelques produits, conservez la fourchette et activez le [prix d’entrée sur les fiches concernées](/fr/help/menu/creating-a-menu-item#web-starting-price).",
+          "en": "In Item list → Edit menu colors, use List background for the page and Card background for each item. Pick Card border for the line color, then choose Border → Outline to show it on this page. Category headings, item names and prices have separate controls. Check the preview and publish. Colors change wherever this style is used.\n\nIn Item prices, Starting price shows the minimum across the menu. To target certain products, keep the range setting and [enable the starting price on those items](/en/help/menu/creating-a-menu-item#web-starting-price).",
+          "he": "ברשימת פריטים ← עריכת צבעי התפריט בחרו רקע הרשימה לדף ורקע הכרטיס לכל פריט. בחרו גבול הכרטיס לצבע הקו ואז מסגרת ← קו מתאר כדי להציג אותו בדף. לכותרות הקטגוריות, לשמות הפריטים ולמחירים יש הגדרות נפרדות. בדקו את התצוגה המקדימה ופרסמו. הצבעים משתנים בכל מקום שבו משמש הסגנון.\n\nבמחירי פריטים, מחיר התחלתי מציג את המחיר הנמוך בכל התפריט. לבחירת פריטים מסוימים השאירו את טווח המחירים ו[הפעילו את ההגדרה בפריטים המתאימים](/he/help/menu/creating-a-menu-item#web-starting-price)."
+        }
       }
     ],
     "audience": "public",
     "status": "available",
     "preserveExisting": false,
-    "procedureUpdatedAt": "2026-12-16"
+    "procedureUpdatedAt": "2026-12-27"
   },
   {
     "id": "website-journey",
