@@ -2,7 +2,7 @@
 
 Révision du relevé : 2026-12-27.
 
-128 fiches de fonctionnalités, 1271 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3188 fichiers applicatifs et 2642 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+128 fiches de fonctionnalités, 1277 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3190 fichiers applicatifs et 2643 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,9 +10,9 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 908 | 895 | f376109429ed ; versioned |
+| foodyadmin | 909 | 896 | f376109429ed ; versioned |
 | foodybackoffice | 68 | 60 | 9d2abe596455 ; versioned |
-| foodyserver | 1065 | 1194 | 3b381e66f43e ; versioned |
+| foodyserver | 1066 | 1194 | 3b381e66f43e ; versioned |
 | foodyweb | 411 | 216 | 7a923d0d08d9 ; versioned |
 | foodypos | 459 | 195 | 06af6e8bb893 ; versioned |
 | foodylanding | 187 | 36 | 57a30468b600 ; versioned |
@@ -495,6 +495,7 @@ Identifiant : `menu-categories-and-items`. Public : public. Disponibilité : ava
 - [Afficher et faire défiler l’éditeur de stock](../../src/content/help/fr/menu/categories-and-items.mdx#stock-editor-layout)
 - [Choisir la source du stock et son profil](../../src/content/help/fr/menu/categories-and-items.mdx#availability-rule-in-stock-modal)
 - [Créer et affecter un groupe depuis la fiche article](../../src/content/help/fr/menu/categories-and-items.mdx#groups-from-item)
+- [Choisir les articles qui affichent le minimum](../../src/content/help/fr/menu/categories-and-items.mdx#shared-web-price-display)
 
 ### [Créer un article du menu, étape par étape](../../src/content/help/fr/menu/creating-a-menu-item.mdx)
 
@@ -515,6 +516,7 @@ Identifiant : `menu-creating-a-menu-item`. Public : public. Disponibilité : ava
 - [Parcourir la bibliothèque sur mobile](../../src/content/help/fr/menu/creating-a-menu-item.mdx#mobile-terminal-pages)
 - [Créer et affecter un groupe depuis la fiche article](../../src/content/help/fr/menu/creating-a-menu-item.mdx#groups-from-item)
 - [Séparer fabrication et produits déjà prêts](../../src/content/help/fr/menu/creating-a-menu-item.mdx#prepared-product-stock)
+- [Afficher seulement le prix d’entrée sur le site](../../src/content/help/fr/menu/creating-a-menu-item.mdx#web-starting-price)
 
 ### [Configurer les ingrédients et portions](../../src/content/help/fr/menu/ingredients-and-portions.mdx)
 
@@ -588,6 +590,7 @@ Identifiant : `menu-variants-and-sizes`. Public : public. Disponibilité : avail
 - [Choisir une variante sur mobile](../../src/content/help/fr/menu/variants-and-sizes.mdx#mobile-terminal)
 - [Parcourir la bibliothèque sur mobile](../../src/content/help/fr/menu/variants-and-sizes.mdx#mobile-terminal-pages)
 - [Choisir si une option est obligatoire](../../src/content/help/fr/menu/variants-and-sizes.mdx#option-choice-requirement)
+- [Vérifier le prix selon la taille](../../src/content/help/fr/menu/variants-and-sizes.mdx#lowest-option-price)
 
 ### [Modificateurs et règles de sélection](../../src/content/help/fr/menu/modifiers.mdx)
 
@@ -1148,6 +1151,7 @@ Identifiant : `website-qr-customize-your-site`. Public : public. Disponibilité 
 - [Vérifier l’entrée de commande sur mobile](../../src/content/help/fr/website-qr/customize-your-site.mdx#mobile-fulfillment-review)
 - [Accès aux nouveaux réglages](../../src/content/help/fr/website-qr/customize-your-site.mdx#related-service-controls)
 - [Séparer les couleurs des cartes et des catégories](../../src/content/help/fr/website-qr/customize-your-site.mdx#menu-and-category-text-colors)
+- [Modifier les bonnes couleurs du menu](../../src/content/help/fr/website-qr/customize-your-site.mdx#order-color-shortcut)
 
 ### [Apparence et identité du site](../../src/content/help/fr/website-qr/design-and-branding.mdx)
 
@@ -1162,6 +1166,7 @@ Identifiant : `website-design`. Public : public. Disponibilité : available. Ser
 - [Vérifier l’entrée de commande sur mobile](../../src/content/help/fr/website-qr/design-and-branding.mdx#mobile-fulfillment-review)
 - [Accès aux nouveaux réglages](../../src/content/help/fr/website-qr/design-and-branding.mdx#related-service-controls)
 - [Séparer les couleurs des cartes et des catégories](../../src/content/help/fr/website-qr/design-and-branding.mdx#menu-and-category-text-colors)
+- [Repérer une couleur dans l’aperçu](../../src/content/help/fr/website-qr/design-and-branding.mdx#visual-color-picker)
 
 ### [En-tête, navigation et pied de page](../../src/content/help/fr/website-qr/navigation-and-footer.mdx)
 
@@ -1212,6 +1217,7 @@ Identifiant : `website-order-design`. Public : public. Disponibilité : availabl
 - [Vérifier l’entrée de commande sur mobile](../../src/content/help/fr/website-qr/order-page.mdx#mobile-fulfillment-review)
 - [Accès aux nouveaux réglages](../../src/content/help/fr/website-qr/order-page.mdx#related-service-controls)
 - [Séparer les couleurs des cartes et des catégories](../../src/content/help/fr/website-qr/order-page.mdx#menu-and-category-text-colors)
+- [Séparer fond, contour et prix des articles](../../src/content/help/fr/website-qr/order-page.mdx#item-colors-and-prices)
 
 ### [Design du paiement, de la confirmation et du reçu](../../src/content/help/fr/website-qr/checkout-and-receipt.mdx)
 
