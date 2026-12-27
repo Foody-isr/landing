@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-ashrait-terminal-inspection
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-27'
 featureId: pos-ashrait-terminal-inspection
 audience: public
 releaseStatus: available
@@ -38,7 +38,7 @@ With automatic recovery enabled for regular Ashrait purchases, keep the original
 
 Foody waits up to 30 seconds for the last transaction and retries failed reads one at a time, 10 seconds apart. After 5 minutes without a valid answer the payment remains unresolved. Checks continue while Foody is running and connected. If the terminal cannot be brought back, ask the acquirer to verify the payment before charging again.
 
-If the last transaction is missing or belongs to an earlier attempt, Foody checks again after 150 seconds unless the terminal itself restarted. On an iPad, choose **Terminal restarted** only if the reader actually restarted. A Wi-Fi interruption or restarting Foody alone does not count. Foody still needs a valid terminal response.
+If the last transaction is missing or belongs to an earlier attempt, Foody checks again 150 seconds after reconnection unless the terminal itself restarted. On an iPad, choose **Terminal restarted** only if the reader actually restarted. A Wi-Fi interruption or restarting Foody alone does not count. Foody still needs a valid terminal response.
 
 A matching approval records the payment on the original check and uses its normal receipt process. If Foody confirms a refusal or that no approval was stored, you can start a new payment with a new reference. Foody never resubmits the card charge automatically.
 
@@ -47,6 +47,12 @@ Check the payment before [closing the bank batch](/en/help/payments/end-of-day#i
 For an interrupted purchase, compare the X and SHVA reports from the same physical device and the same period. A shared SHVA number cannot identify that device. Never use the combined Z or the other terminal’s report. If the evidence is ambiguous, leave the check under review and ask the acquirer before charging again.
 
 For an earlier attempt without automatic recovery, return to the original check and choose **Review the card payment** without presenting the card again.
+
+When a comparison is requested, keep the check open. If the device has transmitted, let Foody read its existing report. If it has not transmitted and **Transmit and compare** appears, confirm once on the original POS. This sends only this device’s batch and leaves the service and cash drawer open. If the reply is lost, retrieve the existing report. Do not send again.
+
+Foody compares sales and refunds separately by count and amount. X excludes the open payment. One additional sale for the expected amount with identical refunds confirms payment. Identical counts and amounts allow a new attempt. For any other difference, keep the payment open and check with the acquirer.
+
+On compatible builds, **CST 3** in **Registers and terminals** prepares the next test purchase on the selected device. If the reply is lost, this mode waits for transmission before looking up the sale. After reconnecting, check the device and confirm **Transmit and compare**. To stop the test before sending, choose **Resume verification**. Payment verification remains mandatory.
 
 If the original attempt offers **Check and void if charged**, choose it when you intend to reverse the debit. Foody checks the original transaction and requests a void only on a matching approval. Wait for confirmation before collecting again. **Review the card payment** records a matching approval on the original check.
 

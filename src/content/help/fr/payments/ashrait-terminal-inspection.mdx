@@ -5,7 +5,7 @@ apps: foodypos
 tags:
   - payments
   - pos-ashrait-terminal-inspection
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-27'
 featureId: pos-ashrait-terminal-inspection
 audience: public
 releaseStatus: available
@@ -38,7 +38,7 @@ Si la récupération automatique est activée pour les achats Ashrait classiques
 
 Foody attend jusqu’à 30 secondes la dernière transaction. Si la lecture échoue, il réessaie toutes les 10 secondes, une tentative à la fois. Après 5 minutes sans réponse valide, le paiement reste en attente. La vérification continue tant que Foody fonctionne et reste connecté. Si le terminal ne peut plus se reconnecter, demandez à l’acquéreur de vérifier le paiement avant tout nouvel encaissement.
 
-Si le terminal renvoie une transaction antérieure ou une liste vide, Foody vérifie de nouveau après 150 secondes, sauf si le terminal a redémarré. Sur iPad, choisissez **Terminal redémarré** uniquement si le lecteur lui-même a redémarré. Une coupure Wi-Fi ou une relance de Foody ne suffit pas. Une réponse valide du terminal reste indispensable.
+Si le terminal renvoie une transaction antérieure ou une liste vide, Foody vérifie de nouveau 150 secondes après la reconnexion, sauf si le terminal a redémarré. Sur iPad, choisissez **Terminal redémarré** uniquement si le lecteur lui-même a redémarré. Une coupure Wi-Fi ou une relance de Foody ne suffit pas. Une réponse valide du terminal reste indispensable.
 
 Foody enregistre une approbation correspondante sur l’addition d’origine et suit le parcours habituel pour le reçu. Si Foody confirme un refus ou l’absence d’approbation enregistrée, vous pouvez lancer un nouveau paiement avec une nouvelle référence. Foody ne relance jamais le débit automatiquement.
 
@@ -47,6 +47,12 @@ Vérifiez le paiement avant de [clôturer le lot bancaire](/fr/help/payments/end
 Pour une vente interrompue, comparez les rapports X et SHVA du même appareil physique sur la même période. Un numéro SHVA partagé ne suffit pas à identifier l’appareil. Écartez le Z global et le rapport de l’autre terminal. Si le résultat reste ambigu, gardez l’addition en vérification et consultez l’acquéreur avant tout nouveau débit.
 
 Pour une ancienne tentative sans récupération automatique, revenez sur l’addition d’origine et choisissez **Vérifier le paiement par carte** sans représenter la carte.
+
+En cas de demande de comparaison, gardez l’addition ouverte. Si le terminal a déjà transmis, laissez Foody lire le rapport existant. Si aucune transmission n’a eu lieu et que **Transmettre et comparer** apparaît, confirmez une seule fois sur la caisse d’origine. L’opération concerne ce terminal seul. Elle ne ferme ni le service ni le tiroir. Une réponse perdue impose de retrouver le rapport, sans relancer la transmission.
+
+Foody compare les ventes et les remboursements séparément, en nombre et en montant. Le X exclut la tentative ouverte. Une vente de plus au montant attendu, avec des remboursements identiques, confirme le paiement. Des totaux et des nombres identiques permettent une nouvelle tentative. Pour tout autre écart, gardez le paiement en attente et consultez l’acquéreur.
+
+Sur les versions compatibles, **CST 3** dans **Caisses et terminaux** prépare le prochain achat de test de l’appareil choisi. Si la réponse est perdue, ce mode attend la transmission avant de rechercher la vente. Après la reconnexion, vérifiez l’appareil et confirmez **Transmettre et comparer**. Pour renoncer au test avant l’envoi, choisissez **Reprendre la vérification**. La vérification du paiement reste obligatoire.
 
 Si la tentative d’origine propose **Vérifier et annuler si débité**, choisissez cette action pour annuler le débit. Foody vérifie la vente d’origine et demande son annulation si une autorisation correspond. Attendez la confirmation avant de reprendre l’encaissement. **Vérifier le paiement carte** enregistre une autorisation correspondante sur l’addition d’origine.
 
