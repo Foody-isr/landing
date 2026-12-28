@@ -7,7 +7,7 @@ apps: foodyadmin
 tags:
   - website-qr
   - website-order-design
-updatedAt: '2026-12-27'
+updatedAt: '2026-12-28'
 featureId: website-order-design
 audience: public
 releaseStatus: available
@@ -33,6 +33,8 @@ If the site offers delivery by day, the customer selects an available delivery d
 
 In Website → Order page → Fulfillment, select the Order method format, then open Screen appearance. Under Screen to edit, select Order method screen, Delivery or Pickup. The preview shows that screen without changing the format. Choose a shared color style to set its background, text, headings and buttons. Set the font, size and weight under Screen title. The first screen also has Service card labels. Pickup and Delivery inherit the service panel colors until you assign their own style. Select Classic window to preview the window and edit its colors, cover or logo. Switching formats retains the dedicated screen settings. Select the format you want, review desktop and mobile, then publish.
 
+In the classic desktop dialog, if prompted to sign in, choose Order without an account to see the cover and confirmation button. On phones the entry screen reserves space for the form. Check the mobile crop in the scheduling dialog when time selection is available.
+
 <span id="mobile-menu-header" />
 
 ## Set the mobile order header
@@ -50,6 +52,8 @@ In Website → Item list → Layout and colors, select a layout to apply it on d
 Text using Site style follows the size and weight from [Site design → Fonts](/en/help/website-qr/design-and-branding#fonts). A size or weight set on the menu text takes priority.
 
 Sticky categories appear below the order page’s pinned pickup, delivery and scheduling bar. Select a category in the preview to check that its heading appears below both bars. The two settings are independent. See [Set how the fulfillment bar scrolls](/en/help/website-qr/navigation-and-footer#fulfillment-scroll).
+
+Controls depend on the selected layout. A single column fixes the column count. Gallery fixes the card shape. For photo settings, choose a layout with images and enable them.
 
 <span id="menu-width" />
 
@@ -70,6 +74,8 @@ With the category menu visible, a published parent group appears in the main row
 ## Customize item details
 
 In Website → Item list, open Item view. Compact presentation applies a 16:9 photo, compact width and rounded corners while preserving the assigned color style and saved framing. You can still choose the width, corners, image ratio and fit separately. An existing explicit ratio stays in effect until you change it; unconfigured photos default to 16:9. Full screen on mobile and Photo cover retain their mobile sheet shapes. The product photo starts at the top with a close button over it; items without photos reserve space for the same close control. Name, configured portion, price and description precede options. Quantity and Add to cart remain together at the bottom while the details scroll. The title and close control remain accessible after scrolling past the photo. Item colors come from its selected shared style: background, title, description, price, options, selections, footer and button remain independently editable in Site design. The quantity control uses the option surface and text colors. Preview shows the button colors without adding to a real cart. Verify variants, required choices, stock limits and notes, reload the draft, then publish and check the public page on desktop and mobile. Design does not change prices or ordering eligibility. Combos keep the same assigned item style; see [building combos](/en/help/menu/combos#website-composition).
+
+Check the window width on desktop. On phones the window fits the screen. To check option colors, open an item with options.
 
 <span id="discovery" />
 
@@ -95,18 +101,18 @@ With the Order method format selected, customers go directly from their service 
 
 ## Set menu and category text colors separately
 
-In Item list, choose the Category menu style, then open Category menu → Edit colors in this style. You can also go to Site design → Colors → Customize menu colors → Category menu. Check that the selected color style is the one assigned to the order page. The Wolt preset uses its own palette.
+In Item list, choose the Category menu style. Open Category menu → Edit colors in this style. The picker opens the style used on the order page. If you use Wolt, switch back to site colors first.
 
 - Underline shows Selected category text and underline. The same color applies to the active group name and the line below it.
 - Plain text shows Selected category text.
 - Pill and Rounded also show category backgrounds, with a separate background for the selected category. These colors are saved when you switch styles and reappear when you return to Pill or Rounded.
 
-Bar background sets the navigation background. Category text sets the color of unselected group links, search and its icons. Menu text sets the names and underline of menu tabs such as BASSARI and HALAVI. Reset to automatic on the selected category text chooses light or dark text based on the visible background. Check both levels of navigation in desktop and mobile preview, then publish and review the public page.
+A color selected in Bar background applies exactly as chosen on desktop and phone. Category and search text affects inactive categories, search and its icons. With multiple menus, Menu tabs controls their names and underline separately. Check both rows on desktop and phone. Navigation title spacing also applies to pills and rounded categories.
 
 <span id="item-colors-and-prices" />
 
 ## Set card backgrounds, outlines and prices
 
-In Item list → Edit menu colors, use List background for the page and Card background for each item. Pick Card border for the line color, then choose Border → Outline to show it on this page. Category headings, item names and prices have separate controls. Check the preview and publish. Colors change wherever this style is used.
+In Item list → Item cards → Border, select Outline or Separator. In Edit menu colors, choose Card border for the line color. Gallery already has an outline. List background colors the page and Card background colors each item when the layout includes a background. Category headings, item names and Price and portion are independent. Colors are shared with other pages using this style. Check the preview before publishing.
 
 In Item prices, Starting price shows the minimum across the menu. To target certain products, keep the range setting and [enable the starting price on those items](/en/help/menu/creating-a-menu-item#web-starting-price).
