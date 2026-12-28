@@ -1,8 +1,8 @@
 # Inventaire fonctionnel Foody
 
-Révision du relevé : 2026-12-27.
+Révision du relevé : 2026-12-28.
 
-128 fiches de fonctionnalités, 1277 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3190 fichiers applicatifs et 2643 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
+128 fiches de fonctionnalités, 1277 procédures/sous-fonctionnalités, dont 113 guides publics en trois langues et 15 fiches opérateur internes. Le relevé machine contient 3188 fichiers applicatifs et 2641 surfaces de code. Aucune route de page/application relevée ne reste sans classification.
 
 Ce relevé décrit les sources examinées, les contrôles et les procédures. Il ne certifie pas chaque état d’exécution ni une installation physique. Les chemins API relatifs à un groupe et les enfants Flutter relatifs conservent cette qualification. Les fichiers techniques partagés sont identifiés séparément.
 
@@ -10,12 +10,12 @@ Ce relevé décrit les sources examinées, les contrôles et les procédures. Il
 
 | Service | Fichiers sources | Surfaces | Dépôt/version |
 |---|---:|---:|---|
-| foodyadmin | 909 | 896 | f376109429ed ; versioned |
+| foodyadmin | 906 | 894 | 2b966fed0e53 ; versioned |
 | foodybackoffice | 68 | 60 | 9d2abe596455 ; versioned |
-| foodyserver | 1066 | 1194 | 3b381e66f43e ; versioned |
-| foodyweb | 411 | 216 | 7a923d0d08d9 ; versioned |
+| foodyserver | 1067 | 1194 | da471219a769 ; versioned |
+| foodyweb | 411 | 216 | 572749e2b45d ; versioned |
 | foodypos | 459 | 195 | 06af6e8bb893 ; versioned |
-| foodylanding | 187 | 36 | 57a30468b600 ; versioned |
+| foodylanding | 187 | 36 | 30b0a2993955 ; versioned |
 | foodyowner | 90 | 46 | 0d2abc12d589 ; local-release-unverified |
 
 ## getting-started
@@ -994,7 +994,7 @@ Identifiant : `pos-payments`. Public : public. Disponibilité : available. Servi
 
 ### [Connecter et retrouver le Victa Mini sur iPad](../../src/content/help/fr/payments/victa-mini.mdx)
 
-Identifiant : `pos-victa-mini`. Public : public. Disponibilité : available. Services : foodyserver, foodypos.
+Identifiant : `pos-victa-mini`. Public : public. Disponibilité : available. Services : foodybackoffice, foodyserver, foodypos.
 
 - [Connecter et retrouver le Victa Mini sur iPad](../../src/content/help/fr/payments/victa-mini.mdx#connection)
 - [Consulter les identifiants du terminal](../../src/content/help/fr/payments/victa-mini.mdx#terminal-identifiers)
@@ -1006,7 +1006,7 @@ Identifiant : `pos-victa-mini`. Public : public. Disponibilité : available. Ser
 
 ### [Comprendre un refus d’accès à la caisse](../../src/content/help/fr/payments/cash-access.mdx)
 
-Identifiant : `pos-cash-access-diagnostics`. Public : public. Disponibilité : local-release-unverified. Services : foodyadmin, foodyserver, foodypos.
+Identifiant : `pos-cash-access-diagnostics`. Public : public. Disponibilité : local-release-unverified. Services : foodyserver, foodypos.
 
 - [Vérifier le refus sans remplacer la période ou la caisse](../../src/content/help/fr/payments/cash-access.mdx#cash-access-refusal)
 - [Distinguer la caisse espèces du terminal Verifone](../../src/content/help/fr/payments/cash-access.mdx#cash-versus-terminal)
@@ -1206,7 +1206,7 @@ Identifiant : `website-sections`. Public : public. Disponibilité : available. S
 
 Identifiant : `website-order-design`. Public : public. Disponibilité : available. Services : foodyadmin, foodyserver, foodyweb.
 
-- [Faire choisir le mode avant la carte](../../src/content/help/fr/website-qr/order-page.mdx#service-before-menu)
+- [Choisir ce qui apparaît à l’arrivée sur le site](../../src/content/help/fr/website-qr/order-page.mdx#service-before-menu)
 - [Personnaliser les écrans de choix, de retrait et de livraison](../../src/content/help/fr/website-qr/order-page.mdx#order-mode-screen-appearance)
 - [Configurer l’en-tête mobile de la carte](../../src/content/help/fr/website-qr/order-page.mdx#mobile-menu-header)
 - [Choisir disposition et navigation du menu](../../src/content/help/fr/website-qr/order-page.mdx#menu-layout)
