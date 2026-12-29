@@ -4,9 +4,9 @@
   "services": {
     "foodyadmin": {
       "repository": "https://github.com/Foody-isr/admin",
-      "sourceCommit": "2b966fed0e53560a3436c04317b386573983219e",
+      "sourceCommit": "4d71c568507698fd1009464a960f4b1d9f2a0a31",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "33f3f9698e01f84029ab93f5721acd754bf52b488f1160b5058b865e6e3cf75b",
+      "sourceSnapshot": "b8a9d3c8600b1fbafdea07c1e15f3159a0f62149a17c04abf462f89bf9bf8f42",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "src/app/[restaurantId]/analytics/customers/CustomerDetailPanel.tsx": {
@@ -1053,7 +1053,7 @@
           ]
         },
         "src/app/[restaurantId]/orders/new/page.tsx": {
-          "sha256": "ded4c15dcda59745a59cab5c935c562d07ad659b6cf4db6ce2f2b74d7a710b66",
+          "sha256": "3fd849cfe2537ecdf33c80f8dd6e04073ea5c5db12d1a655d8e98b630b8ff8ac",
           "features": [
             "orders-managing-orders",
             "order-detail",
@@ -3572,7 +3572,7 @@
           ]
         },
         "src/components/orders/NewOrderCheckoutPanel.tsx": {
-          "sha256": "c6321eddaff8fb874d0ef101b7e8b2ec2886d5f40d9eecac8d528a9609db3df6",
+          "sha256": "d8ac1a2815de8dc87756f70311c05cc29288f2474192c67281822d84355873c8",
           "features": [
             "orders-managing-orders",
             "order-payment-links",
@@ -4952,12 +4952,13 @@
           ]
         },
         "src/lib/api.ts": {
-          "sha256": "0522deef03a4ad1b9bfa43adfbde6252b4132f583beb6897c4d4bb63bd57d442",
+          "sha256": "bbed5b299ab3f974353c00f7e4f829090f10608f25e45a6845e88c5ea54d9a11",
           "features": [
             "customers-profiles",
             "menu-creating-a-menu-item",
             "menu-subgroups",
             "menu-variants-and-sizes",
+            "orders-managing-orders",
             "payments-how-payments-work",
             "delivery-zones",
             "delivery-dispatch",
@@ -5450,8 +5451,9 @@
           ]
         },
         "src/lib/orders/draftLines.ts": {
-          "sha256": "de666981bb50b78788447e6264a5dcfc587601e988f8d9a61de7a1aa3402cf11",
+          "sha256": "8a9def61aa5bd3ccdac11ee2609ef56aaad5de357df1af8c934bf7ee808019e4",
           "features": [
+            "orders-managing-orders",
             "order-detail",
             "shared-runtime",
             "orders-events"
@@ -6903,9 +6905,9 @@
     },
     "foodyserver": {
       "repository": "https://github.com/Foody-isr/server",
-      "sourceCommit": "39418263a816673aef2855c705e19f8b129ddc24",
+      "sourceCommit": "263a70a7efbf143f50bc99359f46bbabe248dff2",
       "releaseStatus": "versioned",
-      "sourceSnapshot": "f4eadef71904b55801bbd16ff65fc1e136cfe93eaf911dcac62f8596fbed3cd5",
+      "sourceSnapshot": "658e332d3ccc72da342eefe04cc518d96efb000777b4b4a6821f5e5507eee5c2",
       "workingTreeHasChanges": true,
       "sourceFiles": {
         "cmd/epson-sdp-sim/main.go": {
@@ -7818,7 +7820,7 @@
           ]
         },
         "internal/availability/service.go": {
-          "sha256": "d34fc63057f58272d9d428cd48d9632dfc0cc06cf94e258600ca17e1acbb4bb9",
+          "sha256": "feb3df431c8f9a01cc7259c78e5e20a210b3e34198f16aace18ed1ac3e8eea3d",
           "features": [
             "kitchen-availability",
             "kitchen-daily-operations",
@@ -8065,8 +8067,9 @@
           ]
         },
         "internal/common/check_adjustment.go": {
-          "sha256": "8c96b7379df8a80d176a68d5f925df597a9db667e242718d6b742e0b1db8378c",
+          "sha256": "963160c51fb6bdea0199ff15de346957a36231a156b33c490181f3c5a00ab51c",
           "features": [
+            "combos",
             "platform-api"
           ]
         },
@@ -10367,13 +10370,14 @@
           ]
         },
         "internal/menu/handler.go": {
-          "sha256": "6f7e7566b40cf9d736f2b180fafd52359547b3415e1626fa9ccadaf5d5e38abd",
+          "sha256": "07fd6c050e3a6e9baf3a1e5d801038bea9525ac804348b2ab24a5dea3bbbf159",
           "features": [
             "menu-categories-and-items",
             "menu-creating-a-menu-item",
             "menu-ingredients-and-portions",
             "menu-menus-and-groups",
             "menu-variants-and-sizes",
+            "orders-managing-orders",
             "menu-modifiers",
             "combos",
             "platform-api"
@@ -10573,7 +10577,7 @@
           ]
         },
         "internal/menu/service.go": {
-          "sha256": "06252d279714c4256e4cac491e5f0f409edd3dfc74aa1b910738d2756fedf13a",
+          "sha256": "6cf858b242fb082af42fbdb5031010b59199d97dde80690b6c6309f4c45839de",
           "features": [
             "menu-categories-and-items",
             "menu-creating-a-menu-item",
@@ -10581,6 +10585,7 @@
             "menu-menus-and-groups",
             "menu-subgroups",
             "menu-variants-and-sizes",
+            "orders-managing-orders",
             "menu-modifiers",
             "combos",
             "platform-api",
@@ -12241,7 +12246,7 @@
           ]
         },
         "internal/orders/prepared_stock.go": {
-          "sha256": "621414de4a08a113a2ef4239f9c00597b3b56a3976c7966419cd93a82394ae6a",
+          "sha256": "43d9a7dcfd8ea26884ae6d3052897fee1ae438414691aa0416c2ea610c737748",
           "features": [
             "kitchen-availability",
             "preorders",
@@ -12295,12 +12300,13 @@
           ]
         },
         "internal/orders/sales_stock.go": {
-          "sha256": "0f577bc0d564db9c2ecf0400edba7a02c7f0f018740f11cf8d7ef7e30c779a92",
+          "sha256": "a87ce98b908ab51385b3da20733cea8f6b4d82d0547bc15208793f0d62a10988",
           "features": [
             "menu-menus-and-groups",
             "orders-managing-orders",
             "order-types",
             "pos-order-entry",
+            "combos",
             "fulfillment-policy",
             "platform-api"
           ]
@@ -12326,7 +12332,7 @@
           ]
         },
         "internal/orders/service.go": {
-          "sha256": "3e9929e4c82928ec9931576cc547a9e3e053525e7dea83f50912a0f8184f58a8",
+          "sha256": "ddaae7ce5200edbaade5ab7cf7bd704c0229c891922b186907d4e521c4d5df40",
           "features": [
             "orders-managing-orders",
             "order-types",
@@ -13723,9 +13729,10 @@
           ]
         },
         "internal/salesstock/configuration.go": {
-          "sha256": "721b4ee2c0ce189167a041789418404f1c1bce9353daca37c5ba8f7737a49b13",
+          "sha256": "3b534bb46a98658f4301c4df513b9709d6aa9cb12390b489d57a88df1b17e044",
           "features": [
             "menu-menus-and-groups",
+            "combos",
             "platform-api"
           ]
         },
@@ -13745,9 +13752,10 @@
           ]
         },
         "internal/salesstock/service.go": {
-          "sha256": "cf95aac0f27717e18505aad743d26eb8fe316eaf604e530e22130919162e741d",
+          "sha256": "5d730ce70154fb1ff9746f27422b5f59d9064b31c7f225a415156b7b7a9d915f",
           "features": [
             "menu-menus-and-groups",
+            "combos",
             "platform-api"
           ]
         },
@@ -13984,13 +13992,14 @@
           ]
         },
         "internal/stock/sales_stock.go": {
-          "sha256": "094414442ba514dc28194df9965d830a45635ae9a128110224c749cddcad2550",
+          "sha256": "8c0807ce1fcbf11f652881cdbf23a93dab432a5ff10963548866f840c5bb6a16",
           "features": [
             "kitchen-availability",
             "kitchen-daily-operations",
             "kitchen-food-cost",
             "kitchen-preparations",
             "kitchen-stock-management",
+            "combos",
             "stock-units-policy",
             "platform-api"
           ]
@@ -14191,7 +14200,7 @@
           ]
         },
         "internal/support/corpus.json": {
-          "sha256": "0ab60346961fd63600dfffe9ac554bc02340e91241f870997ed25f8c91d5ece1",
+          "sha256": "90a22409ec0749d4c5098f04ff91103ccd888c7d6046a9a05254d4776cebd7f8",
           "features": [
             "customers-profiles",
             "getting-started-using-support",
@@ -21319,7 +21328,7 @@
       "sourceCommit": "79b82cc9af36e40504e54c07e703fe6e7ba0cb62",
       "releaseStatus": "versioned",
       "sourceSnapshot": "040778eb37fc534c28899fad29e012d89ba16394c9a20913db135dc5a2b9c0d4",
-      "workingTreeHasChanges": false,
+      "workingTreeHasChanges": true,
       "sourceFiles": {
         "src/app/[lang]/about/page.tsx": {
           "sha256": "7c774511bd1d05ee40dcf12f5309de85ad5c3b9ab67ae4fa3b87579ab762f528",
@@ -26824,9 +26833,9 @@
             "he": "הכנת מלאי לסדרה חדשה"
           },
           "instructions": {
-            "en": "With menu editing permission, open the rotating carte, select a series and open the “…” menu beside the title → Prepare stocks for this series. Enter INITIAL allowances including quantities already ordered: available = initial minus committed. Use shared units, compatible base measures (g/ml), counts per size, or no predefined limit. Copy previous initial quantities copies allowances, never previous remaining quantities or an old sold-out override. Quantities are shared by the same restaurant item across cartes for that series. Save draft keeps preparation private; Publish applies it atomically without restoring reservations made while editing. The first activation imports current available stock and existing scheduled orders, preserving current remaining quantities. Later series never inherit the old global counter. No predefined limit may still be constrained by a recipe, rule or manual status.",
-            "fr": "Avec la permission de modifier le menu, ouvrez la carte tournante, sélectionnez une série puis ouvrez le menu « … » à côté du titre → Préparer les stocks de cette série. Saisissez les quantités INITIALES, commandes déjà passées incluses : disponible = initial − engagé. Choisissez un compteur commun en unités, une mesure compatible en g/ml, un compteur par taille ou aucune limite prédéfinie. Reprendre les quantités initiales précédentes copie les quotas, jamais les reliquats ni un ancien statut épuisé. Le stock d’un même article du restaurant est commun aux cartes de cette série. Enregistrer le brouillon garde la préparation privée ; Publier l’applique atomiquement sans recréditer les réservations faites pendant l’édition. La première activation importe le disponible actuel et les commandes programmées existantes en préservant les quantités restantes. Les séries suivantes ne reprennent jamais l’ancien compteur global. Sans limite prédéfinie, une recette, une règle ou un statut manuel peut encore limiter la disponibilité.",
-            "he": "עם הרשאת עריכת תפריט פתחו תפריט מתחלף, בחרו סדרה ופתחו את תפריט ״…״ ליד הכותרת → הכנת מלאי לסדרה. הזינו כמויות התחלתיות כולל הזמנות שכבר התקבלו: זמין = התחלתי פחות מחויב. בחרו יחידות משותפות, מדידה תואמת בגרמים או במ״ל, כמות לכל גודל או ללא מגבלה מוגדרת. העתקת כמויות התחלתיות קודמות מעתיקה מכסות, ולא יתרות או מצב אזל ישן. מלאי אותו פריט במסעדה משותף בין תפריטים באותה סדרה. שמירת טיוטה משאירה את ההכנה פרטית; פרסום מחיל אותה יחד בלי לזכות הזמנות שנקלטו בזמן העריכה. בהפעלה הראשונה מיובאים המלאי הזמין וההזמנות המתוזמנות תוך שמירת היתרה הנוכחית. סדרות הבאות אינן יורשות את המונה הגלובלי הישן. גם ללא מגבלה מוגדרת, מתכון, כלל או מצב ידני עשויים להגביל זמינות."
+            "en": "With menu editing permission, open the rotating carte, select a series and open the “…” menu beside the title → Prepare stocks for this series. Enter INITIAL allowances including quantities already ordered: available = initial minus committed. Use shared units, compatible base measures (g/ml), counts per size, or no predefined limit. Copy previous initial quantities copies allowances, never previous remaining quantities or an old sold-out override. Quantities are shared by the same restaurant item across cartes for that series. Save draft keeps preparation private; Publish applies it atomically without restoring reservations made while editing. The first activation imports current available stock and existing scheduled orders, preserving current remaining quantities. Later series never inherit the old global counter. No predefined limit may still be constrained by a recipe, rule or manual status.\n\nFor a combo, check the remaining combos and portions of each dish in the same series. An accepted order reserves one unit per combo and the selected quantity of each tracked dish. If any stock is insufficient, the order is rejected and the other quantities remain available.",
+            "fr": "Avec la permission de modifier le menu, ouvrez la carte tournante, sélectionnez une série puis ouvrez le menu « … » à côté du titre → Préparer les stocks de cette série. Saisissez les quantités INITIALES, commandes déjà passées incluses : disponible = initial − engagé. Choisissez un compteur commun en unités, une mesure compatible en g/ml, un compteur par taille ou aucune limite prédéfinie. Reprendre les quantités initiales précédentes copie les quotas, jamais les reliquats ni un ancien statut épuisé. Le stock d’un même article du restaurant est commun aux cartes de cette série. Enregistrer le brouillon garde la préparation privée ; Publier l’applique atomiquement sans recréditer les réservations faites pendant l’édition. La première activation importe le disponible actuel et les commandes programmées existantes en préservant les quantités restantes. Les séries suivantes ne reprennent jamais l’ancien compteur global. Sans limite prédéfinie, une recette, une règle ou un statut manuel peut encore limiter la disponibilité.\n\nPour une formule, vérifiez le nombre de formules restantes et les portions de chaque plat dans la même série. Une commande acceptée réserve une unité par formule et la quantité choisie de chaque plat suivi. Si l’un des stocks est insuffisant, la commande est refusée et les autres quantités restent disponibles.",
+            "he": "עם הרשאת עריכת תפריט פתחו תפריט מתחלף, בחרו סדרה ופתחו את תפריט ״…״ ליד הכותרת → הכנת מלאי לסדרה. הזינו כמויות התחלתיות כולל הזמנות שכבר התקבלו: זמין = התחלתי פחות מחויב. בחרו יחידות משותפות, מדידה תואמת בגרמים או במ״ל, כמות לכל גודל או ללא מגבלה מוגדרת. העתקת כמויות התחלתיות קודמות מעתיקה מכסות, ולא יתרות או מצב אזל ישן. מלאי אותו פריט במסעדה משותף בין תפריטים באותה סדרה. שמירת טיוטה משאירה את ההכנה פרטית; פרסום מחיל אותה יחד בלי לזכות הזמנות שנקלטו בזמן העריכה. בהפעלה הראשונה מיובאים המלאי הזמין וההזמנות המתוזמנות תוך שמירת היתרה הנוכחית. סדרות הבאות אינן יורשות את המונה הגלובלי הישן. גם ללא מגבלה מוגדרת, מתכון, כלל או מצב ידני עשויים להגביל זמינות.\n\nבקומבו בדקו באותה סדרה כמה קומבואים נותרו וכמה מנות זמינות מכל פריט. הזמנה שהתקבלה שומרת יחידה אחת לכל קומבו ואת הכמות שנבחרה מכל מנה שבמעקב. אם אין מספיק מלאי של אחד הפריטים, ההזמנה נדחית ושאר הכמויות נשארות זמינות."
           }
         },
         {
@@ -26976,7 +26985,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": true,
-      "procedureUpdatedAt": "2026-12-17",
+      "procedureUpdatedAt": "2026-12-29",
       "description": {
         "fr": "Configurer le stock de l’article, sa règle de disponibilité et son statut manuel dans l’éditeur actuel.",
         "en": "Configure item stock, its availability rule and manual status in the current item editor.",
@@ -34120,10 +34129,14 @@
           "src/app/[restaurantId]/orders/**",
           "src/components/orders/**",
           "src/components/DateRangePicker.tsx",
-          "src/lib/series.ts"
+          "src/lib/series.ts",
+          "src/lib/orders/draftLines.ts",
+          "src/lib/api.ts"
         ],
         "foodyserver": [
-          "internal/orders/**"
+          "internal/orders/**",
+          "internal/menu/handler.go",
+          "internal/menu/service.go"
         ],
         "foodypos": [
           "lib/features/orders/**"
@@ -34305,9 +34318,9 @@
             "he": "הוספת פריטים מספריית הפריטים"
           },
           "instructions": {
-            "en": "With orders.manage access, open New order. Select a carte or Article library above the search field. The library includes all active restaurant items, including items outside any menu or the selected rotating series, and is available even when there is no POS carte. A rotating carte opens on the current series, even while it is in production after the online cutoff. To browse another series, choose its date in the series picker. Once carte publication is enabled, the catalogue shows the items published for the selected date and their series stock. If the list is empty, clear the search and check the publication and POS channel for that date in Items & menus → Menus. If loading fails, choose Retry.\n\nSearch by item name and select an item; choose its size, modifiers or combo contents when prompted. Sold-out items remain disabled and inactive items are absent. Switching between a carte and the library preserves the ticket. Complete contact and fulfillment details, review the total and submit once. Adding an item here does not publish it on a menu or the guest website. If an item is missing, check its active status in Items; for a sold-out item, check its stock and availability before retrying. For a Sumit basket link without customer details, see [Sumit checkout](/en/help/orders/internal-sumit-checkout).",
-            "fr": "Avec la permission orders.manage, ouvrez Nouvelle commande et choisissez une carte ou la Librairie d’articles. Une carte tournante s’ouvre sur la série actuelle, même après la clôture en ligne. Choisissez une date pour voir les articles publiés et leur stock. Si la liste est vide, effacez la recherche et vérifiez la publication et le canal caisse pour cette date dans Cartes. Cliquez sur Réessayer si le chargement échoue.\n\nLa librairie contient tous les articles actifs, y compris hors série ou sans carte. Recherchez un article et choisissez son format, ses suppléments ou sa formule si demandé. Les articles épuisés sont désactivés. Changer de source conserve le ticket. Vérifiez les coordonnées, la remise et le total avant d’envoyer une seule fois. L’ajout au ticket ne publie pas l’article. Si un article manque dans la librairie, vérifiez son statut dans Articles. Pour un lien sans coordonnées, voir [le parcours Sumit](/fr/help/orders/internal-sumit-checkout).",
-            "he": "עם הרשאת orders.manage פתחו הזמנה חדשה. בחרו תפריט או ספריית פריטים מעל שדה החיפוש. הספרייה כוללת את כל הפריטים הפעילים של המסעדה, גם פריטים שאינם משויכים לתפריט או אינם בסדרה המתחלפת שנבחרה, וזמינה גם ללא תפריט קופה. תפריט מתחלף נפתח בסדרה הנוכחית, גם כשהיא כבר בהכנה אחרי סגירת ההזמנות באתר. כדי לעיין בסדרה אחרת, בחרו את התאריך שלה בבורר הסדרות. לאחר הפעלת הפרסום, התפריט מציג את הפריטים שפורסמו לתאריך שנבחר ואת המלאי שלהם בסדרה. אם הרשימה ריקה, נקו את החיפוש ובדקו את הפרסום ואת ערוץ הקופה לתאריך הזה בפריטים ותפריטים ← תפריטים. אם הטעינה נכשלה, נסו שוב.\n\nחפשו לפי שם ובחרו פריט; בחרו גודל, תוספות או רכיבי קומבו לפי הצורך. פריטים שאזלו נשארים מושבתים ופריטים לא פעילים אינם מוצגים. מעבר בין תפריט לספרייה שומר על פריטי ההזמנה. השלימו פרטי קשר ומסירה, בדקו את הסכום ושלחו פעם אחת. הוספה כאן אינה מפרסמת את הפריט בתפריט או באתר ללקוח. אם פריט חסר, בדקו שהוא פעיל במסך פריטים; אם אזל, בדקו מלאי וזמינות לפני ניסיון חוזר. לקישור Sumit בלי פרטי לקוח ראו [תשלום ב־Sumit](/he/help/orders/internal-sumit-checkout)."
+            "en": "With orders.manage, open **New order**. A rotating carte opens on the current series, even after online ordering closes. Select the series you need. If the carte is empty, clear the search and check its publication and POS channel in **Items & menus → Menus**. If loading fails, choose **Retry**.\n\n**Article library** includes active items even outside a carte or series. Switching sources keeps the ticket. Search for an item and choose its size, modifiers or combo contents. Adding an item here does not publish it.\n\nWhen resuming a basket, check the handover day. The series stock also applies to combo choices. If an item is sold out, check the selected portions before removing a line. Keep the quantity limits in place. Review the contact details and total, then submit once. For a link without contact details, see [Sumit checkout](/en/help/orders/internal-sumit-checkout).",
+            "fr": "Avec orders.manage, ouvrez **Nouvelle commande**. La carte tournante affiche la série en cours, même après la clôture en ligne. Choisissez la série voulue. Si la carte est vide, effacez la recherche et vérifiez sa publication et le canal caisse dans **Cartes**. En cas d’erreur, cliquez sur **Réessayer**.\n\nLa **Librairie d’articles** inclut les articles actifs, même hors carte ou hors série. Changer de source conserve le ticket. Recherchez un article, choisissez son format, ses suppléments ou sa formule. L’ajout ne publie rien.\n\nÀ la reprise du panier, vérifiez le jour de remise. Le stock de la série s’applique aussi aux formules. En cas de rupture, vérifiez les portions choisies avant de retirer une ligne. Gardez les quantités limitées. Vérifiez les coordonnées et le total, puis envoyez une seule fois. Pour un lien sans coordonnées, voir [le parcours Sumit](/fr/help/orders/internal-sumit-checkout).",
+            "he": "עם הרשאת orders.manage פתחו **הזמנה חדשה**. תפריט מתחלף נפתח בסדרה הנוכחית גם אחרי סגירת ההזמנות באתר. בחרו את הסדרה הרצויה. אם התפריט ריק, נקו את החיפוש ובדקו את הפרסום ואת ערוץ הקופה במסך **תפריטים**. אם הטעינה נכשלה, נסו שוב.\n\n**ספריית פריטים** כוללת את כל הפריטים הפעילים, גם מחוץ לתפריט או לסדרה. מעבר בין המקורות שומר על פריטי ההזמנה. חפשו פריט ובחרו גודל, תוספות או רכיבי קומבו. הוספה להזמנה אינה מפרסמת את הפריט.\n\nבחזרה לסל בדקו את יום המסירה. המלאי של הסדרה חל גם על רכיבי הקומבו. אם פריט אזל, בדקו את המנות שנבחרו לפני הסרת השורה. השאירו את מגבלות הכמות בתוקף. בדקו את פרטי הקשר והסכום ושלחו פעם אחת. לקישור ללא פרטי קשר ראו [תשלום ב־Sumit](/he/help/orders/internal-sumit-checkout)."
           }
         },
         {
@@ -34614,7 +34627,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": true,
-      "procedureUpdatedAt": "2026-12-24",
+      "procedureUpdatedAt": "2026-12-29",
       "updatedAt": "2026-11-19",
       "evidence": [
         {
@@ -34883,7 +34896,23 @@
         },
         {
           "service": "foodyadmin",
+          "file": "src/lib/api.ts"
+        },
+        {
+          "service": "foodyadmin",
+          "file": "src/lib/orders/draftLines.ts"
+        },
+        {
+          "service": "foodyadmin",
           "file": "src/lib/series.ts"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/menu/handler.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/menu/service.go"
         },
         {
           "service": "foodyserver",
@@ -41682,9 +41711,9 @@
             "he": "הצגה אוטומטית של הסבב השבועי הנוכחי"
           },
           "instructions": {
-            "fr": "Dans **Accueil**, **Commandes** ou les rapports qui proposent le filtre de dates, ouvrez **Séries**. La série actuelle apparaît en tête, suivie des prochaines dates. Ouvrez **Séries précédentes** pour consulter les séries terminées qui ont été enregistrées. Un lot hebdomadaire regroupe les jours de retrait et de livraison définis dans les réglages de commande. Sélectionnez une série entière puis, si nécessaire, un de ses jours de remise. Pour chercher une date libre ou une réservation hors série, choisissez **Date de remise**. Si une commande interne manque dans la série, sélectionnez **Date de remise** et recherchez le jour prévu du retrait ou de la livraison.\n\nQuand la base Série est votre défaut, Foody ouvre le lot actuel même s’il est encore vide. Il passe au suivant après le dernier service prévu, à l’heure du restaurant. Un rafraîchissement automatique ou un retour sur l’onglet applique le changement. Une série historique choisie manuellement reste sélectionnée pendant la visite.\n\nQuand vous créez une commande interne, vous pouvez conserver le créneau de retrait ou de livraison proposé. Après création, retrouvez la commande dans la série de ce créneau sous **Commandes → Séries**.",
-            "en": "In **Home**, **Orders**, or a report with a date filter, open **Series**. The current series appears first, followed by upcoming dates. Open **Previous series** to find completed series that were recorded. A weekly batch groups the pickup and delivery dates configured in ordering settings. Select a whole series, then select one of its fulfillment dates if needed. Use **Fulfillment date** for a free date range or an order outside a series. If an internal order is missing from the series, select **Fulfillment date** and look for its scheduled pickup or delivery day.\n\nWhen Series is your default, Foody opens the current batch even when it is empty. It advances after the last scheduled service day in the restaurant timezone. The next automatic refresh or return to the tab applies the change. A historical series chosen manually stays selected during the visit.\n\nWhen creating an internal order, you can keep the suggested pickup or delivery slot. After creation, find the order in that slot’s series under **Orders → Series**.",
-            "he": "במסך **בית**, **הזמנות** או בדוח עם מסנן תאריכים, פתחו את **סדרות**. הסדרה הנוכחית מופיעה בראש הרשימה ואחריה התאריכים הבאים. פתחו **סדרות קודמות** כדי למצוא סדרות שהסתיימו ונשמרו. סדרה שבועית מרכזת את ימי האיסוף והמשלוח שהוגדרו בהגדרות ההזמנות. בחרו סדרה מלאה, ובמידת הצורך בחרו אחד מימי המסירה שלה. לחיפוש בטווח חופשי או להזמנה מחוץ לסדרה, בחרו **תאריך מסירה**. אם הזמנה פנימית חסרה בסדרה, בחרו **תאריך מסירה** וחפשו לפי יום האיסוף או המשלוח שנקבע.\n\nכאשר סדרות היא ברירת המחדל, Foody פותחת את הסדרה הנוכחית גם כשהיא ריקה. המעבר מתבצע לאחר יום השירות האחרון לפי אזור הזמן של המסעדה. השינוי מופיע ברענון האוטומטי הבא או בחזרה ללשונית. סדרה קודמת שנבחרה ידנית נשארת מוצגת במהלך הביקור.\n\nכשיוצרים הזמנה פנימית אפשר להשאיר את חלון האיסוף או המשלוח שהוצע. לאחר יצירת ההזמנה, תוכלו למצוא אותה בסדרה שאליה שייך החלון תחת **הזמנות ← סדרות**."
+            "fr": "Dans **Accueil**, **Commandes** ou les rapports qui proposent le filtre de dates, ouvrez **Séries**. La série actuelle apparaît en tête, suivie des prochaines dates. Ouvrez **Séries précédentes** pour consulter les séries terminées qui ont été enregistrées. Un lot hebdomadaire regroupe les jours de retrait et de livraison définis dans les réglages de commande. Sélectionnez une série entière puis, si nécessaire, un de ses jours de remise. Pour chercher une date libre ou une réservation hors série, choisissez **Date de remise**. Si une commande interne manque dans la série, sélectionnez **Date de remise** et recherchez le jour prévu du retrait ou de la livraison.\n\nQuand la base Série est votre défaut, Foody ouvre le lot actuel même s’il est encore vide. Il passe au suivant après le dernier service prévu, à l’heure du restaurant. Un rafraîchissement automatique ou un retour sur l’onglet applique le changement. Une série historique choisie manuellement reste sélectionnée pendant la visite.\n\nDans **Nouvelle commande**, choisissez la série sur la carte tournante. Si vous reprenez un panier avant de le finaliser, Foody retrouve la série à partir du jour de retrait ou de livraison encore proposé. Vérifiez le créneau avant de créer la commande, surtout si le calendrier a changé. Retrouvez-la ensuite dans **Commandes → Séries**, à la série du créneau retenu.",
+            "en": "In **Home**, **Orders**, or a report with a date filter, open **Series**. The current series appears first, followed by upcoming dates. Open **Previous series** to find completed series that were recorded. A weekly batch groups the pickup and delivery dates configured in ordering settings. Select a whole series, then select one of its fulfillment dates if needed. Use **Fulfillment date** for a free date range or an order outside a series. If an internal order is missing from the series, select **Fulfillment date** and look for its scheduled pickup or delivery day.\n\nWhen Series is your default, Foody opens the current batch even when it is empty. It advances after the last scheduled service day in the restaurant timezone. The next automatic refresh or return to the tab applies the change. A historical series chosen manually stays selected during the visit.\n\nIn **New order**, choose the series on the rotating carte. When you resume a basket, Foody matches the saved pickup or delivery day to its series if that day is still offered. Check the slot before creating the order, especially if the schedule changed. Find the order under **Orders → Series** in the series for that slot.",
+            "he": "במסך **בית**, **הזמנות** או בדוח עם מסנן תאריכים, פתחו את **סדרות**. הסדרה הנוכחית מופיעה בראש הרשימה ואחריה התאריכים הבאים. פתחו **סדרות קודמות** כדי למצוא סדרות שהסתיימו ונשמרו. סדרה שבועית מרכזת את ימי האיסוף והמשלוח שהוגדרו בהגדרות ההזמנות. בחרו סדרה מלאה, ובמידת הצורך בחרו אחד מימי המסירה שלה. לחיפוש בטווח חופשי או להזמנה מחוץ לסדרה, בחרו **תאריך מסירה**. אם הזמנה פנימית חסרה בסדרה, בחרו **תאריך מסירה** וחפשו לפי יום האיסוף או המשלוח שנקבע.\n\nכאשר סדרות היא ברירת המחדל, Foody פותחת את הסדרה הנוכחית גם כשהיא ריקה. המעבר מתבצע לאחר יום השירות האחרון לפי אזור הזמן של המסעדה. השינוי מופיע ברענון האוטומטי הבא או בחזרה ללשונית. סדרה קודמת שנבחרה ידנית נשארת מוצגת במהלך הביקור.\n\nבמסך **הזמנה חדשה** בחרו את הסדרה בתפריט המתחלף. בחזרה לסל, Foody מאתרת את הסדרה לפי יום האיסוף או המשלוח שנשמר, אם היום עדיין זמין. בדקו את חלון הזמן לפני יצירת ההזמנה, במיוחד אם לוח הזמנים השתנה. אחרי היצירה תוכלו למצוא את ההזמנה בסדרה של החלון שנבחר תחת **הזמנות ← סדרות**."
           }
         },
         {
@@ -41743,7 +41772,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-12-17",
+      "procedureUpdatedAt": "2026-12-29",
       "evidence": [
         {
           "service": "foodyadmin",
@@ -44112,7 +44141,12 @@
           "cmd/server/boot_models.go",
           "cmd/server/main.go",
           "internal/common/models.go",
-          "internal/availability/service.go"
+          "internal/availability/service.go",
+          "internal/orders/sales_stock.go",
+          "internal/salesstock/configuration.go",
+          "internal/salesstock/service.go",
+          "internal/stock/sales_stock.go",
+          "internal/common/check_adjustment.go"
         ],
         "foodypos": [
           "lib/features/menu/presentation/combos_page.dart",
@@ -44164,9 +44198,9 @@
             "he": "בדיקת שלב ללא אפשרויות זמינות"
           },
           "instructions": {
-            "en": "Open the affected step in Composition. For a menu group, check that the correct carte and group have been published, that the items belong to the current series and that they have stock in the required size. If the required size has changed, choose the current size and check the preview before saving. In an item list, check the selected items and sizes and whether a choice can be offered outside its carte. Open the combo on the ordering channel to confirm that the required step can be completed.",
-            "fr": "Ouvrez l’étape concernée dans Composition. Pour un groupe de carte, vérifiez que la bonne carte et le bon groupe sont publiés, que les articles font partie de la série en cours et qu’ils sont disponibles dans la taille demandée. Si la taille requise a changé, choisissez la taille actuelle et vérifiez l’aperçu avant d’enregistrer. Dans une liste d’articles, vérifiez les articles et tailles sélectionnés ainsi que la possibilité de proposer chaque choix hors carte. Ouvrez la formule sur le canal de commande pour vérifier que l’étape obligatoire peut être complétée.",
-            "he": "פתחו את השלב הרלוונטי בהרכב. בקבוצה בתפריט בדקו שפורסמו התפריט והקבוצה הנכונים, שהפריטים משויכים לסבב הנוכחי ושיש מלאי בגודל הנדרש. אם הגודל הנדרש השתנה, בחרו את הגודל העדכני ובדקו את התצוגה המקדימה לפני השמירה. ברשימת פריטים בדקו את הפריטים והגדלים שנבחרו ואם אפשר להציע כל בחירה מחוץ לתפריט שלה. פתחו את הקומבו בערוץ ההזמנה ובדקו שאפשר להשלים את שלב החובה."
+            "en": "Open the affected step in Composition. For a menu group, check that the correct carte and group have been published, that the items belong to the current series and that they have stock in the required size. If the required size has changed, choose the current size and check the preview before saving. In an item list, check the selected items and sizes and whether a choice can be offered outside its carte. Open the combo on the ordering channel to confirm that the required step can be completed.\n\nIn **New order**, check the series and selected portions. Each combo uses one unit of its own stock, even with several dishes. Each dish uses its own portions separately. Two combos that each include 250 g of the same dish need two available combos and two 250 g portions. If either limit is reached, reduce the quantity or rebuild the combo with another dish. You can keep both limits.",
+            "fr": "Ouvrez l’étape concernée dans Composition. Pour un groupe de carte, vérifiez que la bonne carte et le bon groupe sont publiés, que les articles font partie de la série en cours et qu’ils sont disponibles dans la taille demandée. Si la taille requise a changé, choisissez la taille actuelle et vérifiez l’aperçu avant d’enregistrer. Dans une liste d’articles, vérifiez les articles et tailles sélectionnés ainsi que la possibilité de proposer chaque choix hors carte. Ouvrez la formule sur le canal de commande pour vérifier que l’étape obligatoire peut être complétée.\n\nDans **Nouvelle commande**, vérifiez la série et les portions choisies. Chaque formule utilise une unité de son propre stock, même si elle contient plusieurs plats. Les portions des plats sont décomptées séparément. Pour deux formules contenant chacune 250 g du même plat, il faut deux formules et deux portions de 250 g disponibles. Si un élément manque, réduisez la quantité ou refaites la formule avec un autre plat. Vous pouvez garder les deux limites.",
+            "he": "פתחו את השלב הרלוונטי בהרכב. בקבוצה בתפריט בדקו שפורסמו התפריט והקבוצה הנכונים, שהפריטים משויכים לסבב הנוכחי ושיש מלאי בגודל הנדרש. אם הגודל הנדרש השתנה, בחרו את הגודל העדכני ובדקו את התצוגה המקדימה לפני השמירה. ברשימת פריטים בדקו את הפריטים והגדלים שנבחרו ואם אפשר להציע כל בחירה מחוץ לתפריט שלה. פתחו את הקומבו בערוץ ההזמנה ובדקו שאפשר להשלים את שלב החובה.\n\nב**הזמנה חדשה**, בדקו את הסדרה ואת המנות שנבחרו. כל קומבו מנצל יחידה אחת ממלאי הקומבו, גם אם יש בו כמה מנות. המלאי של כל מנה יורד בנפרד. לשני קומבואים שבכל אחד מהם מנה של 250 גרם מאותו פריט, צריך שני קומבואים ושתי מנות של 250 גרם במלאי. אם אחד הפריטים חסר, הקטינו את הכמות או הרכיבו מחדש את הקומבו עם מנה אחרת. אפשר להשאיר את שתי המגבלות בתוקף."
           }
         },
         {
@@ -44225,7 +44259,7 @@
       "audience": "public",
       "status": "available",
       "preserveExisting": false,
-      "procedureUpdatedAt": "2026-11-24",
+      "procedureUpdatedAt": "2026-12-29",
       "evidence": [
         {
           "service": "foodyadmin",
@@ -44345,6 +44379,10 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/common/check_adjustment.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/common/models.go"
         },
         {
@@ -44365,7 +44403,23 @@
         },
         {
           "service": "foodyserver",
+          "file": "internal/orders/sales_stock.go"
+        },
+        {
+          "service": "foodyserver",
           "file": "internal/orders/service.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/salesstock/configuration.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/salesstock/service.go"
+        },
+        {
+          "service": "foodyserver",
+          "file": "internal/stock/sales_stock.go"
         },
         {
           "service": "foodyserver",
@@ -94304,6 +94358,7 @@
         "menu-creating-a-menu-item",
         "menu-subgroups",
         "menu-variants-and-sizes",
+        "orders-managing-orders",
         "payments-how-payments-work",
         "delivery-zones",
         "delivery-dispatch",
