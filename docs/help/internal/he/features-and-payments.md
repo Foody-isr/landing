@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-entitlements
-updatedAt: '2026-12-15'
+updatedAt: '2026-12-31'
 featureId: backoffice-entitlements
 audience: internal
 releaseStatus: available
@@ -17,6 +17,8 @@ releaseStatus: available
 ## איתור המנוי והגישה הנוכחית של מסעדה
 
 פתחו **Restaurants** ובחרו את המסעדה. **Billing & modules** נפתח ראשון. בפיילוט המודולרי בסביבת הפיתוח בדקו את ההצעה, מצב החיוב, המודולים בהצעה והמודולים הפעילים, הרישיונות ותאריך הסיום של תקופת הניסיון או התקופה ששולמה, כאשר קיים. בחרו **Features & access** כדי לראות יכולות פעילות ונעולות. למסעדה קיימת בדקו את **Legacy subscription** ואת **Private sandbox offer** אם קיימת. המתגים והגדרות המסלול הקיים מופיעים ב־**Features & access**.
+
+בסביבת הייצור קישור החיוב מאפשר לבעלים זכאים לבחור מסלול. במנוי מודולרי מוצגות הזכויות שנרכשו לאחר אישור התשלום. בדיקות חידוש ואיפוס זמינים בסביבת הבדיקות בלבד.
 
 <span id="verifone-admin-money-operations" />
 

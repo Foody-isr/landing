@@ -1,29 +1,45 @@
 ---
-title: Pilote de facturation Foody
-description: Backoffice → Payments & devices → Foody billing (sandbox). Admin du restaurant → Paramètres → Compte → Facturation.
+title: Abonnements Foody en production et en sandbox
+description: Backoffice → Payments & devices → Foody billing → Production ou Sandbox. Admin → Paramètres → Compte → Facturation.
 apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-21'
+updatedAt: '2026-12-31'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
 ---
-Backoffice → Payments & devices → Foody billing (sandbox). Admin du restaurant → Paramètres → Compte → Facturation.
+Backoffice → Payments & devices → Foody billing → Production ou Sandbox. Admin → Paramètres → Compte → Facturation.
 
 > **Disponibilité à confirmer**
 > Cette application existe dans les sources. Ce guide ne confirme ni sa distribution publique ni sa disponibilité dans votre version installée.
 
 ## Disponibilité et accès
 
-Cette procédure concerne un test en sandbox. Un superadmin Foody configure le marchand et l’offre. Seul un propriétaire actuel du restaurant peut accepter l’offre ou lancer le paiement. Un paiement vérifié ouvre les modules achetés pour les restaurants inscrits au pilote modulaire. Les restaurants existants conservent leurs accès opérationnels. Les paiements sandbox ne produisent aucun document fiscal. La gestion des offres et tarifs dans **Plans & modules** est disponible aussi en production, séparément de ce pilote. Publier le catalogue n’active pas le paiement, les prélèvements ni l’inscription modulaire en production. Le parcours d’inscription historique reste disponible.
+Un superadmin configure le marchand de Foody. Seul le propriétaire autorisé accepte le paiement. L’onglet Production est réservé à l’API de production. Les deux environnements conservent chacun leurs accès, offres, mandats et documents. Publier des tarifs dans Plans & modules ne démarre aucun paiement.
+
+<span id="production-merchant" />
+
+## Configurer le marchand de production
+
+Dans **Foody billing → Production**, saisissez les valeurs de production EMEA de Foody dans **Verifone user ID**, **API key**, **Foody merchant entity ID** et **Hosted Checkout / CVV contract ID**. Pour les renouvellements, ajoutez le contrat distinct **Recurring / No-CVV contract ID** et **Reuse token scope ID**. Un champ vide conserve uniquement la valeur enregistrée dans cet environnement.
+
+Vérifiez que le contrat de reçus Invoice4U de Foody est actif dans Verifone Central, puis cochez la case correspondante. Cochez **Allow owners to start paid subscriptions** pour ouvrir les paiements. **Enable monthly and annual automatic payments** ajoute le mensuel et le renouvellement annuel facultatif. Cliquez sur **Save production settings**. Cette sauvegarde ne teste pas la connexion et ne prélève rien. Vérifiez la première vente et sa facture dans les portails des prestataires.
+
+<span id="production-routing" />
+
+## Vérifier les souscriptions et les échéances réelles
+
+Le restaurant CST et les anciens dossiers de test restent isolés. Les contrats historiques payants ne basculent pas automatiquement. Le propriétaire éligible choisit une formule dans Facturation ou suit son invitation. Vérifiez le montant TTC de la première vente et les droits ouverts. Pour un renouvellement, vérifiez aussi le mandat. La vérification de carte éventuelle ne règle aucune échéance. En production, aucune simulation anticipée n’est disponible.
+
+Pour suspendre les nouveaux paiements, décochez la première autorisation de souscription. Les renouvellements ont leur propre interrupteur. Avant tout changement d’entité ou de contrat, traitez les paiements en cours et les mandats actifs. Si une facture manque, recherchez la vente d’origine dans Verifone Central et Invoice4U, sans relancer le débit.
 
 <span id="merchant" />
 
 ## Configurer le marchand Verifone de Foody
 
-Dans **Foody billing (sandbox)**, saisissez l’identifiant utilisateur CST de Foody, la clé API, l’entité et le contrat Checkout. Pour les paiements récurrents, ajoutez le contrat sans CVV et le token scope. Activez les paiements de test et les renouvellements mensuels et annuels, puis enregistrez. Sur le site de production, choisissez un seul **CST test restaurant** sans inscription à la facturation modulaire. **None** désactive le test. Avant de changer de restaurant, vérifiez tout paiement en attente et arrêtez le renouvellement actif dans l’Admin du restaurant sélectionné. Un champ d’identification laissé vide conserve sa valeur.
+Dans **Foody billing → Sandbox**, saisissez l’identifiant utilisateur CST de Foody, la clé API, l’entité et le contrat Checkout. Pour les paiements récurrents, ajoutez le contrat sans CVV et le token scope. Activez les paiements de test et les renouvellements mensuels et annuels, puis enregistrez. Sur le site de production, choisissez un seul **CST test restaurant** sans inscription à la facturation modulaire. **None** désactive le test. Avant de changer de restaurant, vérifiez tout paiement en attente et arrêtez le renouvellement actif dans l’Admin du restaurant sélectionné. Un champ d’identification laissé vide conserve sa valeur.
 
 <span id="offer" />
 
@@ -44,6 +60,8 @@ Le paiement hébergé utilise le marchand CST de Foody pour les tests d’abonne
 <span id="registered-card" />
 
 ## Vérifier le premier paiement récurrent
+
+Sur les nouveaux liens CST, le premier paiement porte sur tout le montant TTC. Un éventuel contrôle de carte ne doit rien encaisser. Les indications suivantes concernent uniquement les anciens liens de mandat de test.
 
 Pour un abonnement renouvelable, retrouvez dans Verifone Central le `SIGNUP` à 0,01 ₪ et son mandat récurrent. Dans **Facturation → Abonnement**, vérifiez le montant TTC et la date sous **Mandat de test validé**. Une nouvelle souscription mensuelle dont le récapitulatif indique la première échéance à la validation déclenche la première `CHARGE` ce jour-là. Les échéances suivantes sont mensuelles. Pour un mandat en cours, vérifiez la date prévue dans **Abonnement**. Pour l’annuel renouvelable, Foody soumet le paiement de l’année d’avance après la validation, puis renouvelle tous les douze mois. La première vente au montant TTC utilise la référence du mandat suivie de `-P1`. Vérifiez le montant encaissé avant de contrôler la période payée ou la facture. Avant ce débit, le propriétaire peut annuler le mandat. Pour un ancien lien de vérification, **Carte de test vérifiée** peut encore proposer le règlement séparé à confirmer.
 

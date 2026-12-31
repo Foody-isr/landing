@@ -2235,3 +2235,16 @@ Contrôler la sauvegarde concurrente et les données exclues du prix enregistré
 L’inventaire reprend les preuves validées des services Web, POS et Owner
 inchangés. Les trois contrats consommateurs référencent la révision Landing
 qui contient ces procédures.
+
+### Foody subscription checkout · 2026-12-31
+
+Coordinate the three translations of `account/subscription`, the internal
+billing, onboarding and entitlement guides, and the API corpus with API
+migration 401 and the matching Admin and Backoffice builds. The internal
+`foody-billing-sandbox` identifier is stable and now covers both merchants.
+The public procedure is conditional on the live badge. Review the two
+separate configuration forms, consent, renewal date, paid rights and
+native invoice number. Production originals stay with the issuer. Keep
+test cards, early renewal simulation, QA mail and PDFs confined to CST.
+The rollout requires separate authorization. Preserve the last reviewed
+inventory of services outside this release.
