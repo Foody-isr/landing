@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-onboarding
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-31'
 featureId: backoffice-onboarding
 audience: internal
 releaseStatus: available
@@ -19,6 +19,8 @@ Backoffice → Management → Restaurants ou Users. Lancez Onboard New depuis Re
 Vérifiez invitation ou création manuelle, identité, langue, devise et propriétaire avant envoi. Répétez en dev. Création et invitations prod sont des mutations réelles soumises à autorisation humaine applicable. Dans le pilote de développement, ce même assistant publie l’offre sandbox et ses réglages d’essai avant l’invitation. Consultez la procédure interne de facturation sandbox.
 
 Le propriétaire et le nouveau responsable d’établissement reçoivent leur invitation dans la langue par défaut du restaurant concerné. Vérifiez l’établissement et la langue du message avant de tester l’activation.
+
+Avec le marchand de production activé, **Subscription offer** permet de proposer le catalogue public ou une offre privée avec les modules, les licences et l’essai convenus. Vérifiez le badge **Production** avant l’invitation. Le règlement reste à la charge du propriétaire dans Facturation.
 
 <span id="users" />
 

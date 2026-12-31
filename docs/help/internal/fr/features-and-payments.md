@@ -7,7 +7,7 @@ apps: both
 tags:
   - internal
   - backoffice-entitlements
-updatedAt: '2026-12-15'
+updatedAt: '2026-12-31'
 featureId: backoffice-entitlements
 audience: internal
 releaseStatus: available
@@ -19,6 +19,8 @@ Dans Foody Backoffice, ouvrez Payments & devices → Plans & modules pour consul
 ## Retrouver la souscription et les accès d’un restaurant
 
 Ouvrez **Restaurants** et choisissez le restaurant. **Billing & modules** s’ouvre en premier. Dans le pilote modulaire en développement, vérifiez l’offre, le statut, les modules proposés et actifs, les licences et la date de fin d’essai ou de période payée lorsqu’elles sont disponibles. Ouvrez **Features & access** pour voir les fonctions actives et verrouillées. Pour un restaurant existant, consultez **Legacy subscription** et, si elle existe, **Private sandbox offer**. Ses interrupteurs et réglages d’offre historique sont dans **Features & access**.
+
+En production, le lien vers la facturation permet au propriétaire éligible de choisir sa formule. Une inscription modulaire affiche les droits achetés après confirmation du paiement. Les tests de renouvellement et la réinitialisation restent réservés à la sandbox.
 
 <span id="verifone-admin-money-operations" />
 

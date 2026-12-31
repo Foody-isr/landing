@@ -1,29 +1,45 @@
 ---
-title: Foody software billing pilot
-description: Backoffice → Payments & devices → Foody billing (sandbox). Restaurant Admin → Settings → Account → Billing.
+title: Live and sandbox Foody subscriptions
+description: Backoffice → Payments & devices → Foody billing → Production or Sandbox. Admin → Settings → Account → Billing.
 apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-21'
+updatedAt: '2026-12-31'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
 ---
-Backoffice → Payments & devices → Foody billing (sandbox). Restaurant Admin → Settings → Account → Billing.
+Backoffice → Payments & devices → Foody billing → Production or Sandbox. Admin → Settings → Account → Billing.
 
 > **Release availability must be confirmed**
 > This application exists in the source workspace. This guide does not confirm public distribution or availability in your installed release.
 
 ## Availability and access
 
-This procedure is for a coordinated sandbox test. A Foody superadmin configures the merchant and the offer. Only a current owner of that restaurant can accept it or start a checkout. A verified payment grants access to purchased modules for restaurants enrolled in modular billing. Existing restaurants keep their operating access. Sandbox payments issue no fiscal documents. Offer and price management in **Plans & modules** is also available in production, separately from this pilot. Publishing the catalogue does not enable payments, recurring charges or modular onboarding in production. Legacy onboarding remains available.
+A Foody superadmin configures the billing merchant. Only an authorized owner accepts payment. Production is available on the production API. Each environment keeps its own credentials, offers, mandates and documents. Publishing rates in Plans & modules never initiates a charge.
+
+<span id="production-merchant" />
+
+## Configure the live merchant
+
+In **Foody billing → Production**, enter Foody’s live EMEA values in **Verifone user ID**, **API key**, **Foody merchant entity ID** and **Hosted Checkout / CVV contract ID**. For renewals, add the separate **Recurring / No-CVV contract ID** and **Reuse token scope ID**. Leaving a field blank keeps only the value saved in this environment.
+
+Verify that Foody’s Invoice4U receipt contract is active in Verifone Central and tick the corresponding box. Select **Allow owners to start paid subscriptions** to open checkout. **Enable monthly and annual automatic payments** adds monthly billing and optional annual renewal. Click **Save production settings**. Saving neither tests the connection nor charges a card. Verify the first sale and invoice in the provider portals.
+
+<span id="production-routing" />
+
+## Check subscriptions and scheduled live charges
+
+The CST restaurant and previous test records stay separate. Existing paid legacy contracts do not migrate automatically. An eligible owner chooses a plan in Billing or follows their invitation. Check the first sale total including VAT and the access granted. For renewal, also check the mandate. A separate card verification never pays for a period. Early simulation is unavailable in production.
+
+Clear the new subscription switch to pause new payments. Renewals have a separate switch. Resolve open payments and active mandates before changing the entity or contracts. For missing invoices, check the original sale in Verifone Central and Invoice4U without repeating the debit.
 
 <span id="merchant" />
 
 ## Configure Foody’s own Verifone merchant
 
-In **Foody billing (sandbox)** enter the Foody CST user ID, API key, entity and hosted Checkout contract. To test recurring payments, enter the No-CVV contract and reuse token scope. Enable sandbox checkout and monthly and annual recurring payments, then save. On the production site, select one **CST test restaurant** without modular billing enrollment. Selecting **None** disables testing there. Before switching restaurants, verify any pending payment and stop the active mandate in the current restaurant’s Admin. Saved credentials can be kept by leaving those fields blank.
+In **Foody billing → Sandbox** enter the Foody CST user ID, API key, entity and hosted Checkout contract. To test recurring payments, enter the No-CVV contract and reuse token scope. Enable sandbox checkout and monthly and annual recurring payments, then save. On the production site, select one **CST test restaurant** without modular billing enrollment. Selecting **None** disables testing there. Before switching restaurants, verify any pending payment and stop the active mandate in the current restaurant’s Admin. Saved credentials can be kept by leaving those fields blank.
 
 <span id="offer" />
 
@@ -44,6 +60,8 @@ The hosted checkout uses the Foody CST merchant for subscription tests. In produ
 <span id="registered-card" />
 
 ## Verify the first recurring sale
+
+New CST links collect the full first payment including VAT. Any separate card verification must capture zero. The following steps apply only to earlier test mandate links.
 
 For a renewable subscription, find the ILS 0.01 `SIGNUP` and its recurring mandate in Verifone Central. In **Billing → Subscription**, check the amount including VAT and the date under **Test mandate confirmed**. For a new monthly subscription whose summary specifies a first charge on confirmation, Foody submits the first `CHARGE` on that day. Subsequent charges are monthly. For an existing mandate, follow the date shown under **Subscription**. With annual renewal, Foody submits the prepaid annual charge after confirmation and renews every 12 months. The first sale for the full price uses the mandate reference followed by `-P1`. Verify the captured amount before checking the paid period or invoice. The owner can cancel the test mandate while the first charge is scheduled. An older verification link can still show **Test card verified** with a separate owner confirmation.
 

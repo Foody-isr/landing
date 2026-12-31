@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-entitlements
-updatedAt: '2026-12-15'
+updatedAt: '2026-12-31'
 featureId: backoffice-entitlements
 audience: internal
 releaseStatus: available
@@ -17,6 +17,8 @@ In Foody Backoffice, open Payments & devices → Plans & modules for public rate
 ## Find a restaurant’s subscription and current access
 
 Open **Restaurants** and select the restaurant. **Billing & modules** opens first. In the development modular pilot, check the offer, billing status, modules in the offer, active modules, licences and trial date or paid period when available. Choose **Features & access** to see the active and locked flags. For an existing restaurant, check the **Legacy subscription** and any **Private sandbox offer**. **Features & access** shows its existing toggles and tier settings.
+
+In production, the billing link lets eligible owners choose a plan. A modular subscription shows purchased rights after payment confirmation. Renewal tests and resets are restricted to the sandbox.
 
 <span id="verifone-admin-money-operations" />
 

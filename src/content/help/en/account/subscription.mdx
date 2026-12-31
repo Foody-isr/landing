@@ -5,7 +5,7 @@ apps: both
 tags:
   - account
   - billing
-updatedAt: '2026-12-14'
+updatedAt: '2026-12-31'
 featureId: billing
 audience: public
 releaseStatus: available
@@ -19,6 +19,24 @@ Admin → Account → Billing, when offered
 Check the recorded plan, subscription status and relevant trial/renewal/grace date. Confirm commercial terms with Foody; technical plan labels can differ from current offers.
 
 In the test billing portal, open **Subscription** for the accepted plan, billing frequency, next charge including VAT and its date. When automatic renewal is off, the card shows the end of the paid period. Open **Subscription details** to read the accepted terms, or **Manage renewal** to review the period end and confirm a stop. A new offer awaiting acceptance has its own summary.
+
+<span id="production-subscription" />
+
+## Subscribe to a paid Foody plan
+
+Sign in as the restaurant owner and open **Settings → Account → Billing → Subscription**. When you see **Live payments**, choose a plan or the available modules and licences, then **Review subscription**. If you have a private offer, review its terms directly. Use only a test card in **Sandbox**.
+
+Check the total including VAT and the billing interval. Monthly payments require authorization for future charges. For a single year, leave annual renewal unchecked. If you opt in, check the amount due every 12 months. Accept the terms and choose **Pay** with Verifone to pay for the first period. Enter card details on Verifone’s page.
+
+On return, check the payment confirmation and paid period. Purchased modules activate after verification. If payment is pending, check the status before trying again and contact Foody if necessary. If you requested renewal, check that the next debit is scheduled. **Stop automatic renewal** keeps access through the end of the paid period.
+
+<span id="production-invoices" />
+
+## Find a live invoice number
+
+In **Billing → Invoices**, the primary owner can allow Verifone to receive the account email for future payments or withdraw consent. If the address changes, opt in again.
+
+Open the payment row to see the amount breakdown. Once Verifone confirms the invoice-receipt, the row shows its number and **Issued by Invoice4U**. Contact Foody if the number remains pending, the document needs review or you need a copy. Do not pay again because an invoice is delayed.
 
 <span id="change" />
 
@@ -55,6 +73,8 @@ If the offer comes from a finalized quotation, check the quotation number, the a
 ## Find a test subscription invoice
 
 Open **Billing → Invoices**. Each row shows a payment, document status and amount including VAT. Open **Payment details** for the service period, net amount and VAT. Choose **Filters** to search by month, invoice number or document status. Select a month to download its available PDFs as a ZIP. An **Available** invoice can be viewed or downloaded. Enable the test inbox under **Email delivery** to receive confirmations and documents. When offered, **Resend by email** sends the archived PDF. Earlier payments remain visible with their archive status. Pilot documents are for testing.
+
+New CST links collect the full first payment including VAT. Any separate card verification must capture zero. The following steps apply only to earlier test mandate links.
 
 For a test subscription with renewal, select **Confirm mandate with Verifone**. Verifone charges ILS 0.01 to confirm the mandate. **Subscription** shows the amount including VAT and the date of the first charge. For a new monthly mandate, the checkout summary schedules the first charge for the day of confirmation, followed by monthly renewals. Check **Subscription** for the date agreed for an existing mandate. With annual renewal, Foody charges the full year after confirmation and renews every 12 months. Use **Cancel test mandate** to cancel a first charge that is still scheduled. After the first payment, use **Manage renewal** to stop future charges. In the Invoice4U pilot, Foody requests the invoice when it submits the full charge. Its PDF becomes available after Foody verifies the original. Turn on email delivery before the charge to include the authorized test inbox.
 
