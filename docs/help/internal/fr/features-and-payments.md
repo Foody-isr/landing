@@ -22,6 +22,8 @@ Ouvrez **Restaurants** et choisissez le restaurant. **Billing & modules** s’ou
 
 En production, le lien vers la facturation permet au propriétaire éligible de choisir sa formule. Une inscription modulaire affiche les droits achetés après confirmation du paiement. Les tests de renouvellement et la réinitialisation restent réservés à la sandbox.
 
+Pour une première souscription en production, **Copy owner billing link** donne au propriétaire accès à la page de choix après connexion. Pour lui réserver un prix, ouvrez **Publish a private offer**, choisissez la source et les droits après paiement, vérifiez les conditions et publiez avec **Publish offer** avant de lui envoyer le même lien.
+
 <span id="verifone-admin-money-operations" />
 
 ## Rembourser ou annuler un paiement en ligne Verifone

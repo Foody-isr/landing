@@ -35,6 +35,10 @@ Le restaurant CST et les anciens dossiers de test restent isolés. Les contrats 
 
 Pour suspendre les nouveaux paiements, décochez la première autorisation de souscription. Les renouvellements ont leur propre interrupteur. Avant tout changement d’entité ou de contrat, traitez les paiements en cours et les mandats actifs. Si une facture manque, recherchez la vente d’origine dans Verifone Central et Invoice4U, sans relancer le débit.
 
+Pour proposer un tarif négocié avant le premier paiement, ouvrez **Restaurants → Billing & modules → Publish a private offer** sur la fiche du restaurant. Sous **Offer source**, choisissez **Foody catalogue**, **Finalized quotation** ou **Custom offer**. Pour un devis ou un tarif personnalisé, sélectionnez la formule ou le module à activer dans **Access after payment**. Vous pouvez conserver les droits déjà sélectionnés lors d’une révision. Vérifiez les conditions, les montants mensuel et annuel, la TVA et la date de début, puis cliquez sur **Publish offer**. La proposition remplace le choix public pour ce restaurant. Les droits existants restent en place jusqu’à la confirmation du paiement. Un contrat payé en cours ou un paiement en attente de vérification empêche le remplacement.
+
+Utilisez **Copy owner billing link** pour transmettre la page au propriétaire. Il doit se connecter avec son propre compte. Ouvrir le lien depuis le Backoffice ne donne aucun droit de paiement.
+
 <span id="merchant" />
 
 ## Configurer le marchand Verifone de Foody
