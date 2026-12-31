@@ -20,6 +20,8 @@ Open **Restaurants** and select the restaurant. **Billing & modules** opens firs
 
 In production, the billing link lets eligible owners choose a plan. A modular subscription shows purchased rights after payment confirmation. Renewal tests and resets are restricted to the sandbox.
 
+For a first live subscription, use **Copy owner billing link** to let the owner choose a plan after signing in. To agree on a private price, open **Publish a private offer**, select the source and access after payment, check the terms and select **Publish offer** before sharing the same link.
+
 <span id="verifone-admin-money-operations" />
 
 ## Refund or void a Verifone online payment

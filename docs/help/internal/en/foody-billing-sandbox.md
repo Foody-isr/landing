@@ -35,6 +35,10 @@ The CST restaurant and previous test records stay separate. Existing paid legacy
 
 Clear the new subscription switch to pause new payments. Renewals have a separate switch. Resolve open payments and active mandates before changing the entity or contracts. For missing invoices, check the original sale in Verifone Central and Invoice4U without repeating the debit.
 
+To offer negotiated terms before the first payment, select the restaurant under **Restaurants** and open **Billing & modules → Publish a private offer**. Under **Offer source**, choose **Foody catalogue**, **Finalized quotation** or **Custom offer**. For a quotation or custom price, select the plan or module under **Access after payment**. When revising an offer, you can keep the previously selected access. Check the terms, monthly and annual prices, VAT and start date, then choose **Publish offer**. The offer replaces public selection for this restaurant. Existing access remains in place until payment is confirmed. An active paid contract or a payment awaiting verification prevents replacement.
+
+Use **Copy owner billing link** to share the page with the owner. They must sign in with their own account. Opening the link from Backoffice grants no payment rights.
+
 <span id="merchant" />
 
 ## Configure Foody’s own Verifone merchant

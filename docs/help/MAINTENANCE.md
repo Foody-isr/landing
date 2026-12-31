@@ -2248,3 +2248,12 @@ native invoice number. Production originals stay with the issuer. Keep
 test cards, early renewal simulation, QA mail and PDFs confined to CST.
 The rollout requires separate authorization. Preserve the last reviewed
 inventory of services outside this release.
+
+### First live private offer and owner sign-in, 2026-12-31
+
+Coordinate the FR, HE and EN subscription, billing and restaurant access
+procedures with the first private offer API and both portals. Verify the
+owner-only notice, the clean billing link and the separation of price
+and purchased access using synthetic data. Preserve the public catalogue
+as the default until an offer is published. No help screenshot changes
+are required for these text-only procedures.
