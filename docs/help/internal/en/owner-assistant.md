@@ -73,7 +73,7 @@ You can also say “I need to make 100 mini brioches tonight”. An exact menu n
 
 Try “How many brioches should I expect on Sunday?” followed by “And mini?”. Foody AI averages Sundays with sales over the last six weeks, including days when none of that dish sold. It rounds up and covers at least the quantity already ordered. Without a comparable service it reports only known orders.
 
-“How much flour is left?” followed by “And tartar sauce?” shows recorded quantities for the ingredients and preparations you can access. For a preparation this is stock on hand, separate from recipe yield. These questions work without a configured AI account. For other questions the owner can check **Settings → Account → AI account and billing** in Foody Admin.
+“How much flour is left?” followed by “And tartar sauce?” shows recorded quantities for the ingredients and preparations you can access. For a preparation this is stock on hand, separate from recipe yield. These questions work without a configured AI account. For other questions the owner can check **Settings → Account → AI account** in Foody Admin.
 
 Check flagged recipes and units. The calculation accounts for prepared inventory, yields, stock and outstanding sent purchases due on time. With no time given, the cutoff is the start of the day. Tonight and tomorrow evening mean 18:00 local restaurant time. Check net quantities, whole packages, estimated cost before tax, supplier windows and prep tasks by duration where available. No orders are sent and inventory stays unchanged.
 
@@ -191,7 +191,7 @@ In **More**, tap the gear to open **Settings**. Under Appearance, choose Dark or
 
 ## Choose the provider for free-form requests
 
-The owner manages the account under Foody Admin → Settings → Account → AI account and billing. In the iPhone pilot, ask about today’s sales in your own words. OpenAI or Claude interprets the request using the restaurant’s key or its authorized Foody demo account. The report uses the signed-in restaurant’s sales. Built-in shortcuts remain available without a model call.
+The owner manages the account under Foody Admin → Settings → Account → AI account. In the iPhone pilot, ask about today’s sales in your own words. OpenAI or Claude interprets the request using the restaurant’s key or its authorized Foody demo account. The report uses the signed-in restaurant’s sales. Built-in shortcuts remain available without a model call.
 
 <span id="kitchen-shift" />
 

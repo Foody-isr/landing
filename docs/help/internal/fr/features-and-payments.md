@@ -7,7 +7,7 @@ apps: both
 tags:
   - internal
   - backoffice-entitlements
-updatedAt: '2026-12-31'
+updatedAt: '2027-01-02'
 featureId: backoffice-entitlements
 audience: internal
 releaseStatus: available
@@ -113,3 +113,15 @@ Pour les nouvelles offres publiques, le paramétrage de Restaurant, Online et Ki
 ## Préparer les documents commerciaux
 
 Dans **Plans & modules**, ouvrez **Quotes & orders** avec un compte superadmin en développement ou en production. Composez devis et commandes PDF avec les modules, matériels et frais du catalogue. Les contrats existants sont conservés. Consultez la procédure interne Devis et bons de commande Foody pour les échéances, les avantages prépayés cumulables, les totaux séparés et la finalisation. Ces documents ne prélèvent aucun paiement et n’activent aucun abonnement.
+
+<span id="offer" />
+
+## Publier un plan ou une offre sur mesure
+
+**Plans & modules** gère les tarifs, licences et fonctionnalités du catalogue commun. Sur la fiche **Restaurants → Billing & modules → Publish a private offer**, sélectionnez **Published plan**, **Finalized quote** ou **Custom offer**. Choisissez la base dans **Access after payment** pour un devis ou une offre personnalisée. Dans cette dernière, cochez ou retirez les fonctionnalités, vérifiez les dépendances et ajustez les licences. Complétez le tarif mensuel, le tarif annuel facultatif, la TVA, la date et les conditions. Vérifiez le récapitulatif et choisissez **Publish offer**. Cette version remplace le choix public pour ce restaurant seul et conserve ses accès actuels jusqu’au paiement. Copiez le lien du propriétaire. Le titulaire se connecte avec son compte dans Admin.
+
+<span id="offline-payments" />
+
+## Reprendre un paiement déjà reçu
+
+Dans **Billing & modules → Payments & documents**, vérifiez les règlements existants. Ouvrez **Record a payment** et indiquez moyen, montant TTC, référence interne unique et date réelle de réception. Ne saisissez aucune donnée bancaire. Pour un chèque, renseignez l’échéance et suivez dépôt, encaissement ou rejet. Confirmez le crédit seulement après vérification bancaire. Ventilez le montant par période, premier et dernier jours inclus. Pour un acompte, conservez le prix total convenu et affectez la part reçue. Vérifiez solde et prochaine échéance. En cas de conflit avec un mandat ou une période existante, rapprochez les écritures avant tout nouveau paiement. L’enregistrement ne change pas les accès.

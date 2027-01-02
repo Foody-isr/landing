@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-entitlements
-updatedAt: '2026-12-31'
+updatedAt: '2027-01-02'
 featureId: backoffice-entitlements
 audience: internal
 releaseStatus: available
@@ -111,3 +111,15 @@ New public offers include Restaurant, Online and Kitchen setup and staff trainin
 ## Prepare commercial documents
 
 In **Plans & modules**, open **Quotes & orders** as a superadmin in development or production. Compose quotation and sales-order PDFs using catalogue modules, hardware and fees. Existing contracts are preserved. See the internal Foody quotations and orders guide for schedules, cumulative prepaid benefits, separate totals and finalization. These documents do not collect payment or activate subscriptions.
+
+<span id="offer" />
+
+## Publish a plan or a custom offer
+
+**Plans & modules** controls shared catalogue prices, licences and features. Under **Restaurants → Billing & modules → Publish a private offer**, select **Published plan**, **Finalized quote** or **Custom offer**. Choose a base under **Access after payment** for quotes and custom offers. For a custom offer, include or exclude features, check dependencies and adjust licences. Enter monthly and optional annual amounts, VAT, date and terms. Review and click **Publish offer**. This version replaces public selection for this restaurant alone. Access stays unchanged until payment. Copy the owner link for them to sign in to Admin.
+
+<span id="offline-payments" />
+
+## Record an earlier payment
+
+In **Billing & modules → Payments & documents**, review existing payments. Open **Record a payment** and enter the method, gross amount, unique internal reference and actual receipt date. Never enter bank details. For a cheque, record the due date and track deposit, clearance or rejection. Mark cleared only after bank confirmation. Allocate by inclusive service dates. For a partial payment, keep the full agreed price and apply the amount received. Check the balance and next date. Reconcile conflicts with mandates or covered periods before further payment. Recording does not change access.

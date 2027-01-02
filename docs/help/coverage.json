@@ -223,10 +223,18 @@
           "src/components/Sidebar.tsx"
         ],
         "foodyserver": [
-          "internal/subscription/**"
+          "internal/subscription/**",
+          "internal/admin/self_trial.go"
         ],
         "foodypos": [
           "lib/features/subscription/**"
+        ],
+        "foodylanding": [
+          "src/app/[lang]/trial/**",
+          "src/lib/marketing/trial.ts",
+          "src/lib/marketing/hosts.ts",
+          "src/app/[lang]/page.tsx",
+          "src/app/[lang]/pricing/page.tsx"
         ]
       }
     },
@@ -253,7 +261,11 @@
           "src/lib/foody-modules.ts",
           "src/lib/commercial-catalog.ts",
           "src/components/FoodyOfferEditor.tsx",
-          "src/components/FoodyBillingLifecycle.tsx"
+          "src/components/FoodyBillingLifecycle.tsx",
+          "src/components/BillingDesk.tsx",
+          "src/components/RestaurantLedger.tsx",
+          "src/components/OfferQuotas.tsx",
+          "src/app/dashboard/features/page.tsx"
         ],
         "foodyserver": [
           "internal/subscription/foody_billing*.go",
@@ -282,7 +294,11 @@
           "migrations/372_foody_standing_order_first_charge.sql",
           "migrations/376_foody_monthly_first_charge_consent.sql",
           "internal/subscription/foody_production*.go",
-          "migrations/401_foody_billing_production.sql"
+          "migrations/401_foody_billing_production.sql",
+          "internal/subscription/foody_settlement*.go",
+          "internal/subscription/foody_trial.go",
+          "internal/admin/self_trial.go",
+          "migrations/402_foody_settlements.sql"
         ]
       }
     },

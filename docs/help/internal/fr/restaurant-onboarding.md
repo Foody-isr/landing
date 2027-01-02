@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-onboarding
-updatedAt: '2026-12-31'
+updatedAt: '2027-01-02'
 featureId: backoffice-onboarding
 audience: internal
 releaseStatus: available
@@ -53,3 +53,9 @@ Pour un restaurant inscrit au catalogue versionné de développement, cette fonc
 ## Envoyer un lien de mot de passe au propriétaire
 
 Dans le Backoffice, ouvre **Restaurants → le restaurant → Features & access → Owner**. Vérifie l’adresse enregistrée. Pour la modifier, saisis la nouvelle adresse de connexion et clique sur **Save**. Clique sur **Envoyer le lien** pour envoyer à l’adresse enregistrée un lien à usage unique valable 24 h. Le même bouton permet un renvoi. Le message de succès confirme la prise en charge par le service e-mail. Si l’envoi reste incertain, vérifie l’adresse et réessaie. Si l’adresse a changé dans un autre onglet, recharge d’abord la fiche. Pour assister le restaurant, connecte-toi à FoodyAdmin avec ton propre compte superadmin et ton application d’authentification, puis sélectionne le restaurant s’il est rattaché à ton compte.
+
+<span id="demo-acquiring" />
+
+## Préparer une démo et traiter la demande d’acquisition
+
+Dans la fiche du restaurant éligible sans abonnement payé ni offre en attente, ouvrez **Prepared demo · 14-day trial** puis **Prepare demo for this owner**. Partagez le lien propriétaire sans recréer le restaurant ou le menu. Les 14 jours commencent quand le propriétaire active les trois modules dans Admin. Les inscriptions du site utilisent le même parcours après l’invitation. Vérifiez **Foody billing → Card acquiring requests**, puis ouvrez le restaurant pour traiter la demande ou vérifier le numéro de fournisseur. La configuration du contrat du restaurant reste distincte du paiement de son abonnement.

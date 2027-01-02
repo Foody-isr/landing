@@ -1,16 +1,16 @@
 ---
 title: Live and sandbox Foody subscriptions
-description: Backoffice → Payments & devices → Foody billing → Production or Sandbox. Admin → Settings → Account → Billing.
+description: Backoffice → Payments & devices → Foody billing → Production or Sandbox. Admin → My Foody subscription.
 apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-31'
+updatedAt: '2027-01-02'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
 ---
-Backoffice → Payments & devices → Foody billing → Production or Sandbox. Admin → Settings → Account → Billing.
+Backoffice → Payments & devices → Foody billing → Production or Sandbox. Admin → My Foody subscription.
 
 > **Release availability must be confirmed**
 > This application exists in the source workspace. This guide does not confirm public distribution or availability in your installed release.
@@ -25,19 +25,13 @@ A Foody superadmin configures the billing merchant. Only an authorized owner acc
 
 In **Foody billing → Production**, enter Foody’s live EMEA values in **Verifone user ID**, **API key**, **Foody merchant entity ID** and **Hosted Checkout / CVV contract ID**. For renewals, add the separate **Recurring / No-CVV contract ID** and **Reuse token scope ID**. Leaving a field blank keeps only the value saved in this environment.
 
-Verify that Foody’s Invoice4U receipt contract is active in Verifone Central and tick the corresponding box. Select **Allow owners to start paid subscriptions** to open checkout. **Enable monthly and annual automatic payments** adds monthly billing and optional annual renewal. Click **Save production settings**. Saving neither tests the connection nor charges a card. Verify the first sale and invoice in the provider portals.
+Select **Foody** for in-house documents. Use Invoice4U only with an active contract. Select **Allow owners to start paid subscriptions**, then **Enable monthly and annual automatic payments** for card trials and renewals. Click **Save production settings**. Saving does not verify the contract. Check the first sale and its document separately.
 
 <span id="production-routing" />
 
 ## Check subscriptions and scheduled live charges
 
-The CST restaurant and previous test records stay separate. Existing paid legacy contracts do not migrate automatically. An eligible owner chooses a plan in Billing or follows their invitation. Check the first sale total including VAT and the access granted. For renewal, also check the mandate. A separate card verification never pays for a period. Early simulation is unavailable in production.
-
-Clear the new subscription switch to pause new payments. Renewals have a separate switch. Resolve open payments and active mandates before changing the entity or contracts. For missing invoices, check the original sale in Verifone Central and Invoice4U without repeating the debit.
-
-To offer negotiated terms before the first payment, select the restaurant under **Restaurants** and open **Billing & modules → Publish a private offer**. Under **Offer source**, choose **Foody catalogue**, **Finalized quotation** or **Custom offer**. For a quotation or custom price, select the plan or module under **Access after payment**. When revising an offer, you can keep the previously selected access. Check the terms, monthly and annual prices, VAT and start date, then choose **Publish offer**. The offer replaces public selection for this restaurant. Existing access remains in place until payment is confirmed. An active paid contract or a payment awaiting verification prevents replacement.
-
-Use **Copy owner billing link** to share the page with the owner. They must sign in with their own account. Opening the link from Backoffice grants no payment rights.
+CST test accounts remain isolated. Check the environment, active contracts and pending payments first. Disable new subscriptions to pause new sales. Renewals have a separate control. Never retry a sale to obtain an invoice. Check the original Verifone transaction and the document queue of its issuer.
 
 <span id="merchant" />
 
@@ -47,17 +41,15 @@ In **Foody billing → Sandbox** enter the Foody CST user ID, API key, entity an
 
 <span id="offer" />
 
-## Publish or revise a private offer
+## Publish a plan or a custom offer
 
-In **Restaurants → selected restaurant → Billing & modules → Private sandbox offer**, choose an **Offer source**. **Foody catalogue** lists the plans and modules used by **Quotes & orders**. Select one to preview its monthly and annual prices including VAT. **Finalized quotation** lists issued quotations linked to this restaurant. Select one to copy the agreed recurring amounts, VAT, terms and acceptance deadline. Review the first payment date, then choose **Publish offer**. The owner can now accept and pay in Foody Admin. **Custom offer** lets you enter negotiated amounts and VAT treatment. **Customize this offer** starts a custom draft from the current preview. Review both prices before publishing.
-
-Standard monthly software has no minimum term. Annual prepayment covers 12 months for the price of 11 on software modules and plans: ILS 490/month becomes ILS 5,390/year excluding VAT, saving ILS 490. Additional licences, hardware, options and payment services do not receive this discount. Accepted offers, saved invitations and negotiated prices retain their agreed terms.
+**Plans & modules** controls shared catalogue prices, licences and features. Under **Restaurants → Billing & modules → Publish a private offer**, select **Published plan**, **Finalized quote** or **Custom offer**. Choose a base under **Access after payment** for quotes and custom offers. For a custom offer, include or exclude features, check dependencies and adjust licences. Enter monthly and optional annual amounts, VAT, date and terms. Review and click **Publish offer**. This version replaces public selection for this restaurant alone. Access stays unchanged until payment. Copy the owner link for them to sign in to Admin.
 
 <span id="pay" />
 
 ## Pay and verify in sandbox
 
-As the restaurant owner open **Settings → Account → Billing**. Select the offer and review the total including VAT. Monthly billing requires authorizing the displayed monthly debit. For annual billing, select the separate authorization to pay that amount every 12 months, or leave it unchecked to prepay just one year. Accept the terms, continue to Verifone with a CST test card, and verify the payment on return. Billing shows the next debit amount and date for a confirmed mandate. Use **Stop automatic renewal** to end future debits.
+As the restaurant owner open **My Foody subscription**. Select the offer and review the total including VAT. Monthly billing requires authorizing the displayed monthly debit. For annual billing, select the separate authorization to pay that amount every 12 months, or leave it unchecked to prepay just one year. Accept the terms, continue to Verifone with a CST test card, and verify the payment on return. Billing shows the next debit amount and date for a confirmed mandate. Use **Stop automatic renewal** to end future debits.
 
 The hosted checkout uses the Foody CST merchant for subscription tests. In production, open the billing page for the test restaurant selected in Backoffice. A checkout that fails to open can appear as an incomplete payment. Check for a confirmed payment or a pending verification before starting again.
 
@@ -128,6 +120,24 @@ For Verifone issuance, select the development restaurant and configure its autho
 ## Manage a restaurant trial and reset sandbox billing
 
 Open **Restaurants → the restaurant → Billing & modules → Trial management** in the development Backoffice. To start a trial, choose at least 14 days and click **Start a new trial**. If prompted, select the modules to include. During an active trial, enter the number of days to add and click **Extend trial**. **End trial now** asks for confirmation and ends access immediately. The owner can still open Billing. A paid subscription or a payment being processed can restrict these actions. **Reset sandbox billing** retires the offer and stops its renewals after confirmation. Trial dates stay as recorded. The owner keeps the payment and invoice history and can choose from the published catalogue. Operators can reconcile uncertain archived payments using the matching transaction ID in Verifone Central. Verification updates the archived payment independently of the current subscription.
+
+<span id="demo-acquiring" />
+
+## Prepare a demo and review card acquiring
+
+For an eligible restaurant without paid service or a pending offer, open **Prepared demo · 14-day trial** then **Prepare demo for this owner**. Share the owner link without recreating the restaurant or menu. The 14 days start when the owner activates the three modules in Admin. Website invitations lead to the same flow. Review **Foody billing → Card acquiring requests** and open the restaurant to handle the request or check its merchant number. Restaurant card processing requires separate setup from subscription payments.
+
+<span id="offline-payments" />
+
+## Record an earlier payment
+
+In **Billing & modules → Payments & documents**, review existing payments. Open **Record a payment** and enter the method, gross amount, unique internal reference and actual receipt date. Never enter bank details. For a cheque, record the due date and track deposit, clearance or rejection. Mark cleared only after bank confirmation. Allocate by inclusive service dates. For a partial payment, keep the full agreed price and apply the amount received. Check the balance and next date. Reconcile conflicts with mandates or covered periods before further payment. Recording does not change access.
+
+<span id="paper-documents" />
+
+## Prepare Foody paper documents
+
+In **Foody billing → Foody paper documents**, set the issuer for the selected environment. Leave preview only until accounting, numbering, archiving and delivery have been reviewed. Open **Payments to confirm or document** and select the payment. Check prior documents, buyer, VAT rate, details and allocation number where needed. Choose a tax invoice, receipt or combined document as appropriate. Download and check the draft. Once approved, confirm issuance once. Print and sign the original and deliver it to the customer. The issue date is today. Admin provides a copy. Use a linked credit note or receipt cancellation for corrections.
 
 ## If the operation fails
 

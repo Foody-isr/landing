@@ -73,7 +73,7 @@ Vous pouvez aussi dire « Je dois préparer 100 mini brioches ce soir ». Le nom
 
 Essayez « Pour le service de dimanche, on s’attend à combien de brioches ? » puis « Et les mini ? ». Foody AI fait la moyenne des dimanches avec ventes des six dernières semaines, même si le plat ne s’est pas vendu. Le résultat est arrondi au supérieur et couvre au minimum les quantités déjà commandées. Sans service comparable, seules les commandes connues sont indiquées.
 
-« Il me reste quoi en farine ? » puis « Et la sauce tartare ? » affichent les quantités en stock selon vos droits. Pour une préparation, il s’agit de la quantité disponible, indépendamment du rendement de la recette. Ces demandes fonctionnent sans compte IA configuré. Pour les autres questions, le propriétaire peut vérifier **Paramètres → Compte → Compte IA et facturation** dans Foody Admin.
+« Il me reste quoi en farine ? » puis « Et la sauce tartare ? » affichent les quantités en stock selon vos droits. Pour une préparation, il s’agit de la quantité disponible, indépendamment du rendement de la recette. Ces demandes fonctionnent sans compte IA configuré. Pour les autres questions, le propriétaire peut vérifier **Paramètres → Compte → Compte IA** dans Foody Admin.
 
 Vérifiez les fiches et les unités signalées. Le calcul tient compte des préparations disponibles, des rendements, des stocks et du solde des livraisons envoyées attendues à temps. Sans heure précise, seules les livraisons attendues avant le début du jour sont déduites. Pour un événement ce soir ou demain soir, le repère est 18 h, heure du restaurant. Consultez le détail des besoins, les colis, le budget hors taxes, les horaires des fournisseurs et les préparations par durée quand ces informations existent. Aucun bon n’est envoyé et le stock reste inchangé.
 
@@ -191,7 +191,7 @@ Dans **Plus**, touchez la roue dentée pour ouvrir **Réglages**. Sous Apparence
 
 ## Choisir le fournisseur des demandes libres
 
-Le propriétaire règle le compte dans Foody Admin → Paramètres → Compte → Compte IA et facturation. Dans le pilote iPhone, posez une question sur les ventes avec vos propres mots. OpenAI ou Claude interprète la demande avec la clé du restaurant ou celle de sa démo Foody autorisée. Le rapport provient des ventes du restaurant connecté. Les raccourcis prévus restent disponibles sans appel au modèle.
+Le propriétaire règle le compte dans Foody Admin → Paramètres → Compte → Compte IA. Dans le pilote iPhone, posez une question sur les ventes avec vos propres mots. OpenAI ou Claude interprète la demande avec la clé du restaurant ou celle de sa démo Foody autorisée. Le rapport provient des ventes du restaurant connecté. Les raccourcis prévus restent disponibles sans appel au modèle.
 
 <span id="kitchen-shift" />
 

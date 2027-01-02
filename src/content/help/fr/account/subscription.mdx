@@ -1,16 +1,26 @@
 ---
 title: Abonnement et facturation
-description: 'Admin → Compte → Facturation, si proposé'
+description: 'Activer un essai, choisir une offre et vérifier ses paiements et documents.'
 apps: both
 tags:
   - account
   - billing
-updatedAt: '2026-12-31'
+updatedAt: '2027-01-02'
 featureId: billing
 audience: public
 releaseStatus: available
 ---
-Admin → Compte → Facturation, si proposé
+Foody Admin → Mon abonnement Foody
+
+<span id="self-service-trial" />
+
+## Démarrer les 14 jours ou reprendre une démo
+
+Depuis l’accueil ou les tarifs de Foody, choisissez **Essayer 14 jours**. Renseignez le nom du restaurant et l’e-mail du propriétaire. Ouvrez l’invitation pour créer vos accès. Si Foody a préparé une démo ou que vous avez déjà un compte, connectez-vous directement au restaurant existant. Votre menu est conservé.
+
+Dans **Mon abonnement Foody**, indiquez votre numéro de fournisseur de cartes (mispar sapak) ou demandez à Foody de vous aider à en obtenir un. La demande est transmise à l’équipe. Elle ne permet pas encore d’encaisser des cartes. Activez l’essai pour ouvrir les trois modules pendant 14 jours. La date de fin est indiquée dans Admin.
+
+Choisissez votre formule et la périodicité. Avant de valider, lisez le montant TTC, la date du premier prélèvement et le renouvellement. Si vous acceptez, Verifone débite **0,01 ₪** pour vérifier la carte. Le premier abonnement est prélevé à la fin des 14 jours. Vérifiez la date affichée au retour. Pour renoncer au premier prélèvement, annulez le mandat avant cette date. Sans mandat confirmé, il n’y a pas de prélèvement automatique.
 
 <span id="read" />
 
@@ -24,7 +34,9 @@ Dans l’espace de facturation de test, ouvrez **Abonnement** pour voir la formu
 
 ## Souscrire à une formule Foody et la payer
 
-Connectez-vous comme propriétaire du restaurant et ouvrez **Paramètres → Compte → Facturation → Abonnement**. Si **Paiements réels** apparaît, choisissez une formule ou les modules et licences proposés, puis **Vérifier mon abonnement**. Si vous avez reçu une offre privée, vérifiez directement ses conditions. Utilisez uniquement une carte de test en **Sandbox**.
+Pour une souscription immédiate hors essai de 14 jours, suivez ces étapes.
+
+Connectez-vous comme propriétaire du restaurant et ouvrez **Mon abonnement Foody → Abonnement**. Si **Paiements réels** apparaît, choisissez une formule ou les modules et licences proposés, puis **Vérifier mon abonnement**. Si vous avez reçu une offre privée, vérifiez directement ses conditions. Utilisez uniquement une carte de test en **Sandbox**.
 
 Vérifiez le total TTC et la fréquence. Le mensuel nécessite votre accord pour les prochains débits. En annuel, laissez le renouvellement décoché pour payer une seule année. Si vous l’autorisez, vérifiez le montant des échéances tous les 12 mois. Acceptez les conditions et choisissez **Payer** avec Verifone pour régler la première période. Saisissez la carte sur la page Verifone.
 
@@ -34,11 +46,11 @@ Un lien de facturation ouvre le dossier du restaurant. Si vous voyez **Connectez
 
 <span id="production-invoices" />
 
-## Retrouver le numéro de facture d’un paiement réel
+## Vérifier un virement, un chèque ou un document
 
-Dans **Facturation → Factures**, le propriétaire principal peut autoriser la transmission de son adresse e-mail de compte à Verifone pour les prochains paiements, ou retirer cet accord. Si l’adresse change, renouvelez votre accord.
+Dans **Mon abonnement Foody**, vérifiez les règlements enregistrés, la période couverte et le solde. Un chèque en attente, une période incomplète ou déjà réglée peut bloquer le paiement en ligne. Contactez Foody pour corriger une date ou un montant. Ne payez pas une deuxième fois.
 
-Ouvrez la ligne du paiement pour consulter le détail du montant. Dès que Verifone confirme la facture-reçu, la ligne affiche son numéro et **Émise par Invoice4U**. Si le numéro reste en attente, si la pièce doit être vérifiée ou si vous avez besoin d’une copie, contactez Foody. Un délai de facturation ne justifie pas un deuxième paiement.
+Pour un document émis par Foody, téléchargez la copie PDF depuis le paiement. L’original papier est remis séparément. Si la pièce est encore en préparation, contactez Foody. Pour une ancienne vente facturée par Invoice4U, vérifiez son numéro dans **Factures**.
 
 <span id="change" />
 
@@ -66,7 +78,7 @@ Le tarif standard mensuel est sans engagement minimum. Le prépaiement annuel co
 
 ## Choisir le renouvellement annuel lors d’un test d’abonnement Foody
 
-Si Foody a activé une offre de test CST pour votre restaurant, ouvrez **Paramètres → Compte → Facturation** avec le compte propriétaire. En **Annuel**, l’autorisation séparée indique le montant du renouvellement tous les 12 mois. Laissez-la décochée pour prépayer une seule année. Après confirmation du paiement avec renouvellement, retrouvez le prochain montant et sa date dans Facturation. Vous pouvez y arrêter le renouvellement automatique.
+Si Foody a activé une offre de test CST pour votre restaurant, ouvrez **Mon abonnement Foody** avec le compte propriétaire. En **Annuel**, l’autorisation séparée indique le montant du renouvellement tous les 12 mois. Laissez-la décochée pour prépayer une seule année. Après confirmation du paiement avec renouvellement, retrouvez le prochain montant et sa date dans Facturation. Vous pouvez y arrêter le renouvellement automatique.
 
 Si l’offre provient d’un devis finalisé, vérifiez son numéro, la date limite d’acceptation et le total TTC. La facturation propose la fréquence prévue au devis. Le matériel facturé une seule fois et les frais à l’usage sont traités séparément. À l’ouverture du paiement, saisissez la carte de test CST chez Verifone. Si un paiement de test apparaît comme non abouti, vérifiez son statut avant de réessayer. Un paiement confirmé affiche la période couverte.
 
@@ -79,9 +91,3 @@ Ouvrez **Facturation → Factures**. Chaque ligne affiche le paiement, le statut
 Sur les nouveaux liens CST, le premier paiement porte sur tout le montant TTC. Un éventuel contrôle de carte ne doit rien encaisser. Les indications suivantes concernent uniquement les anciens liens de mandat de test.
 
 Pour un abonnement de test avec renouvellement, cliquez sur **Valider le mandat avec Verifone**. Verifone prélève 0,01 ₪ pour valider le mandat. Foody affiche le montant TTC et la date du premier prélèvement dans **Abonnement**. Pour un nouveau mandat mensuel, le récapitulatif indique que le premier prélèvement est prévu le jour de la validation, puis chaque mois. La date acceptée pour un mandat en cours figure dans **Abonnement**. Pour l’annuel avec renouvellement, Foody prélève l’année d’avance après validation, puis tous les 12 mois. Pour empêcher un premier prélèvement encore prévu, choisissez **Annuler le mandat de test**. Après le premier paiement, arrêtez le renouvellement dans **Gérer le renouvellement** pour les échéances à venir. Dans le pilote Invoice4U, la facture est demandée au prélèvement du montant TTC. Son PDF devient disponible après vérification de l’original. Activez l’envoi par e-mail avant l’échéance pour transmettre la boîte de test autorisée.
-
-<span id="self-service-trial" />
-
-## Choisir sa formule à la fin de l’essai
-
-En développement, ouvrez **Paramètres → Compte → Facturation → Abonnement** avec le compte propriétaire. Sans offre privée, les formules publiées et les modules individuels sont disponibles, y compris pour les restaurants partenaires. Si un essai est daté, sa date de fin apparaît. Choisissez la formule et les licences, puis **Vérifier mon abonnement** pour voir les montants mensuel et annuel. **Modifier mon choix** permet de revenir au catalogue avant le paiement. Sélectionnez la fréquence, vérifiez la TVA et le renouvellement, puis confirmez le paiement Verifone de test. Une offre privée publiée par Foody présente directement les conditions convenues. L’onglet **Factures** reste accessible avant de souscrire et après la réinitialisation d’un abonnement de test.
