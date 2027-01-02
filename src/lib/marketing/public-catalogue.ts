@@ -1,4 +1,4 @@
-import { headers } from 'next/headers';
+import { marketingHosts } from './hosts';
 import type { Lang } from '@/lib/seo';
 
 type Name = Record<Lang, string>;
@@ -15,11 +15,7 @@ export type PublicCatalogue = {
 
 /** Loads the published catalogue from the API matching this hostname, with no account credentials. */
 export async function publicCatalogue():Promise<PublicCatalogue|null> {
- const requestHeaders=await headers();
- const host=(requestHeaders.get('host')??'').split(':')[0];
- const production=host==='foody-pos.co.il'||host==='www.foody-pos.co.il';
- const local=host==='localhost'||host==='127.0.0.1';
- const origin=production?'https://api.foody-pos.co.il':local?(process.env.NEXT_PUBLIC_API_URL??'http://localhost:8080'):'https://dev-api.foody-pos.co.il';
+ const {api:origin}=await marketingHosts();
  const response=await fetch(`${origin.replace(/\/$/,'')}/api/v1/public/foody-catalog`,{credentials:'omit',next:{revalidate:60},signal:AbortSignal.timeout(6000)});
  // Backwards-compatible rollout only: an API without the endpoint still uses the reviewed initial grid.
  if(response.status===404)return null;

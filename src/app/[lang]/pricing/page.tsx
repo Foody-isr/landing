@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { trialLabel } from '@/lib/marketing/trial';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Icon from "@/components/marketing/Icon";
@@ -224,6 +225,7 @@ export default async function PricingPage({
             <div>
               <h1 id="pricing-title">{t.title}</h1>
               <p className="module-choice" data-module-choice>{moduleChoice[lang].choice}</p>
+              <Link className="button button-dark" href={`/${lang}/trial`}>{trialLabel[lang]}</Link>
               <div className="pricing-glance">
                 {modules.map(({ key }) => (
                   <a key={key} href={`#plan-${key}`}>

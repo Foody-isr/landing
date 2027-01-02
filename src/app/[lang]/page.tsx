@@ -1,6 +1,7 @@
 import { ServiceDirectory } from "@/components/marketing/Discovery";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { trialLabel } from '@/lib/marketing/trial';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
@@ -90,9 +91,8 @@ export default async function Home({
               <h1 id="home-title">Foody POS {t.title}</h1>{" "}
               <p data-module-choice>{t.description}</p>
               <div className="home-actions">
-                <Link className="button button-dark" href={`/${lang}/contact`}>
-                  {u.demo}
-                </Link>
+                <Link className="button button-dark" href={`/${lang}/trial`}>{trialLabel[lang]}</Link>
+                <Link className="text-link" href={`/${lang}/contact`}>{u.demo}</Link>
                 <a className="hero-story" href="#story">
                   {t.storyLink}
                   <Icon name="arrow" />

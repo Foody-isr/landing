@@ -1,16 +1,16 @@
 ---
 title: Abonnements Foody en production et en sandbox
-description: Backoffice → Payments & devices → Foody billing → Production ou Sandbox. Admin → Paramètres → Compte → Facturation.
+description: Backoffice → Payments & devices → Foody billing → Production ou Sandbox. Admin → Mon abonnement Foody.
 apps: foodyadmin
 tags:
   - account
   - foody-billing-sandbox
-updatedAt: '2026-12-31'
+updatedAt: '2027-01-02'
 featureId: foody-billing-sandbox
 audience: internal
 releaseStatus: local-release-unverified
 ---
-Backoffice → Payments & devices → Foody billing → Production ou Sandbox. Admin → Paramètres → Compte → Facturation.
+Backoffice → Payments & devices → Foody billing → Production ou Sandbox. Admin → Mon abonnement Foody.
 
 > **Disponibilité à confirmer**
 > Cette application existe dans les sources. Ce guide ne confirme ni sa distribution publique ni sa disponibilité dans votre version installée.
@@ -25,19 +25,13 @@ Un superadmin configure le marchand de Foody. Seul le propriétaire autorisé ac
 
 Dans **Foody billing → Production**, saisissez les valeurs de production EMEA de Foody dans **Verifone user ID**, **API key**, **Foody merchant entity ID** et **Hosted Checkout / CVV contract ID**. Pour les renouvellements, ajoutez le contrat distinct **Recurring / No-CVV contract ID** et **Reuse token scope ID**. Un champ vide conserve uniquement la valeur enregistrée dans cet environnement.
 
-Vérifiez que le contrat de reçus Invoice4U de Foody est actif dans Verifone Central, puis cochez la case correspondante. Cochez **Allow owners to start paid subscriptions** pour ouvrir les paiements. **Enable monthly and annual automatic payments** ajoute le mensuel et le renouvellement annuel facultatif. Cliquez sur **Save production settings**. Cette sauvegarde ne teste pas la connexion et ne prélève rien. Vérifiez la première vente et sa facture dans les portails des prestataires.
+Choisissez **Foody** pour gérer les documents en interne. Réservez Invoice4U aux contrats actifs. Cochez **Allow owners to start paid subscriptions**, puis **Enable monthly and annual automatic payments** pour les essais avec carte et les renouvellements. Cliquez sur **Save production settings**. La sauvegarde ne vérifie pas le contrat. Contrôlez séparément la première vente et sa pièce.
 
 <span id="production-routing" />
 
 ## Vérifier les souscriptions et les échéances réelles
 
-Le restaurant CST et les anciens dossiers de test restent isolés. Les contrats historiques payants ne basculent pas automatiquement. Le propriétaire éligible choisit une formule dans Facturation ou suit son invitation. Vérifiez le montant TTC de la première vente et les droits ouverts. Pour un renouvellement, vérifiez aussi le mandat. La vérification de carte éventuelle ne règle aucune échéance. En production, aucune simulation anticipée n’est disponible.
-
-Pour suspendre les nouveaux paiements, décochez la première autorisation de souscription. Les renouvellements ont leur propre interrupteur. Avant tout changement d’entité ou de contrat, traitez les paiements en cours et les mandats actifs. Si une facture manque, recherchez la vente d’origine dans Verifone Central et Invoice4U, sans relancer le débit.
-
-Pour proposer un tarif négocié avant le premier paiement, ouvrez **Restaurants → Billing & modules → Publish a private offer** sur la fiche du restaurant. Sous **Offer source**, choisissez **Foody catalogue**, **Finalized quotation** ou **Custom offer**. Pour un devis ou un tarif personnalisé, sélectionnez la formule ou le module à activer dans **Access after payment**. Vous pouvez conserver les droits déjà sélectionnés lors d’une révision. Vérifiez les conditions, les montants mensuel et annuel, la TVA et la date de début, puis cliquez sur **Publish offer**. La proposition remplace le choix public pour ce restaurant. Les droits existants restent en place jusqu’à la confirmation du paiement. Un contrat payé en cours ou un paiement en attente de vérification empêche le remplacement.
-
-Utilisez **Copy owner billing link** pour transmettre la page au propriétaire. Il doit se connecter avec son propre compte. Ouvrir le lien depuis le Backoffice ne donne aucun droit de paiement.
+Les dossiers de test CST restent isolés. Vérifiez l’environnement, les contrats actifs et les paiements en attente avant toute intervention. Pour interrompre les nouvelles souscriptions, désactivez leur autorisation. Les renouvellements ont leur propre interrupteur. Ne relancez jamais une vente pour obtenir la facture. Consultez la transaction chez Verifone et la file des documents de son émetteur.
 
 <span id="merchant" />
 
@@ -47,17 +41,15 @@ Dans **Foody billing → Sandbox**, saisissez l’identifiant utilisateur CST de
 
 <span id="offer" />
 
-## Publier ou modifier une offre privée
+## Publier un plan ou une offre sur mesure
 
-Dans **Restaurants → restaurant choisi → Billing & modules → Private sandbox offer**, choisissez une source dans **Offer source**. **Foody catalogue** reprend les formules et modules de **Quotes & orders**. Sélectionnez-en un pour voir ses prix mensuel et annuel TTC. **Finalized quotation** liste les devis finalisés rattachés à ce restaurant. Choisissez un devis pour reprendre ses montants récurrents, sa TVA, ses conditions et sa date limite d’acceptation. Vérifiez la date du premier paiement puis cliquez sur **Publish offer**. Le propriétaire peut alors accepter et payer dans Foody Admin. **Custom offer** permet de saisir des montants négociés et le traitement de la TVA. **Customize this offer** ouvre un brouillon personnalisé à partir de l’aperçu. Vérifiez les deux prix avant publication.
-
-Le tarif standard mensuel est sans engagement minimum. Le prépaiement annuel couvre 12 mois au prix de 11 pour les modules et formules logicielles : l’abonnement Restaurant à 490 ₪ HT par mois revient à 5 390 ₪ HT par an, soit 490 ₪ économisés. Les licences supplémentaires, matériels, options et services de paiement ne bénéficient pas de cette remise. Les offres déjà acceptées, invitations enregistrées et prix négociés gardent leurs conditions.
+**Plans & modules** gère les tarifs, licences et fonctionnalités du catalogue commun. Sur la fiche **Restaurants → Billing & modules → Publish a private offer**, sélectionnez **Published plan**, **Finalized quote** ou **Custom offer**. Choisissez la base dans **Access after payment** pour un devis ou une offre personnalisée. Dans cette dernière, cochez ou retirez les fonctionnalités, vérifiez les dépendances et ajustez les licences. Complétez le tarif mensuel, le tarif annuel facultatif, la TVA, la date et les conditions. Vérifiez le récapitulatif et choisissez **Publish offer**. Cette version remplace le choix public pour ce restaurant seul et conserve ses accès actuels jusqu’au paiement. Copiez le lien du propriétaire. Le titulaire se connecte avec son compte dans Admin.
 
 <span id="pay" />
 
 ## Payer et vérifier en sandbox
 
-En tant que propriétaire, ouvrez **Paramètres → Compte → Facturation**. Choisissez l’offre et vérifiez le total TTC. En mensuel, autorisez le débit mensuel affiché. En annuel, cochez l’autorisation séparée pour renouveler à ce montant tous les 12 mois, ou laissez-la vide pour payer une seule année. Acceptez les conditions, continuez vers Verifone avec une carte de test CST, puis vérifiez le paiement au retour. La facturation affiche la date et le montant du prochain débit pour un mandat confirmé. **Arrêter le renouvellement automatique** permet d’arrêter les prélèvements futurs.
+En tant que propriétaire, ouvrez **Mon abonnement Foody**. Choisissez l’offre et vérifiez le total TTC. En mensuel, autorisez le débit mensuel affiché. En annuel, cochez l’autorisation séparée pour renouveler à ce montant tous les 12 mois, ou laissez-la vide pour payer une seule année. Acceptez les conditions, continuez vers Verifone avec une carte de test CST, puis vérifiez le paiement au retour. La facturation affiche la date et le montant du prochain débit pour un mandat confirmé. **Arrêter le renouvellement automatique** permet d’arrêter les prélèvements futurs.
 
 Le paiement hébergé utilise le marchand CST de Foody pour les tests d’abonnement. En production, ouvrez la facturation du restaurant de test sélectionné dans le Backoffice. Si la page de paiement ne s’ouvre pas, la tentative peut apparaître comme non aboutie. Vérifiez si un paiement est confirmé ou en attente de vérification avant de recommencer.
 
@@ -128,6 +120,24 @@ Pour tester l’émission via Verifone, sélectionnez le restaurant de développ
 ## Gérer l’essai et réinitialiser la facturation de test
 
 En Backoffice dev, ouvrez **Restaurants → le restaurant → Billing & modules → Trial management**. Pour démarrer un essai, indiquez au moins 14 jours et cliquez sur **Start a new trial**. Si demandé, choisissez les modules inclus. Pendant un essai, saisissez le nombre de jours à ajouter et cliquez sur **Extend trial**. **End trial now** demande confirmation et met fin immédiatement à l’accès d’essai. Le propriétaire garde accès à Facturation. Un abonnement payé ou un paiement en cours peut limiter ces actions. Après confirmation, **Reset sandbox billing** archive l’offre et arrête son renouvellement. Les dates d’essai restent celles enregistrées. Le propriétaire conserve son historique de paiements et de factures et peut choisir dans le catalogue publié. L’opérateur peut vérifier une tentative archivée avec l’identifiant de la transaction correspondante dans Verifone Central. Cette vérification met à jour le paiement historique indépendamment de l’abonnement en cours.
+
+<span id="demo-acquiring" />
+
+## Préparer une démo et traiter la demande d’acquisition
+
+Dans la fiche du restaurant éligible sans abonnement payé ni offre en attente, ouvrez **Prepared demo · 14-day trial** puis **Prepare demo for this owner**. Partagez le lien propriétaire sans recréer le restaurant ou le menu. Les 14 jours commencent quand le propriétaire active les trois modules dans Admin. Les inscriptions du site utilisent le même parcours après l’invitation. Vérifiez **Foody billing → Card acquiring requests**, puis ouvrez le restaurant pour traiter la demande ou vérifier le numéro de fournisseur. La configuration du contrat du restaurant reste distincte du paiement de son abonnement.
+
+<span id="offline-payments" />
+
+## Reprendre un paiement déjà reçu
+
+Dans **Billing & modules → Payments & documents**, vérifiez les règlements existants. Ouvrez **Record a payment** et indiquez moyen, montant TTC, référence interne unique et date réelle de réception. Ne saisissez aucune donnée bancaire. Pour un chèque, renseignez l’échéance et suivez dépôt, encaissement ou rejet. Confirmez le crédit seulement après vérification bancaire. Ventilez le montant par période, premier et dernier jours inclus. Pour un acompte, conservez le prix total convenu et affectez la part reçue. Vérifiez solde et prochaine échéance. En cas de conflit avec un mandat ou une période existante, rapprochez les écritures avant tout nouveau paiement. L’enregistrement ne change pas les accès.
+
+<span id="paper-documents" />
+
+## Préparer les documents papier Foody
+
+Dans **Foody billing → Foody paper documents**, renseignez l’émetteur pour l’environnement choisi. Gardez l’aperçu seul jusqu’à validation des obligations comptables, de la numérotation, de l’archivage et de la remise. Consultez **Payments to confirm or document** puis ouvrez le paiement. Vérifiez les pièces antérieures, le destinataire, le taux de TVA, les détails et le numéro d’attribution si nécessaire. Choisissez facture fiscale, reçu ou facture-reçu selon la situation. Téléchargez et contrôlez le brouillon. Après validation, confirmez l’émission une seule fois. Imprimez et signez l’original, puis remettez-le au client. La date d’émission reste celle du jour. Admin fournit une copie. Utilisez un avoir ou une annulation de reçu lié pour corriger une pièce.
 
 ## En cas d’échec
 

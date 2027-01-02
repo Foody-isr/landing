@@ -5,7 +5,7 @@ apps: both
 tags:
   - internal
   - backoffice-onboarding
-updatedAt: '2026-12-31'
+updatedAt: '2027-01-02'
 featureId: backoffice-onboarding
 audience: internal
 releaseStatus: available
@@ -53,3 +53,9 @@ For a restaurant enrolled in the versioned development catalogue, this function 
 ## Send the owner a password link
 
 In Backoffice open **Restaurants → the restaurant → Features & access → Owner**. Check the saved address. To edit it, enter the new owner login email and select **Save**. Select **Send link** to send a single-use password link valid for 24 hours to the saved address. You can send it again from the same card. The success message confirms acceptance by the mail service. If acceptance is unconfirmed, check the saved address and retry. If the address changed in another tab, reload the card first. For support, sign into FoodyAdmin with your own superadmin account and authenticator and select the restaurant if it is linked to your account.
+
+<span id="demo-acquiring" />
+
+## Prepare a demo and review card acquiring
+
+For an eligible restaurant without paid service or a pending offer, open **Prepared demo · 14-day trial** then **Prepare demo for this owner**. Share the owner link without recreating the restaurant or menu. The 14 days start when the owner activates the three modules in Admin. Website invitations lead to the same flow. Review **Foody billing → Card acquiring requests** and open the restaurant to handle the request or check its merchant number. Restaurant card processing requires separate setup from subscription payments.
